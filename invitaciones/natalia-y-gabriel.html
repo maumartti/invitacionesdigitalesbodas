@@ -892,7 +892,7 @@ section#eventos{padding-top:clamp(40px,5vw,60px)}
 
   // --- Personalización por enlace: ?invitado=Familia%20Pérez&pases=3 ---
   var q = new URLSearchParams(location.search);
-  var invitado = q.get("invitado") || "Familia González";
+  var invitado = q.get("invitado") || "";
   var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
   document.getElementById("pase-num").textContent = pases;
   var sel = document.getElementById("f-pases");
@@ -1111,7 +1111,7 @@ section#eventos{padding-top:clamp(40px,5vw,60px)}
     e.preventDefault();
     var si = form.asiste.value.indexOf("Sí") === 0;
     var msg = "🎄 Confirmación boda Natalia & Gabriel\n\n" +
-      "Invitado: " + invitado + "\n" +
+      "Invitado: " + (invitado || "-") + "\n" +
       "Nombre: " + form.nombre.value + "\n" +
       "Respuesta: " + form.asiste.value + "\n" +
       (si ? "Personas: " + form.pases.value + " de " + pases + "\n" +
