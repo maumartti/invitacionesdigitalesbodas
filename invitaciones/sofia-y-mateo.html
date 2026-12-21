@@ -215,6 +215,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:300;background:var(--verde);color:var(--tarjeta);padding:10px 24px;font-size:1rem;letter-spacing:.06em;transition:.35s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:640px){section{padding:72px 0}.caps{letter-spacing:.2em;font-size:.78rem}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body class="cerrada">
@@ -254,8 +255,8 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   <path d="M22 40C30 22 48 14 64 14" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
 </svg></div>
   <div class="sobre-txt">
-    <p class="caps">Para</p>
-    <div class="invitado" id="sobre-invitado">Familia González</div>
+    <p class="caps" id="para-invitado" hidden>Para</p>
+    <div class="invitado" id="sobre-invitado">Sofía &amp; Mateo</div>
     <div class="toca">Toca el sello para abrir</div>
   </div>
 </div>
@@ -408,7 +409,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   <div class="wrap">
     <div class="reveal"><p class="caps">Antes del 18 de agosto</p><h2 class="script">Confirma tu asistencia</h2></div>
     <div class="carta reveal">
-      <div class="pase"><small>Pase para</small><b id="pase-invitado">Familia González</b><span><span id="pase-num">4</span> lugares reservados</span></div>
+      <div class="pase"><small id="pase-rotulo">Tu pase</small><b id="pase-invitado" hidden></b><span><span id="pase-num">4</span> lugares reservados</span></div>
       <form id="form-rsvp">
         <label>Tu nombre<input type="text" name="nombre" required placeholder="Nombre y apellido"></label>
         <div><label>¿Nos acompañas?</label>
@@ -452,10 +453,13 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 
   // --- Personalización: ?invitado=Familia%20Pérez&pases=3 ---
   var q = new URLSearchParams(location.search);
-  var invitado = q.get("invitado") || "Familia González";
+  var invitado = (q.get("invitado") || "").trim();
   var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
-  document.getElementById("sobre-invitado").textContent = invitado;
+  if(invitado) document.getElementById("sobre-invitado").textContent = invitado;
+  document.getElementById("para-invitado").hidden = !invitado;
   document.getElementById("pase-invitado").textContent = invitado;
+  document.getElementById("pase-invitado").hidden = !invitado;
+  if(invitado) document.getElementById("pase-rotulo").textContent = "Pase para";
   document.getElementById("pase-num").textContent = pases;
   var sel = document.getElementById("f-pases");
   for(var i=1;i<=pases;i++){ var o=document.createElement("option"); o.value=o.textContent=i; if(i===pases) o.selected=true; sel.appendChild(o); }
@@ -575,7 +579,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
     e.preventDefault();
     var si = form.asiste.value.indexOf("Sí") === 0;
     var msg = "🌿 Confirmación boda Sofía & Mateo\n\n" +
-      "Invitado: " + invitado + "\n" + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
+      (invitado ? "Invitado: " + invitado + "\n" : "") + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
       (si ? "Personas: " + form.pases.value + " de " + pases + "\n" + "Alergias: " + (form.alergias.value || "Ninguna") + "\n" + "Canción: " + (form.cancion.value || "-") + "\n" : "") +
       "Mensaje: " + (form.mensaje.value || "-");
     var url = "https://wa.me/" + WHATSAPP_NOVIOS + "?text=" + encodeURIComponent(msg);

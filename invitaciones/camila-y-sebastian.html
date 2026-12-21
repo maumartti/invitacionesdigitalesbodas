@@ -220,6 +220,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:300;background:var(--rojo);color:#fff;border-radius:999px;padding:10px 24px;font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;transition:.35s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:640px){section{padding:84px 0}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body class="cerrada">
@@ -254,8 +255,8 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   <div class="explosion" aria-hidden="true"></div>
   <div class="marco">
     <div class="circulo">
-      <div class="para">Para</div>
-      <div class="invitado" id="entrada-invitado">Familia González</div>
+      <div class="para" id="para-invitado" hidden>Para</div>
+      <div class="invitado" id="entrada-invitado" hidden></div>
       <div class="nombres">Camila<span class="amp">&amp;</span>Sebastián</div>
       <div class="fecha-e">12 · 02 · 2028</div>
       <button class="btn lleno" id="abrir">Abrir invitación</button>
@@ -395,7 +396,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   <div class="petalos" data-petalos="14"></div>
   <div class="wrap">
     <div class="reveal"><p class="eyebrow">Antes del 12 de enero</p><h2>Confirma tu asistencia</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
-    <div class="pase reveal"><small>Pase para</small><b id="pase-invitado">Familia González</b><span><span id="pase-num">4</span> lugares reservados</span></div>
+    <div class="pase reveal"><small id="pase-rotulo">Tu pase</small><b id="pase-invitado" hidden></b><span><span id="pase-num">4</span> lugares reservados</span></div>
     <form id="form-rsvp" class="reveal">
       <label>Tu nombre<input type="text" name="nombre" required placeholder="Nombre y apellido"></label>
       <div><label>¿Nos acompañas?</label>
@@ -441,10 +442,14 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 
   // --- Personalización: ?invitado=Familia%20Pérez&pases=3 ---
   var q = new URLSearchParams(location.search);
-  var invitado = q.get("invitado") || "Familia González";
+  var invitado = (q.get("invitado") || "").trim();
   var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
   document.getElementById("entrada-invitado").textContent = invitado;
+  document.getElementById("entrada-invitado").hidden = !invitado;
+  document.getElementById("para-invitado").hidden = !invitado;
   document.getElementById("pase-invitado").textContent = invitado;
+  document.getElementById("pase-invitado").hidden = !invitado;
+  if(invitado) document.getElementById("pase-rotulo").textContent = "Pase para";
   document.getElementById("pase-num").textContent = pases;
   var sel = document.getElementById("f-pases");
   for(var i=1;i<=pases;i++){ var o=document.createElement("option"); o.value=o.textContent=i; if(i===pases) o.selected=true; sel.appendChild(o); }
@@ -577,7 +582,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
     e.preventDefault();
     var si = form.asiste.value.indexOf("Sí") === 0;
     var msg = "🌹 Confirmación boda Camila & Sebastián\n\n" +
-      "Invitado: " + invitado + "\n" + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
+      (invitado ? "Invitado: " + invitado + "\n" : "") + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
       (si ? "Personas: " + form.pases.value + " de " + pases + "\n" + "Alergias: " + (form.alergias.value || "Ninguna") + "\n" + "Canción: " + (form.cancion.value || "-") + "\n" : "") +
       "Mensaje: " + (form.mensaje.value || "-");
     var url = "https://wa.me/" + WHATSAPP_NOVIOS + "?text=" + encodeURIComponent(msg);

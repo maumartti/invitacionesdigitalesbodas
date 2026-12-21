@@ -211,6 +211,7 @@ footer{text-align:center;padding:30px 0 90px;font-family:var(--sans);font-size:.
 body.cerrada #musica{opacity:0;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:300;background:var(--noche3);border:1px solid var(--oro);color:var(--oro-claro);padding:10px 22px;font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;transition:.35s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body class="cerrada">
@@ -227,8 +228,8 @@ body.cerrada #musica{opacity:0;pointer-events:none}
       <circle class="l" cx="70" cy="70" r="38"/>
       <text x="70" y="82" text-anchor="middle" font-size="34">I<tspan font-size="20" dy="-4" dx="3" fill="#c9a45c">&amp;</tspan><tspan dy="4" dx="3">R</tspan></text>
     </svg>
-    <div class="para">Para</div>
-    <div class="invitado" id="puerta-invitado">Familia González</div>
+    <div class="para" id="para-invitado" hidden>Para</div>
+    <div class="invitado" id="puerta-invitado" hidden></div>
     <div class="nombres oro-txt">Isabela <span class="amp">&amp;</span> Rodrigo</div>
     <button class="btn lleno" id="abrir">Abrir invitación</button>
   </div>
@@ -355,7 +356,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   <div class="cielo" data-estrellas="26"></div>
   <div class="wrap">
     <div class="reveal"><p class="eyebrow">Antes del 20 de octubre</p><h2>Confirma tu asistencia</h2><svg class="deco" viewBox="0 0 220 34" aria-hidden="true"><path d="M2 17h74M144 17h74"/><path d="M80 17h10M130 17h10" class="f"/><circle cx="78" cy="17" r="1.6" class="r"/><circle cx="142" cy="17" r="1.6" class="r"/><path d="M110 5l9 12-9 12-9-12z"/><path d="M110 10l5 7-5 7-5-7z" class="r"/><path d="M96 17l14-15 14 15M96 17l14 15 14-15" class="f"/></svg></div>
-    <div class="pase reveal"><small>Pase para</small><b id="pase-invitado">Familia González</b><span><span id="pase-num">4</span> lugares reservados</span></div>
+    <div class="pase reveal"><small id="pase-rotulo">Tu pase</small><b id="pase-invitado" hidden></b><span><span id="pase-num">4</span> lugares reservados</span></div>
     <form id="form-rsvp" class="reveal">
       <label>Tu nombre<input type="text" name="nombre" required placeholder="Nombre y apellido"></label>
       <div><label>¿Nos acompañas?</label>
@@ -398,10 +399,14 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 
   // --- Personalización: ?invitado=Familia%20Pérez&pases=3 ---
   var q = new URLSearchParams(location.search);
-  var invitado = q.get("invitado") || "Familia González";
+  var invitado = (q.get("invitado") || "").trim();
   var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
   document.getElementById("puerta-invitado").textContent = invitado;
+  document.getElementById("puerta-invitado").hidden = !invitado;
+  document.getElementById("para-invitado").hidden = !invitado;
   document.getElementById("pase-invitado").textContent = invitado;
+  document.getElementById("pase-invitado").hidden = !invitado;
+  if(invitado) document.getElementById("pase-rotulo").textContent = "Pase para";
   document.getElementById("pase-num").textContent = pases;
   var sel = document.getElementById("f-pases");
   for(var i=1;i<=pases;i++){ var o=document.createElement("option"); o.value=o.textContent=i; if(i===pases) o.selected=true; sel.appendChild(o); }
@@ -522,7 +527,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
     e.preventDefault();
     var si = form.asiste.value.indexOf("Sí") === 0;
     var msg = "✨ Confirmación boda Isabela & Rodrigo\n\n" +
-      "Invitado: " + invitado + "\n" + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
+      (invitado ? "Invitado: " + invitado + "\n" : "") + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
       (si ? "Personas: " + form.pases.value + " de " + pases + "\n" + "Alergias: " + (form.alergias.value || "Ninguna") + "\n" + "Canción: " + (form.cancion.value || "-") + "\n" : "") +
       "Mensaje: " + (form.mensaje.value || "-");
     var url = "https://wa.me/" + WHATSAPP_NOVIOS + "?text=" + encodeURIComponent(msg);
