@@ -493,6 +493,52 @@ section{padding:90px 0;position:relative}
   .itinerario::before{left:95px}
 }
 </style>
+<script>
+/* Colores del diseño: ?color=rojo|amarillo|azul|naranja|verde|morado (o el que eligió la pareja).
+   Gira el tono de todos los rosas del diseño y conserva claros y oscuros. */
+(function(){
+  var TONOS = { rojo:[355,1.35], amarillo:[46,1.25], azul:[212,1.05], naranja:[24,1.3], verde:[140,.8], morado:[278,1] };
+  var c = (new URLSearchParams(location.search).get("color") || window.IDB_COLOR || "").toLowerCase();
+  if(!TONOS[c]) return;
+  window.IDB_COLOR = c;
+  var destino = TONOS[c][0], satx = TONOS[c][1];
+  function rgb2hsl(r, g, b){
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+    if(d){ s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+    return [h, s, l];
+  }
+  function hsl2rgb(h, s, l){
+    function f(n){ var k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }
+    return [f(0), f(8), f(4)];
+  }
+  // Solo cambia la familia de los rosas (no toca verdes, dorados, lilas ni el verde de WhatsApp)
+  function cambiar(r, g, b){
+    var x = rgb2hsl(r, g, b);
+    if(x[1] < .12 || !(x[0] >= 300 || x[0] <= 15)) return null;
+    var h = ((destino + (x[0] >= 300 ? x[0] - 345 : x[0] + 15)) % 360 + 360) % 360;
+    return hsl2rgb(h, Math.min(1, x[1] * satx), x[2]);
+  }
+  function hex(s){
+    return s.replace(/#([0-9a-fA-F]{6})\b/g, function(m, v){
+      var n = cambiar(parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16));
+      return n ? "#" + n.map(function(k){ return ("0" + k.toString(16)).slice(-2); }).join("") : m;
+    }).replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g, function(m, r, g, b){
+      var n = cambiar(+r, +g, +b);
+      return n ? m.replace(/\(\d+,\s*\d+,\s*\d+/, "(" + n.join(",")) : m;
+    });
+  }
+  document.querySelectorAll("style").forEach(function(st){ st.textContent = hex(st.textContent); });
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll("[style],[fill],[stroke],[stop-color]").forEach(function(el){
+      ["style", "fill", "stroke", "stop-color"].forEach(function(a){ var v = el.getAttribute(a); if(v && /#|rgb/.test(v)){ var n = hex(v); if(n !== v) el.setAttribute(a, n); } });
+    });
+    // El botón "Haz la tuya" lleva el color elegido al formulario
+    document.querySelectorAll(".haz-la-tuya a").forEach(function(a){ a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "color=" + c; });
+  });
+})();
+</script>
 </head>
 <body class="cerrada">
 

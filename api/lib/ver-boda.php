@@ -52,6 +52,9 @@ $titulo = htmlspecialchars($nombres . ' · Nos casamos', ENT_QUOTES);
 $html = preg_replace('#<title>.*?</title>#s', '<title>' . $titulo . '</title>' . "\n" . '<meta name="robots" content="noindex">', $html, 1);
 $html = preg_replace('#<meta (property="og:title"|name="description"|property="og:description")[^>]*>#', '', $html);
 
+// Color que eligió la pareja (el diseño lo lee al cargar)
+if (!empty($d['color'])) $html = preg_replace('/<head>/', '<head>' . "\n" . '<script>window.IDB_COLOR=' . json_encode($d['color']) . ';</script>', $html, 1);
+
 // --- Datos para rellenar.js ---
 $cfg = [
     'diseno' => $clave,
