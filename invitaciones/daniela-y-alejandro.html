@@ -134,9 +134,12 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
   radial-gradient(ellipse at 80% 90%,rgba(196,160,110,.25),transparent 60%),
   linear-gradient(180deg,#fbf3e2,#f3e4c6);box-shadow:0 30px 60px rgba(11,60,66,.35);clip-path:inset(0 46% 0 46%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 28px;color:var(--tinta)}
 .perg-papel::after{content:"";position:absolute;inset:10px;border:1px solid rgba(169,134,77,.35);border-radius:4px;pointer-events:none}
-.perg-est{display:block;width:18px;height:18px;color:var(--coral);margin:0 auto 8px}
-.perg-est:last-child{margin:10px auto 0}
-.perg-est svg{width:100%;height:100%}
+.perg-esq{position:absolute;width:20px;height:20px;color:#c9a66b;--est-fill:url(#oro-est);--est-op:1;--est-stroke:var(--coral);--est-dot:#fff8e1;filter:drop-shadow(0 1px 2px rgba(120,90,40,.35))}
+.perg-esq svg{width:100%;height:100%}
+.perg-esq::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;background:radial-gradient(circle,#fff 0 18%,transparent 60%),linear-gradient(0deg,transparent 45%,#fff 50%,transparent 55%),linear-gradient(90deg,transparent 45%,#fff 50%,transparent 55%);opacity:0;animation:destello 3.2s ease-in-out infinite}
+.perg-esq.b::after{animation-delay:.8s}.perg-esq.c::after{animation-delay:1.6s}.perg-esq.d::after{animation-delay:2.4s}
+@keyframes destello{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}80%{opacity:1;transform:scale(1.2) rotate(45deg)}90%{opacity:0;transform:scale(.4) rotate(90deg)}}
+.perg-esq.a{left:18px;top:16px;transform:rotate(-14deg)}.perg-esq.b{right:18px;top:16px;transform:rotate(16deg)}.perg-esq.c{left:18px;bottom:16px;transform:rotate(22deg)}.perg-esq.d{right:18px;bottom:16px;transform:rotate(-20deg)}
 .perg-papel small{font:700 .64rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--coral)}
 .perg-papel .nom{font-family:var(--script);font-size:2.6rem;line-height:1.05;color:var(--mar);margin:10px 0 6px}
 .perg-papel .nom span{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--coral)}
@@ -166,7 +169,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
 /* =========================================================
    2. PORTADA
    ========================================================= */
-.portada{min-height:100svh;padding:0;display:flex;align-items:flex-end;justify-content:center;color:#fff;text-align:center;background:var(--profundo)}
+.portada{position:relative;min-height:calc(100svh + 80px);padding:0;display:flex;align-items:flex-end;justify-content:center;color:#fff;text-align:center;background:var(--profundo)}
 .portada-foto{position:absolute;inset:0;background:url(cancun-img/portada.jpg) 50% 30%/cover;animation:kenburns 26s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,1%)}}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,79,87,.3) 0%,rgba(11,79,87,0) 22%,rgba(11,79,87,0) 34%,rgba(11,60,66,.5) 52%,rgba(11,55,62,.82) 72%,rgba(9,48,54,.92) 100%);z-index:1}
@@ -184,7 +187,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
 .gaviota svg{width:100%;height:100%;animation:aletea .9s ease-in-out infinite alternate;transform-origin:50% 60%}
 @keyframes vuela{to{transform:translateX(calc(100vw + 120px)) translateY(-40px)}}
 @keyframes aletea{to{transform:scaleY(.4)}}
-.portada .wrap{padding:0 22px 120px;max-width:640px}
+.portada .wrap{padding:0 22px 200px;max-width:640px}
 .portada .eyebrow{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 18px rgba(11,60,66,.6)}
 @media (min-width:900px) and (min-aspect-ratio:1/1){.portada-foto{background-image:url(cancun-img/g1.jpg);background-position:50% 45%}}
 .portada h1{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,15vw,6.4rem);line-height:.95;margin:.18em 0 .12em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
@@ -205,6 +208,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
    3. BIENVENIDA (huellas en la arena)
    ========================================================= */
 .fondo-estrellas{position:absolute;inset:0;z-index:0;pointer-events:none}
+#bienvenida .fondo-estrellas{z-index:3}
 #bienvenida .wrap{position:relative;z-index:2}
 #bienvenida{background:radial-gradient(ellipse at 50% 0%,#fffaf1,var(--arena) 60%,var(--arena2));padding-top:70px}
 .huellas{position:absolute;inset:0;width:100%;height:100%;z-index:0;color:#b99a6c}
@@ -282,8 +286,8 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
 .tit-est.tit-dos .est-lado{top:-.08em}
 .tit-est.tit-damas{font-size:clamp(2.1rem,8.6vw,3.2rem);line-height:1.05}
 .tit-est.tit-damas{position:relative}
-.tit-est.tit-damas .est-lado{position:absolute;width:34px;height:34px;top:1.5em;left:-6px}
-.tit-est.tit-damas .est-lado.d{left:auto;right:0}
+.tit-est.tit-damas .est-lado{position:absolute;width:34px;height:34px;top:.5em;left:33px}
+.tit-est.tit-damas .est-lado.d{left:auto;right:36px}
 .adorno-est{display:flex;justify-content:center;align-items:center;gap:10px;margin:-4px auto 24px;color:var(--coral)}
 .adorno-est::before,.adorno-est::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--coral))}
 .adorno-est::after{background:linear-gradient(90deg,var(--coral),transparent)}
@@ -336,7 +340,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
 .sombra-palma svg{width:100%;height:100%}
 .sombra-palma.s1{left:-150px;top:-60px;animation:estrella-gira 14s ease-in-out infinite alternate}
 .sombra-palma.s2{right:-160px;bottom:-110px;animation:estrella-gira 17s ease-in-out infinite alternate-reverse}
-.fecha-corrida{font-family:var(--script);font-weight:400;font-size:clamp(1.4rem,6.2vw,2.2rem);line-height:1.2;white-space:nowrap;color:var(--coral-osc);margin:4px 0 30px}
+.fecha-corrida{font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.8rem,3.6vw,1.05rem);line-height:1.4;white-space:nowrap;color:var(--coral-osc);margin:4px 0 30px}
 .fecha-grande{display:inline-flex;align-items:center;gap:18px;margin:8px 0 34px;font-family:var(--serif)}
 .fecha-grande .dia{font-size:4rem;line-height:1;color:var(--coral);font-weight:300}
 .fecha-grande .resto{text-align:left;line-height:1.3;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
@@ -430,6 +434,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25}
 .recuerdos{position:relative;max-width:820px;margin:30px auto 0}
 .recuerdos::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(180deg,var(--coral) 0 4px,transparent 4px 10px);opacity:.6}
 .recuerdo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:46px;position:relative}
+li:last-child > .recuerdo,.recuerdo:last-child{margin-bottom:0}
 .est-linea{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;color:var(--coral);z-index:1}
 .est-linea svg{width:100%;height:100%;animation:estrella-gira 9s ease-in-out infinite alternate}
 .recuerdo .polaroid{margin:0 auto;width:100%;max-width:300px;transform:rotate(var(--r,-3deg))}
@@ -607,7 +612,7 @@ body.cerrada .musica{display:none}
 <body class="cerrada">
 
 <svg class="svg-defs" aria-hidden="true"><defs><symbol id="palma" viewBox="-20 -80 360 330"><path d="M0,0 L10,-2.5 L20,-4.5 L30,-6.1 L40,-7.3 L50,-8.1 L60,-8.4 L70,-8.3 L80,-7.8 L90,-6.9 L100,-5.6 L110,-3.8 L120,-1.6 L130,1 L140,4 L150,7.5 L160,11.4 L170,15.7 L180,20.4 L190,25.5 L200,31.1 L210,37.1 L220,43.5 L230,50.3 L240,57.6 L250,65.3 L260,73.4 L270,81.9 L280,90.8 L290,100.2 L300,110" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M18,-4.1 Q24,22.9 49.2,44.5 Q34.4,16.2 18,-4.1Z M18,-4.1 Q41.5,-18.8 53.5,-49.7 Q31.7,-26.4 18,-4.1Z M30.6,-6.2 Q38.3,26.9 67.3,55.7 Q49.8,20.1 30.6,-6.2Z M30.6,-6.2 Q59.8,-23.6 78.4,-60 Q49.8,-32.5 30.6,-6.2Z M43.2,-7.6 Q51.7,31 83.6,66.4 Q64.3,24.1 43.2,-7.6Z M43.2,-7.6 Q77.9,-26.4 103.1,-66.9 Q67.8,-36.6 43.2,-7.6Z M55.8,-8.3 Q64.5,35.2 98.4,76.6 Q78.1,28.3 55.8,-8.3Z M55.8,-8.3 Q95.7,-27.5 127.5,-70.7 Q85.8,-39 55.8,-8.3Z M68.4,-8.4 Q76.7,39.4 111.9,86.3 Q91.3,32.7 68.4,-8.4Z M68.4,-8.4 Q113.1,-27 151.2,-71.6 Q103.4,-39.8 68.4,-8.4Z M81,-7.7 Q88.5,43.6 124.1,95.3 Q104,37.1 81,-7.7Z M81,-7.7 Q129.9,-25 173.8,-69.9 Q120.6,-38.9 81,-7.7Z M93.6,-6.5 Q99.8,47.8 135.2,103.5 Q116.1,41.6 93.6,-6.5Z M93.6,-6.5 Q146,-21.6 195.1,-65.7 Q137.3,-36.6 93.6,-6.5Z M106.2,-4.5 Q110.8,51.8 145.4,110.8 Q127.8,46 106.2,-4.5Z M106.2,-4.5 Q161.3,-17 214.8,-59.6 Q153.2,-33 106.2,-4.5Z M118.8,-1.9 Q121.6,55.7 154.9,117 Q139.1,50.4 118.8,-1.9Z M118.8,-1.9 Q175.7,-11.3 232.7,-51.6 Q168.4,-28.1 118.8,-1.9Z M131.4,1.4 Q132.2,59.4 163.9,122.1 Q150.2,54.6 131.4,1.4Z M131.4,1.4 Q189.1,-4.8 248.5,-42.2 Q182.6,-22.2 131.4,1.4Z M144,5.4 Q142.8,63 172.5,126 Q161,58.7 144,5.4Z M144,5.4 Q201.5,2.4 262.3,-31.7 Q196,-15.4 144,5.4Z M156.6,10 Q153.4,66.3 180.9,128.8 Q171.8,62.6 156.6,10Z M156.6,10 Q213,10.3 274,-20.3 Q208.3,-7.8 156.6,10Z M169.2,15.3 Q164.2,69.5 189.3,130.4 Q182.4,66.4 169.2,15.3Z M169.2,15.3 Q223.6,18.6 283.5,-8.4 Q219.8,0.4 169.2,15.3Z M181.8,21.3 Q175.1,72.6 197.8,130.8 Q193.2,70 181.8,21.3Z M181.8,21.3 Q233.2,27.3 291,3.8 Q230.3,9.2 181.8,21.3Z M194.4,27.9 Q186.2,75.5 206.5,130.1 Q204,73.4 194.4,27.9Z M194.4,27.9 Q242,36.3 296.6,16 Q239.9,18.5 194.4,27.9Z M207,35.3 Q197.6,78.4 215.7,128.3 Q214.9,76.8 207,35.3Z M207,35.3 Q250,45.4 300.2,28.2 Q248.6,28.1 207,35.3Z M219.6,43.2 Q209.3,81.2 225.2,125.6 Q226,80 219.6,43.2Z M219.6,43.2 Q257.2,54.8 302.1,40.2 Q256.6,38 219.6,43.2Z M232.2,51.9 Q221.3,83.9 235.4,121.8 Q237.3,83.2 232.2,51.9Z M232.2,51.9 Q263.7,64.2 302.1,51.9 Q263.7,48.2 232.2,51.9Z M244.8,61.2 Q233.7,86.4 246.1,116.6 Q248.9,86.1 244.8,61.2Z M244.8,61.2 Q269.3,73.7 300.2,63.1 Q269.8,58.6 244.8,61.2Z M257.4,71.2 Q246.5,88.1 257.5,108.7 Q260.7,88.1 257.4,71.2Z M257.4,71.2 Q273.5,83.3 294.8,73.7 Q274.5,69.1 257.4,71.2Z M270,81.9 Q259.5,95.2 269.5,111.9 Q272.8,95.5 270,81.9Z M270,81.9 Q282.4,93.4 299.9,84.8 Q283.7,80.1 270,81.9Z M282.6,93.2 Q272.6,106.4 281.5,123.2 Q285,106.8 282.6,93.2Z M282.6,93.2 Q294.8,104.3 312.4,97 Q296.3,92.1 282.6,93.2Z M295.2,105.2 Q285.8,118.3 293.6,135.2 Q297.1,118.9 295.2,105.2Z M295.2,105.2 Q307.2,115.9 324.9,109.8 Q308.9,104.7 295.2,105.2Z" fill="currentColor"/></symbol>
-<symbol id="estrella" viewBox="0 0 48 48"><path d="M19,17.1 Q19.3,13.5 21.7,5.7 Q24,0.5 26.3,5.7 Q28.7,13.5 29,17.1 Q32.5,16.3 40.7,16.2 Q46.4,16.7 42.1,20.5 Q35.4,25.2 32.1,26.6 Q33.9,29.7 36.6,37.5 Q37.8,43 33,40.2 Q26.4,35.2 24,32.5 Q21.6,35.2 15,40.2 Q10.2,43 11.4,37.5 Q14.1,29.7 15.9,26.6 Q12.6,25.2 5.9,20.5 Q1.6,16.7 7.3,16.2 Q15.5,16.3 19,17.1Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><g fill="currentColor"><circle cx="24" cy="16" r="1.25"/><circle cx="24" cy="11.5" r="1"/><circle cx="24" cy="7.5" r="1"/><circle cx="31.6" cy="21.5" r="1.25"/><circle cx="35.9" cy="20.1" r="1"/><circle cx="39.7" cy="18.9" r="1"/><circle cx="28.7" cy="30.5" r="1.25"/><circle cx="31.3" cy="34.1" r="1"/><circle cx="33.7" cy="37.3" r="1"/><circle cx="19.3" cy="30.5" r="1.25"/><circle cx="16.7" cy="34.1" r="1"/><circle cx="14.3" cy="37.3" r="1"/><circle cx="16.4" cy="21.5" r="1.25"/><circle cx="12.1" cy="20.1" r="1"/><circle cx="8.3" cy="18.9" r="1"/><circle cx="24" cy="24" r="2"/></g></symbol>
+<symbol id="estrella" viewBox="0 0 48 48"><path d="M19,17.1 Q19.3,13.5 21.7,5.7 Q24,0.5 26.3,5.7 Q28.7,13.5 29,17.1 Q32.5,16.3 40.7,16.2 Q46.4,16.7 42.1,20.5 Q35.4,25.2 32.1,26.6 Q33.9,29.7 36.6,37.5 Q37.8,43 33,40.2 Q26.4,35.2 24,32.5 Q21.6,35.2 15,40.2 Q10.2,43 11.4,37.5 Q14.1,29.7 15.9,26.6 Q12.6,25.2 5.9,20.5 Q1.6,16.7 7.3,16.2 Q15.5,16.3 19,17.1Z" fill="currentColor" style="fill:var(--est-fill,currentColor);fill-opacity:var(--est-op,.28);stroke:var(--est-stroke,currentColor)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><g fill="currentColor" style="fill:var(--est-dot,currentColor)"><circle cx="24" cy="16" r="1.25"/><circle cx="24" cy="11.5" r="1"/><circle cx="24" cy="7.5" r="1"/><circle cx="31.6" cy="21.5" r="1.25"/><circle cx="35.9" cy="20.1" r="1"/><circle cx="39.7" cy="18.9" r="1"/><circle cx="28.7" cy="30.5" r="1.25"/><circle cx="31.3" cy="34.1" r="1"/><circle cx="33.7" cy="37.3" r="1"/><circle cx="19.3" cy="30.5" r="1.25"/><circle cx="16.7" cy="34.1" r="1"/><circle cx="14.3" cy="37.3" r="1"/><circle cx="16.4" cy="21.5" r="1.25"/><circle cx="12.1" cy="20.1" r="1"/><circle cx="8.3" cy="18.9" r="1"/><circle cx="24" cy="24" r="2"/></g></symbol><linearGradient id="oro-est" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeec6"/><stop offset=".35" stop-color="#e0c184"/><stop offset=".6" stop-color="#c9a66b"/><stop offset="1" stop-color="#b8945a"/></linearGradient>
 <symbol id="gaviota" viewBox="0 0 34 14"><path d="M1 10C6 3 12 2 17 9 22 2 28 3 33 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="pin" viewBox="0 0 48 48"><g class="ico-l"><path d="M24 44s-13-13-13-24a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="20" r="5" class="r"/></g></symbol>
 <symbol id="concha" viewBox="0 0 48 48"><g class="ico-l"><path d="M24 8C13 8 6 17 6 27c5 6 12 10 18 10s13-4 18-10C42 17 35 8 24 8z" class="rs"/><path d="M24 8C13 8 6 17 6 27c5 6 12 10 18 10s13-4 18-10C42 17 35 8 24 8z"/><path d="M24 37V9M24 37 14 12M24 37l10-25M24 37 8 20M24 37l16-17" class="f"/><path d="M19 37l-2 5h14l-2-5"/></g></symbol>
@@ -629,12 +634,11 @@ body.cerrada .musica{display:none}
   </div>
   <div class="pergamino" aria-hidden="true">
     <div class="perg-papel">
-      <i class="perg-est" aria-hidden="true"><svg><use href="#estrella"/></svg></i>
+      <i class="perg-esq a" aria-hidden="true"><svg><use href="#estrella"/></svg></i><i class="perg-esq b" aria-hidden="true"><svg><use href="#estrella"/></svg></i><i class="perg-esq c" aria-hidden="true"><svg><use href="#estrella"/></svg></i><i class="perg-esq d" aria-hidden="true"><svg><use href="#estrella"/></svg></i>
       <small>Con la bendición de Dios</small>
       <div class="nom">Daniela<span>&amp;</span>Alejandro</div>
       <div class="fec">20 · 11 · 2027</div>
       <div class="lug">nos casamos frente al mar Caribe</div>
-      <i class="perg-est" aria-hidden="true"><svg><use href="#estrella"/></svg></i>
     </div>
     <div class="rodillo izq"></div><div class="rodillo der"></div>
   </div>
@@ -645,7 +649,7 @@ body.cerrada .musica{display:none}
   <div class="portada-foto"></div>
   <div class="sol"></div>
   <div class="particulas" data-cantidad="40" data-tipos="burbuja,burbuja,brillo" style="z-index:2"></div>
-  <div class="bt-esq e1" aria-hidden="true"><svg><use href="#estrella"/></svg></div><div class="bt-esq e2" aria-hidden="true"><svg><use href="#estrella"/></svg></div><div class="bt-esq e3" aria-hidden="true"><svg><use href="#estrella"/></svg></div><div class="bt-esq e4" aria-hidden="true"><svg><use href="#estrella"/></svg></div>
+  
   <div class="gaviotas" aria-hidden="true">
     <span class="gaviota" style="top:10px;animation-duration:19s;animation-delay:-3s"><svg><use href="#gaviota"/></svg></span>
     <span class="gaviota" style="top:46px;width:24px;animation-duration:23s;animation-delay:-11s"><svg><use href="#gaviota"/></svg></span>
@@ -679,15 +683,13 @@ body.cerrada .musica{display:none}
 </header>
 
 <!-- ============ 3. BIENVENIDA ============ -->
-<section id="bienvenida" class="centro">
-  <div class="fondo-estrellas" aria-hidden="true"><div class="est-deco" style="width:40px;height:40px;left:6%;top:3%;opacity:0.45;transform:rotate(-14deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:30px;height:30px;left:84%;top:5%;opacity:0.55;transform:rotate(22deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:24px;height:24px;left:16%;top:9.4%;opacity:0.65;transform:rotate(30deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:36px;height:36px;left:70%;top:9.6%;opacity:0.50;transform:rotate(-8deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:30px;height:30px;left:4%;top:24%;opacity:0.60;transform:rotate(12deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:38px;height:38px;left:86%;top:23%;opacity:0.45;transform:rotate(-26deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:38px;height:38px;left:12%;top:37%;opacity:0.55;transform:rotate(40deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:26px;height:26px;left:80%;top:40%;opacity:0.65;transform:rotate(8deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:28px;height:28px;left:3%;top:50%;opacity:0.50;transform:rotate(-30deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:36px;height:36px;left:86%;top:53%;opacity:0.60;transform:rotate(18deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:44px;height:44px;left:8%;top:59.5%;opacity:0.45;transform:rotate(-6deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:28px;height:28px;left:82%;top:66%;opacity:0.55;transform:rotate(34deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:26px;height:26px;left:3%;top:71.2%;opacity:0.65;transform:rotate(-20deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:34px;height:34px;left:5%;top:88%;opacity:0.60;transform:rotate(26deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:30px;height:30px;left:86%;top:91%;opacity:0.45;transform:rotate(-16deg)"><svg><use href="#estrella"/></svg></div></div>
+<section id="bienvenida" class="centro" style="padding-top:30px">
+  <div class="fondo-estrellas" aria-hidden="true"><div class="est-deco" style="width:40px;height:40px;left:calc((100% - min(300px,78%)) / 4 - 20px);top:254px;opacity:0.55;transform:rotate(40deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:40px;height:40px;right:calc((100% - min(300px,78%)) / 4 - 20px);top:254px;opacity:0.55;transform:rotate(-40deg) scaleX(-1)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:42px;height:42px;left:calc((100% - min(300px,78%)) / 4 - 21px);top:374px;opacity:0.50;transform:rotate(-30deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:42px;height:42px;right:calc((100% - min(300px,78%)) / 4 - 21px);top:374px;opacity:0.50;transform:rotate(30deg) scaleX(-1)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:36px;height:36px;left:calc((100% - min(300px,78%)) / 4 - 18px);top:494px;opacity:0.45;transform:rotate(-6deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:36px;height:36px;right:calc((100% - min(300px,78%)) / 4 - 18px);top:494px;opacity:0.45;transform:rotate(6deg) scaleX(-1)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:32px;height:32px;left:calc((100% - min(300px,78%)) / 4 - 16px);top:614px;opacity:0.65;transform:rotate(-20deg)"><svg><use href="#estrella"/></svg></div><div class="est-deco" style="width:32px;height:32px;right:calc((100% - min(300px,78%)) / 4 - 16px);top:614px;opacity:0.65;transform:rotate(20deg) scaleX(-1)"><svg><use href="#estrella"/></svg></div></div>
   <div class="wrap angosto">
     <p class="bendicion reveal">Con la bendición de Dios y de nuestros padres</p>
-    <div class="adorno reveal"><svg><use href="#concha"/></svg></div>
-    <p class="cita reveal">“Las muchas aguas no podrán apagar el amor, ni los ríos lo ahogarán.”</p>
-    <p class="cita-autor reveal">Cantares 8:7</p>
-    <p class="cita cita-novios reveal">“Dos caminos en la arena que, sin saberlo, iban hacia el mismo lugar.”</p>
-    <p class="cita-autor reveal">Daniela &amp; Alejandro</p>
+    <div class="adorno-est reveal" style="margin-top:12px;margin-bottom:12px" aria-hidden="true"><i><svg><use href="#estrella"/></svg></i></div>
+    <p class="cita reveal" style="margin-top:0">“Y sobre todas estas cosas vístanse de amor, que es el vínculo perfecto.”</p>
+    <p class="cita-autor reveal">Colosenses 3:14</p>
     <figure class="polaroid reveal"><span class="cinta"></span><img src="cancun-img/coco-pareja.jpg" alt="Daniela y Alejandro bajo una palmera" loading="lazy"><figcaption>nuestro lugar feliz</figcaption></figure>
     <p class="lead reveal" style="margin-top:26px">Tenemos el honor de invitarte a celebrar el día en que nuestras huellas se vuelven un solo camino. Nada nos haría más felices que verte ahí, con los pies en la arena y el corazón con nosotros.</p>
     <div class="contador reveal" aria-label="Cuenta regresiva">
@@ -701,12 +703,12 @@ body.cerrada .musica{display:none}
 
 <!-- ============ 5. PADRES Y PADRINOS ============ -->
 <section class="familia centro" id="padres">
-  <div class="est-deco" style="width:40px;height:40px;left:1%;top:10px;opacity:.6;transform:rotate(-16deg)"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:40px;height:40px;right:1%;top:10px;opacity:.6;transform:rotate(20deg)"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:48px;height:48px;left:4%;top:230px;transform:rotate(-18deg)"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:38px;height:38px;right:5%;top:270px;transform:rotate(20deg)"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:30px;height:30px;left:14%;top:430px;opacity:.4"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:46px;height:46px;right:2%;top:400px;transform:rotate(-30deg);opacity:.45"><svg><use href="#estrella"/></svg></div>
+  <div class="est-deco" style="width:44px;height:44px;left:3%;top:10px;opacity:.55;transform:rotate(-16deg)"><svg><use href="#estrella"/></svg></div>
+  <div class="est-deco" style="width:44px;height:44px;right:3%;top:10px;opacity:.55;transform:rotate(16deg)"><svg><use href="#estrella"/></svg></div>
+  <div class="est-deco" style="width:44px;height:44px;left:3%;top:225px;opacity:.55;transform:rotate(-18deg)"><svg><use href="#estrella"/></svg></div>
+  <div class="est-deco" style="width:44px;height:44px;right:3%;top:225px;opacity:.55;transform:rotate(18deg)"><svg><use href="#estrella"/></svg></div>
+  <div class="est-deco" style="width:44px;height:44px;left:3%;top:440px;opacity:.55;transform:rotate(14deg)"><svg><use href="#estrella"/></svg></div>
+  <div class="est-deco" style="width:44px;height:44px;right:3%;top:440px;opacity:.55;transform:rotate(-14deg)"><svg><use href="#estrella"/></svg></div>
   <div class="particulas claras" data-cantidad="60" data-alto="1" data-desde=".padres" data-tipos="burbuja,burbuja,brillo"></div>
   <div class="wrap">
     <div class="estrella-mar reveal" aria-hidden="true"><svg><use href="#estrella"/></svg></div>
@@ -719,11 +721,7 @@ body.cerrada .musica{display:none}
     </div>
     <div class="padrinos-zona">
     <div class="est-deco" style="width:40px;height:40px;left:3%;top:-6px;transform:rotate(16deg)"><svg><use href="#estrella"/></svg></div>
-    <div class="est-deco" style="width:26px;height:26px;left:1%;top:48%;transform:rotate(36deg)"><svg><use href="#estrella"/></svg></div>
-    <div class="est-deco" style="width:40px;height:40px;left:0;top:calc(100% - 60px);transform:rotate(56deg)"><svg><use href="#estrella"/></svg></div>
-    <div class="est-deco" style="width:34px;height:34px;right:3%;top:-6px;transform:rotate(-22deg)"><svg><use href="#estrella"/></svg></div>
-    <div class="est-deco" style="width:26px;height:26px;right:3%;top:45%;transform:rotate(-2deg)"><svg><use href="#estrella"/></svg></div>
-    <div class="est-deco" style="width:34px;height:34px;right:3%;top:calc(100% - 60px);transform:rotate(18deg)"><svg><use href="#estrella"/></svg></div>
+    <div class="est-deco" style="width:40px;height:40px;right:3%;top:-6px;transform:rotate(-16deg)"><svg><use href="#estrella"/></svg></div>
     <h2 class="reveal" style="margin-top:56px">Nuestros padrinos</h2>
     <p class="lead reveal">Gracias por acompañarnos en cada paso hasta llegar al altar.</p>
     <div class="padrinos">
@@ -736,7 +734,6 @@ body.cerrada .musica{display:none}
     </div>
     </div>
     <h2 class="reveal tit-est largo tit-damas" style="margin-top:56px"><span class="est-lado" aria-hidden="true"><svg><use href="#estrella"/></svg></span><span>Damas y caballeros<br>de honor</span><span class="est-lado d" aria-hidden="true"><svg><use href="#estrella"/></svg></span></h2>
-    <div class="adorno-est reveal" aria-hidden="true"><i><svg><use href="#estrella"/></svg></i></div>
     <div class="padres">
       <div class="tarjeta reveal"><small class="con-est"><i aria-hidden="true"><svg><use href="#estrella"/></svg></i><span>Damas de honor</span><i aria-hidden="true"><svg><use href="#estrella"/></svg></i></small><p>Regina Montiel<br>Paula Ríos<br>Andrea Leal<br>Mariana Cano</p></div>
       <div class="tarjeta reveal" style="--d:.12s"><small class="con-est"><i aria-hidden="true"><svg><use href="#estrella"/></svg></i><span>Caballeros de honor</span><i aria-hidden="true"><svg><use href="#estrella"/></svg></i></small><p>Iván Navarro<br>Diego Lozano<br>Emilio Ibarra<br>Rodrigo Villa</p></div>
@@ -833,10 +830,8 @@ body.cerrada .musica{display:none}
 <section class="vestimenta centro">
   <div class="est-deco" style="width:46px;height:46px;left:1.5%;top:2%;opacity:.55;transform:rotate(-14deg)"><svg><use href="#estrella"/></svg></div>
   <div class="est-deco" style="width:38px;height:38px;left:5%;top:47%;opacity:.55;transform:rotate(8deg)"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:36px;height:36px;left:calc(50% - 176px);top:auto;bottom:48px;opacity:.6;transform:rotate(30deg)"><svg><use href="#estrella"/></svg></div>
   <div class="est-deco" style="width:38px;height:38px;right:1.5%;top:2%;opacity:.55;transform:rotate(24deg)"><svg><use href="#estrella"/></svg></div>
   <div class="est-deco" style="width:30px;height:30px;right:5%;top:47%;opacity:.55;transform:rotate(46deg)"><svg><use href="#estrella"/></svg></div>
-  <div class="est-deco" style="width:36px;height:36px;right:calc(50% - 176px);top:auto;bottom:48px;opacity:.6;transform:rotate(-24deg)"><svg><use href="#estrella"/></svg></div>
   <div class="est-deco" style="width:30px;height:30px;left:5%;top:24.5%;opacity:.55;transform:rotate(18deg)"><svg><use href="#estrella"/></svg></div>
   <div class="est-deco" style="width:28px;height:28px;right:4.5%;top:25%;opacity:.55;transform:rotate(-30deg)"><svg><use href="#estrella"/></svg></div>
   <div class="wrap">
@@ -855,7 +850,6 @@ body.cerrada .musica{display:none}
         <p class="nota">El blanco y sus tonos están reservados para la novia.</p>
       </div>
     </div>
-    <div class="estrella-mar fin vest-fin reveal" aria-hidden="true"><svg><use href="#estrella"/></svg></div>
   </div>
 </section>
 
@@ -1095,8 +1089,8 @@ body.cerrada .musica{display:none}
     if(b.classList.contains("abriendo")) return;
     b.classList.add("abriendo");
     // tocar(); // la música empieza en pausa por ahora; se activa con el botón ♫
-    setTimeout(function(){ b.classList.add("zoom"); }, 3300);
-    setTimeout(function(){ b.classList.add("abierto"); document.body.classList.remove("cerrada"); }, 3650);
+    setTimeout(function(){ b.classList.add("zoom"); }, 4300);
+    setTimeout(function(){ b.classList.add("abierto"); document.body.classList.remove("cerrada"); }, 4650);
   });
   var cancion = document.getElementById("cancion");
   cancion.volume = 0.6;
