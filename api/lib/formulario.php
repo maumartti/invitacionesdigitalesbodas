@@ -122,7 +122,7 @@ function limpiar_datos(array $d): array {
         'limite' => $limite,
         'adultos' => !empty($d['adultos']),
         'hashtag' => limpiar_hashtag($d['hashtag'] ?? ''),
-        'color' => in_array($d['color'] ?? '', ['rojo', 'amarillo', 'azul', 'naranja', 'verde', 'morado'], true) ? $d['color'] : '',
+        'color' => in_array($d['color'] ?? '', ['rojo', 'amarillo', 'azul', 'naranja', 'verde', 'morado', 'cafe'], true) ? $d['color'] : '',
     ];
 }
 

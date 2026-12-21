@@ -222,6 +222,63 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 @media(max-width:640px){section{padding:84px 0}}
 [hidden]{display:none!important}
 </style>
+<script>
+/* Colores del diseño: el enlace lleva ?color=azul (o #azul), o el que eligió la pareja.
+   Gira el tono del color principal y conserva claros y oscuros. */
+(function(){
+  var TONOS = { rosa:[338,.72,.15,{"txt": [["tonos rosa, vino, durazno", "tonos rosa, durazno"], ["el rojo intenso", "el rosa intenso"]]}], morado:[276,.72,.03,{"txt": [["tonos rosa, vino, durazno", "tonos lila, uva, durazno"], ["el rojo intenso", "el morado intenso"]]}], azul:[216,.78,.02,{"txt": [["tonos rosa, vino, durazno", "tonos azul cielo, azul marino, durazno"], ["el rojo intenso", "el azul intenso"]]}], cafe:[24,.6,.02,{"txt": [["tonos rosa, vino, durazno", "tonos beige, café, durazno"], ["el rojo intenso", "el café intenso"]]}] }, BASE = 351;
+  var c = [new URLSearchParams(location.search).get("color"), location.hash.slice(1), window.IDB_COLOR].map(function(x){ return (x || "").toLowerCase(); }).filter(function(x){ return TONOS[x]; })[0];
+  if(!c) return;
+  window.IDB_COLOR = c;
+  var destino = TONOS[c][0], satx = TONOS[c][1], claro = TONOS[c][2];
+  // "claro" puede ser un número (aclara los oscuros) o una curva de puntos [luz original, luz nueva]
+  function luz(l){
+    if(!Array.isArray(claro)) return l < .6 ? l + claro : l;
+    for(var i = 1; i < claro.length; i++) if(l <= claro[i][0]){ var a = claro[i - 1], b = claro[i]; return a[1] + (b[1] - a[1]) * (l - a[0]) / (b[0] - a[0]); }
+    return l;
+  }
+  function rgb2hsl(r, g, b){
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+    if(d){ s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+    return [h, s, l];
+  }
+  function hsl2rgb(h, s, l){
+    function f(n){ var k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }
+    return [f(0), f(8), f(4)];
+  }
+  // Solo cambia la familia de rosas y rojos (no toca verdes, dorados, azules ni el verde de WhatsApp)
+  function cambiar(r, g, b){
+    var x = rgb2hsl(r, g, b);
+    if(x[1] < .12 || !(x[0] >= 300 || x[0] <= 15)) return null;
+    var h = ((destino + (x[0] >= 300 ? x[0] : x[0] + 360) - BASE) % 360 + 360) % 360;
+    return hsl2rgb(h, Math.min(1, x[1] * satx), luz(x[2]));
+  }
+  function hex(s){
+    return s.replace(/(#|%23)([0-9a-fA-F]{6})\b/g, function(m, p, v){
+      var n = cambiar(parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16));
+      return n ? p + n.map(function(k){ return ("0" + k.toString(16)).slice(-2); }).join("") : m;
+    }).replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g, function(m, r, g, b){
+      var n = cambiar(+r, +g, +b);
+      return n ? m.replace(/\(\d+,\s*\d+,\s*\d+/, "(" + n.join(",")) : m;
+    });
+  }
+  window.IDB_HEX = function(s){ return hex(s); };
+  document.querySelectorAll("style").forEach(function(st){ st.textContent = hex(st.textContent); });
+  var extra = TONOS[c][3] || {};
+  if(extra.css){ var st = document.createElement("style"); st.textContent = extra.css; document.head.appendChild(st); }
+  document.addEventListener("DOMContentLoaded", function(){
+    // Los tonos sugeridos de vestimenta también se nombran en el color elegido
+    if(extra.txt) document.querySelectorAll("p").forEach(function(p){ extra.txt.forEach(function(t){ if(!p.children.length && p.textContent.indexOf(t[0]) >= 0) p.textContent = p.textContent.replace(t[0], t[1]); }); });
+    document.querySelectorAll("[style],[fill],[stroke],[stop-color]").forEach(function(el){
+      ["style", "fill", "stroke", "stop-color"].forEach(function(a){ var v = el.getAttribute(a); if(v && /#|rgb/.test(v)){ var n = hex(v); if(n !== v) el.setAttribute(a, n); } });
+    });
+    // El botón "Haz la tuya" lleva el color elegido al formulario
+    document.querySelectorAll(".haz-la-tuya a").forEach(function(a){ a.href += (a.href.indexOf("?") < 0 ? "?" : "&") + "color=" + c; });
+  });
+})();
+</script>
 </head>
 <body class="cerrada">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -438,7 +495,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   var WHATSAPP_NOVIOS = "5210000000000";             // número de prueba
   var FECHA = new Date("2028-02-12T17:00:00-06:00");   // hora de la ceremonia
   var PETALO = '<svg class="petalo-svg" viewBox="0 0 20 24"><path d="M10 1C17 4 20 12 16 19C13 23 7 23 4 19C0 12 3 4 10 1Z"/></svg>';
-  var TONOS = ["#8e1428","#b01e35","#6d0b1a","#d9415a","#e7a1ac","#c42a3c"];
+  var TONOS = ["#8e1428","#b01e35","#6d0b1a","#d9415a","#e7a1ac","#c42a3c"].map(window.IDB_HEX || String);
 
   // --- Personalización: ?invitado=Familia%20Pérez&pases=3 ---
   var q = new URLSearchParams(location.search);
