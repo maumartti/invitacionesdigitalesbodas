@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renata &amp; Emilio · Otoño · 23 de octubre de 2027</title>
+<meta name="description" content="Con todo nuestro amor, te invitamos a nuestra boda. Renata y Emilio, 23 de octubre de 2027, Valle de Bravo.">
+<meta property="og:title" content="Renata & Emilio · Nos casamos">
+<meta property="og:description" content="Sábado 23 de octubre de 2027 · Valle de Bravo">
+<meta name="theme-color" content="#4a2c1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#fbf5ec;
+  --papel:#f4e9d8;
+  --arena:#ead8bd;
+  --caramelo:#d08a45;
+  --naranja:#c4622a;
+  --terracota:#a8481f;
+  --vino:#6e2a22;
+  --cafe:#4a2c1d;
+  --cafe-osc:#2b1910;
+  --texto:#5a4031;
+  --suave:#8c705d;
+  --oro:#c9a063;
+  --oro-cl:#ecd3a5;
+  --script:"Pinyon Script",cursive;
+  --display:"Bodoni Moda",Didot,serif;
+  --serif:"EB Garamond",Georgia,serif;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --sombra:0 22px 50px -24px rgba(74,44,29,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--texto);background:var(--crema);line-height:1.65;font-size:19px;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1040px,90%);margin-inline:auto}
+section{padding:110px 0;position:relative}
+.centro{text-align:center}
+.eyebrow{font-family:var(--sans);font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:var(--naranja);font-weight:500}
+h2{font-family:var(--script);font-weight:400;color:var(--terracota);font-size:clamp(2.35rem,8.4vw,4.2rem);line-height:1.15;margin-top:6px}
+h3{font-family:var(--display);font-weight:400;color:var(--cafe);font-size:1.45rem;line-height:1.25}
+.amp{font-family:var(--serif);font-style:normal;font-weight:500}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+.lead{max-width:620px;margin:0 auto;font-size:1.12rem}
+
+/* Fondo de foto (con velo de color) */
+.foto-fondo{background:var(--img) center/cover no-repeat;isolation:isolate}
+.foto-fondo::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--velo,rgba(43,25,16,.6))}
+@media (min-width:900px) and (hover:hover){.foto-fondo{background-attachment:fixed}}
+.oscuro{color:#f6e8d6}
+.oscuro h2{color:var(--oro-cl)}
+.oscuro h3{color:#fff}
+.oscuro .eyebrow{color:var(--oro)}
+
+/* Adorno con hoja */
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--caramelo);margin:16px 0 30px}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.orn::after{transform:scaleX(-1)}
+.orn svg{width:26px;height:26px;fill:currentColor;animation:mece 3.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+.oscuro .orn{color:var(--oro)}
+@keyframes mece{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 30px;border-radius:999px;font-family:var(--sans);font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--naranja);color:var(--terracota);background:transparent;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--naranja);color:#fff}
+.btn.lleno{background:linear-gradient(135deg,var(--caramelo),var(--terracota));border-color:transparent;color:#fff;box-shadow:0 10px 24px -12px rgba(168,72,31,.8)}
+.btn.lleno:hover{filter:brightness(1.08)}
+.oscuro .btn{border-color:var(--oro);color:var(--oro-cl)}
+.oscuro .btn:hover{background:var(--oro);color:var(--cafe-osc)}
+
+/* ===== HOJAS QUE CAEN ===== */
+.hojas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hoja-cae{position:absolute;top:-60px;opacity:0;will-change:transform;animation:cae-hoja linear infinite}
+.hoja-cae svg{display:block;width:100%;height:100%;animation:gira-hoja ease-in-out infinite alternate}
+@keyframes cae-hoja{0%{transform:translate(0,0);opacity:0}8%{opacity:.95}50%{transform:translate(60px,55vh)}88%{opacity:.85}100%{transform:translate(-30px,118vh);opacity:0}}
+@keyframes gira-hoja{0%{transform:rotate(-40deg) rotateY(0)}100%{transform:rotate(80deg) rotateY(160deg)}}
+section .hojas ~ *{position:relative;z-index:1}
+
+/* ===== SOBRE ===== */
+#sobre{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#2b1910 url("img/otono/bosque-sol.jpg") center/cover;transition:opacity 1s ease .2s,visibility 1s .2s}
+#sobre::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(43,25,16,.25),rgba(43,25,16,.82))}
+#sobre.abierto{opacity:0;visibility:hidden}
+.sobre-wrap{position:relative;z-index:2;width:min(420px,90vw);margin-top:8px;perspective:1100px}
+.sobre{position:relative;border-radius:6px;padding:240px 34px 48px;text-align:center;color:var(--cafe);
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.18),transparent 40%),
+    radial-gradient(circle at 80% 80%,rgba(120,70,30,.18),transparent 45%),
+    repeating-linear-gradient(35deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),
+    linear-gradient(160deg,#dcbb93,#c99c6e 60%,#b9875a);
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.25);animation:flota 5s ease-in-out infinite}
+.sobre::after{content:"";position:absolute;inset:12px;border:1px dashed rgba(74,44,29,.35);border-radius:4px;pointer-events:none}
+@keyframes flota{50%{transform:translateY(-8px) rotate(.4deg)}}
+.solapa{position:absolute;left:0;top:0;width:100%;height:170px;transform-origin:50% 0;transition:transform 1s cubic-bezier(.55,0,.25,1) .35s;z-index:2;filter:drop-shadow(0 6px 6px rgba(74,44,29,.25))}
+.solapa path:first-child{fill:url(#kraft-solapa)}
+.solapa path:last-child{fill:none;stroke:rgba(74,44,29,.35);stroke-width:1;vector-effect:non-scaling-stroke}
+.cordel{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;z-index:1;background:repeating-linear-gradient(170deg,#8a5a34 0 3px,#b98c5c 3px 6px);opacity:.75}
+.lacre{position:absolute;left:50%;top:162px;width:104px;height:104px;margin:-52px 0 0 -52px;z-index:3;filter:drop-shadow(0 8px 10px rgba(60,15,10,.45));transition:transform .6s ease,opacity .6s}
+.ramita{position:absolute;left:50%;top:128px;width:150px;margin-left:-6px;z-index:2;transform:rotate(-28deg);transform-origin:0 50%}
+.sobre .para{font-family:var(--sans);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(74,44,29,.75);position:relative;z-index:1}
+.sobre .nombres{font-family:var(--display);font-size:1.05rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cafe);margin:10px 0 56px;position:relative;z-index:1}
+.sobre .nombres .amp{font-size:1.2em;letter-spacing:0;margin:0 .35em;color:var(--terracota)}
+.lacre{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lacre:focus{outline:none}
+.toca-sello{font-family:var(--sans);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(74,44,29,.75);position:relative;z-index:1;height:48.5px;display:flex;align-items:center;justify-content:center}
+.btn-abrir{position:relative;z-index:1;padding:16px 36px;animation:respira 2.8s ease-in-out infinite}
+.btn-abrir::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(255,230,200,.8);opacity:0;animation:halo 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes respira{0%,100%{box-shadow:0 10px 24px -12px rgba(168,72,31,.8)}50%{box-shadow:0 0 26px 6px rgba(236,180,110,.55),0 10px 24px -12px rgba(168,72,31,.8)}}
+@keyframes halo{0%{opacity:0;transform:scale(.96)}45%{opacity:.9}100%{opacity:0;transform:scale(1.14)}}
+
+/* Abrir: se rompe el lacre, se abre la solapa y el viento se lleva el sobre */
+#sobre.abriendo .sobre{animation:none}
+#sobre.abriendo .lacre{transform:scale(1.25) rotate(-12deg);opacity:0}
+#sobre.abriendo .ramita{transition:transform .8s ease,opacity .6s;transform:rotate(-70deg) translate(40px,-30px);opacity:0}
+#sobre.abriendo .solapa{transform:rotateX(180deg)}
+#sobre.abriendo .toca-sello{opacity:0;transition:opacity .3s;pointer-events:none}
+#sobre.viento .sobre-wrap{animation:se-va 1.3s cubic-bezier(.55,0,.75,.4) forwards}
+@keyframes se-va{0%{transform:none;opacity:1}100%{transform:translate(70vw,-24vh) rotate(24deg) scale(.7);opacity:0}}
+.rafaga{position:fixed;inset:0;z-index:101;pointer-events:none;overflow:hidden;display:none}
+.rafaga.on{display:block}
+.rafaga span{position:absolute;left:-14vw;animation:rafaga ease-in forwards}
+.rafaga svg{display:block;width:100%;height:100%;animation:gira-hoja .5s linear infinite alternate}
+@keyframes rafaga{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(135vw,var(--dy)) rotate(540deg)}}
+
+/* ===== PORTADA ===== */
+.portada{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:var(--cafe-osc)}
+.portada .foto{position:absolute;inset:-4%;background:url("img/otono/portada.jpg") center 35%/cover;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{0%{transform:scale(1)}100%{transform:scale(1.12) translate(-1.5%,-1%)}}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,25,16,.25) 0%,rgba(43,25,16,0) 30%,rgba(43,25,16,.85) 100%)}
+.marco{position:absolute;inset:18px;border:1px solid rgba(236,211,165,.55);z-index:2;pointer-events:none}
+.marco::before{content:"";position:absolute;inset:6px;border:1px solid rgba(236,211,165,.25)}
+.portada .hojas{z-index:1}
+.portada-inner{position:relative;z-index:3;padding:0 24px 96px}
+.portada .eyebrow{color:var(--oro-cl)}
+.portada h1{font-family:var(--script);font-weight:400;font-size:clamp(3.9rem,12vw,6.4rem);line-height:1.05;margin:16px 0 8px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.portada h1 .amp{font-size:.42em;margin:0 .25em;color:var(--oro-cl);font-family:var(--serif);vertical-align:.35em}
+@media(max-width:700px){.portada h1 .amp{display:block;line-height:1.2;margin:0}}
+.portada .fecha{font-family:var(--display);font-size:1.25rem;letter-spacing:.12em;margin-top:14px}
+.portada .lugar{font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--oro-cl);margin-top:8px}
+
+/* ===== CARTA ===== */
+.carta-sec{background:var(--papel);overflow:hidden}
+.carta-sec::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle at 10% 20%,#fff 0,transparent 35%),radial-gradient(circle at 90% 80%,#f0dcc0 0,transparent 40%)}
+.carta-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;position:relative}
+.polaroid{background:#fff;padding:14px 14px 58px;box-shadow:0 24px 50px -20px rgba(74,44,29,.55);position:relative;transform:rotate(-4deg)}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--script);font-size:1.75rem;color:var(--cafe)}
+.cinta{position:absolute;width:110px;height:30px;background:rgba(232,205,160,.75);top:-14px;left:50%;margin-left:-55px;transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.sello-giro{position:absolute;width:130px;height:130px;right:-46px;bottom:-40px;z-index:2}
+.sello-giro svg{width:100%;height:100%;animation:gira 26s linear infinite}
+.sello-giro .texto-giro{font-family:var(--sans);font-size:9.4px;letter-spacing:3.2px;fill:var(--cafe);font-weight:500}
+.sello-giro .fondo-giro{fill:var(--crema);stroke:var(--caramelo);stroke-width:1}
+.sello-giro .hoja-c{fill:var(--naranja)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.carta{position:relative;background:#fffdf8;padding:54px 50px 46px;box-shadow:var(--sombra);text-align:left;
+  background-image:repeating-linear-gradient(transparent 0 37px,rgba(196,98,42,.12) 37px 38px);background-position:0 30px}
+.carta::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:rgba(168,72,31,.25)}
+.carta .saludo{font-family:var(--script);font-size:2.1rem;line-height:1.2;color:var(--vino);margin-bottom:18px}
+.carta p{font-style:italic;font-size:1.13rem;line-height:38px;color:var(--cafe)}
+.carta p + p{margin-top:12px}
+.carta .firma{margin-top:24px;text-align:right;font-style:normal}
+.carta .firma span{display:block;font-family:var(--script);font-size:2.2rem;line-height:1.2;color:var(--terracota);font-style:normal}
+.carta .hoja-pegada{position:absolute;top:-26px;right:26px;width:70px;transform:rotate(18deg);filter:drop-shadow(0 6px 6px rgba(74,44,29,.3))}
+
+/* ===== CUENTA ===== */
+.cita-grande{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.45;max-width:760px;margin:0 auto;color:#fff}
+.cita-ref{font-family:var(--sans);font-size:.7rem;letter-spacing:.35em;margin-top:16px;color:var(--oro)}
+.cuenta{display:flex;justify-content:center;gap:16px;margin-top:50px;flex-wrap:wrap}
+.cuenta div{width:116px;padding:22px 0 18px;border-radius:60px 60px 14px 14px;background:rgba(255,248,236,.1);border:1px solid rgba(236,211,165,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;color:var(--oro-cl)}
+.cuenta b{display:block;font-family:var(--display);font-weight:400;font-size:3rem;color:#fff;letter-spacing:0;line-height:1.1}
+.cuenta-txt{margin-top:30px;font-style:italic;color:var(--oro-cl)}
+
+/* ===== FAMILIA ===== */
+.padres{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:820px;margin:0 auto 70px}
+.tarjeta-vidrio{background:rgba(255,248,236,.09);border:1px solid rgba(236,211,165,.35);border-radius:22px;padding:34px 24px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.padres small,.padrinos small{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.padres p{font-family:var(--display);font-size:1.3rem;line-height:1.55;color:#fff}
+.padres .dedica{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--oro-cl);margin-top:14px;line-height:1.5}
+.padrinos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.padrinos > div{padding:28px 14px 24px}
+.padrinos p{font-family:var(--display);font-size:1.12rem;color:#fff}
+.ico{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(236,211,165,.12);border:1px solid rgba(236,211,165,.35)}
+.ico-linea{width:40px;height:40px;fill:none;stroke:var(--naranja);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ico-linea .fino{stroke-width:1}
+.ico-linea .relleno{fill:var(--caramelo);stroke:none}
+.ico-linea .relleno-suave{fill:var(--arena)}
+.ico-linea .cuentas{stroke-width:2.6;stroke-dasharray:.1 3.1}
+.ico-linea g.relleno-suave *{stroke:none}
+.oscuro .ico-linea{stroke:var(--oro-cl)}
+.oscuro .ico-linea .relleno{fill:var(--oro)}
+.oscuro .ico-linea .relleno-suave{fill:rgba(236,211,165,.22)}
+
+/* ===== EVENTOS ===== */
+.eventos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.evento{background:#fffdf8;border-radius:220px 220px 24px 24px;overflow:hidden;box-shadow:var(--sombra);padding:14px 14px 0}
+.evento .foto{height:300px;border-radius:210px 210px 12px 12px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.evento .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,25,16,.45))}
+.evento .info{padding:30px 22px 38px;text-align:center}
+.evento .hora{font-family:var(--display);font-size:2.4rem;color:var(--terracota);line-height:1;margin:12px 0}
+.evento p{color:var(--suave);margin:6px 0 24px;font-size:1.02rem}
+.ico-btn{width:18px;height:18px;stroke:currentColor;stroke-width:2.4}
+.ico-btn .relleno{fill:currentColor}
+
+/* ===== FRANJA CON FRASE ===== */
+.franja{padding:170px 0;color:#fff;text-align:center;overflow:hidden}
+.franja .frase{font-family:var(--script);font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.15;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+.franja .autor{font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--oro-cl);margin-top:16px}
+
+/* ===== ITINERARIO ===== */
+.itinerario{list-style:none;max-width:600px;margin:20px auto 0;text-align:left}
+.itinerario li{display:grid;grid-template-columns:66px 92px 1fr;align-items:center;gap:22px;padding:18px 0}
+.itinerario .ico{margin:0}
+.itinerario time{font-family:var(--display);font-size:1.9rem;color:#fff;line-height:1}
+.itinerario span{font-style:italic;color:var(--oro-cl);font-size:1.2rem;line-height:1.35}
+
+/* ===== VESTIMENTA ===== */
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:680px;margin:10px auto 0}
+.dress > div{background:rgba(255,253,248,.92);border-radius:24px;padding:30px 20px;box-shadow:var(--sombra)}
+.dress .ico-v{position:relative;width:150px;margin:0 auto 4px;display:flex;justify-content:center}
+.dress .ico-linea{width:84px;height:84px;stroke-width:1.3}
+.dress .ico-linea .fino{stroke-width:.9}
+.brillo-v{position:absolute;width:12px;height:12px;opacity:0;animation:titila 3.2s ease-in-out infinite}
+.brillo-v svg{display:block;width:100%;height:100%;fill:var(--caramelo)}
+.brillo-v:nth-of-type(1){left:8px;top:6px;animation-delay:0s}
+.brillo-v:nth-of-type(2){right:10px;top:0;width:16px;height:16px;animation-delay:-.6s}
+.brillo-v:nth-of-type(3){right:0;top:44px;width:9px;height:9px;animation-delay:-1.3s}
+.brillo-v:nth-of-type(4){left:0;top:52px;width:15px;height:15px;animation-delay:-1.9s}
+.brillo-v:nth-of-type(5){left:22px;bottom:2px;width:9px;height:9px;animation-delay:-2.4s}
+.brillo-v:nth-of-type(6){right:20px;bottom:8px;width:13px;height:13px;animation-delay:-.3s}
+.brillo-v:nth-of-type(7){left:50%;top:-10px;width:8px;height:8px;animation-delay:-1.6s}
+@keyframes titila{0%,100%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.8;transform:scale(.9) rotate(60deg)}}
+.dress p{color:var(--suave)}
+.colores{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.colores span{width:42px;height:42px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 4px 10px -4px rgba(74,44,29,.5)}
+.nota{margin-top:22px;font-style:italic;color:var(--cafe)}
+
+/* ===== GALERÍA (polaroids) ===== */
+.mural{background:#3a2418 url("img/otono/sendero.jpg") center/cover;overflow:hidden}
+.mural::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(43,25,16,.82),rgba(43,25,16,.9))}
+.mural .wrap{position:relative}
+.polaroids{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px;margin-top:20px;padding:10px}
+.polaroids a{display:block;background:#fffdf8;padding:10px 10px 44px;text-decoration:none;box-shadow:0 18px 34px -16px rgba(0,0,0,.7);position:relative;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .5s}
+.polaroids a:hover{transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 28px 50px -18px rgba(0,0,0,.85)}
+.polaroids img{width:100%;aspect-ratio:1/1.1;object-fit:cover}
+.polaroids span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--script);font-size:1.35rem;color:var(--cafe);line-height:1.2}
+.polaroids a::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(232,205,160,.7);transform:rotate(calc(var(--r,0deg) * -1.5))}
+.polaroids a:nth-child(1){--r:-4deg}.polaroids a:nth-child(2){--r:3deg}.polaroids a:nth-child(3){--r:-2deg}.polaroids a:nth-child(4){--r:5deg}
+.polaroids a:nth-child(5){--r:3deg}.polaroids a:nth-child(6){--r:-5deg}.polaroids a:nth-child(7){--r:2deg}.polaroids a:nth-child(8){--r:-3deg}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(30,17,10,.95);display:none;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lightbox.on{display:block}
+.lb-pista{display:flex;height:100%;will-change:transform}
+.lb-pista.anima{transition:transform .38s cubic-bezier(.22,.8,.3,1)}
+.lb-foto{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:60px 18px}
+.lb-foto img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);-webkit-user-drag:none}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-cerrar{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;cursor:pointer}
+.lb-puntos{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:8px;justify-content:center}
+.lb-puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.25s}
+.lb-puntos i.on{background:var(--oro-cl);width:20px;border-radius:4px}
+
+/* ===== HISTORIA (camino) ===== */
+.historia{background:var(--crema);overflow:hidden}
+.historia .paso:last-child{margin-bottom:0}
+.camino{position:relative;max-width:860px;margin:30px auto 0}
+.camino::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:2px dashed rgba(196,98,42,.45)}
+.paso{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;margin-bottom:26px}
+.paso .tarjeta{background:#fffdf8;border-radius:22px;padding:26px 28px;box-shadow:var(--sombra);text-align:left;position:relative}
+.paso:nth-child(odd) .tarjeta{grid-column:1;text-align:right}
+.paso:nth-child(even) .tarjeta{grid-column:3}
+.paso .nodo{grid-column:2;grid-row:1;width:84px;height:84px;border-radius:50%;margin:auto;background:var(--crema);border:2px solid var(--caramelo);display:grid;place-items:center;box-shadow:0 0 0 8px var(--crema)}
+.paso:nth-child(odd) .nodo{grid-column:2}
+.paso .anio{font-family:var(--script);font-size:2.3rem;color:var(--naranja);line-height:1}
+.paso h3{margin:6px 0}
+.paso p{color:var(--suave);font-size:1.02rem}
+.nodo .ico-linea{width:54px;height:54px;stroke-width:1.5}
+.nodo .ico-linea .fino{stroke-width:1}
+.nodo .gente{stroke:var(--caramelo);stroke-width:1}
+.nodo svg *{transform-box:fill-box;transform-origin:center}
+.nodo .chispa{animation:chispa 2.4s ease-in-out infinite}
+.nodo .chispa.c2{animation-delay:.25s}.nodo .chispa.c3{animation-delay:.5s}
+@keyframes chispa{0%,100%{opacity:0;transform:scale(.4)}40%,60%{opacity:1;transform:scale(1.15)}}
+.nodo .anim-gente{animation:gente 3s ease-in-out infinite alternate}
+@keyframes gente{0%{transform:translateY(0)}100%{transform:translateY(-1.5px)}}
+.nodo .corazon-sube{animation:sube-corazon 3s ease-in-out infinite}
+@keyframes sube-corazon{0%{opacity:0;transform:translateY(5px) scale(.6)}30%{opacity:1;transform:translateY(0) scale(1)}60%{transform:translateY(-2px) scale(1.15)}100%{opacity:0;transform:translateY(-7px) scale(.9)}}
+.nodo .vapor{animation:vapor 2.6s ease-in-out infinite}
+.nodo .vapor.v2{animation-delay:-1.3s}
+@keyframes vapor{0%{opacity:0;transform:translateY(3px)}40%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}
+.nodo .humo{animation:humo 3.6s ease-out infinite;opacity:0}
+.nodo .humo.h2{animation-delay:-1.2s}.nodo .humo.h3{animation-delay:-2.4s}
+@keyframes humo{0%{opacity:0;transform:translate(0,2px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(5px,-9px) scale(1.3)}}
+.nodo .late-v{animation:late-v 1.6s ease-in-out infinite}
+@keyframes late-v{0%,100%{transform:scale(1)}20%{transform:scale(1.35)}40%{transform:scale(1)}55%{transform:scale(1.2)}}
+.nodo .rayo{animation:rayo 1.8s ease-in-out infinite}
+.nodo .r1{animation-delay:.3s}.nodo .r2{animation-delay:.6s}.nodo .r3{animation-delay:.9s}.nodo .r4{animation-delay:1.2s}
+@keyframes rayo{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.nodo .anillo-mece{transform-origin:50% 0;animation:anillo 3.2s ease-in-out infinite alternate}
+@keyframes anillo{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.nodo .diamante{animation:diamante 1.8s ease-in-out infinite}
+@keyframes diamante{0%,100%{fill:var(--arena)}50%{fill:#fff}}
+.nodo .destello{stroke:#fff;stroke-width:1.6;animation:destello 1.8s ease-in-out infinite}
+@keyframes destello{0%,100%{opacity:0}50%{opacity:1}}
+
+/* ===== ÉL DICE / ELLA DICE ===== */
+.dicen{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:900px;margin:20px auto 0}
+.dice{padding:44px 34px 36px;border-radius:26px;position:relative}
+.dice .quien{font-family:var(--script);font-size:2.4rem;color:var(--oro-cl);line-height:1}
+.dice blockquote{font-style:italic;font-size:1.28rem;line-height:1.6;color:#fff;margin-top:14px}
+.dice::before{content:"“";position:absolute;top:-10px;left:22px;font-family:var(--display);font-size:7rem;line-height:1;color:var(--oro);opacity:.35}
+
+/* ===== NUESTRA CANCIÓN ===== */
+.cancion-sec{overflow:hidden}
+.tocadiscos{display:grid;grid-template-columns:auto 1fr;gap:46px;align-items:center;max-width:760px;margin:20px auto 0;text-align:left}
+.disco{width:230px;height:230px;border-radius:50%;position:relative;cursor:pointer;border:0;padding:0;
+  background:radial-gradient(circle,var(--naranja) 0 17%,#1b0f09 17.5% 19%,#2a1a12 19.5% 21%,#120a06 21.5% 100%);
+  box-shadow:0 26px 50px -20px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06)}
+.disco::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);-webkit-mask:radial-gradient(circle,transparent 22%,#000 23%);mask:radial-gradient(circle,transparent 22%,#000 23%)}
+.disco::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 12%,rgba(255,255,255,.12) 16%,transparent 22% 62%,rgba(255,255,255,.08) 66%,transparent 72%)}
+.disco .centro-d{position:absolute;inset:0;margin:auto;width:10px;height:10px;border-radius:50%;background:var(--crema);z-index:1}
+.disco.gira{animation:gira 3.2s linear infinite}
+.disco-wrap{position:relative}
+.disco-wrap .play{position:absolute;right:-12px;bottom:6px;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--caramelo),var(--terracota));color:#fff;font-size:1.3rem;box-shadow:0 10px 24px -8px rgba(0,0,0,.7);z-index:2}
+.cancion-info .titulo{font-family:var(--display);font-size:2rem;color:#fff;line-height:1.1}
+.cancion-info .artista{font-family:var(--sans);font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--oro);margin-top:8px}
+.cancion-info p{font-style:italic;color:var(--oro-cl);margin-top:16px;font-size:1.12rem}
+.ondas{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:18px}
+.ondas i{width:4px;background:var(--oro);border-radius:2px;height:6px;transition:height .3s}
+.sonando .ondas i{animation:onda 1s ease-in-out infinite alternate}
+.ondas i:nth-child(2){animation-delay:-.2s}.ondas i:nth-child(3){animation-delay:-.5s}.ondas i:nth-child(4){animation-delay:-.1s}.ondas i:nth-child(5){animation-delay:-.7s}.ondas i:nth-child(6){animation-delay:-.35s}.ondas i:nth-child(7){animation-delay:-.6s}
+@keyframes onda{0%{height:4px}100%{height:26px}}
+
+/* ===== HONOR · MENÚ · LUGAR ===== */
+.honor-tit{margin-top:48px}
+.honor-tit .orn{margin:12px 0 20px}
+.honor-tit h2{text-wrap:balance}
+.honor{margin-bottom:0}
+.regalo.menu-carta{max-width:640px;margin:20px auto 0;padding:74px 40px 70px}
+.menu-carta dt{font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--terracota)}
+.menu-carta dd{font-family:var(--display);font-size:1.25rem;line-height:1.4;color:var(--cafe);margin:6px 0 24px}
+.menu-carta dd:last-child{margin-bottom:0}
+.porque{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center;max-width:900px;margin:10px auto 0;text-align:left}
+.porque img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 20px 20px;border:8px solid rgba(255,248,236,.14)}
+.porque p{font-size:1.2rem;line-height:1.7}
+.porque p + p{margin-top:18px}
+
+/* ===== REGALOS ===== */
+.regalos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:20px}
+.regalo{background:radial-gradient(ellipse at center,rgba(255,249,238,.93) 30%,rgba(255,240,218,.5) 100%),var(--foto) center/cover;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.regalo > *{position:relative;z-index:1}
+.regalo .rama{position:absolute;z-index:0;width:132px;height:132px;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(74,44,29,.28))}
+.regalo .rama-a{left:2px;top:2px}
+.regalo .rama-b{right:2px;bottom:2px;transform:rotate(180deg)}
+.regalo.luna{grid-column:1/-1}
+.regalo .ico{background:var(--papel);border-color:var(--arena)}
+.regalo .ico-linea{width:40px;height:40px;stroke-width:1.3}
+.regalo p{color:var(--texto);margin:6px 0 16px;font-size:1rem}
+.regalo .dato{font-family:var(--display);font-size:1.15rem;color:var(--cafe);margin-bottom:16px}
+.copiar{font-size:.68rem;padding:11px 22px}
+
+#rsvp{padding-bottom:34px}
+
+/* ===== HOSPEDAJE ===== */
+.hoteles{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;text-align:left}
+.hotel{background:#fffdf8;border-radius:24px;overflow:hidden;box-shadow:var(--sombra)}
+.hotel .foto{height:170px;background-size:cover;background-position:center}
+.hotel .cuerpo{padding:24px 26px 28px;display:flex;gap:16px;align-items:flex-start}
+.hotel .ico{margin:0;flex-shrink:0;width:54px;height:54px;background:var(--papel);border-color:var(--arena)}
+.hotel .ico-linea{width:30px;height:30px;stroke-width:1.6}
+.hotel p{color:var(--suave);font-size:1rem;margin:4px 0 10px}
+.hotel a{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota)}
+
+/* ===== RSVP ===== */
+.pase{display:block;width:fit-content;margin:26px auto 24px;border:1px dashed var(--oro);border-radius:20px;padding:20px 44px;background:rgba(255,248,236,.08)}
+.pase .quien{font-family:var(--script);font-size:2.1rem;color:#fff;line-height:1.1}
+.pase b{display:block;font-family:var(--display);font-weight:400;font-size:3.6rem;color:var(--oro-cl);line-height:1}
+.pase small{font-family:var(--sans);letter-spacing:.32em;font-size:.64rem}
+.limite{opacity:.9}
+.form{background:#fffdf8;color:var(--texto);border-radius:26px;padding:36px 32px;max-width:540px;margin:24px auto 0;text-align:left;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.form label{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin:18px 0 7px}
+.form input,.form select,.form textarea{width:100%;padding:13px 15px;border:1px solid var(--arena);border-radius:12px;font-family:var(--serif);font-size:1.05rem;background:var(--crema);color:var(--cafe)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--naranja)}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opciones label{margin:0;border:1px solid var(--arena);border-radius:12px;padding:13px;text-align:center;cursor:pointer;color:var(--cafe);font-family:var(--serif);font-size:1.02rem;letter-spacing:0;text-transform:none;transition:.2s}
+.opciones input{display:none}
+.opciones label:has(input:checked){background:#f8e5d2;border-color:var(--naranja);color:var(--terracota);font-weight:500}
+.form .btn{width:100%;margin-top:26px}
+.adultos{margin-top:calc(var(--aire) - 9px);font-style:italic;opacity:.85}
+
+/* ===== HASHTAG + FINAL ===== */
+.hashtag{font-family:var(--display);font-size:clamp(1.6rem,5vw,2.4rem);color:#fff;margin:10px 0 14px;letter-spacing:.04em}
+.final{overflow:hidden;color:#fff;padding:170px 0 150px;text-align:center;background:var(--cafe-osc)}
+.final .foto{position:absolute;inset:-6%;background:url("img/otono/beso.jpg") center 30%/cover;animation:kenburns 22s ease-in-out infinite alternate}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(43,25,16,.45),rgba(43,25,16,.85))}
+.final .wrap{position:relative;z-index:2}
+.final .hojas{z-index:1}
+.final h2{color:#fff;font-size:clamp(2.9rem,10vw,5.2rem)}
+.final .gracias{font-style:italic;font-size:1.3rem;max-width:560px;margin:14px auto 0;color:var(--oro-cl)}
+.final .firma-f{font-family:var(--display);letter-spacing:.4em;margin-top:26px;font-size:1rem}
+.creditos{text-align:center;padding:22px;font-family:var(--sans);font-size:.72rem;color:var(--suave);background:var(--crema)}
+.creditos a{color:var(--terracota)}
+
+/* ===== FLOTANTES ===== */
+.musica{position:fixed;left:18px;bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid var(--oro);background:rgba(43,25,16,.85);color:var(--oro-cl);font-size:1.2rem;cursor:pointer;box-shadow:var(--sombra)}
+.musica.sonando{animation:gira 4s linear infinite}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--cafe);color:#fff;padding:12px 22px;border-radius:999px;font-family:var(--sans);font-size:.85rem;z-index:80;transition:.35s}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:820px){
+  body{font-size:18px}
+  section{padding:84px 0}
+  .carta-grid{grid-template-columns:1fr;gap:56px}
+  .regalo .rama{width:104px;height:104px}
+  .polaroid{max-width:340px;margin:0 auto}
+  .sello-giro{width:104px;height:104px;right:-20px;bottom:-34px}
+  .carta{padding:44px 26px 36px 40px}
+  .carta::before{left:24px}
+  .padres,.eventos,.dress,.regalos-grid,.hoteles,.dicen,.porque{grid-template-columns:1fr}
+  .padres.honor{grid-template-columns:1fr 1fr;gap:12px}
+  .honor small{letter-spacing:.2em}
+  .honor p{font-size:1.08rem;line-height:1.75}
+  .porque{gap:34px;text-align:center}
+  .porque img{max-width:300px;margin:0 auto}
+  .regalo.menu-carta{padding:80px 30px 76px}
+  .padrinos{grid-template-columns:1fr 1fr;gap:14px}
+  .itinerario li{grid-template-columns:58px 76px 1fr;gap:14px}
+  .itinerario .ico{width:58px;height:58px}
+  .itinerario time{font-size:1.6rem}
+  .polaroids{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .cuenta{gap:8px}
+  .cuenta div{width:76px;padding:16px 0 12px}
+  .cuenta b{font-size:2.1rem}
+  .camino::before{left:42px}
+  .paso{grid-template-columns:84px 1fr;gap:16px}
+  .paso .nodo{grid-column:1!important;width:72px;height:72px}
+  .paso .tarjeta,.paso:nth-child(odd) .tarjeta{grid-column:2;text-align:left}
+  .evento .foto{height:240px}
+  .tocadiscos{grid-template-columns:1fr;text-align:center;justify-items:center;gap:34px}
+  .ondas{justify-content:center}
+  .franja{padding:120px 0}
+  .disco{width:200px;height:200px}
+}
+
+/* ===== MISMO ESPACIO ARRIBA Y ABAJO DE CADA LÍNEA ENTRE SECCIONES ===== */
+:root{--aire:72px}
+@media(max-width:820px){:root{--aire:56px}}
+section:not(.franja):not(.final){padding-top:calc(var(--aire) - 5px);padding-bottom:calc(var(--aire) + var(--aj,0px))}
+#frase,.sec-hashtag{--aj:-9px}
+.sec-padres{--aj:-9px}
+.sec-itin{--aj:-11px}
+.sec-vestir{--aj:-1px}
+.cancion-sec{--aj:-9px}
+section.carta-sec:not(.franja):not(.final){padding-top:var(--aire);padding-bottom:var(--aire)}
+section#rsvp:not(.franja):not(.final){padding-bottom:calc(var(--aire) - 9px)}
+@media(max-width:820px){
+  .sec-padres,#lugar{--aj:-10px}
+  .sec-itin{--aj:-10px}
+  .cancion-sec{--aj:0px}
+  .mural{--aj:-6px}
+}
+
+/* Padrinos, honor e itinerario más arriba */
+.padres{margin-bottom:52px}
+.padres.honor{margin-bottom:0}
+.padr-tit .orn{margin:12px 0 10px}
+.padrinos{gap:6px 20px}
+.padrinos > div{padding:12px 10px}
+.honor-tit{margin-top:34px}
+.sec-itin .orn{margin:12px 0 10px}
+.itinerario{margin-top:0}
+.itinerario li{padding:13px 0}
+
+/* ===== CELULAR: CADA SECCIÓN CERCA DE UNA PANTALLA ===== */
+@media(max-width:820px){
+  .padrinos{gap:2px 14px}
+  .padrinos > div{padding:10px 6px}
+  .itinerario li{padding:11px 0}
+  .sec-hashtag > .wrap{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+  .sec-hashtag > .wrap{min-height:min(calc(70svh - 103px),400px)}
+  .final{min-height:min(100svh,780px);display:flex;align-items:center;padding:0}
+  .dice{padding:36px 26px 28px}
+  .dicen{gap:20px;margin-top:0}
+  .dress{grid-template-columns:1fr 1fr;gap:12px}
+  .dress > div{padding:24px 8px 20px}
+  .dress .ico-v{width:130px}
+  .porque img{max-width:240px}
+  .porque{gap:24px}
+  .hotel .foto{height:130px}
+  .menu-carta dd{margin-bottom:17px}
+}
+.itinerario li:last-child{padding-bottom:0}
+.menu-carta dd:last-child{margin-bottom:0}
+@media(max-width:380px){.cuenta div{width:70px}}
+</style>
+</head>
+<body class="cerrada">
+
+<!-- Hojas reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="kraft-solapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfa57a"/><stop offset="1" stop-color="#b7875a"/></linearGradient>
+    <radialGradient id="cera" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#c4562c"/><stop offset=".55" stop-color="#8e3320"/><stop offset="1" stop-color="#5e1d14"/></radialGradient>
+  </defs>
+  <symbol id="arce" viewBox="0 0 100 100"><path d="M50 3l7 19 11-6-3 20 15-10 4 8 12-2-6 14 8 6-20 12 4 10-20-4-8 2v24h-8V72l-8-2-20 4 4-10L2 52l8-6-6-14 12 2 4-8 15 10-3-20 11 6z"/></symbol>
+  <defs><linearGradient id="g-na" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#d27338"/><stop offset="1" stop-color="#b4541f"/></linearGradient><linearGradient id="g-ca" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#dd9c58"/><stop offset="1" stop-color="#bf7833"/></linearGradient><linearGradient id="g-te" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#b9562a"/><stop offset="1" stop-color="#943c17"/></linearGradient><linearGradient id="g-vi" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#82372c"/><stop offset="1" stop-color="#5c211a"/></linearGradient><linearGradient id="g-or" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#d6b077"/><stop offset="1" stop-color="#b78d4f"/></linearGradient></defs>
+  <symbol id="n-m" viewBox="-60 -104 120 120" overflow="visible"><path d="M0-100Q3.5 -84.6 8 -82Q10.9 -78.1 17 -85Q13.5 -67.7 14 -58Q18.7 -61.1 29 -70Q26.5 -62.9 32 -62Q36.5 -61.1 52 -66Q42.6 -56.8 46 -52Q43.9 -48.1 55 -46Q38.3 -39.0 33 -31Q30.4 -28.5 37 -22Q22.2 -22.9 14 -18Q6.1 -18.5 0 -12Q-6.1 -18.5 -14 -18Q-22.2 -22.9 -37 -22Q-30.4 -28.5 -33 -31Q-38.3 -39.0 -55 -46Q-43.9 -48.1 -46 -52Q-42.6 -56.8 -52 -66Q-36.5 -61.1 -32 -62Q-26.5 -62.9 -29 -70Q-18.7 -61.1 -14 -58Q-13.5 -67.7 -17 -85Q-10.9 -78.1 -8 -82Q-3.5 -84.6 0 -100Z"/><path d="M0 8V-92M0-14L46-60M0-14L-46-60M0-14L30-24M0-14L-30-24M0-52L11-72M0-52L-11-72M22-36L44-47M-22-36L-44-47M0-34L11-50M0-34L-11-50" fill="none" stroke="#3a1608" stroke-opacity=".32" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="n-o" viewBox="-60 -104 120 120" overflow="visible"><path d="M0-6Q9 -12 7 -16Q17 -18 9 -26Q6 -29 10 -30Q25 -31 24 -42Q16 -52 11 -48Q29 -50 26 -62Q16 -72 11 -67Q25 -70 21 -80Q12 -88 9 -84Q10 -99 0 -100Q-10 -99 -9 -84Q-12 -88 -21 -80Q-25 -70 -11 -67Q-16 -72 -26 -62Q-29 -50 -11 -48Q-16 -52 -24 -42Q-25 -31 -10 -30Q-6 -29 -9 -26Q-17 -18 -7 -16Q-9 -12 0 -6Z"/><path d="M0 10V-92M0-22L15-36M0-22L-15-36M0-42L17-57M0-42L-17-57M0-62L14-76M0-62L-14-76" fill="none" stroke="#3a1608" stroke-opacity=".32" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="n-h" viewBox="-60 -104 120 120" overflow="visible"><path d="M0 0C-22-18-30-52 0-100C30-52 22-18 0 0Z"/><path d="M0 12V-92M0-16Q9-22 15-30M0-16Q-9-22 -15-30M0-32Q9-38 18-46M0-32Q-9-38 -18-46M0-48Q9-54 17-62M0-48Q-9-54 -17-62M0-64Q9-70 12-78M0-64Q-9-70 -12-78" fill="none" stroke="#3a1608" stroke-opacity=".32" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="ramo-menu" viewBox="0 0 132 132"><path d="M8 124C14 78 30 42 124 12" stroke="#6b4022" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M48 62Q56 64 70 45M50 60Q56 54 62 51" stroke="#6b4022" stroke-width="1" fill="none"/><use href="#n-o" x="-60" y="-104" width="120" height="120" fill="url(#g-ca)" transform="translate(82 25) rotate(62) scale(0.42) translate(0 46)"/><use href="#n-o" x="-60" y="-104" width="120" height="120" fill="url(#g-te)" transform="translate(21 82) rotate(-158) scale(0.40) translate(0 46)"/><use href="#n-h" x="-60" y="-104" width="120" height="120" fill="url(#g-vi)" transform="translate(110 16) rotate(74) scale(0.25) translate(0 46)"/><use href="#n-h" x="-60" y="-104" width="120" height="120" fill="url(#g-or)" transform="translate(11 111) rotate(188) scale(0.23) translate(0 46)"/><use href="#n-m" x="-60" y="-104" width="120" height="120" fill="url(#g-na)" transform="translate(40 38) rotate(-38) scale(0.51) translate(0 46)"/><circle cx="64" cy="52" r="4" fill="#6e2a22"/><circle cx="62.8" cy="50.7" r=".9" fill="#fff" opacity=".45"/><circle cx="72" cy="45" r="3.4" fill="#8e3320"/><circle cx="70.8" cy="43.7" r=".9" fill="#fff" opacity=".45"/><circle cx="55" cy="62" r="3.4" fill="#8e3320"/><circle cx="53.8" cy="60.7" r=".9" fill="#fff" opacity=".45"/></symbol>
+  <symbol id="roble" viewBox="0 0 100 100"><path d="M50 2c6 6 4 12 10 14s8-6 13 0-5 12 0 16 10-2 12 4-8 10-5 15 9 2 8 9-10 8-12 12 4 9-3 12-9-4-13 0-4 10-10 12h-6c-6-2-2-8-6-12s-10 4-13 0 1-8-3-12-13-5-12-12 6-4 8-9-6-11-5-15 8 0 12-4-5-12 0-16 7 2 13 0 4-8 10-14z"/><path d="M50 18v80" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/></symbol>
+  <symbol id="hojita" viewBox="0 0 100 100"><path d="M50 4C76 20 86 46 74 72c-6 12-14 18-24 24-10-6-18-12-24-24C14 46 24 20 50 4z"/><path d="M50 14v84M50 40l14-10M50 56l16-10M50 40L36 30M50 56L34 46" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/></symbol>
+</svg>
+
+<!-- SOBRE (los pases se ajustan con ?pases=4) -->
+<div id="sobre" role="dialog" aria-label="Abrir invitación">
+  <div class="hojas" data-cantidad="22" aria-hidden="true"></div>
+  <div class="sobre-wrap">
+    <div class="sobre">
+      <svg class="solapa" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 50L100 0Z"/><path d="M0 0L50 50L100 0"/></svg>
+      <svg class="ramita" viewBox="0 0 120 50" aria-hidden="true">
+        <path d="M2 25C30 22 70 24 118 18" stroke="#6b4022" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <use href="#hojita" x="28" y="0" width="24" height="24" fill="#c4622a" transform="rotate(-30 40 12)"/>
+        <use href="#hojita" x="50" y="22" width="22" height="22" fill="#d08a45" transform="rotate(200 61 33)"/>
+        <use href="#hojita" x="74" y="-2" width="22" height="22" fill="#a8481f" transform="rotate(-20 85 9)"/>
+        <use href="#hojita" x="96" y="14" width="20" height="20" fill="#c9a063" transform="rotate(120 106 24)"/>
+      </svg>
+      <svg class="lacre" id="abrir" viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Toca el sello para abrir">
+        <path fill="url(#cera)" d="M50 4c9 0 12 5 19 6s12 4 15 11 8 10 8 18-5 11-4 18-3 13-9 18-10 7-17 9-12 6-20 4-11-6-17-9-12-8-14-16-4-11-3-18-6-12-2-19 9-10 15-14 9-8 18-8 7 0 11 0z"/>
+        <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,210,170,.45)" stroke-width="1.4"/>
+        <circle cx="50" cy="50" r="27" fill="none" stroke="rgba(60,15,10,.35)" stroke-width="1"/>
+        <use href="#arce" x="36" y="36" width="28" height="28" fill="#f3cfae"/>
+      </svg>
+      <div class="para">Con todo nuestro cariño</div>
+      <div class="nombres">Renata <span class="amp">&amp;</span> Emilio</div>
+      <div class="toca-sello">Toca el sello para abrir</div>
+    </div>
+  </div>
+</div>
+<div class="rafaga" id="rafaga" aria-hidden="true"></div>
+
+<!-- PORTADA -->
+<header class="portada">
+  <div class="foto" aria-hidden="true"></div>
+  <div class="hojas" data-cantidad="18" aria-hidden="true"></div>
+  <div class="marco" aria-hidden="true"></div>
+  <div class="portada-inner">
+    <p class="eyebrow">Este otoño, nos casamos</p>
+    <h1>Renata <span class="amp">&amp;</span> Emilio</h1>
+    <p class="fecha">23 de octubre de 2027</p>
+    <p class="lugar">Valle de Bravo · Estado de México</p>
+  </div>
+</header>
+
+<!-- FRASE BÍBLICA Y CUENTA REGRESIVA -->
+<section id="frase" class="foto-fondo oscuro centro" style="--img:url(img/otono/arce.jpg);--velo:linear-gradient(rgba(43,25,16,.72),rgba(74,30,15,.78))">
+  <div class="hojas" data-cantidad="14" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <p class="eyebrow">Con la bendición de Dios y de nuestros padres</p>
+    <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+    <p class="cita-grande">“Y ahora permanecen la fe, la esperanza y el amor, estos tres; pero el mayor de ellos es el amor.”</p>
+    <p class="cita-ref">1 CORINTIOS 13:13</p>
+    <div class="cuenta" aria-label="Cuenta regresiva">
+      <div><b id="d">0</b>DÍAS</div><div><b id="h">0</b>HORAS</div><div><b id="m">0</b>MIN</div><div><b id="s">0</b>SEG</div>
+    </div>
+    <p class="cuenta-txt">… y cada segundo nos acerca a ti.</p>
+  </div>
+</section>
+
+<!-- PADRES Y PADRINOS -->
+<section class="foto-fondo oscuro centro sec-padres" style="--img:url(img/otono/bosque-sol.jpg);--velo:rgba(43,25,16,.74)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Con el amor y la bendición de</p>
+      <h2>Nuestros padres</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hojita"/></svg></div>
+    </div>
+    <div class="padres reveal">
+      <div class="tarjeta-vidrio"><small>Padres de la novia</small><p>María Elena Ortega Ruiz<br>Javier Lozano Medina</p><p class="dedica">Gracias por enseñarme que el amor se demuestra en los detalles.</p></div>
+      <div class="tarjeta-vidrio"><small>Padres del novio</small><p>Claudia Herrera Sosa<br>Fernando Ibarra Campos</p><p class="dedica">Gracias por ser mi ejemplo de un amor que no se rinde.</p></div>
+    </div>
+    <div class="reveal padr-tit">
+      <h2>Nuestros padrinos</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hojita"/></svg></div>
+    </div>
+    <div class="padrinos reveal">
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 20h10v22H19z"/><path d="M24 20v-2" class="fino"/><path d="M24 16c-3-3-3-6 0-10 3 4 3 7 0 10z" class="relleno"/><circle cx="24" cy="12" r="7" class="fino" stroke-dasharray="1 2.5"/><path d="M24 30c-3-3-7-3-7 0s4 3 7 0c3-3 7-3 7 0s-4 3-7 0z" class="relleno-suave"/><path d="M24 30l-3 6M24 30l3 6" class="fino"/><path d="M15 42h18"/></svg></div><small>Velación</small><p>Adriana y Pablo Lozano</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="30" r="10"/><circle cx="29" cy="27" r="10"/><path d="M26 13l3-4 3 4-3 4z" class="relleno"/><path d="M38 9v4M36 11h4M10 14v3M8.5 15.5h3" class="fino"/></svg></div><small>Anillos</small><p>Mónica y Ricardo Salas</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 24l3-11h18l3 11" class="fino"/><circle cx="18" cy="21" r="3.5" class="relleno-suave"/><circle cx="30" cy="21" r="3.5" class="relleno-suave"/><circle cx="24" cy="19" r="3.5" class="relleno-suave"/><circle cx="18" cy="21" r="3.5"/><circle cx="30" cy="21" r="3.5"/><circle cx="24" cy="19" r="3.5"/><path d="M10 24h28v18H10z" fill="#fff"/><path d="M10 30h28" class="fino"/><path d="M22 30h4v4h-4z" class="relleno"/></svg></div><small>Arras</small><p>Teresa y Manuel Ibarra</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-5-7-15-9-17-2s8 10 17 2c9-8 19-5 17 2s-12 5-17-2z" class="fino"/><path d="M24 22c-5-7-15-9-17-2s8 10 17 2c9-8 19-5 17 2s-12 5-17-2z" class="fino cuentas"/><path d="M24 23v12" class="fino"/><path d="M24 23v12" class="fino cuentas"/><path d="M24 35v9M20.5 38.5h7"/></svg></div><small>Lazo</small><p>Daniela y Óscar Rivas</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14c-5-3-11-4-17-3v24c6-1 12 0 17 3 5-3 11-4 17-3V11c-6-1-12 0-17 3z"/><path d="M24 14v24"/><path d="M33 17v8M30 20h6" class="fino"/><path d="M8 38c2 4 5 6 9 6" class="fino" stroke-dasharray="0.1 3.2" stroke-width="2.4"/><path d="M17 44l1 2" class="fino"/></svg></div><small>Biblia y rosario</small><p>Paulina y Diego Mena</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 20l5 12M29 20l-5 12M24 16v16" class="fino"/><path d="M12 20c-3 1-4 4-3 6 3 0 5-2 6-4M36 20c3 1 4 4 3 6-3 0-5-2-6-4" class="fino"/><circle cx="17" cy="15" r="5.5" class="relleno-suave"/><circle cx="31" cy="15" r="5.5" class="relleno-suave"/><circle cx="24" cy="10" r="5.5" class="relleno-suave"/><circle cx="17" cy="15" r="5.5"/><circle cx="31" cy="15" r="5.5"/><circle cx="24" cy="10" r="5.5"/><path d="M17 15.5c0-1.6 2.2-1.6 2.2 0s-3.2 2.6-4.4 0 2-4.5 5-3M31 15.5c0-1.6 2.2-1.6 2.2 0s-3.2 2.6-4.4 0 2-4.5 5-3M24 10.5c0-1.6 2.2-1.6 2.2 0s-3.2 2.6-4.4 0 2-4.5 5-3" class="fino"/><path d="M24 32c-3-3-7-2-6 1s5 1 6-1c1 2 5 4 6 1s-3-4-6-1z" class="relleno"/><path d="M22 34l-2 10M26 34l2 10M24 34v10" class="fino"/></svg></div><small>Ramo</small><p>Sofía Lozano Ortega</p></div>
+    </div>
+    <div class="reveal honor-tit">
+      <h2>Damas y caballeros de honor</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hojita"/></svg></div>
+    </div>
+    <div class="padres honor reveal">
+      <div><small>Damas<br>de honor</small><p>Sofía Lozano<br>Valeria Ortega<br>Camila Reyes<br>Daniela Fuentes</p></div>
+      <div><small>Caballeros<br>de honor</small><p>Andrés Ibarra<br>Rodrigo Herrera<br>Pablo Méndez<br>Santiago Vega</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="historia centro">
+  <div class="hojas" data-cantidad="8" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Cómo empezó todo</p>
+      <h2>Nuestro camino</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+    </div>
+    <div class="camino">
+      <div class="paso reveal"><div class="tarjeta"><div class="anio">2017</div><h3>La primera mirada</h3><p>Una tarde de octubre, entre hojas secas y café de olla, coincidimos en la feria del pueblo. Ninguno de los dos quería irse.</p></div><div class="nodo"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><g class="gente anim-gente"><path d="M3 5c10 7 19 9 29 9s19-2 29-9" class="fino"/><circle cx="10" cy="9.6" r="1.7" class="relleno-suave"/><circle cx="18" cy="12.2" r="1.7" class="relleno"/><circle cx="26" cy="13.6" r="1.7" class="relleno-suave"/><circle cx="38" cy="13.6" r="1.7" class="relleno"/><circle cx="46" cy="12.2" r="1.7" class="relleno-suave"/><circle cx="54" cy="9.6" r="1.7" class="relleno"/></g><circle cx="13.5" cy="26" r="5.8" class="relleno-suave"/><circle cx="14" cy="26.5" r="4.5"/><path d="M10 35c0-2.5 2-4 4-4s4 1.5 4 4l2 10H8z" class="relleno-suave"/><path d="M10 35c0-2.5 2-4 4-4s4 1.5 4 4l2 10H8z"/><path d="M17 36l5 5" class="fino"/><path d="M5 29v29M5 46h9M13 46v12" class="fino"/><circle cx="50" cy="26.5" r="4.5"/><path d="M45.6 25.5c0-4 2.4-5.6 4.4-5.6s4.4 1.6 4.4 5.6c-1.5-1.6-5-2-8.8 0z" class="relleno"/><path d="M46 35c0-2.5 2-4 4-4s4 1.5 4 4v10h-8z"/><path d="M48 31.5l2 4 2-4" class="fino"/><path d="M47 36l-5 5" class="fino"/><path d="M59 29v29M59 46h-9M51 46v12" class="fino"/><path d="M20 44v4c0 1.6 5.4 3 12 3s12-1.4 12-3v-4" class="relleno-suave"/><path d="M20 44v4c0 1.6 5.4 3 12 3s12-1.4 12-3v-4"/><ellipse cx="32" cy="44" rx="12" ry="3"/><path d="M32 51v7M27 58h10"/><path d="M27 35.5h3l-.3 2.6c-.2 1-.7 1.5-1.2 1.5s-1-.5-1.2-1.5zM28.5 39.6v2.6M34 35.5h3l-.3 2.6c-.2 1-.7 1.5-1.2 1.5s-1-.5-1.2-1.5zM35.5 39.6v2.6" class="fino"/><path d="M32 25v-3.5" class="fino chispa"/><path d="M28 26.5l-2.2-2.2" class="fino chispa c2"/><path d="M36 26.5l2.2-2.2" class="fino chispa c3"/></svg></div></div>
+      <div class="paso reveal"><div class="tarjeta"><div class="anio">2018</div><h3>Nuestra primera cita</h3><p>Un café que se enfrió en la mesa porque no dejamos de platicar. Ahí supimos que algo bonito empezaba.</p></div><div class="nodo"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 36h28"/><path d="M32 36v16M26 52h12"/><path d="M23 29h6v3a3 3 0 0 1-6 0z"/><path d="M29 30h1.5a1.5 1.5 0 0 1 0 3H29" class="fino"/><path d="M35 29h6v3a3 3 0 0 1-6 0z"/><path d="M35 30h-1.5a1.5 1.5 0 0 0 0 3H35" class="fino"/><path d="M25 26c-1-2 1-3 0-5" class="fino vapor"/><path d="M39 26c-1-2 1-3 0-5" class="fino vapor v2"/><circle cx="11" cy="18" r="4.5"/><path d="M11 23v13h7"/><path d="M18 36v14"/><path d="M11 27l7 5"/><path d="M5 22v30M5 40h9" class="fino"/><circle cx="53" cy="18" r="4.5"/><path d="M53 23v13h-7"/><path d="M46 36v14"/><path d="M53 27l-7 5"/><path d="M59 22v30M59 40h-9" class="fino"/><path d="M32 16c-2.5-2-4-3.5-4-5 0-1.2 1-2 2-2 .9 0 1.6.5 2 1.2.4-.7 1.1-1.2 2-1.2 1 0 2 .8 2 2 0 1.5-1.5 3-4 5z" class="relleno corazon-sube"/></svg></div></div>
+      <div class="paso reveal"><div class="tarjeta"><div class="anio">2022</div><h3>Nuestro hogar</h3><p>Llenamos una casita de plantas, libros, risas y una gatita llamada Canela.</p></div><div class="nodo"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30L32 11l24 19"/><path d="M13 26v28h38V26"/><path d="M42 18v-7h6v12" /><path d="M27 54V41a5 5 0 0 1 10 0v13"/><circle cx="34.5" cy="48" r=".9" class="relleno"/><rect x="17" y="32" width="8" height="8" rx="1" class="relleno-suave"/><path d="M21 32v8M17 36h8" class="fino"/><rect x="40" y="32" width="8" height="8" rx="1"/><path d="M44 38.5c-1.8-1.4-2.8-2.4-2.8-3.4 0-.8.6-1.4 1.4-1.4.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.4.6 1.4 1.4 0 1-1 2-2.8 3.4z" class="relleno late-v"/><path d="M4 54h56" class="fino"/><path d="M45 10c-1-2 1-3 0-5" class="fino humo"/><path d="M45 10c-1-2 1-3 0-5" class="fino humo h2"/><path d="M45 10c-1-2 1-3 0-5" class="fino humo h3"/></svg></div></div>
+      <div class="paso reveal"><div class="tarjeta"><div class="anio">2026</div><h3>Para siempre</h3><p>Bajo un árbol de hojas naranjas, él se arrodilló temblando… y ella dijo que sí entre lágrimas.</p></div><div class="nodo"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><g class="anillo-mece"><circle cx="32" cy="41" r="15"/><circle cx="32" cy="41" r="11.5" class="fino"/><path d="M25 24l3-6h8l3 6-7 6z" class="relleno-suave diamante"/><path d="M25 24l3-6h8l3 6-7 6z"/><path d="M25 24h14M28 18l4 6 4-6M32 24v6" class="fino"/><path d="M29 20l2 2" class="destello"/></g><path d="M14 16l2 2" class="fino rayo r0"/><path d="M50 16l-2 2" class="fino rayo r1"/><path d="M32 6v4" class="fino rayo r2"/><path d="M18 8l1 2" class="fino rayo r3"/><path d="M46 8l-1 2" class="fino rayo r4"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉL DICE / ELLA DICE -->
+<section class="foto-fondo oscuro centro sec-dicen" style="--img:url(img/otono/bokeh.jpg);--velo:rgba(43,25,16,.7)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Lo que más amamos del otro</p>
+      <h2>De corazón a corazón</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hojita"/></svg></div>
+    </div>
+    <div class="dicen">
+      <div class="dice tarjeta-vidrio reveal"><div class="quien">Ella dice…</div><blockquote>“Que me tomas de la mano justo cuando más lo necesito, sin que tenga que pedírtelo. Contigo aprendí que el hogar no es un lugar.”</blockquote></div>
+      <div class="dice tarjeta-vidrio reveal"><div class="quien">Él dice…</div><blockquote>“Su risa. Es mi sonido favorito en el mundo. Si pudiera, escucharía esa risa cada mañana por el resto de mi vida.”</blockquote></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA PERSONAL -->
+<section id="carta" class="carta-sec">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap carta-grid">
+    <figure class="polaroid reveal">
+      <span class="cinta" aria-hidden="true"></span>
+      <img src="img/otono/arbol.jpg" alt="Renata y Emilio abrazados bajo un árbol en otoño">
+      <figcaption>nosotros</figcaption>
+      <div class="sello-giro" aria-hidden="true">
+        <svg viewBox="0 0 130 130">
+          <defs><path id="circulo" d="M65 65m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+          <circle class="fondo-giro" cx="65" cy="65" r="62"/>
+          <text class="texto-giro"><textPath href="#circulo" textLength="298">RENATA &amp; EMILIO · 23 OCTUBRE 2027 · PARA SIEMPRE ·</textPath></text>
+          <use class="hoja-c" href="#arce" x="47" y="47" width="36" height="36"/>
+        </svg>
+      </div>
+    </figure>
+    <div class="carta reveal">
+      <svg class="hoja-pegada" viewBox="0 0 100 100" aria-hidden="true"><use href="#arce" fill="#c4622a"/></svg>
+      <div class="saludo">Querida familia:</div>
+      <p>Hay personas que llegan a nuestra vida como las hojas en otoño: sin hacer ruido, pero cambiándolo todo de color. Tú eres una de ellas.</p>
+      <p>Por eso, el día en que nos prometamos amor para siempre, no podemos imaginarlo sin ti. Gracias por cada abrazo, cada consejo y cada risa que, de alguna forma, nos trajo hasta aquí.</p>
+      <p>Nada nos haría más felices que verte ese día, mirándonos con el mismo cariño con el que siempre nos has querido.</p>
+      <p class="firma">Con todo nuestro amor,<span>Renata y Emilio</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FRANJA -->
+<section class="franja foto-fondo" style="--img:url(img/otono/camino.jpg);--velo:rgba(43,25,16,.45)">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <p class="frase">Contigo, todos los caminos<br>llevan a casa</p>
+    <p class="autor">Renata para Emilio</p>
+  </div>
+</section>
+
+<!-- NUESTRA CANCIÓN -->
+<section class="cancion-sec foto-fondo oscuro centro" style="--img:url(img/otono/candelabros.jpg);--velo:rgba(30,17,10,.82)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Dale play</p>
+      <h2>Nuestra canción</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+    </div>
+    <div class="tocadiscos reveal" id="tocadiscos">
+      <div class="disco-wrap">
+        <button class="disco" id="disco" aria-label="Reproducir nuestra canción"><span class="centro-d"></span></button>
+        <button class="play" id="play" aria-label="Reproducir">▶</button>
+      </div>
+      <div class="cancion-info">
+        <div class="titulo">Perfect</div>
+        <div class="artista">Ed Sheeran</div>
+        <p>La canción que sonaba la primera vez que bailamos en la cocina, descalzos y de fondo nada más que nuestras risas.</p>
+        <div class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARIO -->
+<section class="foto-fondo oscuro centro sec-itin" style="--img:url(img/otono/farol.jpg);--velo:rgba(30,17,10,.78)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">El gran día</p>
+      <h2>Itinerario</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#roble"/></svg></div>
+    </div>
+    <ul class="itinerario reveal">
+      <li><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v8M21 7h6"/><path d="M14 22l10-10 10 10"/><path d="M16 20v22h16V20"/><path d="M8 42V30l8-6M40 42V30l-8-6"/><path d="M6 42h36"/><path d="M21 42v-7a3 3 0 0 1 6 0v7"/><circle cx="24" cy="25" r="2.5" class="fino"/></svg></div><time>16:00</time><span>Ceremonia religiosa</span></li>
+      <li><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(13 42) rotate(12)"><path d="M-3.6 -25h7.2l-.6 7.6c-.3 2.6-1.8 3.7-3 3.7s-2.7-1.1-3-3.7z" class="relleno-suave"/><path d="M-4 -30h8l-1 13c-.3 3-2 4.5-3 4.5s-2.7-1.5-3-4.5z"/><path d="M0 -12.5v12.5M-4.5 0h9"/><circle cx="-1" cy="-19.5" r=".8" class="relleno"/><circle cx="1" cy="-22.5" r=".7" class="relleno"/></g><g transform="translate(35 42) rotate(-12)"><path d="M-3.6 -25h7.2l-.6 7.6c-.3 2.6-1.8 3.7-3 3.7s-2.7-1.1-3-3.7z" class="relleno-suave"/><path d="M-4 -30h8l-1 13c-.3 3-2 4.5-3 4.5s-2.7-1.5-3-4.5z"/><path d="M0 -12.5v12.5M-4.5 0h9"/><circle cx="-1" cy="-19.5" r=".8" class="relleno"/><circle cx="1" cy="-22.5" r=".7" class="relleno"/></g><path d="M24 2.5v3.5M19.5 4.5l1.8 1.8M28.5 4.5l-1.8 1.8" class="fino"/></svg></div><time>18:30</time><span>Cóctel entre los árboles</span></li>
+      <li><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V22a16 16 0 0 1 32 0v20"/><path d="M13 42V23a11 11 0 0 1 22 0v19" class="fino"/><path d="M24 34c-6-4-8-7-6-10s5-1 6 1c1-2 4-4 6-1s0 6-6 10z" class="relleno"/><path d="M5 42h38"/><circle cx="8" cy="18" r="2" class="relleno-suave"/><circle cx="40" cy="18" r="2" class="relleno-suave"/></svg></div><time>19:30</time><span>Entrada de los novios</span></li>
+      <li><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="12"/><circle cx="24" cy="25" r="8" class="fino"/><path d="M6 8v8c0 2 1 3 2 3s2-1 2-3V8M8 8v34"/><path d="M41 8c-3 2-4 6-4 12h4v22"/><path d="M21 25c0-2 1-3 3-3" class="fino"/></svg></div><time>20:00</time><span>Cena a la luz de las velas</span></li>
+      <li><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34V10l20-5v24"/><path d="M18 16l20-5" class="fino"/><ellipse cx="13" cy="34" rx="5" ry="4" class="relleno"/><ellipse cx="33" cy="29" rx="5" ry="4" class="relleno"/><path d="M6 14c2-2 4-2 6 0M40 38c2 2 4 2 5 0" class="fino"/></svg></div><time>21:30</time><span>Primer baile y fiesta</span></li>
+      <li><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34a18 18 0 0 1 36 0z"/><path d="M10 30c3-4 6-4 9-2 3-3 7-3 10 0 3-2 6-2 9 2" class="fino"/><circle cx="15" cy="24" r="1.6" class="relleno"/><circle cx="24" cy="21" r="1.6" class="relleno"/><circle cx="32" cy="24" r="1.6" class="relleno"/><path d="M18 20c1-2 3-3 5-3M27 18c2 0 4 1 5 3" class="fino"/><path d="M12 40h24" class="fino"/></svg></div><time>01:00</time><span>Tornafiesta y<br>chocolate caliente</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu" class="foto-fondo oscuro centro" style="--img:url(img/otono/luces.jpg);--velo:rgba(43,25,16,.66)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Sabores de otoño</p>
+      <h2>Menú</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+    </div>
+    <div class="menu-carta regalo reveal" style="--foto:url(img/otono/flores-secas.jpg)"><svg class="rama rama-a" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><svg class="rama rama-b" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg>
+      <dl>
+        <dt>Entrada</dt><dd>Crema de calabaza asada con semillas tostadas</dd>
+        <dt>Plato fuerte</dt><dd>Filete de res en salsa de vino tinto con puré de camote</dd>
+        <dt>Opción vegetariana</dt><dd>Risotto de hongos silvestres</dd>
+        <dt>Postre</dt><dd>Tarta tibia de manzana y canela con helado de vainilla</dd>
+        <dt>Bebidas</dt><dd>Vino, sidra de manzana, café de olla y barra libre</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- CÓDIGO DE VESTIMENTA -->
+<section class="foto-fondo centro sec-vestir" style="--img:url(img/otono/calabazas.jpg);--velo:rgba(251,245,236,.86)">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Para lucir increíble</p>
+      <h2>Código de vestimenta</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+      <h3 style="font-size:2rem;margin-bottom:26px">Formal · Etiqueta</h3>
+    </div>
+    <div class="dress reveal">
+      <div><div class="ico-v"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M25 5c0 4 0 7 1 11M39 5c0 4 0 7-1 11" class="fino"/><path d="M26 16c2-2 4-2 6 1 2-3 4-3 6-1l-1.5 12h-9z" class="relleno-suave"/><path d="M26 16c2-2 4-2 6 1 2-3 4-3 6-1l-1.5 12h-9z"/><path d="M27.5 28h9"/><path d="M29 28l-3-2.5v5zM35 28l3-2.5v5z" class="relleno"/><circle cx="32" cy="28" r="1.3" class="relleno"/><path d="M27.5 29.5C22 40 15 50 9 58c7 3 15 4 23 3 8 1 16 0 23-3-6-8-13-18-18.5-28.5"/><path d="M30 31c-3 10-6 19-9 29M34 31c3 10 6 19 9 29M32 31v30" class="fino"/><path d="M9 58c3 1 5 0 6-1 2 2 4 2 6 1 2 2 5 2 7 1 2 2 6 2 8 0 2 2 5 2 7 0 2 2 4 2 6 0 1 1 3 2 6 1" class="fino"/></svg><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i></div><h3>Ellas</h3><p>Vestido largo</p></div>
+      <div><div class="ico-v"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 7l10 5 10-5 11 7c2 14 2 30 1 45H10C9 44 9 28 11 14z"/><path d="M27 10l5 6 5-6" class="fino"/><path d="M22 7l4 18-3 3 9 18M42 7l-4 18 3 3-9 18"/><path d="M27 16l5 2.5 5-2.5v6l-5-2.5-5 2.5z" class="relleno"/><circle cx="32" cy="19" r="1.4" class="relleno"/><path d="M32 22v24" class="fino"/><circle cx="32" cy="27" r=".9" class="relleno"/><circle cx="32" cy="33" r=".9" class="relleno"/><circle cx="32" cy="50" r="1.4"/><path d="M41 36h8" /><path d="M42 36l2-4 1.5 2 1.5-2.5 1 4.5" class="relleno-suave"/><path d="M15 40h7M15 47h7" class="fino"/><path d="M11 14c-3 2-4 6-4 10M53 14c3 2 4 6 4 10" class="fino"/></svg><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i><i class="brillo-v"><svg viewBox="0 0 20 20"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></i></div><h3>Ellos</h3><p>Traje oscuro y corbata</p></div>
+    </div>
+    <div class="reveal">
+      <p class="nota">Nos encantaría verte en tonos de otoño: terracota, mostaza, vino, olivo y chocolate.<br>El blanco y sus tonos están reservados para la novia.</p>
+      <div class="colores"><span style="background:#a8481f"></span><span style="background:#d39a3a"></span><span style="background:#6e2a22"></span><span style="background:#6f6b3a"></span><span style="background:#4a2c1d"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CEREMONIA Y RECEPCIÓN -->
+<section id="eventos" class="foto-fondo centro" style="--img:url(img/otono/flores-secas.jpg);--velo:rgba(251,245,236,.9)">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Sábado 23 de octubre de 2027</p>
+      <h2>¿Dónde y cuándo?</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+    </div>
+    <div class="eventos">
+      <article class="evento reveal">
+        <div class="foto" style="background-image:url('img/otono/ceremonia.jpg')"></div>
+        <div class="info">
+          <p class="eyebrow">Ceremonia religiosa</p>
+          <div class="hora">4:00 p.m.</div>
+          <h3>Parroquia de San Francisco de Asís</h3>
+          <p>Calle Independencia s/n, Centro, Valle de Bravo, Edo. Méx.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia+San+Francisco+de+Asis+Valle+de+Bravo"><svg class="ico-linea ico-btn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s-13-13-13-24a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><path d="M24 25c-4-3-5-5-4-7s3-1 4 0c1-1 3-2 4 0s0 4-4 7z" class="relleno"/></svg> Cómo llegar</a>
+        </div>
+      </article>
+      <article class="evento reveal">
+        <div class="foto" style="background-image:url('img/otono/luces.jpg')"></div>
+        <div class="info">
+          <p class="eyebrow">Recepción</p>
+          <div class="hora">6:30 p.m.</div>
+          <h3>Jardín El Bosque Encantado</h3>
+          <p>Camino a Avándaro km 3, entre pinos y hojas doradas, Valle de Bravo.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avandaro+Valle+de+Bravo"><svg class="ico-linea ico-btn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s-13-13-13-24a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><path d="M24 25c-4-3-5-5-4-7s3-1 4 0c1-1 3-2 4 0s0 4-4 7z" class="relleno"/></svg> Cómo llegar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ESTE LUGAR -->
+<section id="lugar" class="foto-fondo oscuro centro" style="--img:url(img/otono/bosque-sol.jpg);--velo:rgba(43,25,16,.76)">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Un lugar con historia</p>
+      <h2>¿Por qué este lugar?</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#roble"/></svg></div>
+    </div>
+    <div class="porque reveal">
+      <img loading="lazy" src="img/otono/caminan.jpg" alt="Renata y Emilio caminando por el bosque">
+      <div>
+        <p>Valle de Bravo fue nuestro primer viaje juntos. Caminamos entre los pinos hasta que se hizo de noche, y ninguno de los dos quería regresar.</p>
+        <p>Años después, en ese mismo bosque y bajo un árbol de hojas naranjas, nos prometimos pasar la vida juntos.</p>
+        <p>Por eso queremos celebrarlo aquí, donde empezó todo, ahora rodeados de las personas que más queremos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPEDAJE -->
+<section class="centro" style="background:var(--crema)">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Para tu comodidad</p>
+      <h2>Hospedaje sugerido</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#roble"/></svg></div>
+    </div>
+    <div class="hoteles">
+      <div class="hotel reveal"><div class="foto" style="background-image:url('img/otono/sillas.jpg')"></div><div class="cuerpo"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34V16M4 26h40v8M44 34v-6"/><path d="M4 34v6M44 34v6"/><circle cx="12" cy="21" r="3"/><path d="M18 26v-4c0-2 1-3 3-3h17c3 0 6 3 6 7"/><path d="M28 14c-2-2-3-3-2-5s2-1 2 0c0-1 2-2 2 0s-1 3-2 5z" class="relleno"/></svg></div><div><h3>Hotel Casa Valle</h3><p>A 5 min de la parroquia. Tarifa especial con el código <b>BODAREYE</b>.</p><a href="#" onclick="return false">Reservar →</a></div></div></div>
+      <div class="hotel reveal"><div class="foto" style="background-image:url('img/otono/sendero.jpg')"></div><div class="cuerpo"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V12"/><path d="M24 18c-6 0-10-4-10-10 6 0 10 4 10 10zM24 18c6 0 10-4 10-10-6 0-10 4-10 10z" class="relleno-suave"/><path d="M24 28c-7 0-12-5-12-11 7 0 12 5 12 11zM24 28c7 0 12-5 12-11-7 0-12 5-12 11z"/><path d="M24 38c-6 0-10-3-11-8 6 0 10 3 11 8zM24 38c6 0 10-3 11-8-6 0-10 3-11 8z"/></svg></div><div><h3>Cabañas Los Pinos</h3><p>A 8 min del jardín, entre el bosque. Habrá transporte de regreso al centro.</p><a href="#" onclick="return false">Reservar →</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="mural oscuro centro">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Sesión preboda</p>
+      <h2>Pedacitos de nosotros</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hojita"/></svg></div>
+    </div>
+    <div class="polaroids reveal">
+      <a href="img/otono/novia-hojas.jpg"><img loading="lazy" src="img/otono/novia-hojas.jpg" alt="Renata y Emilio entre hojas"><span>tu velo y mi abrazo</span></a>
+      <a href="img/otono/roca.jpg"><img loading="lazy" src="img/otono/roca.jpg" alt="Los novios sentados en una roca"><span>siempre de la mano</span></a>
+      <a href="img/otono/acostados.jpg"><img loading="lazy" src="img/otono/acostados.jpg" alt="La pareja acostada sobre hojas"><span>tardes de otoño</span></a>
+      <a href="img/otono/anillo.jpg"><img loading="lazy" src="img/otono/anillo.jpg" alt="Anillo de compromiso"><span>el anillo</span></a>
+      <a href="img/otono/novia-ramo.jpg"><img loading="lazy" src="img/otono/novia-ramo.jpg" alt="Renata con su ramo"><span>mi ramo</span></a>
+      <a href="img/otono/hojas-cara.jpg"><img loading="lazy" src="img/otono/hojas-cara.jpg" alt="La pareja jugando con hojas"><span>nuestras risas</span></a>
+      <a href="img/otono/caminan.jpg"><img loading="lazy" src="img/otono/caminan.jpg" alt="La pareja caminando"><span>a tu lado</span></a>
+      <a href="img/otono/dalias.jpg"><img loading="lazy" src="img/otono/dalias.jpg" alt="Dalias de otoño"><span>sus flores favoritas</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MESA DE REGALOS -->
+<section class="foto-fondo centro sec-regalos" style="--img:url(img/otono/mesa-postres.jpg);--velo:rgba(244,233,216,.88)">
+  <div class="hojas" data-cantidad="12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Mesa de regalos</p>
+      <h2>Un detalle con amor</h2>
+      <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+      <p class="lead">Tu presencia es, de verdad, nuestro mejor regalo. Si además deseas tener un detalle con nosotros, te dejamos estas opciones.</p>
+    </div>
+    <div class="regalos-grid">
+      <div class="regalo reveal" style="--foto:url(img/otono/sendero.jpg)"><svg class="rama rama-a" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><svg class="rama rama-b" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2 28H12z"/><path d="M18 20v-6a6 6 0 0 1 12 0v6"/><circle cx="18" cy="20" r="1.2" class="relleno"/><circle cx="30" cy="20" r="1.2" class="relleno"/><path d="M24 36c-5-3-6-6-5-8s4-1 5 1c1-2 4-3 5-1s0 5-5 8z" class="relleno-suave"/></svg></div><h3>Liverpool</h3><p>Número de evento</p><div class="dato">51239876</div><a class="btn copiar" target="_blank" rel="noopener" href="https://mesaderegalos.liverpool.com.mx/">Ver mesa</a></div>
+      <div class="regalo reveal" style="--foto:url(img/otono/calabazas.jpg)"><svg class="rama rama-a" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><svg class="rama rama-b" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v24H8z"/><path d="M6 14h36v6H6z"/><path d="M24 14v30"/><path d="M24 14c-3-6-11-8-12-4s7 4 12 4c5 0 13 0 12-4s-9-2-12 4z"/><path d="M14 30h4M30 30h4" class="fino"/></svg></div><h3>Amazon</h3><p>Lista de bodas</p><div class="dato">Renata &amp; Emilio</div><a class="btn copiar" target="_blank" rel="noopener" href="https://www.amazon.com.mx/wedding">Ver lista</a></div>
+      <div class="regalo reveal" style="--foto:url(img/otono/flores-secas.jpg)"><svg class="rama rama-a" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><svg class="rama rama-b" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v24H6z"/><path d="M6 14l18 14 18-14"/><path d="M6 38l13-12M42 38L29 26" class="fino"/><circle cx="24" cy="28" r="4" class="relleno"/></svg></div><h3>Lluvia de sobres</h3><p>Habrá un buzón especial el día de la recepción para tu sobre.</p><div class="dato">El día del evento</div></div>
+      <div class="regalo reveal" style="--foto:url(img/otono/arce.jpg)"><svg class="rama rama-a" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><svg class="rama rama-b" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-10 18 10z"/><path d="M10 22v14M18 22v14M30 22v14M38 22v14"/><path d="M6 40h36M8 44h32"/><circle cx="24" cy="14" r="1.6" class="relleno"/><path d="M22 26c0-2 4-2 4 0s-4 2-4 4 4 2 4 0M24 24v10" class="fino"/></svg></div><h3>Transferencia</h3><p>BBVA · Renata Lozano Ortega</p><div class="dato">CLABE 0000 0000 0000 0000 00</div><button class="btn copiar" data-copiar="000000000000000000">Copiar CLABE</button></div>
+      <div class="regalo luna reveal" style="--foto:url(img/otono/camino.jpg)"><svg class="rama rama-a" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><svg class="rama rama-b" viewBox="0 0 132 132" aria-hidden="true"><use href="#ramo-menu"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><g class="avion"><path d="M6 25l36-15-10 30-9-10z" class="relleno-suave"/><path d="M42 10L23 30v10l5-6"/></g><path d="M4 41c4-3 8-3 12-1" class="fino" stroke-dasharray="2 3"/><g class="lat"><path transform="translate(12 12) scale(.75)" d="M0 5C-5 1.5-7-.8-7-3.4-7-5.6-5.4-7-3.6-7-2-7-.7-6.2 0-4.8.7-6.2 2-7 3.6-7 5.4-7 7-5.6 7-3.4 7-.8 5 1.5 0 5z" class="relleno"/></g></svg></div><h3>Luna de miel</h3><p>Ayúdanos a vivir el viaje de nuestros sueños. Al abrir el link podrás aportar dinero en línea para nuestra luna de miel, con la cantidad que tú gustes.</p><div class="dato">Fondo de luna de miel</div><a class="btn copiar" id="link-luna" target="_blank" rel="noopener" href="#">Abrir link</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMACIÓN (RSVP) -->
+<section id="rsvp" class="foto-fondo oscuro centro" style="--img:url(img/otono/ramo-rojo.jpg);--velo:linear-gradient(rgba(43,25,16,.8),rgba(43,25,16,.9))">
+  <div class="hojas" data-cantidad="10" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <p class="eyebrow">Confirma tu asistencia</p>
+    <h2>¿Nos acompañas?</h2>
+    <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#arce"/></svg></div>
+    <p>Hemos apartado un lugar especial para ti</p>
+    <div class="pase">
+      <b id="pase-num">4</b><small>PASES RESERVADOS</small>
+    </div>
+    <p class="limite">Por favor confirma antes del <b>23 de septiembre de 2027</b></p>
+
+    <form class="form" id="form-rsvp">
+      <label>¿Asistirás?</label>
+      <div class="opciones">
+        <label><input type="radio" name="asiste" value="Sí asistiré" checked> ¡Sí, ahí estaré! 🍂</label>
+        <label><input type="radio" name="asiste" value="No podré asistir"> No podré ir 😢</label>
+      </div>
+      <label for="f-nombre">Nombre</label>
+      <input id="f-nombre" name="nombre" required placeholder="Tu nombre">
+      <div id="solo-asiste">
+        <label for="f-pases">¿Cuántas personas asistirán?</label>
+        <select id="f-pases" name="pases"></select>
+        <label for="f-alergias">¿Alguna alergia o restricción alimentaria?</label>
+        <input id="f-alergias" name="alergias" placeholder="Ej. vegetariano, sin gluten…">
+        <label for="f-cancion">Una canción que no puede faltar ♫</label>
+        <input id="f-cancion" name="cancion" placeholder="Ej. Perfect – Ed Sheeran">
+      </div>
+      <label for="f-mensaje">Unas palabras para los novios</label>
+      <textarea id="f-mensaje" name="mensaje" rows="3" placeholder="Un deseo, un consejo, un recuerdo…"></textarea>
+      <button type="submit" class="btn lleno">Enviar confirmación por WhatsApp</button>
+    </form>
+    <p class="adultos">Con mucho cariño, este evento es solo para adultos. ¡Gracias por tu comprensión!</p>
+  </div>
+</section>
+
+<!-- HASHTAG -->
+<section class="foto-fondo oscuro centro sec-hashtag" style="--img:url(img/otono/dalias.jpg);--velo:rgba(74,30,15,.7)">
+  <div class="wrap reveal">
+    <p class="eyebrow">Comparte tus fotos</p>
+    <h2>Con nuestro hashtag</h2>
+    <div class="orn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hojita"/></svg></div>
+    <div class="hashtag">#RenataYEmilioEnOtoño</div>
+    <p style="max-width:540px;margin:0 auto;color:var(--oro-cl);font-style:italic">Usa este hashtag en Instagram y Facebook para que podamos revivir la boda a través de tus ojos.</p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="foto" aria-hidden="true"></div>
+  <div class="hojas" data-cantidad="16" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <h2>¡Te esperamos!</h2>
+    <p class="gracias">Gracias por ser parte de nuestra historia. Este otoño, el capítulo más bonito lo escribimos contigo.</p>
+    <p class="firma-f">RENATA <span class="amp">&amp;</span> EMILIO</p>
+  </div>
+</section>
+<div class="creditos">Invitación creada con 🧡 por <a href="../index.html">invitacionesdigitalesbodas.mx</a></div>
+
+<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<button class="musica" id="musica" aria-label="Música" title="Música">♫</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Fotos"><div class="lb-pista"></div><button class="lb-btn lb-prev" aria-label="Anterior">&#8249;</button><button class="lb-btn lb-next" aria-label="Siguiente">&#8250;</button><button class="lb-cerrar" aria-label="Cerrar">×</button><div class="lb-puntos"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var WHATSAPP_NOVIOS = "5210000000000";             // número de prueba
+  var FECHA = new Date("2027-10-23T16:00:00-06:00");  // hora de la ceremonia
+  var COLORES = ["#c4622a","#d08a45","#a8481f","#6e2a22","#c9a063","#b8742f","#8a3a1c"];
+  var FORMAS = ["arce","arce","roble","hojita"];
+
+  // --- Pases por enlace: ?pases=3 ---
+  var q = new URLSearchParams(location.search);
+  var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
+  document.getElementById("pase-num").textContent = pases;
+  var sel = document.getElementById("f-pases");
+  for(var i=1;i<=pases;i++){ var o=document.createElement("option"); o.value=o.textContent=i; if(i===pases) o.selected=true; sel.appendChild(o); }
+
+  function hoja(tam){
+    var c = COLORES[Math.floor(Math.random()*COLORES.length)];
+    var f = FORMAS[Math.floor(Math.random()*FORMAS.length)];
+    return '<svg viewBox="0 0 100 100" style="fill:'+c+'"><use href="#'+f+'"/></svg>';
+  }
+
+  // --- Hojas que caen ---
+  document.querySelectorAll(".hojas").forEach(function(cont){
+    var n = parseInt(cont.dataset.cantidad,10) || 12;
+    if(innerWidth < 700) n = Math.ceil(n*0.65);
+    for(var k=0;k<n;k++){
+      var s = document.createElement("span");
+      s.className = "hoja-cae";
+      var tam = 14 + Math.random()*22, dur = 10 + Math.random()*10;
+      s.style.cssText = "left:"+(Math.random()*100)+"%;width:"+tam+"px;height:"+tam+"px;animation-duration:"+dur+"s;animation-delay:"+(-Math.random()*dur)+"s";
+      s.innerHTML = hoja(tam);
+      s.firstChild.style.animationDuration = (2 + Math.random()*3) + "s";
+      cont.appendChild(s);
+    }
+  });
+
+  // --- Abrir el sobre: el viento se lo lleva entre hojas ---
+  var cancion = document.getElementById("cancion");
+  var musica = document.getElementById("musica");
+  document.getElementById("abrir").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); this.dispatchEvent(new Event("click")); } });
+  document.getElementById("abrir").addEventListener("click", function(){
+    var sobre = document.getElementById("sobre");
+    if(sobre.classList.contains("abriendo")) return;
+    sobre.classList.add("abriendo");
+    var raf = document.getElementById("rafaga");
+    setTimeout(function(){
+      for(var k=0;k<46;k++){
+        var s = document.createElement("span");
+        var tam = 28 + Math.random()*70;
+        s.style.cssText = "top:"+(-10+Math.random()*110)+"%;width:"+tam+"px;height:"+tam+"px;--dy:"+(-30+Math.random()*30)+"vh;animation-duration:"+(1.1+Math.random()*.9)+"s;animation-delay:"+(Math.random()*.55)+"s";
+        s.innerHTML = hoja(tam);
+        raf.appendChild(s);
+      }
+      raf.classList.add("on");
+      sobre.classList.add("viento");
+    }, 1050);
+    setTimeout(function(){ sobre.classList.add("abierto"); document.body.classList.remove("cerrada"); }, 1600);
+    setTimeout(function(){ raf.classList.remove("on"); raf.innerHTML = ""; }, 3400);
+  });
+
+  // --- Música ---
+  cancion.volume = 0.6;
+  var disco = document.getElementById("disco"), play = document.getElementById("play"), toca = document.getElementById("tocadiscos");
+  function estado(on){
+    musica.classList.toggle("sonando", on);
+    disco.classList.toggle("gira", on);
+    toca.classList.toggle("sonando", on);
+    play.textContent = on ? "❚❚" : "▶";
+  }
+  function alternar(){
+    if(cancion.paused){
+      var pr = cancion.play(); estado(true); toast("Música ♫");
+      if(pr && pr.catch) pr.catch(function(){ estado(false); });
+    } else { cancion.pause(); estado(false); toast("Música en pausa"); }
+  }
+  musica.addEventListener("click", alternar);
+  disco.addEventListener("click", alternar);
+  play.addEventListener("click", alternar);
+
+  // Luna de miel: pon el enlace real en el href de #link-luna; mientras sea "#" solo muestra un aviso
+  var luna = document.getElementById("link-luna");
+  luna.addEventListener("click", function(e){ if(luna.getAttribute("href") === "#"){ e.preventDefault(); toast("Aquí se abrirá el enlace de la luna de miel"); } });
+
+  // --- Cuenta regresiva ---
+  var pad = function(n){ return String(n).padStart(2,"0"); };
+  function tick(){
+    var t = Math.max(0, FECHA - Date.now());
+    document.getElementById("d").textContent = Math.floor(t/864e5);
+    document.getElementById("h").textContent = pad(Math.floor(t%864e5/36e5));
+    document.getElementById("m").textContent = pad(Math.floor(t%36e5/6e4));
+    document.getElementById("s").textContent = pad(Math.floor(t%6e4/1e3));
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Aparecer al hacer scroll ---
+  var els = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  } else { els.forEach(function(e){ e.classList.add("in"); }); }
+
+  // --- Galería ---
+  var lb = document.getElementById("lightbox"), pista = lb.querySelector(".lb-pista"), puntos = lb.querySelector(".lb-puntos");
+  var fotos = Array.prototype.slice.call(document.querySelectorAll(".polaroids a")), actual = 0;
+  fotos.forEach(function(a, i){
+    var d = document.createElement("div"); d.className = "lb-foto";
+    var im = document.createElement("img"); im.alt = a.querySelector("img").alt; im.draggable = false; im.dataset.src = a.getAttribute("href");
+    d.appendChild(im); pista.appendChild(d);
+    puntos.appendChild(document.createElement("i"));
+    a.addEventListener("click", function(e){ e.preventDefault(); abrir(i); });
+  });
+  function cargar(i){ var im = pista.children[i] && pista.children[i].querySelector("img"); if(im && !im.getAttribute("src")) im.src = im.dataset.src; }
+  function ir(i, animar){
+    actual = Math.max(0, Math.min(fotos.length - 1, i));
+    pista.classList.toggle("anima", animar !== false);
+    pista.style.transform = "translateX(" + (-actual * 100) + "%)";
+    [actual - 1, actual, actual + 1].forEach(cargar);
+    Array.prototype.forEach.call(puntos.children, function(p, k){ p.classList.toggle("on", k === actual); });
+  }
+  function abrir(i){ lb.classList.add("on"); document.body.style.overflow = "hidden"; ir(i, false); }
+  function cerrar(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+  lb.querySelector(".lb-prev").addEventListener("click", function(e){ e.stopPropagation(); ir(actual - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function(e){ e.stopPropagation(); ir(actual + 1); });
+  lb.querySelector(".lb-cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("on")) return;
+    if(e.key === "ArrowRight") ir(actual + 1);
+    else if(e.key === "ArrowLeft") ir(actual - 1);
+    else if(e.key === "Escape") cerrar();
+  });
+  var x0 = null, y0 = 0, dx = 0, movio = false;
+  lb.addEventListener("pointerdown", function(e){
+    if(e.target.closest("button")) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; movio = false; pista.classList.remove("anima");
+  });
+  lb.addEventListener("pointermove", function(e){
+    if(x0 === null) return;
+    dx = e.clientX - x0;
+    if(Math.abs(dx) > 6) movio = true;
+    var borde = (actual === 0 && dx > 0) || (actual === fotos.length - 1 && dx < 0) ? 0.35 : 1;
+    pista.style.transform = "translateX(calc(" + (-actual * 100) + "% + " + (dx * borde) + "px))";
+  });
+  function soltar(e){
+    if(x0 === null) return;
+    var ancho = lb.clientWidth, dy = e.clientY - y0;
+    x0 = null;
+    if(!movio){ if(!e.target.closest("img")) cerrar(); else ir(actual); return; }
+    if(Math.abs(dy) > 120 && Math.abs(dy) > Math.abs(dx)) { cerrar(); return; }
+    if(dx < -ancho * 0.18) ir(actual + 1); else if(dx > ancho * 0.18) ir(actual - 1); else ir(actual);
+  }
+  lb.addEventListener("pointerup", soltar);
+  lb.addEventListener("pointercancel", soltar);
+
+  // --- Copiar CLABE ---
+  document.querySelectorAll("[data-copiar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copiar) : Promise.reject()).then(
+        function(){ toast("CLABE copiada ✓"); }, function(){ toast("CLABE: " + b.dataset.copiar); });
+    });
+  });
+
+  // --- RSVP ---
+  var form = document.getElementById("form-rsvp");
+  var soloAsiste = document.getElementById("solo-asiste");
+  form.querySelectorAll('input[name="asiste"]').forEach(function(r){
+    r.addEventListener("change", function(){ soloAsiste.style.display = form.asiste.value.indexOf("Sí") === 0 ? "" : "none"; });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var si = form.asiste.value.indexOf("Sí") === 0;
+    var msg = "🍂 Confirmación boda Renata & Emilio\n\n" +
+      "Nombre: " + form.nombre.value + "\n" +
+      "Respuesta: " + form.asiste.value + "\n" +
+      (si ? "Personas: " + form.pases.value + " de " + pases + "\n" +
+            "Alergias: " + (form.alergias.value || "Ninguna") + "\n" +
+            "Canción: " + (form.cancion.value || "-") + "\n" : "") +
+      "Mensaje: " + (form.mensaje.value || "-");
+    var url = "https://wa.me/" + WHATSAPP_NOVIOS + "?text=" + encodeURIComponent(msg);
+    var w = null; try { w = window.open(url, "_blank"); } catch(err) {}
+    if(!w){
+      var a = document.getElementById("rsvp-enlace");
+      if(!a){ a = document.createElement("a"); a.id = "rsvp-enlace"; a.className = "btn"; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "width:100%;margin-top:12px;background:#25D366;border-color:#25D366;color:#fff"; a.textContent = "Abrir WhatsApp"; form.appendChild(a); }
+      a.href = url; toast("Toca el botón verde para enviar");
+    }
+  });
+
+  var tt;
+  function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+</body>
+</html>

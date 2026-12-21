@@ -1,0 +1,84 @@
+<?php
+// Muestra una invitación de boda hecha con el formulario.  (Lo incluye ver.php; usa $inv y pagina_error().)
+//  /i/{slug}            → invitados: solo si ya está pagada
+//  /i/{slug}?t=CLAVE    → la pareja: completa si pagó; si no, con la parte de abajo borrosa y el botón de pago
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) { http_response_code(404); exit; }
+require_once __DIR__ . '/formulario.php';
+
+$token = (string)($_GET['t'] ?? '');
+$duena = $token !== '' && hash_equals($inv['token_edicion'], hash('sha256', $token));
+
+// Regreso de Mercado Pago: revisar el pago enseguida (sin esperar el aviso)
+$pagoId = (string)($_GET['payment_id'] ?? $_GET['collection_id'] ?? '');
+if ($duena && !(int)$inv['pagada'] && $pagoId !== '') {
+    try {
+        verificar_pago($pagoId, (int)$inv['id']);
+        $st = bd()->prepare('SELECT pagada, paquete, mp_estado FROM invitaciones WHERE id = ?');
+        $st->execute([$inv['id']]);
+        $inv = array_merge($inv, $st->fetch() ?: []);
+    } catch (Throwable $e) { error_log('ver-boda pago: ' . $e->getMessage()); }
+}
+$pagada = (int)$inv['pagada'] === 1;
+if (!$pagada && !$duena) pagina_error(404, 'Invitación en preparación', 'Esta invitación todavía no está publicada. Pronto podrás verla.');
+if ($inv['estado'] !== 'publicada' && !$duena) pagina_error(404, 'Invitación no disponible', 'Esta invitación está en pausa.');
+
+$clave = $inv['plantilla_clave'];
+if (!isset(DISENOS_FORMULARIO[$clave])) pagina_error(500, 'Diseño no encontrado', 'Avísanos para revisarlo.');
+$archivo = realpath(PLANTILLAS_DIR . '/' . basename($inv['archivo']));
+if (!$archivo || strpos($archivo, realpath(PLANTILLAS_DIR)) !== 0) pagina_error(500, 'Diseño no encontrado', 'Avísanos para revisarlo.');
+$html = file_get_contents($archivo);
+
+$d = json_decode($inv['datos'], true) ?: [];
+$base = base_url();
+$nombres = $d['novia'] . ' & ' . $d['novio'];
+
+// --- Lo que vive dentro del código del diseño ---
+$jsStr = function (string $s): string { return substr(json_encode($s, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), 1, -1); };
+$html = preg_replace('/var WHATSAPP_NOVIOS = "\d*"/', 'var WHATSAPP_NOVIOS = "' . preg_replace('/\D/', '', $d['whatsapp']) . '"', $html, 1);
+$zona = '-06:00';
+$html = preg_replace('/var FECHA = new Date\("[^"]*"\)/', 'var FECHA = new Date("' . $d['fecha'] . 'T' . $d['hora'] . ':00' . $zona . '")', $html, 1);
+$demo = DISENOS_FORMULARIO[$clave]['demo'];
+// Invitación general (sin ?pases): el mensaje de WhatsApp no dice "de 4"
+$html = str_replace('"Personas: " + form.pases.value + " de " + pases + "\n"', '"Personas: " + form.pases.value + (window.IDB_GENERAL ? "" : " de " + pases) + "\n"', $html);
+$w = strpos($html, 'var WHATSAPP_NOVIOS');
+$p = $w !== false ? strrpos(substr($html, 0, $w), '<script>') : false;
+if ($p !== false) $html = substr($html, 0, $p) . '<!--DATOS-CLIENTE-->' . str_replace($demo, $jsStr($nombres), substr($html, $p));
+
+// Rutas del diseño (fotos, música) → carpeta /invitaciones
+$html = preg_replace('#(?<=["\'(])(?=(?:[\w-]+-img|musica)/[\w.%-])#', $base . 'invitaciones/', $html);
+$html = str_replace('href="../index.html"', 'href="' . $base . '"', $html);
+
+$titulo = htmlspecialchars($nombres . ' · Nos casamos', ENT_QUOTES);
+$html = preg_replace('#<title>.*?</title>#s', '<title>' . $titulo . '</title>' . "\n" . '<meta name="robots" content="noindex">', $html, 1);
+$html = preg_replace('#<meta (property="og:title"|name="description"|property="og:description")[^>]*>#', '', $html);
+
+// --- Datos para rellenar.js ---
+$cfg = [
+    'diseno' => $clave,
+    'datos' => $d,
+    'fotos' => array_map(function ($id) use ($base) { return $base . 'api/foto.php?id=' . (int)$id; }, $d['fotos'] ?? []),
+    'pagada' => $pagada,
+    'duena' => $duena,
+    'slug' => $inv['slug'],
+    'token' => $duena ? $token : '',
+    'publica' => url_sitio() . 'i/' . $inv['slug'],
+    'api' => $base . 'api/',
+    'pago' => (string)($_GET['pago'] ?? ''),
+    'mp_estado' => (string)($inv['mp_estado'] ?? ''),
+    'paquetes' => array_map(function ($k) { return ['clave' => $k, 'nombre' => PAQUETES[$k]['nombre'], 'precio' => precio_paquete($k)]; }, array_keys(PAQUETES)),
+    'prueba' => mp_es_prueba(),
+    'whatsapp_negocio' => '529618021667',
+];
+$inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=4"></script>' . "\n";
+// Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
+$html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
+
+if ($pagada && !$duena) {
+    try { bd()->prepare('UPDATE invitaciones SET visitas = visitas + 1, updated_at = updated_at WHERE id = ?')->execute([$inv['id']]); } catch (Throwable $e) {}
+}
+header('Content-Type: text/html; charset=utf-8');
+header('Referrer-Policy: ' . ($duena ? 'no-referrer' : 'strict-origin-when-cross-origin'));
+header('Cache-Control: no-store');
+header('X-Robots-Tag: noindex');
+echo $html;

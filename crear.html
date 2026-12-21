@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haz tu invitación · Invitaciones Digitales Bodas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--rosa:#fec0e7;--rosa-2:#fff3fa;--rosa-txt:#c2418f;--tinta:#3a1230;--suave:#7a5a6e;--linea:#f1d3e5;--fondo:#fffafc;--err:#b42318}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 Jost,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);min-height:100vh}
+a{color:var(--rosa-txt)}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--linea);background:#fff;position:sticky;top:0;z-index:5}
+.top img{width:36px;height:36px;border-radius:50%}
+.top b{font:500 1.05rem 'Bodoni Moda',serif}
+.top .paso-de{margin-left:auto;font-size:.85rem;color:var(--suave)}
+.barra{height:4px;background:var(--linea)}.barra i{display:block;height:100%;background:var(--rosa-txt);width:0;transition:width .35s}
+main{max-width:560px;margin:0 auto;padding:26px 18px 120px}
+h1,h2{font-family:'Bodoni Moda',serif;font-weight:400;line-height:1.15;margin:0 0 6px}
+h1{font-size:2rem}h2{font-size:1.65rem}
+h1 em,h2 em{color:var(--rosa-txt)}
+.sub{color:var(--suave);margin:0 0 22px}
+.paso{display:none;animation:ent .35s ease}.paso.on{display:block}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+label{display:block;font-weight:500;font-size:.95rem;margin:16px 0 6px}
+label small,.nota{font-weight:400;color:var(--suave);font-size:.82rem}
+.nota{display:block;margin-top:6px}
+input,select,textarea{width:100%;font:inherit;color:var(--tinta);background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;outline:none;transition:border .2s}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa-txt)}
+input.mal{border-color:var(--err)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila3{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400;border:1.5px solid var(--linea);border-radius:99px;padding:8px 14px;cursor:pointer;background:#fff}
+.chips input{display:none}
+.chips label:has(input:checked){background:var(--rosa);border-color:var(--rosa)}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--rosa-txt)}
+.grupo{border:1px solid var(--linea);border-radius:18px;padding:4px 16px 16px;margin:18px 0;background:#fff}
+.grupo>h3{font:500 1rem Jost,sans-serif;margin:14px 0 0;color:var(--rosa-txt)}
+.renglon{display:grid;gap:8px;grid-template-columns:1fr 1fr auto;align-items:center;margin-top:8px}
+.renglon.it{grid-template-columns:110px 1fr auto}
+.renglon.hotel{grid-template-columns:1fr auto}
+.quitar{border:0;background:none;color:var(--suave);font-size:1.4rem;cursor:pointer;padding:0 6px}
+.agregar{margin-top:10px;border:1.5px dashed var(--rosa-txt);background:none;color:var(--rosa-txt);border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}
+.opcional{display:inline-block;font-size:.75rem;background:var(--rosa-2);color:var(--rosa-txt);border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-family:Jost,sans-serif}
+.diseno{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:20px;padding:12px;margin:18px 0}
+.diseno img{width:92px;height:150px;object-fit:cover;border-radius:12px}
+.diseno b{font:400 1.25rem 'Bodoni Moda',serif;display:block}
+.lista-ok{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.lista-ok li{display:flex;gap:10px}.lista-ok li:before{content:"✓";color:var(--rosa-txt);font-weight:600}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.fotos div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--rosa-2)}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(58,18,48,.7);color:#fff;cursor:pointer}
+.subir{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--rosa-txt);border-radius:16px;padding:22px;color:var(--rosa-txt);cursor:pointer;margin-top:10px;background:#fff}
+.subir input{display:none}
+.acciones{position:fixed;left:0;right:0;bottom:0;background:rgba(255,250,252,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.acciones div{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:99px;padding:14px 18px;font:600 1rem Jost,sans-serif;cursor:pointer;background:var(--rosa);color:var(--tinta)}
+.btn.sec{flex:0 0 auto;background:#fff;border:1.5px solid var(--linea);font-weight:500}
+.btn:disabled{opacity:.6;cursor:wait}
+.hito{border:1px solid var(--linea);border-radius:18px;padding:4px 16px 16px;margin:14px 0;background:#fff}
+.hito>h3{font:500 1rem Jost,sans-serif;margin:14px 0 0;color:var(--rosa-txt)}
+.hito .fila3 label{margin-top:10px}
+.ya-creada{background:var(--rosa-2);border:1px solid var(--linea);border-radius:16px;padding:12px 16px;margin:0 0 6px;font-weight:500}
+.tel{display:grid;grid-template-columns:112px 1fr;gap:8px}
+.sugeridos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sugeridos button{border:1.5px solid var(--linea);background:var(--rosa-2);color:var(--tinta);border-radius:99px;padding:7px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.renglon.otro{grid-template-columns:1fr 1fr auto}
+.renglon.it{grid-template-columns:110px 1fr auto}.renglon.it .hora{background-image:none;padding:12px 8px;text-align:center}
+input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2418f' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") no-repeat right 12px center/18px;padding-right:38px}
+.reloj-fondo{position:fixed;inset:0;background:rgba(58,18,48,.35);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.reloj-fondo.on{display:flex}
+.reloj-caja{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(58,18,48,.18)}
+.reloj-caja h3{font:500 1.05rem Jost,sans-serif;margin:0 0 12px;text-align:center}
+.reloj-sel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.reloj-sel select{text-align:center;font-size:1.15rem;padding:12px 6px}
+.reloj-caja .btn{width:100%;margin-top:14px}
+.error{color:var(--err);font-size:.9rem;margin-top:14px;min-height:1px}
+.listo{text-align:center;padding-top:30px}
+.listo .anillo{font-size:3rem}
+@media (max-width:420px){.fila{grid-template-columns:1fr}.renglon:not(.it):not(.hotel){grid-template-columns:1fr auto}.renglon:not(.it):not(.hotel)>:nth-child(2){grid-column:1}.renglon:not(.it):not(.hotel) .quitar{grid-row:1/3;grid-column:2}.renglon.it{grid-template-columns:104px 1fr auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/logo.jpg" alt="">
+  <b>Haz la tuya</b>
+  <span class="paso-de" id="pasoDe"></span>
+</header>
+<div class="barra"><i id="barra"></i></div>
+
+<main>
+<div class="ya-creada" id="yaCreada" hidden>Ya creaste tu invitación. <a href="#" id="verCreada">Verla aquí →</a></div>
+<form id="f" novalidate autocomplete="on" data-gramm="false" data-lt-active="false">
+
+<!-- 0 · Inicio -->
+<section class="paso" data-paso="0">
+  <h1>Haz tu <em>invitación</em></h1>
+  <p class="sub">Contesta unas preguntas y tu invitación se arma sola. Todo lo puedes cambiar después, cuando quieras.</p>
+  <div class="diseno" id="diseno"><img alt=""><div><small class="nota">Diseño elegido</small><b></b><a href="index.html#disenos">Cambiar diseño</a></div></div>
+  <ul class="lista-ok">
+    <li>Toma unos 5 minutos.</li>
+    <li>Lo que no sepas todavía, déjalo en blanco.</li>
+    <li>Todo se guarda solo: si cierras, al volver sigue aquí.</li>
+    <li>Al terminar ves tu invitación con tus datos.</li>
+  </ul>
+</section>
+
+<!-- 1 · Ustedes -->
+<section class="paso" data-paso="1">
+  <h2>¿Quiénes se <em>casan</em>?</h2>
+  <p class="sub">Así aparecerán en la portada.</p>
+  <label for="novia">Nombre de la novia</label>
+  <input id="novia" name="novia" required maxlength="60" placeholder="Ej. Mariana" autocomplete="given-name">
+  <label for="novio">Nombre del novio</label>
+  <input id="novio" name="novio" required maxlength="60" placeholder="Ej. Diego">
+</section>
+
+<!-- 2 · Fecha y lugares -->
+<section class="paso" data-paso="2">
+  <h2>¿Cuándo y <em>dónde</em>?</h2>
+  <p class="sub">La fecha y la hora las puedes modificar cuando quieras.</p>
+  <div class="fila">
+    <div><label for="fecha">Fecha de la boda</label><input id="fecha" name="fecha" type="date" required></div>
+    <div><label for="hora">Hora de la ceremonia</label><input id="hora" name="hora" class="hora" readonly required data-valor="17:00"></div>
+  </div>
+  <div class="grupo">
+    <h3>Ceremonia</h3>
+    <label>Tipo de ceremonia</label>
+    <div class="chips">
+      <label><input type="radio" name="ceremonia_tipo" value="religiosa" checked>Religiosa</label>
+      <label><input type="radio" name="ceremonia_tipo" value="civil">Civil</label>
+      <label><input type="radio" name="ceremonia_tipo" value="religiosa_civil">Religiosa y civil</label>
+      <label><input type="radio" name="ceremonia_tipo" value="maya">Ceremonia maya</label>
+    </div>
+    <label for="ceremonia_lugar">¿Dónde es tu ceremonia?</label>
+    <input id="ceremonia_lugar" name="ceremonia_lugar" required maxlength="120" placeholder="Ej. Parroquia de San Francisco">
+    <label for="ceremonia_dir">Dirección <small>(para el botón “Cómo llegar”)</small></label>
+    <input id="ceremonia_dir" name="ceremonia_dir" maxlength="200" placeholder="Calle, colonia, ciudad">
+  </div>
+  <div class="grupo">
+    <h3>Recepción</h3>
+    <label class="check"><input type="checkbox" id="mismo"> Es en el mismo lugar que la ceremonia</label>
+    <label for="recepcion_lugar">¿Dónde es tu recepción?</label>
+    <input id="recepcion_lugar" name="recepcion_lugar" required maxlength="120" placeholder="Ej. Hacienda Los Laureles">
+    <label for="recepcion_dir">Dirección</label>
+    <input id="recepcion_dir" name="recepcion_dir" maxlength="200" placeholder="Calle, colonia, ciudad">
+    <label for="recepcion_hora">Hora de la recepción</label>
+    <input id="recepcion_hora" name="recepcion_hora" class="hora" readonly data-valor="19:30">
+  </div>
+  <label for="porque">¿Por qué eligieron este lugar? <small>(opcional)</small></label>
+  <textarea data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" id="porque" name="porque" maxlength="500" placeholder="Elegimos este lugar porque…"></textarea>
+</section>
+
+<!-- 3 · Familia -->
+<section class="paso" data-paso="3">
+  <h2>Su <em>familia</em> <span class="opcional">opcional</span></h2>
+  <p class="sub">Lo que dejes en blanco no aparece en la invitación.</p>
+  <div class="grupo">
+    <h3>Padres de la novia</h3>
+    <input name="padres_novia[]" maxlength="80" placeholder="Nombre completo" style="margin-top:10px">
+    <input name="padres_novia[]" maxlength="80" placeholder="Nombre completo" style="margin-top:8px">
+  </div>
+  <div class="grupo">
+    <h3>Padres del novio</h3>
+    <input name="padres_novio[]" maxlength="80" placeholder="Nombre completo" style="margin-top:10px">
+    <input name="padres_novio[]" maxlength="80" placeholder="Nombre completo" style="margin-top:8px">
+  </div>
+  <div class="grupo">
+    <h3>Padrinos</h3>
+    <div id="padrinos"></div>
+    <button type="button" class="agregar" id="agregarPadrino">+ Agregar padrinos de Velación</button>
+    <button type="button" class="agregar" id="agregarOtro">+ Agregar otra opción que no esté en la lista</button>
+  </div>
+  <div class="grupo">
+    <h3>Damas y caballeros de honor</h3>
+    <label for="damas">Damas de honor <small>(una por renglón)</small></label>
+    <textarea data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" id="damas" name="damas" placeholder="Fernanda Sánchez&#10;Camila Ríos"></textarea>
+    <label for="caballeros">Caballeros de honor <small>(uno por renglón)</small></label>
+    <textarea data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" id="caballeros" name="caballeros" placeholder="Emilio Castillo&#10;Santiago Vega"></textarea>
+  </div>
+</section>
+
+<!-- 4 · Historia -->
+<section class="paso" data-paso="4">
+  <h2>Su <em>historia</em> <span class="opcional">opcional</span></h2>
+  <p class="sub">Contesten las que quieran: con el año y unas líneas armamos su historia en orden. Escríbanlo como ustedes lo contarían (“Nos conocimos en…”).</p>
+  <div id="hitos"></div>
+  <p class="nota">Al final agregamos solitos “¡Nos casamos!” con la fecha de su boda.</p>
+</section>
+
+<!-- 5 · El gran día -->
+<section class="paso" data-paso="5">
+  <h2>El <em>gran día</em></h2>
+  <p class="sub">Ya armamos el itinerario con tus horarios. Cambia las horas, quita o agrega lo que quieras.</p>
+  <div class="grupo">
+    <h3>Itinerario</h3>
+    <div id="itinerario"></div>
+    <p class="nota" style="margin-top:14px">Toca para agregar:</p>
+    <div class="sugeridos" id="sugeridos"></div>
+    <button type="button" class="agregar" data-agregar="itinerario">+ Escribir otro momento</button>
+  </div>
+  <div class="grupo">
+    <h3>Menú <span class="opcional">opcional</span></h3>
+    <label for="m1">Entrada</label><input id="m1" name="menu_entrada" maxlength="100" placeholder="Ej. Ensalada de higos">
+    <label for="m2">Crema o sopa</label><input id="m2" name="menu_crema" maxlength="100" placeholder="Ej. Crema de elote">
+    <label for="m3">Plato fuerte</label><input id="m3" name="menu_fuerte" maxlength="100" placeholder="Ej. Filete en salsa de vino tinto">
+    <label for="m4">Postre</label><input id="m4" name="menu_postre" maxlength="100" placeholder="Ej. Pastel de tres leches">
+    <label for="m5">Bebidas</label><input id="m5" name="menu_bebidas" maxlength="140" placeholder="Ej. Vino tinto, barra libre y aguas frescas">
+  </div>
+  <label for="vestimenta">Código de vestimenta</label>
+  <select id="vestimenta" name="vestimenta">
+    <option value="formal">Formal</option>
+    <option value="semiformal">Semiformal</option>
+    <option value="formal_dia">Formal de día</option>
+    <option value="formal_noche">Formal de noche</option>
+    <option value="semiformal_dia">Semiformal de día</option>
+    <option value="semiformal_noche">Semiformal de noche</option>
+    <option value="playa_formal">Playa formal</option>
+    <option value="playa_semiformal">Playa semiformal</option>
+    <option value="playa_formal_dia">Playa formal de día</option>
+    <option value="playa_formal_noche">Playa formal de noche</option>
+    <option value="playa_semiformal_dia">Playa semiformal de día</option>
+    <option value="playa_semiformal_noche">Playa semiformal de noche</option>
+  </select>
+</section>
+
+<!-- 6 · Hospedaje y regalos -->
+<section class="paso" data-paso="6">
+  <h2>Hospedaje y <em>regalos</em> <span class="opcional">opcional</span></h2>
+  <p class="sub">Si no aplica, sigue al siguiente paso.</p>
+  <div class="grupo">
+    <h3>Hospedaje sugerido</h3>
+    <div id="hoteles"></div>
+    <button type="button" class="agregar" data-agregar="hoteles">+ Agregar hotel</button>
+  </div>
+  <div class="grupo">
+    <h3>Mesa de regalos</h3>
+    <label for="r1">Liverpool · número de evento</label><input id="r1" name="liverpool" inputmode="numeric" maxlength="20" placeholder="Ej. 51234567">
+    <label for="r2">Amazon · link de tu lista</label><input id="r2" name="amazon" type="url" maxlength="500" placeholder="https://…">
+    <label for="r4">Luna de miel · link para aportar</label><input id="r4" name="luna" type="url" maxlength="500" placeholder="https://…">
+    <label class="check" style="margin-top:16px"><input type="checkbox" name="sobres"> Habrá lluvia de sobres</label>
+    <label for="r5">Transferencia · banco y titular</label><input id="r5" name="banco" maxlength="100" placeholder="Ej. BBVA · Mariana Sánchez">
+    <label for="r6">CLABE</label><input id="r6" name="clabe" inputmode="numeric" maxlength="22" placeholder="18 dígitos">
+  </div>
+</section>
+
+<!-- 7 · Confirmaciones -->
+<section class="paso" data-paso="7">
+  <h2>Confirmación de <em>asistencia</em></h2>
+  <p class="sub">Tus invitados te confirman por WhatsApp desde la invitación.</p>
+  <label for="whatsapp">¿A qué WhatsApp llegan las confirmaciones?</label>
+  <div class="tel">
+    <select id="lada" name="lada" aria-label="Lada del país">
+      <option value="52">🇲🇽 +52</option><option value="1">🇺🇸 +1</option><option value="1">🇨🇦 +1</option>
+      <option value="34">🇪🇸 +34</option><option value="502">🇬🇹 +502</option><option value="503">🇸🇻 +503</option>
+      <option value="504">🇭🇳 +504</option><option value="506">🇨🇷 +506</option><option value="507">🇵🇦 +507</option>
+      <option value="57">🇨🇴 +57</option><option value="51">🇵🇪 +51</option><option value="56">🇨🇱 +56</option>
+      <option value="54">🇦🇷 +54</option><option value="593">🇪🇨 +593</option><option value="58">🇻🇪 +58</option>
+      <option value="53">🇨🇺 +53</option><option value="44">🇬🇧 +44</option><option value="49">🇩🇪 +49</option>
+      <option value="33">🇫🇷 +33</option><option value="39">🇮🇹 +39</option>
+    </select>
+    <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" required maxlength="18" placeholder="Ej. 961 123 4567" autocomplete="tel-national">
+  </div>
+  <label for="limite">Confirmar antes del <small>(opcional)</small></label>
+  <input id="limite" name="limite" type="date">
+  <label class="check" style="margin-top:16px"><input type="checkbox" name="adultos"> El evento es solo para adultos</label>
+  <label for="hashtag">Hashtag de la boda <small>(opcional)</small></label>
+  <input id="hashtag" name="hashtag" maxlength="41" placeholder="#MarianaYDiego2027">
+</section>
+
+<!-- 8 · Fotos -->
+<section class="paso" data-paso="8">
+  <h2>Sus <em>fotos</em> <span class="opcional">opcional</span></h2>
+  <p class="sub">Hasta 10 fotos para “Nuestros momentos”. Si no subes ninguna, esa sección no aparece.</p>
+  <label class="subir"><input type="file" id="archivos" accept="image/*" multiple><b style="font-size:1.3rem;line-height:1">+</b> Agregar fotos</label>
+  <div class="fotos" id="fotos"></div>
+  <label for="correo">Tu correo <small>(opcional, por si necesitas ayuda)</small></label>
+  <input id="correo" name="correo" type="email" maxlength="160" placeholder="tucorreo@gmail.com" autocomplete="email">
+</section>
+
+<!-- 9 · Listo -->
+<section class="paso listo" data-paso="9">
+  <div class="anillo">💍</div>
+  <h2>¡<em>Lista</em>!</h2>
+  <p class="sub">Te llevamos a verla…</p>
+</section>
+
+<p class="error" id="error" role="alert"></p>
+</form>
+</main>
+
+<div class="reloj-fondo" id="reloj"><div class="reloj-caja" role="dialog" aria-label="Elegir hora">
+  <h3 id="relojTit">Elige la hora</h3>
+  <div class="reloj-sel"><select id="rH" aria-label="Hora"></select><select id="rM" aria-label="Minutos"></select><select id="rP" aria-label="a.m. o p.m."><option value="am">a.m.</option><option value="pm">p.m.</option></select></div>
+  <button type="button" class="btn" id="rOk">Aceptar</button>
+</div></div>
+
+<div class="acciones"><div>
+  <button type="button" class="btn sec" id="atras">Atrás</button>
+  <button type="button" class="btn" id="sig">Empezar</button>
+</div></div>
+
+<script>
+(function(){
+  var DISENOS = {
+    "mariana-y-diego": { nombre: "Rosa romántica minimalista", img: "img/disenos/rosa.jpg" }
+  };
+  var q = new URLSearchParams(location.search);
+  var diseno = DISENOS[q.get("diseno")] ? q.get("diseno") : "mariana-y-diego";
+  var D = DISENOS[diseno];
+  var caja = document.getElementById("diseno");
+  caja.querySelector("img").src = D.img; caja.querySelector("b").textContent = D.nombre;
+
+  var f = document.getElementById("f"), pasos = Array.prototype.slice.call(document.querySelectorAll(".paso"));
+  var actual = 0, ULTIMO = 8, fotos = [];
+  var btnSig = document.getElementById("sig"), btnAtras = document.getElementById("atras"), err = document.getElementById("error");
+  var CLAVE = "idb-borrador";
+  try{ var viejo = localStorage.getItem("idb-borrador-" + diseno); if(viejo && !localStorage.getItem(CLAVE)) localStorage.setItem(CLAVE, viejo); }catch(e){}
+
+  // ---------- Renglones que se agregan ----------
+  var ROLES = ["Velación", "Anillos", "Arras", "Lazo", "Biblia y rosario", "Cojines", "Ramo", "Brindis", "Pastel", "Recuerdos"];
+  function renglon(tipo, v){
+    v = v || {};
+    var r = document.createElement("div"), b = document.createElement("button");
+    b.type = "button"; b.className = "quitar"; b.setAttribute("aria-label", "Quitar"); b.textContent = "×";
+    b.onclick = function(){ r.remove(); siguientePadrino(); sugerencias(); guardar(); };
+    if(tipo === "padrinos" && (v.otro || (v.rol && ROLES.indexOf(v.rol) < 0))){
+      r.className = "renglon otro";
+      var ro = document.createElement("input"); ro.setAttribute("data-k", "rol"); ro.maxLength = 40; ro.placeholder = "Ej. Padrinos de viaje"; ro.value = v.otro ? "" : (v.rol || "");
+      var no = document.createElement("input"); no.setAttribute("data-k", "nombres"); no.maxLength = 100; no.placeholder = "Nombres"; no.value = v.nombres || "";
+      r.append(ro, no, b);
+    } else if(tipo === "padrinos"){
+      r.className = "renglon";
+      var s = document.createElement("select"); s.setAttribute("data-k", "rol");
+      ROLES.forEach(function(x){ var o = document.createElement("option"); o.textContent = x; s.appendChild(o); });
+      if(v.rol) s.value = v.rol;
+      s.onchange = siguientePadrino;
+      var n = document.createElement("input"); n.setAttribute("data-k", "nombres"); n.maxLength = 100; n.placeholder = "Ej. Ana y Carlos Medina"; n.value = v.nombres || "";
+      r.append(s, n, b);
+    } else if(tipo === "itinerario"){
+      r.className = "renglon it";
+      var h = document.createElement("input"); h.className = "hora"; h.readOnly = true; h.setAttribute("data-k", "hora"); ponerHora(h, v.hora || "");
+      var a = document.createElement("input"); a.setAttribute("data-k", "actividad"); a.maxLength = 60; a.placeholder = "Ej. Cena"; a.value = v.actividad || "";
+      r.append(h, a, b);
+    } else {
+      r.className = "renglon hotel";
+      var w = document.createElement("div");
+      [["nombre", "Nombre del hotel", 80], ["detalle", "Ej. A 5 min del templo. Código BODA10", 200], ["link", "Link para reservar (opcional)", 500]].forEach(function(c, i){
+        var x = document.createElement("input"); x.setAttribute("data-k", c[0]); x.placeholder = c[1]; x.maxLength = c[2]; x.value = v[c[0]] || ""; if(i) x.style.marginTop = "8px"; w.appendChild(x);
+      });
+      r.append(w, b);
+    }
+    document.getElementById(tipo).appendChild(r);
+    if(tipo === "padrinos") siguientePadrino();
+    return r;
+  }
+  // El botón dice qué padrinos siguen (Velación → Anillos → Arras → …)
+  function padrinoQueSigue(){
+    var usados = Array.prototype.map.call(document.querySelectorAll("#padrinos select[data-k=rol]"), function(s){ return s.value; });
+    return ROLES.filter(function(x){ return usados.indexOf(x) < 0; })[0];
+  }
+  function siguientePadrino(){
+    var b = document.getElementById("agregarPadrino"), s = padrinoQueSigue();
+    if(!b) return;
+    b.style.display = s ? "" : "none";
+    if(s) b.textContent = "+ Agregar padrinos de " + s;
+  }
+  document.querySelectorAll("[data-agregar]").forEach(function(b){ b.onclick = function(){ var r = renglon(b.getAttribute("data-agregar")); var i = r.querySelector("input:not(.hora)"); if(i) i.focus(); }; });
+  document.getElementById("agregarPadrino").onclick = function(){ var s = padrinoQueSigue(); if(!s) return; var r = renglon("padrinos", { rol: s }); r.querySelector("input").focus(); guardar(); };
+  document.getElementById("agregarOtro").onclick = function(){ var r = renglon("padrinos", { otro: true }); r.querySelector("input").focus(); guardar(); };
+  function filas(tipo){
+    return Array.prototype.map.call(document.getElementById(tipo).children, function(r){
+      var o = {}; r.querySelectorAll("[data-k]").forEach(function(x){ o[x.getAttribute("data-k")] = x.classList.contains("hora") ? (x.dataset.valor || "") : x.value.trim(); }); return o;
+    });
+  }
+
+  // ---------- Itinerario armado con sus horas ----------
+  // Todo se ordena por "minutos después de la ceremonia" (lo de la madrugada va al final).
+  function aMin(h){ if(!h) return null; var p = h.split(":"); return +p[0] * 60 + +p[1]; }
+  function deMin(m){ m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+  function relativo(h){ var c = aMin(valor(f.hora)) || 0, m = aMin(h); if(m === null) return 99999; return m < c - 60 ? m + 1440 : m; }
+  var TIPOS = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Ceremonia maya" };
+  // Momentos que se pueden agregar, con la hora sugerida (minutos después de la entrada de los novios)
+  var MOMENTOS = [
+    ["Romper el hielo", null], ["Entrada de los novios", 0], ["Brindis", 15], ["Cena", 30], ["Vals", 90], ["¡Que empiece la fiesta!", 105],
+    ["Mariachi", 180], ["Lanzamiento del ramo", 210], ["Pastel", 225], ["Hora loca", 240], ["Chilaquiles", 330], ["Bye bye novios", 360], ["Tornafiesta", "dia"]
+  ];
+  var itinerarioTocado = false;
+  document.getElementById("itinerario").addEventListener("input", function(){ itinerarioTocado = true; });
+  function horasBase(){
+    var c = aMin(valor(f.hora)) || 1020;
+    var hielo = c + 60;                                             // romper el hielo: siempre lo primero después de la ceremonia
+    var rec = aMin(valor(f.recepcion_hora));
+    if(rec !== null && rec < c) rec += 1440;
+    var entrada = Math.max(rec !== null ? rec : c + 120, hielo + 60);
+    return { c: c, hielo: hielo, entrada: entrada };
+  }
+  function horaDe(nombre){
+    var b = horasBase();
+    if(nombre === "Romper el hielo") return deMin(b.hielo);
+    for(var i = 0; i < MOMENTOS.length; i++) if(MOMENTOS[i][0] === nombre){
+      var o = MOMENTOS[i][1]; return o === "dia" ? "13:00" : deMin(b.entrada + o);
+    }
+    return "";
+  }
+  function ordenar(){
+    var cont = document.getElementById("itinerario"), rs = Array.prototype.slice.call(cont.children);
+    rs.sort(function(a, b){ return relativo(a.querySelector(".hora").dataset.valor) - relativo(b.querySelector(".hora").dataset.valor); })
+      .forEach(function(x){ cont.appendChild(x); });
+  }
+  function sugerencias(){
+    var cont = document.getElementById("sugeridos"); if(!cont) return;
+    var hay = filas("itinerario").map(function(x){ return x.actividad; });
+    cont.innerHTML = "";
+    MOMENTOS.forEach(function(m){
+      if(hay.indexOf(m[0]) >= 0) return;
+      var b = document.createElement("button"); b.type = "button"; b.textContent = "+ " + m[0];
+      b.onclick = function(){ renglon("itinerario", { hora: horaDe(m[0]), actividad: m[0] }); itinerarioTocado = true; ordenar(); sugerencias(); guardar(); };
+      cont.appendChild(b);
+    });
+  }
+  function armarItinerario(){
+    if(!(itinerarioTocado && document.getElementById("itinerario").children.length)){
+      document.getElementById("itinerario").innerHTML = "";
+      var b = horasBase();
+      renglon("itinerario", { hora: deMin(b.c), actividad: TIPOS[f.ceremonia_tipo.value] || "Ceremonia" });
+      ["Romper el hielo", "Entrada de los novios", "Cena", "Vals", "¡Que empiece la fiesta!", "Pastel", "Bye bye novios"]
+        .forEach(function(n){ renglon("itinerario", { hora: horaDe(n), actividad: n }); });
+    }
+    sugerencias();
+  }
+
+  // ---------- Elegir hora con botón "Aceptar" ----------
+  function valor(el){ return el.classList.contains("hora") ? (el.dataset.valor || "") : el.value; }
+  function ponerHora(el, h){
+    el.dataset.valor = h || "";
+    if(!h){ el.value = ""; el.placeholder = "Elegir hora"; return; }
+    var p = h.split(":"), n = +p[0];
+    el.value = (n % 12 || 12) + ":" + p[1] + (n < 12 ? " a.m." : " p.m.");
+  }
+  var reloj = document.getElementById("reloj"), rH = document.getElementById("rH"), rM = document.getElementById("rM"), rP = document.getElementById("rP"), campoHora = null;
+  for(var i = 1; i <= 12; i++){ var o = document.createElement("option"); o.value = i; o.textContent = i; rH.appendChild(o); }
+  for(var j = 0; j < 60; j += 5){ var o2 = document.createElement("option"); o2.value = String(j).padStart(2, "0"); o2.textContent = o2.value; rM.appendChild(o2); }
+  function abrirReloj(el){
+    campoHora = el;
+    var h = el.dataset.valor || "17:00", p = h.split(":"), n = +p[0], m = Math.round(+p[1] / 5) * 5 % 60;
+    rH.value = n % 12 || 12; rM.value = String(m).padStart(2, "0"); rP.value = n < 12 ? "am" : "pm";
+    var lab = el.id && document.querySelector('label[for="' + el.id + '"]');
+    document.getElementById("relojTit").textContent = lab ? lab.textContent : "Elige la hora";
+    reloj.classList.add("on");
+  }
+  document.getElementById("rOk").onclick = function(){
+    var n = +rH.value % 12 + (rP.value === "pm" ? 12 : 0);
+    ponerHora(campoHora, String(n).padStart(2, "0") + ":" + rM.value);
+    reloj.classList.remove("on");
+    if(campoHora.closest("#itinerario")){ itinerarioTocado = true; ordenar(); }
+    campoHora.classList.remove("mal"); guardar();
+  };
+  reloj.onclick = function(e){ if(e.target === reloj) reloj.classList.remove("on"); };
+  f.addEventListener("click", function(e){ if(e.target.classList && e.target.classList.contains("hora")) abrirReloj(e.target); });
+  f.addEventListener("keydown", function(e){ if(e.target.classList && e.target.classList.contains("hora") && (e.key === " " || e.key === "Enter")){ e.preventDefault(); e.stopPropagation(); abrirReloj(e.target); } }, true);
+  document.querySelectorAll("input.hora").forEach(function(el){ ponerHora(el, el.dataset.valor); });
+
+  // ---------- Historia: una pregunta por momento ----------
+  var HITOS = [
+    ["conocimos", "Nos conocimos", "¿Cuándo y cómo se conocieron?", "Ej. En una fiesta de unos amigos…"],
+    ["cita", "Nuestra primera cita", "¿Cómo fue su primera cita?", "Ej. Fuimos por un café que duró cinco horas…"],
+    ["beso", "Nuestro primer beso", "¿Cuándo fue su primer beso?", "Ej. Bajo la lluvia, saliendo del cine…"],
+    ["novios", "Nos hicimos novios", "¿Cuándo se hicieron novios?", "Ej. En la playa, con una carta…"],
+    ["teamo", "Nuestro primer “te amo”", "¿Cuándo se dijeron “te amo” por primera vez?", "Ej. En nuestro primer viaje juntos…"],
+    ["hogar", "Nuestro hogar", "¿Se fueron a vivir juntos?", "Ej. Nos mudamos con nuestro perrito Café…"],
+    ["pedida", "¡Dijo que sí!", "¿Cómo fue la pedida de mano?", "Ej. Frente al mar, al atardecer…"]
+  ];
+  var cajaHitos = document.getElementById("hitos");
+  HITOS.forEach(function(h){
+    var d = document.createElement("div"); d.className = "hito";
+    d.innerHTML = '<h3></h3><label>Año</label><input inputmode="numeric" maxlength="4" placeholder="2024" data-hito-anio style="max-width:120px">'
+      + '<label>Cuéntanos</label><textarea maxlength="300" rows="2" data-hito-texto data-gramm="false" data-lt-active="false" style="min-height:64px"></textarea>';
+    d.querySelector("h3").textContent = h[2];
+    d.querySelector("[data-hito-texto]").placeholder = h[3];
+    d.querySelector("[data-hito-anio]").name = "hito_anio_" + h[0];
+    d.querySelector("[data-hito-texto]").name = "hito_texto_" + h[0];
+    cajaHitos.appendChild(d);
+  });
+
+  // ---------- Recepción en el mismo lugar ----------
+  var mismo = document.getElementById("mismo");
+  function copiarLugar(){ if(mismo.checked){ f.recepcion_lugar.value = f.ceremonia_lugar.value; f.recepcion_dir.value = f.ceremonia_dir.value; } }
+  mismo.onchange = copiarLugar; f.ceremonia_lugar.addEventListener("input", copiarLugar); f.ceremonia_dir.addEventListener("input", copiarLugar);
+
+  // ---------- Hashtag sugerido ----------
+  function sinAcentos(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]/g, ""); }
+  function sugerirHashtag(){
+    var h = f.hashtag; if(h.dataset.tocado) return;
+    var a = sinAcentos(f.novia.value.split(" ")[0] || ""), b = sinAcentos(f.novio.value.split(" ")[0] || "");
+    h.value = a && b ? "#" + a + "Y" + b + (f.fecha.value ? f.fecha.value.slice(0, 4) : "") : "";
+  }
+  f.hashtag.addEventListener("input", function(){ f.hashtag.dataset.tocado = "1"; });
+
+  // ---------- Fotos: se achican en el celular antes de subir ----------
+  var cajaFotos = document.getElementById("fotos");
+  function bdFotos(){
+    return new Promise(function(ok){
+      try{
+        var q = indexedDB.open("idb-borrador", 1);
+        q.onupgradeneeded = function(){ q.result.createObjectStore("fotos"); };
+        q.onsuccess = function(){ ok(q.result); }; q.onerror = function(){ ok(null); };
+      }catch(e){ ok(null); }
+    });
+  }
+  var fotosCargadas = false;
+  function guardarFotos(){
+    if(!fotosCargadas) return;
+    bdFotos().then(function(db){ if(db) try{ db.transaction("fotos", "readwrite").objectStore("fotos").put(fotos.slice(), CLAVE); }catch(e){} });
+  }
+  function cargarFotos(){
+    bdFotos().then(function(db){
+      if(!db){ fotosCargadas = true; return; }
+      try{
+        var q = db.transaction("fotos").objectStore("fotos").get(CLAVE);
+        q.onsuccess = function(){ if(Array.isArray(q.result)) fotos = q.result.concat(fotos).slice(0, 10); fotosCargadas = true; pintarFotos(); };
+        q.onerror = function(){ fotosCargadas = true; };
+      }catch(e){ fotosCargadas = true; }
+    });
+  }
+  function pintarFotos(){
+    guardarFotos();
+    cajaFotos.innerHTML = "";
+    fotos.forEach(function(src, i){
+      var d = document.createElement("div"), im = document.createElement("img"), b = document.createElement("button");
+      im.src = src; im.alt = ""; b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Quitar foto");
+      b.onclick = function(){ fotos.splice(i, 1); pintarFotos(); };
+      d.append(im, b); cajaFotos.appendChild(d);
+    });
+  }
+  function achicar(file){
+    return new Promise(function(ok, mal){
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        var max = 1600, w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); mal(new Error("No se pudo leer una foto")); };
+      im.src = url;
+    });
+  }
+  document.getElementById("archivos").onchange = function(e){
+    var lista = Array.prototype.slice.call(e.target.files).slice(0, 10 - fotos.length);
+    if(e.target.files.length > lista.length) mostrarError("Puedes subir hasta 10 fotos.");
+    Promise.all(lista.map(achicar)).then(function(r){ fotos = fotos.concat(r); pintarFotos(); }, function(x){ mostrarError(x.message); });
+    e.target.value = "";
+  };
+
+  // ---------- Borrador en el celular ----------
+  function leer(){
+    var g = function(n){ return f[n] ? valor(f[n]).trim() : ""; };
+    var todos = function(n){ return Array.prototype.map.call(f.querySelectorAll('[name="' + n + '"]'), function(x){ return x.value.trim(); }).filter(Boolean); };
+    var renglones = function(n){ return g(n).split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean); };
+    var historia = [], hist = {};
+    HITOS.forEach(function(h){
+      var a = g("hito_anio_" + h[0]).replace(/\D/g, ""), x = g("hito_texto_" + h[0]);
+      hist[h[0]] = [a, x];
+      if(a || x) historia.push({ anio: a, titulo: h[1], texto: x });
+    });
+    return {
+      novia: g("novia"), novio: g("novio"), fecha: g("fecha"), hora: g("hora"),
+      ceremonia_tipo: f.ceremonia_tipo.value, ceremonia_lugar: g("ceremonia_lugar"), ceremonia_dir: g("ceremonia_dir"),
+      recepcion_lugar: g("recepcion_lugar"), recepcion_dir: g("recepcion_dir"), recepcion_hora: g("recepcion_hora"),
+      padres_novia: todos("padres_novia[]"), padres_novio: todos("padres_novio[]"),
+      padrinos: filas("padrinos").filter(function(p){ return p.nombres; }),
+      damas: renglones("damas"), caballeros: renglones("caballeros"),
+      historia: historia, porque: g("porque"),
+      itinerario: filas("itinerario").filter(function(x){ return x.actividad; }),
+      menu: { entrada: g("menu_entrada"), crema: g("menu_crema"), fuerte: g("menu_fuerte"), postre: g("menu_postre"), bebidas: g("menu_bebidas") },
+      vestimenta: g("vestimenta"),
+      hoteles: filas("hoteles").filter(function(h){ return h.nombre; }),
+      regalos: { liverpool: g("liverpool"), amazon: g("amazon"), sobres: f.sobres.checked, luna: g("luna"), banco: g("banco"), clabe: g("clabe") },
+      whatsapp: g("lada") + g("whatsapp").replace(/\D/g, ""), limite: g("limite"), adultos: f.adultos.checked, hashtag: g("hashtag"),
+      _extra: { hist: hist, damas: g("damas"), caballeros: g("caballeros"), tel: g("whatsapp"), lada: f.lada.selectedIndex, mismo: mismo.checked, hashtagTocado: !!f.hashtag.dataset.tocado, itinerarioTocado: itinerarioTocado }
+    };
+  }
+  function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify({ d: leer(), paso: actual, correo: f.correo.value })); }catch(e){} }
+  function restaurar(){
+    var s; try{ s = JSON.parse(localStorage.getItem(CLAVE) || "null"); }catch(e){}
+    if(!s || !s.d) return;
+    var d = s.d, x = d._extra || {};
+    ["novia","novio","fecha","ceremonia_lugar","ceremonia_dir","recepcion_lugar","recepcion_dir","porque","vestimenta","limite","hashtag"].forEach(function(k){ if(d[k] != null && f[k]) f[k].value = d[k]; });
+    if(d.hora) ponerHora(f.hora, d.hora); if(d.recepcion_hora != null) ponerHora(f.recepcion_hora, d.recepcion_hora);
+    if(x.tel != null) f.whatsapp.value = x.tel; if(x.lada != null) f.lada.selectedIndex = x.lada;
+    if(f.vestimenta.selectedIndex < 0) f.vestimenta.selectedIndex = 0;
+    var r = f.querySelector('[name="ceremonia_tipo"][value="' + d.ceremonia_tipo + '"]'); if(r) r.checked = true;
+    var pn = f.querySelectorAll('[name="padres_novia[]"]'), pv = f.querySelectorAll('[name="padres_novio[]"]');
+    (d.padres_novia || []).forEach(function(v, i){ if(pn[i]) pn[i].value = v; }); (d.padres_novio || []).forEach(function(v, i){ if(pv[i]) pv[i].value = v; });
+    (d.padrinos || []).forEach(function(p){ renglon("padrinos", p); });
+    (d.hoteles || []).forEach(function(p){ renglon("hoteles", p); });
+    if(x.itinerarioTocado){ (d.itinerario || []).forEach(function(p){ renglon("itinerario", p); }); itinerarioTocado = true; }
+    var M = d.menu || {}; f.menu_entrada.value = M.entrada || ""; f.menu_crema.value = M.crema || ""; f.menu_fuerte.value = M.fuerte || ""; f.menu_postre.value = M.postre || ""; f.menu_bebidas.value = M.bebidas || "";
+    var R = d.regalos || {}; f.liverpool.value = R.liverpool || ""; f.amazon.value = R.amazon || ""; f.sobres.checked = !!R.sobres; f.luna.value = R.luna || ""; f.banco.value = R.banco || ""; f.clabe.value = R.clabe || "";
+    f.adultos.checked = !!d.adultos;
+    ["damas","caballeros"].forEach(function(k){ if(x[k] != null) f[k].value = x[k]; });
+    Object.keys(x.hist || {}).forEach(function(k){ if(f["hito_anio_" + k]){ f["hito_anio_" + k].value = x.hist[k][0] || ""; f["hito_texto_" + k].value = x.hist[k][1] || ""; } });
+    mismo.checked = !!x.mismo; if(x.hashtagTocado) f.hashtag.dataset.tocado = "1";
+    if(s.correo) f.correo.value = s.correo;
+    actual = Math.min(s.paso || 0, ULTIMO);
+  }
+  f.addEventListener("input", guardar); f.addEventListener("change", guardar);
+
+  // ---------- Pasos ----------
+  var REQUERIDOS = { 1: ["novia", "novio"], 2: ["fecha", "hora", "ceremonia_lugar", "recepcion_lugar"], 7: ["whatsapp"] };
+  function mostrarError(t){ err.textContent = t || ""; }
+  function valido(){
+    var malos = (REQUERIDOS[actual] || []).filter(function(n){ var ok = !!valor(f[n]).trim(); f[n].classList.toggle("mal", !ok); return !ok; });
+    if(malos.length){ mostrarError("Llena los campos marcados para seguir."); f[malos[0]].focus(); return false; }
+    var tel = f.whatsapp.value.replace(/\D/g, "");
+    if(actual === 7 && (f.lada.value === "52" ? tel.length !== 10 : tel.length < 7)){ f.whatsapp.classList.add("mal"); mostrarError(f.lada.value === "52" ? "Escribe tu WhatsApp con 10 dígitos." : "Revisa tu número de WhatsApp."); return false; }
+    if(actual === 6 && f.clabe.value && f.clabe.value.replace(/\D/g, "").length !== 18){ f.clabe.classList.add("mal"); mostrarError("La CLABE tiene 18 dígitos."); return false; }
+    mostrarError(""); return true;
+  }
+  function ir(n){
+    actual = n;
+    pasos.forEach(function(p){ p.classList.toggle("on", +p.dataset.paso === n); });
+    if(n === 5) armarItinerario();
+    if(n === 7) sugerirHashtag();
+    document.getElementById("barra").style.width = (n / ULTIMO * 100) + "%";
+    document.getElementById("pasoDe").textContent = n > 0 && n <= ULTIMO ? "Paso " + n + " de " + ULTIMO : "";
+    btnAtras.style.display = n > 0 && n <= ULTIMO ? "" : "none";
+    btnSig.textContent = n === 0 ? "Empezar" : n === ULTIMO ? "Crear mi invitación" : "Siguiente";
+    document.querySelector(".acciones").style.display = n > ULTIMO ? "none" : "";
+    if(n > ULTIMO) document.getElementById("yaCreada").hidden = true;
+    window.scrollTo(0, 0); if(n <= ULTIMO) guardar();
+  }
+  btnAtras.onclick = function(){ mostrarError(""); ir(Math.max(0, actual - 1)); };
+  btnSig.onclick = function(){ if(!valido()) return; if(actual < ULTIMO) ir(actual + 1); else enviar(); };
+  f.addEventListener("submit", function(e){ e.preventDefault(); });
+  f.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target.tagName === "INPUT"){ e.preventDefault(); btnSig.click(); } });
+
+  function enviar(){
+    btnSig.disabled = true; btnSig.textContent = "Creando tu invitación…"; mostrarError("");
+    var d = leer(); delete d._extra;
+    fetch("api/crear.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ diseno: diseno, datos: d, fotos: fotos, correo: f.correo.value.trim() }) })
+      .then(function(r){ return r.json().catch(function(){ throw new Error("El servidor no respondió bien. Intenta de nuevo."); }); })
+      .then(function(r){
+        if(!r.ok) throw new Error(r.error || "No se pudo crear tu invitación.");
+        try{
+          localStorage.setItem(CLAVE + "-creada", r.vista);
+          var mias = JSON.parse(localStorage.getItem("idb-mis-invitaciones") || "[]"); mias.unshift({ vista: r.vista, nombres: d.novia + " & " + d.novio, fecha: Date.now() });
+          localStorage.setItem("idb-mis-invitaciones", JSON.stringify(mias.slice(0, 10)));
+        }catch(e){}
+        ir(ULTIMO + 1);
+        setTimeout(function(){ location.href = r.vista; }, 1800);
+      })
+      .catch(function(e){ mostrarError(e.message); btnSig.disabled = false; btnSig.textContent = "Crear mi invitación"; });
+  }
+
+  restaurar();
+  cargarFotos();
+  siguientePadrino();
+  var creada = null; try{ creada = localStorage.getItem(CLAVE + "-creada"); }catch(e){}
+  if(creada){ document.getElementById("yaCreada").hidden = false; document.getElementById("verCreada").href = creada; }
+  ir(Math.min(actual, ULTIMO));
+  // Guardar también justo al cerrar o cambiar de app
+  window.addEventListener("pagehide", guardar);
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) guardar(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+INVITACIONES EDITABLES CON BASE DE DATOS
+========================================
+
+1. Crea la base de datos (una sola vez):
+     mysql -u root -p < database/invitacionesdigitalesbodas.sql
+
+2. Revisa el archivo .env de la raíz con los datos de tu MySQL
+   (mismo formato que Laravel: DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+
+3. El hosting necesita PHP 8 con pdo_mysql y Apache con mod_rewrite
+   (el .htaccess crea las URLs /i/nombre-del-bebe).
+
+Cómo funciona:
+- El cliente abre un diseño editable, por ejemplo
+    /invitaciones/bautizo-lucas.html?editar
+  lo edita y toca "Guardar y crear mi enlace".
+- Se guarda en la tabla "invitaciones" y recibe:
+    · su URL propia para invitados:   /i/bautizo-emiliano
+    · su enlace secreto para editar:  /i/bautizo-emiliano?editar=CLAVE
+- Las fotos que sube van a la tabla "invitacion_fotos" (/api/foto.php?id=N).
+- Para agregar más diseños editables: agrégalos a la tabla "plantillas" con editable = 1.

@@ -1,0 +1,10 @@
+# Contraseñas y claves: viven solo en el servidor
+.env
+.env.pagos
+.env.*.local
+
+# Canciones con derechos de autor (están en el servidor, no se publican)
+*.mp3
+
+# Basura del sistema
+.DS_Store

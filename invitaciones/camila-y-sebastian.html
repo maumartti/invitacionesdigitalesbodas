@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camila &amp; Sebastián · Rosas rojas · 12 de febrero de 2028</title>
+<meta name="description" content="Camila y Sebastián se casan el 12 de febrero de 2028 en Guadalajara.">
+<meta name="theme-color" content="#6d0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vino:#4f0712;--rojo:#8e1428;--rojo2:#b01e35;--rosa:#e7a1ac;--rosa-claro:#f8e1e3;--crema:#fff8f4;
+  --play:"Playfair Display",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script",cursive;--sans:"Montserrat",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);font-family:var(--serif);font-size:1.15rem;line-height:1.6;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+/* Colores por tipo de sección */
+body,.clara{--txt:#4a0d16;--tit:#8e1428;--eye:#b01e35;--lin:rgba(142,20,40,.22);--card:#fff;--sv:#8a5a60;--inv:#fff8f4;color:var(--txt)}
+.roja{--txt:#fff1ee;--tit:#fff8f4;--eye:#f6b9c2;--lin:rgba(255,215,222,.32);--card:rgba(255,255,255,.07);--sv:#f2cdd2;--inv:#8e1428;color:var(--txt);background:radial-gradient(ellipse at 50% 0%,#a3182c 0%,#7a0f1f 45%,#4f0712 100%)}
+.blush{background:var(--rosa-claro)}
+.wrap{width:min(1040px,90vw);margin:0 auto;position:relative;z-index:2}
+section{padding:100px 0;position:relative;overflow:hidden}
+.centro{text-align:center}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--eye);margin:0 0 10px}
+h2{font-family:var(--play);font-weight:400;font-style:italic;font-size:clamp(2rem,5.4vw,3rem);margin:0;line-height:1.2;color:var(--tit)}
+h3{font-family:var(--play);font-weight:500;font-size:1.25rem;margin:0 0 6px;color:var(--tit)}
+.amp{font-family:var(--play);font-style:normal;font-weight:400}
+.deco{width:220px;height:40px;margin:14px auto 28px;display:block;overflow:visible}
+.deco .ln{fill:none;stroke:var(--tit);stroke-width:1;opacity:.6}
+.deco .pt{fill:var(--tit);opacity:.7}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;padding:14px 30px;border:1px solid var(--tit);border-radius:999px;color:var(--tit);background:transparent;cursor:pointer;text-decoration:none;transition:.35s}
+.btn:hover{background:var(--tit);color:var(--inv)}
+.btn.lleno{background:var(--tit);color:var(--inv);font-weight:500}
+.btn.lleno:hover{filter:brightness(1.12)}
+.suave{color:var(--sv)}
+
+/* Pétalos que caen */
+.petalos{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petalos i{position:absolute;top:-8%;width:var(--t,16px);height:calc(var(--t,16px)*1.2);animation:cae var(--d,12s) linear infinite,mece var(--m,3s) ease-in-out infinite alternate;animation-delay:var(--r,0s),var(--r,0s)}
+.petalos svg{width:100%;height:100%;display:block}
+.petalos path{fill:var(--c,#b01e35);opacity:.85}
+@keyframes cae{to{top:105%}}
+@keyframes mece{from{translate:-22px 0;rotate:-35deg}to{translate:22px 0;rotate:55deg}}
+
+/* Ramos de rosas en esquinas */
+.ramo{position:absolute;width:clamp(150px,30vw,290px);height:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(40,0,8,.35))}
+.ramo.si{top:-14px;left:-14px}
+.ramo.sd{top:-14px;right:-14px;transform:scaleX(-1)}
+.ramo.ii{bottom:-14px;left:-14px;transform:scaleY(-1)}
+.ramo.id{bottom:-14px;right:-14px;transform:scale(-1)}
+.ramo{animation:brisa 7s ease-in-out infinite alternate}
+.ramo.sd,.ramo.ii{animation-delay:-3.5s}
+@keyframes brisa{from{rotate:-1.5deg}to{rotate:2deg}}
+.ramo.chico{width:clamp(110px,20vw,190px);opacity:.95}
+
+/* PANTALLA DE ENTRADA */
+#entrada{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#a3182c 0%,#7a0f1f 42%,#3d050e 100%);transition:opacity 1.1s ease 1.1s,visibility 0s 2.3s}
+#entrada::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 9px);opacity:.5;mix-blend-mode:multiply}
+#entrada.abriendo{opacity:0;visibility:hidden}
+#entrada .ramo.chico{width:clamp(150px,40vw,300px)}
+#entrada .ramo{width:clamp(230px,62vw,440px);transition:translate 1.6s cubic-bezier(.6,0,.3,1),opacity 1.4s}
+#entrada.abriendo .ramo.si{translate:-60% -60%}#entrada.abriendo .ramo.sd{translate:60% -60%}
+#entrada.abriendo .ramo.ii{translate:-60% 60%}#entrada.abriendo .ramo.id{translate:60% 60%}
+.marco{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity .9s}
+#entrada.abriendo .marco{transform:scale(1.35);opacity:0}
+.circulo{width:min(82vw,420px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--crema);position:relative;background:radial-gradient(circle,rgba(255,240,242,.1),rgba(255,240,242,.02) 70%);box-shadow:0 0 60px rgba(255,180,190,.15) inset}
+.circulo::before,.circulo::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,215,222,.55);pointer-events:none}
+.circulo::after{inset:10px;border-color:rgba(255,215,222,.28)}
+.circulo .para{font-family:var(--sans);font-size:.66rem;letter-spacing:.45em;text-transform:uppercase;color:var(--rosa)}
+.circulo .invitado{font-family:var(--play);font-style:italic;font-size:clamp(1.3rem,5.6vw,1.7rem);margin:4px 0 0}
+.circulo .nombres{font-family:var(--script);font-size:clamp(2.6rem,11.5vw,3.6rem);line-height:1.05;margin:12px 0 4px;color:#fff}
+.circulo .nombres .amp{display:block;font-size:.5em;color:var(--rosa);margin:2px 0}
+.circulo .fecha-e{font-family:var(--sans);font-size:.68rem;letter-spacing:.38em;color:var(--rosa-claro);margin-bottom:20px}
+.circulo .btn{position:relative;z-index:1;--tit:#fff8f4;--inv:#8e1428;animation:late 2.4s ease-in-out infinite}
+@keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(255,220,226,.5)}50%{box-shadow:0 0 0 14px rgba(255,220,226,0)}}
+.explosion{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none}
+.explosion i{position:absolute;width:var(--t);height:calc(var(--t)*1.2);margin:calc(var(--t)/-2);opacity:0}
+.explosion svg{width:100%;height:100%}.explosion path{fill:var(--c)}
+#entrada.abriendo .explosion i{animation:vuela 1.9s cubic-bezier(.15,.7,.3,1) forwards;animation-delay:var(--r)}
+@keyframes vuela{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.4)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--g)) scale(1.1)}}
+
+/* PORTADA */
+.portada{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--vino);color:#fff}
+.portada .foto{position:absolute;inset:-4%;background:url("https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1800&q=75") 28% 30%/cover;filter:saturate(.85);animation:respira-foto 26s ease-in-out infinite alternate;transform:scale(1.15);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+body:not(.cerrada) .portada .foto{transform:scale(1)}
+@keyframes respira-foto{to{translate:-1.5% -1%}}
+.portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 32% at 50% 52%,rgba(79,7,18,.62),rgba(79,7,18,0)),linear-gradient(180deg,rgba(79,7,18,.25) 0%,rgba(110,12,28,.4) 45%,rgba(60,5,14,.9) 100%)}
+.portada-inner{position:relative;z-index:4;padding:120px 8vw}
+.portada .eyebrow{color:var(--rosa-claro)}
+.portada h1{font-family:var(--script);font-weight:400;font-size:clamp(4.2rem,16vw,8.4rem);line-height:1;margin:8px 0;text-shadow:0 4px 30px rgba(60,0,10,.5)}
+.portada h1 .amp{display:block;font-size:.34em;color:var(--rosa);margin:4px 0}
+.portada .fecha{font-family:var(--play);font-style:italic;font-size:1.35rem;margin-top:14px}
+.portada .lugar{font-family:var(--sans);font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rosa-claro);margin-top:6px}
+.flecha{position:absolute;bottom:34px;left:50%;z-index:4;width:1px;height:56px;background:linear-gradient(#fff,transparent);animation:baja 2.2s ease-in-out infinite}
+@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* BIENVENIDA + CUENTA */
+.frase{font-family:var(--play);font-style:italic;font-size:clamp(1.3rem,3.6vw,1.8rem);max-width:720px;margin:0 auto;line-height:1.5;color:var(--tit)}
+.cita{font-family:var(--sans);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--eye);margin-top:14px}
+.cuenta{display:flex;justify-content:center;gap:clamp(10px,3vw,26px);flex-wrap:wrap;margin-top:8px}
+.cuenta div{width:clamp(72px,19vw,118px);aspect-ratio:1;border-radius:50%;border:1px solid var(--lin);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);position:relative}
+.cuenta div::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,215,222,.5)}
+.cuenta b{font-family:var(--play);font-weight:400;font-size:clamp(1.6rem,5vw,2.5rem);line-height:1;color:#fff}
+.cuenta small{font-family:var(--sans);font-size:.56rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sv);margin-top:6px}
+
+/* FAMILIA */
+.familia{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
+.familia > div{padding:30px 18px;background:var(--card);border:1px solid var(--lin);border-radius:200px 200px 16px 16px;box-shadow:0 10px 30px rgba(142,20,40,.06)}
+.familia small,.padrinos small{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--eye);margin-bottom:8px}
+.familia p{margin:0;font-size:1.3rem}
+.padrinos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 18px;margin-top:10px}
+.padrinos p{margin:0;font-size:1.15rem}
+@media(max-width:640px){.familia{grid-template-columns:1fr}.padrinos{grid-template-columns:1fr 1fr}}
+
+/* EVENTOS */
+.eventos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}
+@media(max-width:720px){.eventos{grid-template-columns:1fr}}
+.evento{position:relative;background:var(--card);border:1px solid var(--lin);border-radius:18px;overflow:hidden}
+.evento .img{height:220px;background-size:cover;background-position:center;transition:transform 6s ease}
+.evento:hover .img{transform:scale(1.06)}
+.evento .txt{padding:26px 24px 30px}
+.evento .hora{font-family:var(--play);font-size:2rem;color:var(--tit);margin:0 0 8px}
+.evento p{margin:0 0 20px;color:var(--sv)}
+.evento p b{display:block;color:var(--txt);font-weight:600;font-size:1.25rem}
+
+/* ITINERARIO */
+.itinerario{list-style:none;padding:0;margin:10px auto 0;max-width:560px;position:relative}
+.itinerario::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:linear-gradient(transparent,var(--tit),transparent);opacity:.5}
+.itinerario li{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:16px;margin:0 0 20px}
+.itinerario time{font-family:var(--play);font-size:1.35rem;color:var(--tit);text-align:right}
+.itinerario span{text-align:left;font-size:1.2rem}
+.punto{width:60px;height:60px;border-radius:50%;border:1px solid var(--tit);display:grid;place-items:center;background:var(--rosa-claro);position:relative;z-index:1;box-shadow:0 0 0 5px var(--crema)}
+.ico-linea{width:28px;height:28px;fill:none;stroke:var(--tit);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico-linea .fino{stroke-width:1}
+.ico-linea .relleno{fill:var(--tit);stroke:none}
+.ico-linea .relleno-suave{fill:var(--lin)}
+.ico-linea .cuentas{stroke-width:2.6;stroke-dasharray:.1 3.1}
+
+/* VESTIMENTA */
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
+.dress > div{padding:34px 16px;border:1px solid var(--lin);border-radius:200px 200px 18px 18px;background:var(--card)}
+.dress .ico-linea{width:86px;height:86px;stroke-width:1.2;margin:0 auto 10px;display:block;animation:flota 5s ease-in-out infinite}
+.dress > div:nth-child(2) .ico-linea{animation-delay:-2.5s}
+@keyframes flota{50%{transform:translateY(-7px)}}
+.dress p{margin:0;color:var(--sv)}
+.nota{margin:30px auto 0;max-width:560px;color:var(--sv);font-style:italic}
+.colores{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.colores span{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+
+/* GALERÍA */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:12px;margin-top:6px}
+.galeria a{position:relative;overflow:hidden;display:block;border-radius:14px}
+.galeria a.alta{grid-row:span 2;border-radius:200px 200px 14px 14px}.galeria a.ancha{grid-column:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.galeria a:hover img{transform:scale(1.07)}
+@media(max-width:640px){.galeria{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(40,3,10,.96);display:none;overflow:hidden;touch-action:pan-y}
+#lightbox.on{display:block}
+.lb-pista{display:flex;height:100%}
+.lb-pista.anima{transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.lb-foto{flex:0 0 100%;display:flex;align-items:center;justify-content:center;padding:60px 4vw}
+.lb-foto img{max-height:100%;max-width:100%;object-fit:contain;user-select:none;border-radius:10px}
+.lb-btn,.lb-cerrar{position:absolute;background:none;border:1px solid rgba(255,215,222,.4);border-radius:50%;color:#fff;width:46px;height:46px;font-size:1.4rem;cursor:pointer;display:grid;place-items:center}
+.lb-prev{left:16px;top:50%;margin-top:-23px}.lb-next{right:16px;top:50%;margin-top:-23px}
+.lb-cerrar{top:14px;right:14px}
+@media(max-width:640px){.lb-btn{display:none}}
+.lb-puntos{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.lb-puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,215,222,.3)}
+.lb-puntos i.on{background:var(--rosa)}
+
+/* REGALOS */
+.regalos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:6px}
+@media(max-width:820px){.regalos{grid-template-columns:1fr}}
+.regalo{border:1px solid var(--lin);border-radius:18px;padding:34px 22px;background:var(--card)}
+.regalo .ico-linea{width:46px;height:46px;stroke-width:1.2;margin:0 auto 12px;display:block}
+.regalo p{margin:0;color:var(--sv)}
+.regalo .dato{font-family:var(--play);letter-spacing:.03em;margin:12px 0 18px;font-size:clamp(.9rem,4vw,1.1rem);word-break:break-word}
+
+/* RSVP */
+.rsvp{background:linear-gradient(rgba(79,7,18,.88),rgba(60,5,14,.94)),url("https://images.unsplash.com/photo-1525258946800-98cfd641d0de?w=1600&q=75") center/cover}
+.pase{display:inline-block;border:1px solid var(--lin);border-radius:999px;padding:18px 42px;margin:0 0 34px;background:var(--card)}
+.pase small{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.35em;text-transform:uppercase;color:var(--sv)}
+.pase b{display:block;font-family:var(--play);font-style:italic;font-weight:400;font-size:1.5rem;margin:2px 0}
+.pase span{color:var(--eye)}
+form{max-width:520px;margin:0 auto;text-align:left;display:grid;gap:16px}
+label{font-family:var(--sans);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--eye)}
+input[type=text],select,textarea{width:100%;margin-top:6px;background:rgba(255,255,255,.07);border:none;border-bottom:1px solid var(--lin);color:var(--txt);font:inherit;font-size:1.1rem;padding:10px 6px;outline:none;border-radius:6px 6px 0 0}
+input::placeholder,textarea::placeholder{color:rgba(255,225,230,.55)}
+input[type=text]:focus,select:focus,textarea:focus{border-bottom-color:var(--rosa)}
+select option{background:var(--vino)}
+.opciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.opciones label{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--lin);border-radius:999px;padding:12px;cursor:pointer;color:var(--txt);font-family:var(--serif);font-size:1.05rem;letter-spacing:0;text-transform:none}
+.opciones input{accent-color:var(--rosa)}
+.opciones label:has(input:checked){border-color:var(--rosa);background:rgba(255,215,222,.12)}
+form .btn{width:100%;margin-top:6px}
+.adultos{margin-top:30px;color:var(--sv);font-style:italic}
+
+/* FINAL */
+.final{padding:170px 0;text-align:center;background:var(--vino)}
+.final::before{content:"";position:absolute;inset:-6%;background:url("https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1600&q=75") center/cover;opacity:.55;animation:mueve-final 22s ease-in-out infinite alternate}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(142,20,40,.35),rgba(60,5,14,.85))}
+@keyframes mueve-final{to{transform:scale(1.1) translate(1.5%,-2%)}}
+.final h2{font-family:var(--script);font-style:normal;font-size:clamp(3rem,12vw,6.4rem);color:#fff}
+.final .hashtag{font-family:var(--play);font-style:italic;font-size:1.3rem;color:var(--rosa-claro);margin-top:12px}
+footer{text-align:center;padding:30px 16px 90px;font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;line-height:1.8;color:var(--rosa);background:var(--vino)}
+
+/* Música y avisos */
+#musica{position:fixed;left:18px;bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,215,222,.7);background:rgba(142,20,40,.9);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(79,7,18,.35)}
+#musica svg{width:22px;height:22px;fill:currentColor}
+#musica.sonando{animation:gira-disco 4s linear infinite}
+@keyframes gira-disco{to{transform:rotate(360deg)}}
+body.cerrada #musica{opacity:0;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:300;background:var(--rojo);color:#fff;border-radius:999px;padding:10px 24px;font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){section{padding:84px 0}}
+</style>
+</head>
+<body class="cerrada">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <radialGradient id="g-centro" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#e2475b"/><stop offset="1" stop-color="#9e1729"/></radialGradient>
+ <linearGradient id="g-hoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f7d4f"/><stop offset="1" stop-color="#2f4a2c"/></linearGradient>
+</defs>
+<symbol id="rosa" viewBox="-50 -50 100 100">
+ <path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#6d0b1a" stroke="#4f0712" stroke-width="1" transform="rotate(0) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#6d0b1a" stroke="#4f0712" stroke-width="1" transform="rotate(72) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#6d0b1a" stroke="#4f0712" stroke-width="1" transform="rotate(144) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#6d0b1a" stroke="#4f0712" stroke-width="1" transform="rotate(216) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#6d0b1a" stroke="#4f0712" stroke-width="1" transform="rotate(288) scale(1.12)"/>
+ <path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#8f1326" stroke="#610a18" stroke-width="1" transform="rotate(36) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#8f1326" stroke="#610a18" stroke-width="1" transform="rotate(108) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#8f1326" stroke="#610a18" stroke-width="1" transform="rotate(180) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#8f1326" stroke="#610a18" stroke-width="1" transform="rotate(252) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#8f1326" stroke="#610a18" stroke-width="1" transform="rotate(324) scale(0.86)"/>
+ <path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#b01e35" stroke="#7d0f1f" stroke-width="1" transform="rotate(10) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#b01e35" stroke="#7d0f1f" stroke-width="1" transform="rotate(82) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#b01e35" stroke="#7d0f1f" stroke-width="1" transform="rotate(154) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#b01e35" stroke="#7d0f1f" stroke-width="1" transform="rotate(226) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#b01e35" stroke="#7d0f1f" stroke-width="1" transform="rotate(298) scale(0.6)"/>
+ <circle r="13" fill="url(#g-centro)" stroke="#7d0f1f" stroke-width="1"/>
+ <path d="M-7 3C-11-5-3-11 5-8C11-5 9 5 1 6C-6 6-9-2-4-6C0-8 5-6 4-1" fill="none" stroke="#6a0a17" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M-20-12C-16-20-6-24 2-22M14 16C8 22-4 22-12 18" fill="none" stroke="rgba(255,210,215,.35)" stroke-width="1.2" stroke-linecap="round"/>
+</symbol>
+<symbol id="rosa-clara" viewBox="-50 -50 100 100">
+ <path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#d9707f" stroke="#b84a5c" stroke-width="1" transform="rotate(0) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#d9707f" stroke="#b84a5c" stroke-width="1" transform="rotate(72) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#d9707f" stroke="#b84a5c" stroke-width="1" transform="rotate(144) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#d9707f" stroke="#b84a5c" stroke-width="1" transform="rotate(216) scale(1.12)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#d9707f" stroke="#b84a5c" stroke-width="1" transform="rotate(288) scale(1.12)"/>
+ <path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#e8909c" stroke="#c45c6d" stroke-width="1" transform="rotate(36) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#e8909c" stroke="#c45c6d" stroke-width="1" transform="rotate(108) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#e8909c" stroke="#c45c6d" stroke-width="1" transform="rotate(180) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#e8909c" stroke="#c45c6d" stroke-width="1" transform="rotate(252) scale(0.86)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#e8909c" stroke="#c45c6d" stroke-width="1" transform="rotate(324) scale(0.86)"/>
+ <path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#f2b3bb" stroke="#d07a87" stroke-width="1" transform="rotate(10) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#f2b3bb" stroke="#d07a87" stroke-width="1" transform="rotate(82) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#f2b3bb" stroke="#d07a87" stroke-width="1" transform="rotate(154) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#f2b3bb" stroke="#d07a87" stroke-width="1" transform="rotate(226) scale(0.6)"/><path d="M0 4C-20 2-36-12-32-30C-27-44-9-43 0-35C9-43 27-44 32-30C36-12 20 2 0 4Z" fill="#f2b3bb" stroke="#d07a87" stroke-width="1" transform="rotate(298) scale(0.6)"/>
+ <circle r="13" fill="#e88896" stroke="#c45c6d" stroke-width="1"/>
+ <path d="M-7 3C-11-5-3-11 5-8C11-5 9 5 1 6C-6 6-9-2-4-6C0-8 5-6 4-1" fill="none" stroke="#b84a5c" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="hoja" viewBox="0 0 44 22"><path d="M1 11C11 0 31-1 43 11C31 23 11 22 1 11Z" fill="url(#g-hoja)"/><path d="M3 11C15 9 27 9 40 11M14 10l5-5M24 10l5-5M14 12l5 5M24 12l5 5" fill="none" stroke="#2a4226" stroke-width=".8"/></symbol>
+<symbol id="boton" viewBox="0 0 24 40"><path d="M12 30V40" stroke="#3d5a35" stroke-width="2"/><path d="M12 2C19 7 21 18 12 24C3 18 5 7 12 2Z" fill="#a3182c" stroke="#6d0b1a"/><path d="M12 24C7 23 3 26 2 31C7 31 10 28 12 24ZM12 24C17 23 21 26 22 31C17 31 14 28 12 24Z" fill="#4c6a40"/></symbol>
+</svg>
+
+<!-- ENTRADA: se personaliza con ?invitado=Familia%20Pérez&pases=3 -->
+<div id="entrada" role="dialog" aria-label="Abrir invitación">
+  <div class="petalos" data-petalos="22"></div>
+  <svg class="ramo si" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg><svg class="ramo id" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg><svg class="ramo sd chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg><svg class="ramo ii chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="explosion" aria-hidden="true"></div>
+  <div class="marco">
+    <div class="circulo">
+      <div class="para">Para</div>
+      <div class="invitado" id="entrada-invitado">Familia González</div>
+      <div class="nombres">Camila<span class="amp">&amp;</span>Sebastián</div>
+      <div class="fecha-e">12 · 02 · 2028</div>
+      <button class="btn lleno" id="abrir">Abrir invitación</button>
+    </div>
+  </div>
+</div>
+
+<!-- PORTADA -->
+<header class="portada">
+  <div class="foto" aria-hidden="true"></div>
+  <div class="petalos" data-petalos="16" style="z-index:3"></div>
+  <svg class="ramo si" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg><svg class="ramo id" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="portada-inner">
+    <p class="eyebrow">Nos casamos</p>
+    <h1>Camila<span class="amp">&amp;</span>Sebastián</h1>
+    <div class="fecha">Sábado 12 de febrero de 2028</div>
+    <div class="lugar">Guadalajara, Jalisco</div>
+  </div>
+  <span class="flecha" aria-hidden="true"></span>
+</header>
+
+<!-- BIENVENIDA -->
+<section class="centro clara">
+  <div class="petalos" data-petalos="10"></div>
+  <svg class="ramo sd chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg><svg class="ramo ii chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="wrap reveal">
+    <p class="frase">“Como una rosa que florece despacio, nuestro amor creció día a día. Hoy queremos compartir contigo su momento más hermoso.”</p>
+    <p class="cita">Camila <span class="amp">&amp;</span> Sebastián</p>
+  </div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section class="centro roja">
+  <div class="petalos" data-petalos="14"></div>
+  <div class="wrap reveal">
+    <p class="eyebrow">Falta muy poco</p>
+    <h2>Cuenta regresiva</h2>
+    <svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg>
+    <div class="cuenta">
+      <div><b id="d">0</b><small>Días</small></div>
+      <div><b id="h">00</b><small>Horas</small></div>
+      <div><b id="m">00</b><small>Minutos</small></div>
+      <div><b id="s">00</b><small>Segundos</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PADRES Y PADRINOS -->
+<section class="centro clara blush">
+  <svg class="ramo sd chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Con la bendición de</p><h2>Nuestros padres</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <div class="familia reveal">
+      <div><small>Padres de la novia</small><p>Gabriela Ruiz Ochoa<br>Manuel Herrera Lozano</p></div>
+      <div><small>Padres del novio</small><p>Patricia Navarro Gil<br>Ricardo Medina Torres</p></div>
+    </div>
+    <div class="reveal" style="margin-top:70px"><p class="eyebrow">Nos acompañan</p><h2>Nuestros padrinos</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <div class="padrinos reveal">
+      <div><small>Velación</small><p>Laura y Andrés Campos</p></div>
+      <div><small>Anillos</small><p>Ximena y Jorge Peña</p></div>
+      <div><small>Arras</small><p>Alejandra y Luis Mora</p></div>
+      <div><small>Lazo</small><p>Fernanda y Iván Ríos</p></div>
+      <div><small>Biblia y rosario</small><p>Rocío y Héctor Salas</p></div>
+      <div><small>Ramo</small><p>Paulina Herrera</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CEREMONIA Y RECEPCIÓN -->
+<section class="centro roja">
+  <div class="petalos" data-petalos="12"></div>
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Sábado 12 de febrero de 2028</p><h2>Dónde y cuándo</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <div class="eventos">
+      <div class="evento reveal"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=900&q=75')"></div><div class="txt"><h3>Ceremonia religiosa</h3><div class="hora">17:00</div><p><b>Templo Expiatorio</b>Colonia Americana, Guadalajara</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Templo+Expiatorio+Guadalajara">Cómo llegar</a></div></div>
+      <div class="evento reveal"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=75')"></div><div class="txt"><h3>Recepción</h3><div class="hora">19:30</div><p><b>Jardín Las Rosas</b>Zapopan, Jalisco</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Zapopan+Jalisco">Cómo llegar</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARIO -->
+<section class="centro clara">
+  <svg class="ramo si chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Programa</p><h2>Itinerario</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <ul class="itinerario reveal">
+      <li><time>17:00</time><div class="punto"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v8M21 7h6"/><path d="M14 22l10-10 10 10"/><path d="M16 20v22h16V20"/><path d="M8 42V30l8-6M40 42V30l-8-6"/><path d="M6 42h36"/><path d="M21 42v-7a3 3 0 0 1 6 0v7"/><circle cx="24" cy="25" r="2.5" class="fino"/></svg></div><span>Ceremonia</span></li>
+      <li><time>19:30</time><div class="punto"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(13 42) rotate(12)"><path d="M-3.6 -25h7.2l-.6 7.6c-.3 2.6-1.8 3.7-3 3.7s-2.7-1.1-3-3.7z" class="relleno-suave"/><path d="M-4 -30h8l-1 13c-.3 3-2 4.5-3 4.5s-2.7-1.5-3-4.5z"/><path d="M0 -12.5v12.5M-4.5 0h9"/><circle cx="-1" cy="-19.5" r=".8" class="relleno"/><circle cx="1" cy="-22.5" r=".7" class="relleno"/></g><g transform="translate(35 42) rotate(-12)"><path d="M-3.6 -25h7.2l-.6 7.6c-.3 2.6-1.8 3.7-3 3.7s-2.7-1.1-3-3.7z" class="relleno-suave"/><path d="M-4 -30h8l-1 13c-.3 3-2 4.5-3 4.5s-2.7-1.5-3-4.5z"/><path d="M0 -12.5v12.5M-4.5 0h9"/><circle cx="-1" cy="-19.5" r=".8" class="relleno"/><circle cx="1" cy="-22.5" r=".7" class="relleno"/></g><path d="M24 2.5v3.5M19.5 4.5l1.8 1.8M28.5 4.5l-1.8 1.8" class="fino"/></svg></div><span>Cóctel</span></li>
+      <li><time>20:30</time><div class="punto"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V22a16 16 0 0 1 32 0v20"/><path d="M13 42V23a11 11 0 0 1 22 0v19" class="fino"/><path d="M24 34c-6-4-8-7-6-10s5-1 6 1c1-2 4-4 6-1s0 6-6 10z" class="relleno"/><path d="M5 42h38"/><circle cx="8" cy="18" r="2" class="relleno-suave"/><circle cx="40" cy="18" r="2" class="relleno-suave"/></svg></div><span>Entrada de los novios</span></li>
+      <li><time>21:00</time><div class="punto"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="12"/><circle cx="24" cy="25" r="8" class="fino"/><path d="M6 8v8c0 2 1 3 2 3s2-1 2-3V8M8 8v34"/><path d="M41 8c-3 2-4 6-4 12h4v22"/><path d="M21 25c0-2 1-3 3-3" class="fino"/></svg></div><span>Cena</span></li>
+      <li><time>22:30</time><div class="punto"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34V10l20-5v24"/><path d="M18 16l20-5" class="fino"/><ellipse cx="13" cy="34" rx="5" ry="4" class="relleno"/><ellipse cx="33" cy="29" rx="5" ry="4" class="relleno"/><path d="M6 14c2-2 4-2 6 0M40 38c2 2 4 2 5 0" class="fino"/></svg></div><span>Vals y baile</span></li>
+      <li><time>01:30</time><div class="punto"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34a18 18 0 0 1 36 0z"/><path d="M10 30c3-4 6-4 9-2 3-3 7-3 10 0 3-2 6-2 9 2" class="fino"/><circle cx="15" cy="24" r="1.6" class="relleno"/><circle cx="24" cy="21" r="1.6" class="relleno"/><circle cx="32" cy="24" r="1.6" class="relleno"/><path d="M18 20c1-2 3-3 5-3M27 18c2 0 4 1 5 3" class="fino"/><path d="M12 40h24" class="fino"/></svg></div><span>Tornafiesta</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CÓDIGO DE VESTIMENTA -->
+<section class="centro roja">
+  <div class="petalos" data-petalos="12"></div>
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Código de vestimenta</p><h2>Formal</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <div class="dress reveal">
+      <div><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M25 5c0 4 0 7 1 11M39 5c0 4 0 7-1 11" class="fino"/><path d="M26 16c2-2 4-2 6 1 2-3 4-3 6-1l-1.5 12h-9z" class="relleno-suave"/><path d="M26 16c2-2 4-2 6 1 2-3 4-3 6-1l-1.5 12h-9z"/><path d="M27.5 28h9"/><path d="M29 28l-3-2.5v5zM35 28l3-2.5v5z" class="relleno"/><circle cx="32" cy="28" r="1.3" class="relleno"/><path d="M27.5 29.5C22 40 15 50 9 58c7 3 15 4 23 3 8 1 16 0 23-3-6-8-13-18-18.5-28.5"/><path d="M30 31c-3 10-6 19-9 29M34 31c3 10 6 19 9 29M32 31v30" class="fino"/><path d="M9 58c3 1 5 0 6-1 2 2 4 2 6 1 2 2 5 2 7 1 2 2 6 2 8 0 2 2 5 2 7 0 2 2 4 2 6 0 1 1 3 2 6 1" class="fino"/></svg><h3>Ellas</h3><p>Vestido largo o de cóctel</p></div>
+      <div><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 7l10 5 10-5 11 7c2 14 2 30 1 45H10C9 44 9 28 11 14z"/><path d="M27 10l5 6 5-6" class="fino"/><path d="M22 7l4 18-3 3 9 18M42 7l-4 18 3 3-9 18"/><path d="M27 16l5 2.5 5-2.5v6l-5-2.5-5 2.5z" class="relleno"/><circle cx="32" cy="19" r="1.4" class="relleno"/><path d="M32 22v24" class="fino"/><circle cx="32" cy="27" r=".9" class="relleno"/><circle cx="32" cy="33" r=".9" class="relleno"/><circle cx="32" cy="50" r="1.4"/><path d="M41 36h8" /><path d="M42 36l2-4 1.5 2 1.5-2.5 1 4.5" class="relleno-suave"/><path d="M15 40h7M15 47h7" class="fino"/><path d="M11 14c-3 2-4 6-4 10M53 14c3 2 4 6 4 10" class="fino"/></svg><h3>Ellos</h3><p>Traje completo y corbata</p></div>
+    </div>
+    <div class="reveal">
+      <p class="nota">Te sugerimos tonos rosa, vino, durazno o neutros. El blanco y el rojo intenso quedan reservados para la novia y sus rosas.</p>
+      <div class="colores"><span style="background:#f2b3bb"></span><span style="background:#e7a1ac"></span><span style="background:#6d1a2b"></span><span style="background:#f3c9a8"></span><span style="background:#d9cbc1"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="centro clara blush">
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Momentos</p><h2>Nuestra historia</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <div class="galeria reveal"><a class="alta" href="https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=1400&q=75"><img src="https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=700&q=75" alt="Los novios en el campo" loading="lazy"></a><a class="" href="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1400&q=75"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=700&q=75" alt="Los novios caminando" loading="lazy"></a><a class="" href="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1400&q=75"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=75" alt="Manos con anillos" loading="lazy"></a><a class="ancha" href="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1400&q=75"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=75" alt="Los novios en la playa" loading="lazy"></a><a class="alta" href="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=75"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=75" alt="Ramo de la novia" loading="lazy"></a><a class="" href="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=1400&q=75"><img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=700&q=75" alt="El velo de la novia" loading="lazy"></a><a class="" href="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1400&q=75"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&q=75" alt="Tomados de la mano" loading="lazy"></a><a class="ancha" href="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1400&q=75"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=700&q=75" alt="Detalles de la boda" loading="lazy"></a></div>
+  </div>
+</section>
+<div id="lightbox" aria-hidden="true"><div class="lb-pista"></div><button class="lb-btn lb-prev" aria-label="Anterior">‹</button><button class="lb-btn lb-next" aria-label="Siguiente">›</button><button class="lb-cerrar" aria-label="Cerrar">×</button><div class="lb-puntos"></div></div>
+
+<!-- MESA DE REGALOS -->
+<section class="centro clara">
+  <svg class="ramo id chico" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Mesa de regalos</p><h2>Un detalle</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg><p class="suave" style="max-width:560px;margin:0 auto 26px">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, te dejamos estas opciones.</p></div>
+    <div class="regalos">
+      <div class="regalo reveal"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2 28H12z"/><path d="M18 20v-6a6 6 0 0 1 12 0v6"/><circle cx="18" cy="20" r="1.2" class="relleno"/><circle cx="30" cy="20" r="1.2" class="relleno"/><path d="M24 36c-5-3-6-6-5-8s4-1 5 1c1-2 4-3 5-1s0 5-5 8z" class="relleno-suave"/></svg><h3>Liverpool</h3><p>Número de evento</p><div class="dato">51234987</div><a class="btn" target="_blank" rel="noopener" href="https://mesaderegalos.liverpool.com.mx/">Ver mesa</a></div>
+      <div class="regalo reveal"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v24H6z"/><path d="M6 14l18 14 18-14"/><path d="M6 38l13-12M42 38L29 26" class="fino"/><circle cx="24" cy="28" r="4" class="relleno"/></svg><h3>Lluvia de sobres</h3><p>Habrá un cofre especial en la recepción.</p><div class="dato">El día del evento</div></div>
+      <div class="regalo reveal"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-10 18 10z"/><path d="M10 22v14M18 22v14M30 22v14M38 22v14"/><path d="M6 40h36M8 44h32"/><circle cx="24" cy="14" r="1.6" class="relleno"/><path d="M22 26c0-2 4-2 4 0s-4 2-4 4 4 2 4 0M24 24v10" class="fino"/></svg><h3>Transferencia</h3><p>BBVA · Camila Herrera Ruiz</p><div class="dato">CLABE 0000 0000 0000 0000 00</div><button class="btn" data-copiar="000000000000000000">Copiar CLABE</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMACIÓN -->
+<section class="centro roja rsvp" id="rsvp">
+  <div class="petalos" data-petalos="14"></div>
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Antes del 12 de enero</p><h2>Confirma tu asistencia</h2><svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg></div>
+    <div class="pase reveal"><small>Pase para</small><b id="pase-invitado">Familia González</b><span><span id="pase-num">4</span> lugares reservados</span></div>
+    <form id="form-rsvp" class="reveal">
+      <label>Tu nombre<input type="text" name="nombre" required placeholder="Nombre y apellido"></label>
+      <div><label>¿Nos acompañas?</label>
+        <div class="opciones">
+          <label><input type="radio" name="asiste" value="Sí, ahí estaré" checked> Sí, ahí estaré</label>
+          <label><input type="radio" name="asiste" value="No podré asistir"> No podré asistir</label>
+        </div></div>
+      <div id="solo-asiste" style="display:grid;gap:16px">
+        <label>Personas que asistirán<select name="pases" id="f-pases"></select></label>
+        <label>Alergias o restricciones<input type="text" name="alergias" placeholder="Opcional"></label>
+        <label>Una canción que no puede faltar<input type="text" name="cancion" placeholder="Opcional"></label>
+      </div>
+      <label>Mensaje para los novios<textarea name="mensaje" rows="3" placeholder="Opcional"></textarea></label>
+      <button class="btn lleno" type="submit">Enviar confirmación por WhatsApp</button>
+    </form>
+    <p class="adultos reveal">Con mucho cariño, este evento es solo para adultos.</p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final roja">
+  <div class="petalos" data-petalos="20" style="z-index:2"></div>
+  <svg class="ramo sd" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg><svg class="ramo ii" viewBox="0 0 200 200" aria-hidden="true"><use href="#hoja" x="40" y="10.0" width="120" height="60.0" transform="rotate(20 40 40)"/><use href="#hoja" x="40" y="12.5" width="110" height="55.0" transform="rotate(68 40 40)"/><use href="#hoja" x="60" y="7.5" width="90" height="45.0" transform="rotate(-8 60 30)"/><use href="#hoja" x="30" y="46.25" width="95" height="47.5" transform="rotate(95 30 70)"/><use href="#hoja" x="110" y="42.5" width="70" height="35.0" transform="rotate(35 110 60)"/><use href="#hoja" x="60" y="92.5" width="70" height="35.0" transform="rotate(60 60 110)"/><use href="#boton" x="149.0" y="40" width="22" height="36.519999999999996" transform="rotate(-60 160 40)"/><use href="#boton" x="37.0" y="150" width="22" height="36.519999999999996" transform="rotate(-150 48 150)"/><use href="#boton" x="131.0" y="100" width="18" height="29.88" transform="rotate(-40 140 100)"/><use href="#rosa-clara" x="83.0" y="-1.0" width="70" height="70" transform="rotate(15 118 34)"/><use href="#rosa-clara" x="1.0" y="83.0" width="66" height="66" transform="rotate(-20 34 116)"/><use href="#rosa" x="-8.0" y="-10.0" width="108" height="108" transform="rotate(0 46 44)"/><use href="#rosa" x="77.0" y="65.0" width="54" height="54" transform="rotate(30 104 92)"/></svg>
+  <div class="wrap reveal" style="z-index:4">
+    <p class="eyebrow">Con todo nuestro amor</p>
+    <h2>¡Los esperamos!</h2>
+    <svg class="deco" viewBox="0 0 240 44" aria-hidden="true"><path class="ln" d="M6 22h76M158 22h76"/><circle class="pt" cx="84" cy="22" r="1.8"/><circle class="pt" cx="156" cy="22" r="1.8"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(200 120 22)"/><use href="#hoja" x="120" y="13.5" width="34" height="17.0" transform="rotate(-20 120 22)"/><use href="#rosa" x="105.0" y="7.0" width="30" height="30" transform="rotate(0 120 22)"/></svg>
+    <div class="hashtag">#CamilaYSebastián2028</div>
+  </div>
+</section>
+<footer>Invitación creada por <a href="../index.html">invitacionesdigitalesbodas.mx</a></footer>
+
+<button id="musica" aria-label="Música"><svg viewBox="0 0 24 24"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.53 0 1.02.16 1.43.44V5.5l11-2.5v12.5A2.5 2.5 0 1 1 16.5 13c.53 0 1.02.16 1.43.44V6.3l-8.93 2V18.5z"/></svg></button>
+<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  var WHATSAPP_NOVIOS = "5210000000000";             // número de prueba
+  var FECHA = new Date("2028-02-12T17:00:00-06:00");   // hora de la ceremonia
+  var PETALO = '<svg class="petalo-svg" viewBox="0 0 20 24"><path d="M10 1C17 4 20 12 16 19C13 23 7 23 4 19C0 12 3 4 10 1Z"/></svg>';
+  var TONOS = ["#8e1428","#b01e35","#6d0b1a","#d9415a","#e7a1ac","#c42a3c"];
+
+  // --- Personalización: ?invitado=Familia%20Pérez&pases=3 ---
+  var q = new URLSearchParams(location.search);
+  var invitado = q.get("invitado") || "Familia González";
+  var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
+  document.getElementById("entrada-invitado").textContent = invitado;
+  document.getElementById("pase-invitado").textContent = invitado;
+  document.getElementById("pase-num").textContent = pases;
+  var sel = document.getElementById("f-pases");
+  for(var i=1;i<=pases;i++){ var o=document.createElement("option"); o.value=o.textContent=i; if(i===pases) o.selected=true; sel.appendChild(o); }
+
+  function petalo(){
+    var e = document.createElement("i"); e.innerHTML = PETALO;
+    e.style.setProperty("--c", TONOS[Math.floor(Math.random()*TONOS.length)]);
+    return e;
+  }
+  // --- Pétalos que caen ---
+  document.querySelectorAll(".petalos").forEach(function(c){
+    var n = parseInt(c.dataset.petalos, 10) || 12;
+    for(var k=0;k<n;k++){
+      var e = petalo();
+      e.style.left = (Math.random()*100) + "%";
+      e.style.setProperty("--t", (10 + Math.random()*12).toFixed(1) + "px");
+      var d = 9 + Math.random()*9;
+      e.style.setProperty("--d", d.toFixed(2) + "s");
+      e.style.setProperty("--m", (2.2 + Math.random()*2).toFixed(2) + "s");
+      e.style.setProperty("--r", (-Math.random()*d).toFixed(2) + "s");
+      c.appendChild(e);
+    }
+  });
+  // --- Explosión de pétalos al abrir ---
+  var ex = document.querySelector(".explosion");
+  for(var k=0;k<70;k++){
+    var e = petalo(), ang = Math.random()*Math.PI*2, dist = 35 + Math.random()*55;
+    e.style.setProperty("--t", (16 + Math.random()*20).toFixed(1) + "px");
+    e.style.setProperty("--x", (Math.cos(ang)*dist).toFixed(1) + "vmax");
+    e.style.setProperty("--y", (Math.sin(ang)*dist).toFixed(1) + "vmax");
+    e.style.setProperty("--g", (Math.random()*720 - 360).toFixed(0) + "deg");
+    e.style.setProperty("--r", (Math.random()*.25).toFixed(2) + "s");
+    ex.appendChild(e);
+  }
+
+  // --- Abrir ---
+  var musica = document.getElementById("musica"), cancion = document.getElementById("cancion");
+  cancion.volume = 0.6;
+  document.getElementById("abrir").addEventListener("click", function(){
+    var p = document.getElementById("entrada");
+    if(p.classList.contains("abriendo")) return;
+    p.classList.add("abriendo");
+    setTimeout(function(){ document.body.classList.remove("cerrada"); }, 1000);
+    setTimeout(function(){ p.style.display = "none"; }, 2400);
+  });
+  function tocar(){
+    var pr = cancion.play(); musica.classList.add("sonando");
+    if(pr && pr.catch) pr.catch(function(){ musica.classList.remove("sonando"); });
+  }
+  musica.addEventListener("click", function(){
+    if(cancion.paused){ tocar(); toast("Música ♫"); }
+    else { cancion.pause(); musica.classList.remove("sonando"); toast("Música en pausa"); }
+  });
+
+  // --- Cuenta regresiva ---
+  var pad = function(n){ return String(n).padStart(2,"0"); };
+  function tick(){
+    var t = Math.max(0, FECHA - Date.now());
+    document.getElementById("d").textContent = Math.floor(t/864e5);
+    document.getElementById("h").textContent = pad(Math.floor(t%864e5/36e5));
+    document.getElementById("m").textContent = pad(Math.floor(t%36e5/6e4));
+    document.getElementById("s").textContent = pad(Math.floor(t%6e4/1e3));
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Aparecer al hacer scroll ---
+  var els = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  } else { els.forEach(function(e){ e.classList.add("in"); }); }
+
+  // --- Galería deslizable ---
+  var lb = document.getElementById("lightbox"), pista = lb.querySelector(".lb-pista"), puntos = lb.querySelector(".lb-puntos");
+  var fotos = Array.prototype.slice.call(document.querySelectorAll(".galeria a")), actual = 0;
+  fotos.forEach(function(a, i){
+    var d = document.createElement("div"); d.className = "lb-foto";
+    var im = document.createElement("img"); im.alt = a.querySelector("img").alt; im.draggable = false; im.dataset.src = a.href;
+    d.appendChild(im); pista.appendChild(d); puntos.appendChild(document.createElement("i"));
+    a.addEventListener("click", function(e){ e.preventDefault(); abrirLb(i); });
+  });
+  function cargar(i){ var im = pista.children[i] && pista.children[i].querySelector("img"); if(im && !im.src) im.src = im.dataset.src; }
+  function ir(i, animar){
+    actual = Math.max(0, Math.min(fotos.length - 1, i));
+    pista.classList.toggle("anima", animar !== false);
+    pista.style.transform = "translateX(" + (-actual * 100) + "%)";
+    [actual - 1, actual, actual + 1].forEach(cargar);
+    Array.prototype.forEach.call(puntos.children, function(p, k){ p.classList.toggle("on", k === actual); });
+  }
+  function abrirLb(i){ lb.classList.add("on"); document.body.style.overflow = "hidden"; ir(i, false); }
+  function cerrar(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+  lb.querySelector(".lb-prev").addEventListener("click", function(e){ e.stopPropagation(); ir(actual - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function(e){ e.stopPropagation(); ir(actual + 1); });
+  lb.querySelector(".lb-cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("on")) return;
+    if(e.key === "ArrowRight") ir(actual + 1); else if(e.key === "ArrowLeft") ir(actual - 1); else if(e.key === "Escape") cerrar();
+  });
+  var x0 = null, y0 = 0, dx = 0, movio = false;
+  lb.addEventListener("pointerdown", function(e){ if(e.target.closest("button")) return; x0 = e.clientX; y0 = e.clientY; dx = 0; movio = false; pista.classList.remove("anima"); });
+  lb.addEventListener("pointermove", function(e){
+    if(x0 === null) return;
+    dx = e.clientX - x0; if(Math.abs(dx) > 6) movio = true;
+    var borde = (actual === 0 && dx > 0) || (actual === fotos.length - 1 && dx < 0) ? 0.35 : 1;
+    pista.style.transform = "translateX(calc(" + (-actual * 100) + "% + " + (dx * borde) + "px))";
+  });
+  function soltar(e){
+    if(x0 === null) return;
+    var ancho = lb.clientWidth, dy = e.clientY - y0; x0 = null;
+    if(!movio){ if(!e.target.closest("img")) cerrar(); else ir(actual); return; }
+    if(Math.abs(dy) > 120 && Math.abs(dy) > Math.abs(dx)){ cerrar(); return; }
+    if(dx < -ancho * 0.18) ir(actual + 1); else if(dx > ancho * 0.18) ir(actual - 1); else ir(actual);
+  }
+  lb.addEventListener("pointerup", soltar); lb.addEventListener("pointercancel", soltar);
+
+  // --- Copiar CLABE ---
+  document.querySelectorAll("[data-copiar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copiar) : Promise.reject()).then(
+        function(){ toast("CLABE copiada ✓"); }, function(){ toast("CLABE: " + b.dataset.copiar); });
+    });
+  });
+
+  // --- Confirmación por WhatsApp ---
+  var form = document.getElementById("form-rsvp"), soloAsiste = document.getElementById("solo-asiste");
+  form.querySelectorAll('input[name="asiste"]').forEach(function(r){
+    r.addEventListener("change", function(){ soloAsiste.style.display = form.asiste.value.indexOf("Sí") === 0 ? "grid" : "none"; });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var si = form.asiste.value.indexOf("Sí") === 0;
+    var msg = "🌹 Confirmación boda Camila & Sebastián\n\n" +
+      "Invitado: " + invitado + "\n" + "Nombre: " + form.nombre.value + "\n" + "Respuesta: " + form.asiste.value + "\n" +
+      (si ? "Personas: " + form.pases.value + " de " + pases + "\n" + "Alergias: " + (form.alergias.value || "Ninguna") + "\n" + "Canción: " + (form.cancion.value || "-") + "\n" : "") +
+      "Mensaje: " + (form.mensaje.value || "-");
+    var url = "https://wa.me/" + WHATSAPP_NOVIOS + "?text=" + encodeURIComponent(msg);
+    var w = null; try { w = window.open(url, "_blank"); } catch(err) {}
+    if(!w){
+      var a = document.getElementById("rsvp-enlace");
+      if(!a){ a = document.createElement("a"); a.id = "rsvp-enlace"; a.className = "btn"; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "width:100%;background:#25D366;border-color:#25D366;color:#fff"; a.textContent = "Abrir WhatsApp para enviar"; form.appendChild(a); }
+      a.href = url; toast("Toca el botón verde para enviar");
+    }
+  });
+
+  var tt;
+  function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+</body>
+</html>

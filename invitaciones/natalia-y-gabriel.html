@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natalia &amp; Gabriel · Nuestra boda navideña</title>
+<meta name="description" content="Natalia y Gabriel se casan el 18 de diciembre de 2027. Esta Navidad, nuestro mejor regalo es que estés con nosotros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nieve:#f7faff; --hielo:#eaf2fc; --hielo-2:#dbe7f6;
+  --azul:#1f3f7a; --azul-osc:#0d1f42; --azul-med:#3a6bb8; --azul-cla:#9fbbe3;
+  --plata:#c9d4e4; --rojo:#b8232f; --rojo-cla:#d84a52; --verde:#2c6e49; --verde-osc:#1d4d33; --oro:#d6b25e;
+  --texto:#1d2b4a; --suave:#5b6b88;
+  --script:"Great Vibes",cursive; --serif:"Playfair Display",Georgia,serif; --mano:"Caveat",cursive; --sans:"Jost",system-ui,sans-serif;
+  --sombra:0 24px 50px -24px rgba(13,31,66,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-weight:300;color:var(--texto);background:var(--nieve);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+img{max-width:100%}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font-family:var(--serif);font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;color:var(--azul)}
+h3{font-family:var(--serif);font-size:1.3rem;color:var(--azul)}
+p{margin:0 0 1em}
+a{color:inherit}
+section{position:relative;padding:110px 22px;overflow:hidden}
+.centro{text-align:center}
+.wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--azul-med);margin-bottom:12px;font-weight:400}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.amp{font-family:var(--serif);font-style:normal;font-weight:400}
+
+/* adorno de títulos: copo + ramitas */
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 30px;color:var(--azul-med)}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--azul-cla))}
+.orn::after{transform:scaleX(-1)}
+.orn svg{width:34px;height:34px}
+.orn .baya{fill:var(--rojo)}
+.oscuro .orn{color:#dce8fa}
+.oscuro .orn::before,.oscuro .orn::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6))}
+@keyframes gira-lento{to{transform:rotate(360deg)}}
+.copo{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;border:1px solid var(--azul);color:var(--azul);background:transparent;font-family:var(--sans);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--azul);color:#fff}
+.btn.lleno{background:var(--azul);color:#fff}
+.btn.lleno:hover{background:var(--azul-osc)}
+.btn.rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn.rojo:hover{background:#951b25}
+.btn svg{width:16px;height:16px}
+
+/* iconos de línea */
+.ico-linea{width:38px;height:38px;fill:none;stroke:var(--azul-med);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ico-linea .fino{stroke-width:1}
+.ico-linea .relleno{fill:var(--rojo);stroke:none}
+.ico-linea .relleno-suave{fill:var(--hielo-2)}
+.ico-linea .cuentas{stroke-width:2.6;stroke-dasharray:.1 3.1}
+.ico-linea g.relleno-suave *{stroke:none}
+
+/* nieve global */
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
+
+/* ============ SOBRE NAVIDEÑO (apertura) ============ */
+#sobre{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px 20px calc(20px + 9vh)}
+#sobre .fondo{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 48%,rgba(9,22,50,.42),rgba(9,22,50,0) 70%),linear-gradient(180deg,rgba(9,22,50,.15),rgba(9,22,50,.05) 50%,rgba(9,22,50,.45)),url(navidad-img/pinos-noche.jpg) 64% center/cover;transition:opacity 1.1s ease .2s}
+#sobre .luces-fondo{position:absolute;inset:0;overflow:hidden}
+#sobre .luces-fondo i{position:absolute;border-radius:50%;filter:blur(6px);opacity:.5;animation:titila 3s ease-in-out infinite alternate}
+.sobre-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;transform-origin:50% 32%}
+.sobre-nav{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;width:min(440px,88vw);aspect-ratio:3/2;perspective:1200px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:flota 4s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sobre-nav .marco{position:absolute;inset:0;border:7px solid transparent;border-radius:8px;background:linear-gradient(#fbfdff,#fbfdff) padding-box,repeating-linear-gradient(-45deg,#b8232f 0 10px,#fff 10px 16px,#2c6e49 16px 26px,#fff 26px 32px) border-box;overflow:hidden}
+.sobre-nav svg.cuerpo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sobre-nav .solapa{position:absolute;left:7px;right:7px;top:7px;height:calc(59% - 7px);transform-origin:50% 0;transition:transform .85s cubic-bezier(.55,0,.25,1) .3s;z-index:3;overflow:visible}
+.sobre-nav .solapa svg{width:100%;height:100%;display:block;overflow:visible}
+.sobre-nav .sello-nav{position:absolute;left:50%;top:59%;width:clamp(66px,17vw,84px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;border-radius:50%;background:radial-gradient(circle at 38% 32%,#e0505a,#a51e28 58%,#7c121b);box-shadow:0 6px 14px -3px rgba(0,0,0,.55),inset 0 0 0 6px rgba(0,0,0,.12),inset 0 0 0 8px rgba(255,255,255,.08);display:grid;place-items:center;color:#f9d3d6}
+.sobre-nav .sello-nav::before{content:"";position:absolute;inset:-5px;border-radius:47% 53% 50% 50%/53% 47% 53% 47%;background:#a91f29;z-index:-1}
+.sobre-nav .sello-nav svg{width:58%;height:58%;color:#fde3e5;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
+.sobre-nav .sello-nav::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:pulso 2s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+#sobre.abriendo .sello-nav::after{display:none}
+.sobre-nav .sello-nav span{font-family:var(--script);font-size:clamp(1.5rem,4.4vw,1.9rem);line-height:1;margin-top:4px;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.sobre-nav .sello-nav span b{font-family:var(--serif);font-weight:400;font-size:.62em;margin:0 1px;position:relative;top:-.25em}
+.sobre-nav .acebo-sello{position:absolute;left:50%;top:59%;width:clamp(130px,34vw,180px);transform:translate(-92%,-74%) rotate(-16deg);z-index:4;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.sobre-nav .estampilla-s{position:absolute;right:7%;bottom:9%;width:15%;aspect-ratio:5/6;padding:4px;background:#fff;filter:drop-shadow(0 2px 3px rgba(13,31,66,.3));z-index:2;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.6px,#0000 97%,#000) -4px -4px/8px 8px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.6px,#0000 97%,#000) -4px -4px/8px 8px;transform:rotate(5deg)}
+.sobre-nav .estampilla-s div{width:100%;height:100%;background:linear-gradient(160deg,#3d8a5e,#1d4d33);display:grid;place-items:center;color:#fff}
+.sobre-nav .estampilla-s svg{width:70%;height:70%}
+.sobre-nav .matasellos-s{position:absolute;right:16%;bottom:12%;width:17%;aspect-ratio:1;border:1.5px solid rgba(31,63,122,.4);border-radius:50%;z-index:3;transform:rotate(-14deg);display:grid;place-items:center;font-size:clamp(.38rem,1.1vw,.5rem);letter-spacing:.1em;color:rgba(31,63,122,.6);line-height:1.25;text-align:center}
+.sobre-nav .remite{position:absolute;left:8%;bottom:10%;z-index:2;text-align:left;font-family:var(--mano);color:var(--rojo);font-size:clamp(.9rem,2.6vw,1.1rem);line-height:1.15}
+.para-quien{margin-top:28px;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.para-quien small{display:block;font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:#bcd0ee}
+.para-quien b{font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,4.4vw,1.6rem);color:#fff}
+.sobre-nombres{font-family:var(--script);font-size:clamp(2.6rem,9vw,3.6rem);line-height:1;margin:30px 0 4px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.sobre-frase.toca-sobre{position:absolute;left:-20px;right:-20px;top:100%;font-family:var(--serif);font-style:italic;font-size:1.08rem;margin:27px 0 0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.8);animation:toca 2.4s ease-in-out infinite}
+@keyframes toca{50%{opacity:.45}}
+.sobre-nombres .amp{font-size:.62em;color:#cfe0f7;margin:0 .1em}
+.sobre-frase{font-family:var(--serif);font-style:italic;color:#eef4fd;font-size:1.02rem;margin-bottom:0;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.btn-abrir{background:#fff;color:var(--azul);border-color:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:late 2.4s ease-in-out infinite}
+.btn-abrir:hover{background:var(--rojo);border-color:var(--rojo);color:#fff}
+@keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+/* abrir */
+#sobre.abriendo .sobre-nav{animation:none}
+#sobre.abriendo .sello-nav{animation:sello-sale .55s ease-in forwards}
+#sobre.abriendo .acebo-sello{animation:sello-sale .55s ease-in .05s forwards}
+@keyframes sello-sale{to{transform:translate(-50%,-90%) scale(1.5);opacity:0}}
+#sobre.abriendo .solapa{transform:rotateX(180deg)}
+#sobre.abriendo .btn-abrir,#sobre.abriendo .sobre-frase,#sobre.abriendo .para-quien{opacity:0;transition:opacity .3s}
+#sobre.zoom .sobre-wrap{animation:zoom-sobre 1.3s cubic-bezier(.5,0,.6,1) forwards}
+#sobre.zoom .fondo{opacity:0}
+@keyframes zoom-sobre{0%{transform:scale(1);opacity:1;filter:blur(0)}35%{opacity:1}100%{transform:scale(3.6);opacity:0;filter:blur(5px)}}
+#sobre.abierto{display:none}
+
+/* ============ PORTADA ============ */
+.portada{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:140px 22px 160px;overflow:hidden}
+.portada::before{content:"";position:absolute;inset:-4%;background:url(navidad-img/portada.jpg) center 30%/cover;animation:acerca 26s ease-in-out infinite alternate}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,31,66,.55) 0%,rgba(13,31,66,.25) 40%,rgba(13,31,66,.7) 100%)}
+@keyframes acerca{from{transform:scale(1)}to{transform:scale(1.1) translateY(-1.5%)}}
+.guirnalda{position:absolute;left:0;right:0;top:0;height:120px;z-index:3;pointer-events:none}
+.guirnalda svg{width:100%;height:100%;display:block}
+.foco{animation:titila 1.8s ease-in-out infinite alternate}
+@keyframes titila{from{opacity:.35}to{opacity:1}}
+.portada-inner{position:relative;z-index:2}
+.portada .eyebrow{color:#e3edfb;letter-spacing:.3em}
+.portada h1{font-family:var(--script);font-size:clamp(4rem,14vw,8.2rem);line-height:.95;text-shadow:0 6px 30px rgba(0,0,0,.35);margin:10px 0}
+.portada h1 .amp{display:block;font-size:.42em;color:#d7e5f8;margin:.05em 0 .12em}
+.portada .regalo-txt{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2.6vw,1.3rem);color:#eef4fd;max-width:520px;margin:0 auto 22px}
+.portada .fecha{display:inline-flex;gap:16px;align-items:center;font-family:var(--serif);font-size:clamp(.92rem,3.6vw,1.25rem);letter-spacing:clamp(.12em,1vw,.32em);white-space:nowrap;padding:10px 26px;border-top:1px solid rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.6)}
+.portada .fecha svg{width:18px;height:18px;color:#fff}
+.colinas{position:absolute;left:0;right:0;bottom:-1px;z-index:2;line-height:0}
+.colinas svg{width:100%;height:110px;display:block}
+.flecha{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;color:var(--azul);font-size:1.8rem;text-decoration:none;animation:rebota 2s infinite}
+@keyframes rebota{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ============ BIENVENIDA + ESFERAS ============ */
+.bienvenida{background:linear-gradient(180deg,var(--nieve),rgba(247,250,255,.82) 30%,rgba(234,242,252,.92)),url(navidad-img/cielo-nieve.jpg) center/cover}
+.frase{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.5;color:var(--azul);max-width:720px;margin:0 auto 10px}
+.cita{font-size:.76rem;letter-spacing:.3em;color:var(--suave)}
+.esferas{display:flex;justify-content:center;gap:clamp(8px,3vw,30px);margin-top:46px}
+.esfera{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:columpio 3.6s ease-in-out infinite alternate}
+.esfera:nth-child(2){animation-delay:-1s}.esfera:nth-child(3){animation-delay:-2.2s}.esfera:nth-child(4){animation-delay:-.5s}
+@keyframes columpio{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.esfera .hilo{width:1px;height:var(--largo,40px);background:linear-gradient(var(--plata),#8fa3c2)}
+.esfera .tapa{width:20px;height:13px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#9aa9bf,#f3f6fb,#9aa9bf);position:relative}
+.esfera .tapa::before{content:"";position:absolute;left:50%;top:-7px;width:9px;height:9px;border:1.5px solid #8fa3c2;border-radius:50%;transform:translateX(-50%)}
+.esfera .bola{width:clamp(68px,19vw,104px);aspect-ratio:1;border-radius:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:.6rem;letter-spacing:.2em;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 5%,rgba(255,255,255,.2) 12%,transparent 24%),radial-gradient(circle at 50% 62%,var(--c1),var(--c2));box-shadow:0 18px 30px -12px var(--c2),inset 0 -8px 18px rgba(0,0,0,.18);position:relative}
+.esfera .bola::after{content:"";position:absolute;left:12%;right:12%;top:46%;height:12%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 4px,transparent 4px 9px);border-radius:4px;opacity:.6}
+.esfera b{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,4.6vw,2.3rem);line-height:1;letter-spacing:0;position:relative;z-index:1;margin-bottom:2px}
+.esfera.azul{--c1:#4f84d4;--c2:#1f3f7a}
+.esfera.rojo{--c1:#e05560;--c2:#8e1520}
+.esfera.verde{--c1:#4d9a6c;--c2:#1d4d33}
+.esfera.plata{--c1:#eef3fa;--c2:#8e9fba;color:var(--azul)}
+.esfera.plata .bola{color:var(--azul)}
+
+/* ============ CARTA ============ */
+.carta-sec{background:linear-gradient(rgba(13,31,66,.55),rgba(13,31,66,.7)),url(navidad-img/bokeh-azul.jpg) center/cover;padding:120px 22px}
+.carta{position:relative;max-width:640px;margin:0 auto;background:#fffdf8;border-radius:6px;padding:56px clamp(26px,6vw,64px) 60px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);text-align:left;transform:rotate(-1.2deg);background-image:radial-gradient(circle at 80% 10%,rgba(214,178,94,.08),transparent 40%),radial-gradient(circle at 10% 90%,rgba(58,107,184,.06),transparent 45%)}
+.carta::before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,35,47,.25);border-radius:4px;pointer-events:none}
+.carta .acebo{position:absolute;top:-44px;left:-36px;width:170px;transform:rotate(-18deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.carta .sello{position:absolute;right:-18px;bottom:-22px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#d9434d,#9d1a24 62%,#7c121b);box-shadow:0 8px 16px -4px rgba(0,0,0,.45),inset 0 0 0 7px rgba(0,0,0,.1);display:grid;place-items:center;color:#f7c9cc;transform:rotate(12deg)}
+.carta .sello::before{content:"";position:absolute;inset:-5px;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:#a91f29;z-index:-1}
+.carta .sello svg{width:46px;height:46px}
+.carta .saludo{font-family:var(--mano);font-size:2rem;color:var(--rojo);margin-bottom:14px;line-height:1.2}
+.carta p{font-family:var(--mano);font-size:1.5rem;line-height:1.45;color:#26375c;margin:0 0 22px}
+.carta .firma{font-family:var(--script);font-size:2.4rem;color:var(--azul);text-align:right;margin:0;line-height:1.2}
+
+/* ============ PADRES / PADRINOS ============ */
+.familia{background:#fff}
+.familia .copo-fondo{position:absolute;width:var(--t,220px);color:var(--azul-cla);opacity:.22}
+.familia .copo-fondo svg{width:100%;height:auto;display:block}
+.familia .foto-adorno{position:absolute;right:-60px;top:60px;width:300px;height:300px;border-radius:50%;background:url(navidad-img/copo-adorno.jpg) center/cover;opacity:.25;-webkit-mask:radial-gradient(circle,#000 45%,transparent 70%);mask:radial-gradient(circle,#000 45%,transparent 70%)}
+.familia .foto-adorno.izq{left:-80px;right:auto;top:auto;bottom:80px;background-image:url(navidad-img/esferas.jpg)}
+.padres{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:760px;margin:0 auto 70px}
+.padres>div{background:linear-gradient(180deg,#fff,var(--hielo));border:1px solid var(--hielo-2);border-radius:20px;padding:30px 20px;position:relative}
+.padres>div::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);background:var(--rojo);border-radius:4px;box-shadow:0 0 0 5px #fff}
+.padres small,.padrinos small{display:block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--azul-med);margin-bottom:8px}
+.padres p{font-family:var(--serif);font-size:1.18rem;margin:0;color:var(--texto)}
+.padres .nota-cielo{font-family:var(--sans);font-size:.8rem;color:var(--suave)}
+.padrinos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.padrinos>div{padding:24px 14px;border-radius:18px;transition:.3s}
+.padrinos .ico{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 55%,var(--hielo) 56%);border:1px dashed var(--azul-cla);position:relative}
+.padrinos .ico::after{content:"❄";position:absolute;top:-4px;right:-2px;font-size:.9rem;color:var(--azul-med);background:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.padrinos .ico .ico-linea{width:44px;height:44px}
+.padrinos .ico-linea .relleno,.dress .ico-linea .relleno{fill:var(--azul-med)}
+.padrinos p{font-family:var(--serif);font-size:1.08rem;margin:0}
+
+/* ============ EVENTOS: POSTALES ============ */
+.eventos-sec{background:var(--hielo)}
+.eventos-sec .copo-fondo{position:absolute;color:#fff;opacity:.8;width:var(--t,160px)}
+.eventos-sec .copo-fondo svg{width:100%;height:auto}
+.eventos{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:left}
+.postal{position:relative;border:9px solid transparent;border-radius:10px;background:linear-gradient(#fffdf9,#fffdf9) padding-box,repeating-linear-gradient(-45deg,var(--rojo) 0 12px,#fff 12px 20px,var(--azul) 20px 32px,#fff 32px 40px) border-box;box-shadow:var(--sombra);transition:transform .4s}
+.postal:nth-child(1){transform:rotate(-1.2deg)}.postal:nth-child(2){transform:rotate(1.2deg)}
+.postal:hover{transform:rotate(0) translateY(-6px)}
+.postal .foto{height:240px;background-size:cover;background-position:center;margin:12px 12px 0;border-radius:4px;position:relative}
+.postal .foto::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 -60px 60px -30px rgba(13,31,66,.45)}
+.postal .foto span{position:absolute;left:16px;bottom:10px;z-index:1;color:#fff;font-family:var(--script);font-size:2.1rem;line-height:1}
+.postal .info{padding:22px 26px 28px;position:relative}
+.postal .hora{font-family:var(--serif);font-size:2.2rem;color:var(--rojo);line-height:1.1;margin:4px 0}
+.postal h3{font-size:1.35rem;margin-bottom:6px}
+.postal .info p{color:var(--suave);font-size:.95rem;max-width:80%}
+.estampilla{position:absolute;right:16px;top:-46px;width:78px;height:94px;padding:6px;background:#fff;z-index:2;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.2px,#0000 97%,#000) -5px -5px/10px 10px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.2px,#0000 97%,#000) -5px -5px/10px 10px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));transform:rotate(4deg)}
+.estampilla .dentro{width:100%;height:100%;background:linear-gradient(160deg,#2d5aa6,#13306a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.48rem;letter-spacing:.15em}
+.estampilla.verde .dentro{background:linear-gradient(160deg,#3d8a5e,#1d4d33)}
+.estampilla svg{width:38px;height:38px;margin-bottom:2px}
+.matasellos{position:absolute;right:78px;top:-30px;width:78px;height:78px;border:2px solid rgba(31,63,122,.45);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.5rem;letter-spacing:.12em;color:rgba(31,63,122,.6);transform:rotate(-16deg);line-height:1.3;z-index:3;font-weight:500}
+.matasellos::after{content:"";position:absolute;left:62px;top:24px;width:60px;height:26px;background:repeating-linear-gradient(180deg,rgba(31,63,122,.4) 0 2px,transparent 2px 7px);border-radius:50%/20%}
+
+/* ============ ITINERARIO: SERIE DE LUCES ============ */
+.itinerario-sec{background:linear-gradient(rgba(9,22,50,.72),rgba(9,22,50,.86)),url(navidad-img/sendero.jpg) center/cover fixed;color:#fff}
+.itinerario-sec h2{color:#fff}
+.itinerario-sec .eyebrow{color:#a9c4ec}
+.serie{list-style:none;padding:0;margin:20px auto 0;max-width:760px;position:relative}
+.serie::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 6px,transparent 6px 12px)}
+.serie li{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;min-height:110px}
+.serie .lado{display:flex;align-items:center;gap:16px;justify-content:flex-end;text-align:right}
+.serie li:nth-child(even) .lado{grid-column:3;justify-content:flex-start;text-align:left;flex-direction:row-reverse}
+.serie li:nth-child(even) .bulbo{grid-column:2;grid-row:1}
+.serie time{font-family:var(--serif);font-size:1.7rem;color:#fff;display:block;line-height:1}
+.serie span{font-size:.92rem;letter-spacing:.1em;color:#d5e2f5;text-transform:uppercase}
+.serie .marco{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(4px)}
+.serie .marco .ico-linea{stroke:#fff;width:38px;height:38px}
+.serie .marco .ico-linea .relleno{fill:#fff}
+.serie .marco .ico-linea .relleno-suave{fill:rgba(255,255,255,.18)}
+.bulbo{justify-self:center;position:relative;width:34px;height:34px;display:grid;place-items:center;background:rgba(13,31,66,.9);border-radius:50%;box-shadow:0 0 0 6px rgba(13,31,66,.9)}
+.bulbo svg{width:30px;height:30px;color:#fff;filter:drop-shadow(0 0 6px rgba(180,210,255,.8))}
+
+/* ============ VESTIMENTA ============ */
+.vestimenta{background:linear-gradient(180deg,#fff,var(--hielo))}
+.vestimenta .lazo-esquina{position:absolute;width:260px;top:-20px;opacity:.9}
+.vestimenta .lazo-esquina.izq{left:-40px;transform:rotate(-12deg)}
+.vestimenta .lazo-esquina.der{right:-40px;transform:scaleX(-1) rotate(-12deg)}
+.dress{display:flex;justify-content:center;gap:clamp(30px,8vw,90px);margin:30px 0}
+.dress>div{display:flex;flex-direction:column;align-items:center}
+.dress .ico{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--sombra);margin-bottom:16px;position:relative}
+.dress .ico::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed var(--azul-cla)}
+.dress .ico-linea{width:84px;height:84px;stroke-width:1.3}
+.dress .ico-linea .fino{stroke-width:.9}
+.nota{max-width:560px;margin:0 auto 20px;color:var(--suave)}
+.nota-frio{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hielo-2);border-radius:999px;padding:10px 22px;font-size:.92rem;color:var(--azul);margin-bottom:30px}
+.nota-frio svg{width:22px;height:22px;color:var(--azul-med)}
+.paleta{display:flex;justify-content:center;gap:clamp(10px,3vw,22px)}
+.paleta .esfera .hilo{height:var(--largo,26px)}
+.paleta .esfera .bola{width:clamp(44px,11vw,60px)}
+.paleta .esfera .bola::after{display:none}
+.paleta small{font-size:.7rem;color:var(--suave);margin-top:8px;letter-spacing:.06em}
+
+/* ============ GALERÍA ============ */
+.galeria-sec{background:linear-gradient(rgba(13,31,66,.9),rgba(13,31,66,.94)),url(navidad-img/bokeh-azul.jpg) center/cover;color:#fff}
+.galeria-sec h2{color:#fff}
+.galeria-sec .eyebrow{color:#a9c4ec}
+.galeria{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px;margin-top:20px}
+.galeria a{display:block;border-radius:14px;overflow:hidden;position:relative;border:4px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;display:block}
+.galeria a:hover img{transform:scale(1.07)}
+.galeria .alta{grid-row:span 2}
+.galeria .ancha{grid-column:span 2}
+.lightbox{position:fixed;inset:0;z-index:130;background:rgba(9,22,50,.95);display:none;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lightbox.on{display:block}
+.lb-pista{display:flex;height:100%;will-change:transform}
+.lb-pista.anima{transition:transform .38s cubic-bezier(.22,.8,.3,1)}
+.lb-foto{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:60px 18px}
+.lb-foto img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);-webkit-user-drag:none}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.lb-btn:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-cerrar{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;cursor:pointer}
+.lb-puntos{position:absolute;left:0;right:0;bottom:22px;display:flex;gap:8px;justify-content:center}
+.lb-puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.25s}
+.lb-puntos i.on{background:#fff;width:20px;border-radius:4px}
+
+/* ============ HISTORIA: TENDEDERO DE POLAROIDS ============ */
+.historia{background:linear-gradient(180deg,var(--hielo),#fff)}
+.tendedero{position:relative;margin-top:30px}
+.tendedero .cuerda{position:absolute;left:-4%;right:-4%;top:0;height:100px;width:108%}
+.tendedero .cuerda path{fill:none;stroke:#8a6a4a;stroke-width:2}
+.tendedero .lucecitas i{position:absolute;width:9px;height:13px;border-radius:50%;margin:-2px 0 0 -4px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:titila 1.6s ease-in-out infinite alternate}
+.polas{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.momento{display:flex;flex-direction:column;align-items:center}
+.momento:nth-child(1),.momento:nth-child(4){margin-top:22px}
+.momento:nth-child(2),.momento:nth-child(3){margin-top:40px}
+.pola{position:relative;background:#fff;padding:10px 10px 46px;box-shadow:0 18px 30px -14px rgba(13,31,66,.4);transform-origin:50% -8px;animation:columpio 4.5s ease-in-out infinite alternate;width:100%;max-width:220px}
+.momento:nth-child(2) .pola{animation-delay:-1.4s}.momento:nth-child(3) .pola{animation-delay:-2.6s}.momento:nth-child(4) .pola{animation-delay:-.7s}
+.pola::before{content:"";position:absolute;left:50%;top:-16px;width:12px;height:30px;margin-left:-6px;background:linear-gradient(90deg,#c69a6b,#e6c39b,#c69a6b);border-radius:2px;box-shadow:0 2px 3px rgba(0,0,0,.2);z-index:2}
+.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pola .anio{position:absolute;left:0;right:0;bottom:6px;font-family:var(--mano);font-size:1.7rem;color:var(--rojo);line-height:1.2}
+.momento h3{margin:22px 0 6px;font-size:1.2rem}
+.momento p{font-size:.92rem;color:var(--suave);max-width:230px}
+
+/* ============ DESEO / FRASE GRANDE ============ */
+.deseo{background:linear-gradient(rgba(13,31,66,.35),rgba(13,31,66,.65)),url(navidad-img/estrellas.jpg) center/cover;color:#fff;padding:130px 22px}
+.deseo .grande{font-family:var(--script);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.15;max-width:820px;margin:0 auto 16px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.deseo .chico{font-family:var(--serif);font-style:italic;color:#d9e6f8;font-size:1.1rem}
+.deseo .estrella{width:60px;height:60px;margin:0 auto 18px;color:var(--oro);filter:drop-shadow(0 0 14px rgba(214,178,94,.8));animation:titila 2.4s ease-in-out infinite alternate}
+
+/* ============ REGALOS: CAJAS ============ */
+.regalos-sec{background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.93)),url(navidad-img/esferas.jpg) center/cover}
+.regalos-intro{max-width:580px;margin:0 auto 30px;color:var(--suave)}
+.regalos-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 24px;margin-top:50px}
+.regalos-grid .caja{flex:0 1 calc((100% - 48px)/3)}
+.caja{position:relative;background:#fff;border-radius:16px;padding:52px 18px 26px;box-shadow:var(--sombra);overflow:visible;--cinta:var(--rojo)}
+.caja::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:var(--cinta);opacity:.14}
+.caja::after{content:"";position:absolute;left:0;right:0;top:26px;height:14px;background:var(--cinta)}
+.caja .mono{position:absolute;left:50%;top:-24px;width:70px;transform:translateX(-50%);z-index:2;color:var(--cinta)}
+.caja .mono{fill:currentColor}
+.caja .ico{width:64px;height:64px;margin:6px auto 12px;border-radius:50%;background:var(--hielo);display:grid;place-items:center;position:relative;z-index:1}
+.caja h3{font-size:1.2rem;position:relative;z-index:1}
+.caja p{font-size:.88rem;color:var(--suave);margin:6px 0 12px;position:relative;z-index:1}
+.caja .dato{font-family:var(--serif);color:var(--azul);font-size:1rem;margin-bottom:14px;position:relative;z-index:1;word-break:break-word}
+.caja .btn{padding:10px 18px;font-size:.72rem;position:relative;z-index:1;background:#fff}
+
+/* ============ HOSPEDAJE ============ */
+.hospedaje{background:linear-gradient(rgba(9,22,50,.6),rgba(9,22,50,.78)),url(navidad-img/parque.jpg) center/cover;color:#fff}
+.hospedaje h2{color:#fff}.hospedaje .eyebrow{color:#a9c4ec}
+.hoteles{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto;text-align:left}
+.hotel{display:flex;gap:18px;padding:26px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.hotel .ico{flex:0 0 58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.hotel .ico-linea{stroke:#fff}
+.hotel .ico-linea .relleno{fill:#fff}
+.hotel .ico-linea .relleno-suave{fill:rgba(255,255,255,.2)}
+.hotel h3{color:#fff;font-size:1.2rem}
+.hotel p{color:#d5e2f5;font-size:.92rem;margin:6px 0 10px}
+.hotel a{color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+
+/* ============ RSVP ============ */
+.rsvp{background:linear-gradient(rgba(234,242,252,.9),rgba(234,242,252,.95)),url(navidad-img/invitaciones.jpg) center/cover}
+.etiqueta{position:relative;display:inline-flex;align-items:center;gap:24px;margin:24px auto 10px;background:#fff;padding:22px 42px 22px 62px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);filter:drop-shadow(0 14px 20px rgba(13,31,66,.2));transform:rotate(-3deg)}
+.etiqueta-wrap{position:relative;display:inline-block;filter:drop-shadow(0 14px 24px rgba(13,31,66,.18))}
+.etiqueta::before{content:"";position:absolute;left:26px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--hielo);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.etiqueta::after{content:"";position:absolute;inset:7px 7px 7px 40px;border:1px dashed rgba(184,35,47,.4)}
+.etiqueta .cordon{position:absolute;left:-70px;top:50%;width:110px;height:40px;margin-top:-30px}
+.etiqueta .num{font-family:var(--serif);font-size:3.4rem;color:var(--rojo);line-height:1}
+.etiqueta .txt{text-align:left}
+.etiqueta .quien{font-family:var(--script);font-size:1.9rem;color:var(--azul);line-height:1.1}
+.etiqueta small{font-size:.68rem;letter-spacing:.24em;color:var(--suave)}
+.limite{color:var(--suave);margin-top:20px}
+.form{background:#fff;color:var(--texto);border-radius:22px;padding:34px 30px;max-width:540px;margin:30px auto 0;text-align:left;box-shadow:var(--sombra);position:relative}
+.form::before{content:"";position:absolute;left:24px;right:24px;top:0;height:5px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(90deg,var(--rojo) 0 22px,#fff 22px 30px,var(--verde) 30px 52px,#fff 52px 60px)}
+.form label{display:block;font-size:.78rem;letter-spacing:.08em;color:var(--suave);margin:16px 0 6px}
+.form input,.form select,.form textarea{width:100%;padding:13px 15px;border:1px solid var(--hielo-2);border-radius:12px;font-family:var(--sans);font-size:.95rem;background:var(--nieve);color:var(--texto)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--azul-med)}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opciones label{margin:0;border:1px solid var(--hielo-2);border-radius:12px;padding:13px;text-align:center;cursor:pointer;color:var(--texto);font-size:.92rem;letter-spacing:0;transition:.2s}
+.opciones input{display:none}
+.opciones label:has(input:checked){background:var(--hielo);border-color:var(--azul-med);color:var(--azul);font-weight:500}
+.form .btn{width:100%;margin-top:24px}
+.adultos{font-size:.85rem;color:var(--suave);margin-top:26px}
+
+/* ============ HASHTAG ============ */
+.hashtag-sec{background:linear-gradient(rgba(13,31,66,.68),rgba(13,31,66,.82)),url(navidad-img/brindis.jpg) center/cover;color:#fff;padding:130px 22px}
+.hashtag-sec h2{color:#fff}.hashtag-sec .eyebrow{color:#cfe0f7}
+.hashtag{font-family:var(--script);font-size:clamp(1.9rem,8.6vw,4.4rem);margin:4px 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+
+/* ============ FINAL ============ */
+.final{min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:120px 22px}
+.final::after{content:"";position:absolute;inset:-5%;background:url(navidad-img/final.jpg) center/cover;animation:acerca 22s ease-in-out infinite alternate;z-index:0}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(13,31,66,.62),rgba(13,31,66,.35) 75%),linear-gradient(180deg,rgba(13,31,66,.2),rgba(13,31,66,.6));z-index:1}
+.final h2{font-family:var(--script);font-size:clamp(3.6rem,12vw,6.4rem);color:#fff;line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.final .gracias{font-family:var(--serif);font-style:italic;font-size:1.15rem;max-width:560px;margin:16px auto 22px;color:#eef4fd}
+.final .firma{letter-spacing:.4em;font-size:.86rem;text-align:center;padding-left:.4em}
+.creditos{background:var(--azul-osc);color:#a9bcdb;text-align:center;font-size:.8rem;padding:22px}
+.creditos a{color:#fff}
+
+/* música y toast */
+.musica{position:fixed;left:18px;bottom:18px;z-index:110;width:52px;height:60px;border:0;background:none;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center}
+.musica .tapa{width:16px;height:9px;border-radius:2px;background:linear-gradient(90deg,#9aa9bf,#f3f6fb,#9aa9bf)}
+.musica .bola{width:48px;height:48px;border-radius:50%;margin-top:-1px;display:grid;place-items:center;color:#fff;font-size:1.15rem;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8) 0 5%,transparent 20%),radial-gradient(circle at 50% 62%,#e05560,#8e1520);box-shadow:0 10px 20px -6px rgba(142,21,32,.6)}
+.musica.sonando .bola{animation:gira-lento 5s linear infinite}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--azul);color:#fff;padding:12px 22px;border-radius:999px;font-size:.88rem;z-index:140;transition:.35s}
+.toast.on{transform:translate(-50%,0)}
+
+
+/* coronas navideñas (cuenta regresiva) */
+.coronas{display:flex;justify-content:center;gap:clamp(6px,3vw,30px);margin-top:34px}
+.corona{position:relative;width:clamp(76px,21vw,120px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff 55%,var(--hielo) 100%);border:1.5px solid var(--azul-cla);box-shadow:0 14px 26px -16px rgba(31,63,122,.45)}
+.corona::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(58,107,184,.35)}
+.corona .aro{position:absolute;inset:14%;width:72%;height:72%;color:var(--azul-cla);opacity:.28}
+.corona .num{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;font-size:clamp(.5rem,1.6vw,.62rem);letter-spacing:.2em;color:var(--suave);line-height:1.2}
+.corona b{font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,4.6vw,2.2rem);color:var(--azul);letter-spacing:0;line-height:1;margin-bottom:3px}
+.padrinos.honor{grid-template-columns:1fr 1fr;max-width:640px;margin:0 auto}
+.padrinos.honor p{line-height:1.6}
+.paleta .tono{display:flex;flex-direction:column;align-items:center}
+.paleta .tono span{width:clamp(46px,12vw,60px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px var(--hielo-2),0 10px 18px -8px rgba(13,31,66,.45)}
+.paleta .tono small{font-size:.72rem;color:var(--suave);margin-top:8px;letter-spacing:.06em}
+.rsvp{padding-bottom:26px}
+.rsvp .adultos{margin-bottom:0}
+
+/* ============ MENÚ ============ */
+.menu-sec{background:linear-gradient(180deg,var(--hielo),#fff)}
+.menu-carta{position:relative;max-width:560px;margin:20px auto 0;background:#fff;border-radius:8px;padding:56px 36px 44px;box-shadow:var(--sombra)}
+.menu-carta::before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,35,47,.35);border-radius:4px;pointer-events:none}
+.menu-carta::after{content:"";position:absolute;inset:15px;border:1px solid rgba(184,35,47,.15);border-radius:3px;pointer-events:none}
+.menu-carta .acebo-menu{position:absolute;left:50%;top:-34px;width:120px;transform:translateX(-50%);filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
+.platillo .ico{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;background:var(--hielo);display:grid;place-items:center}
+.platillo .ico .ico-linea{width:40px;height:40px}
+.platillo small{display:block;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+.platillo h3{margin:4px 0}
+.platillo p{color:var(--suave);font-size:.98rem;line-height:1.5;margin:0}
+.menu-sep{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto;color:var(--azul-cla)}
+.menu-sep::before,.menu-sep::after{content:"";width:46px;height:1px;background:var(--hielo-2)}
+.menu-sep svg{width:16px;height:16px}
+.menu-bebidas{font-size:.98rem;color:var(--suave);margin:0}
+.menu-bebidas b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--azul)}
+.menu-nota{max-width:460px;margin:26px auto 0;font-size:.95rem;color:var(--suave)}
+
+/* ============ POR QUÉ ESTE LUGAR ============ */
+.lugar{background:#fff}
+.lugar-foto{position:relative;max-width:520px;margin:10px auto 28px;border-radius:220px 220px 14px 14px;overflow:hidden;border:8px solid #fff;box-shadow:0 0 0 1px var(--hielo-2),var(--sombra);aspect-ratio:4/5}
+.lugar-foto img{width:100%;height:100%;object-fit:cover;display:block;animation:acerca 22s ease-in-out infinite alternate}
+.lugar-foto span{position:absolute;left:0;right:0;bottom:0;padding:50px 10px 18px;background:linear-gradient(transparent,rgba(13,31,66,.75));color:#fff;font-family:var(--script);font-size:2.2rem;line-height:1}
+.lugar-texto{max-width:600px;margin:0 auto 34px;color:var(--suave)}
+.razones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.razon{background:linear-gradient(180deg,#fff,var(--hielo));border:1px solid var(--hielo-2);border-radius:18px;padding:26px 18px}
+.razon .ico{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--hielo-2);display:grid;place-items:center}
+.razon .ico svg{width:36px;height:36px}
+.razon .estrella-luz{width:44px;height:44px;color:#f6c548;filter:drop-shadow(0 0 4px rgba(246,197,72,.9)) drop-shadow(0 0 10px rgba(246,197,72,.55))}
+.razon h3{font-size:1.15rem;margin-bottom:6px}
+.razon p{font-size:.92rem;color:var(--suave);margin:0}
+@media (max-width:760px){.razones{grid-template-columns:1fr}.lugar-foto{max-width:320px}}
+
+/* espacios más cortos: menú → vestimenta → dónde y cuándo */
+section.menu-sec{padding-bottom:clamp(24px,3.5vw,44px)}
+section.vestimenta{padding-top:clamp(24px,3.5vw,44px);padding-bottom:clamp(40px,5vw,60px)}
+section#eventos{padding-top:clamp(40px,5vw,60px)}
+
+@media (max-width:860px){
+  .regalos-grid{gap:40px 16px}
+  .regalos-grid .caja{flex-basis:calc((100% - 16px)/2)}
+  .polas{grid-template-columns:1fr 1fr;gap:40px 22px}
+  .tendedero .cuerda,.tendedero .lucecitas{display:none}
+  .momento:nth-child(n){margin-top:0}
+  .pola::after{content:"";position:absolute;left:-40px;right:-40px;top:-2px;height:2px;background:#8a6a4a;z-index:-1}
+}
+@media (max-width:760px){
+  section{padding:84px 18px}
+  .padres,.eventos,.hoteles{grid-template-columns:1fr}
+  .padrinos{grid-template-columns:1fr 1fr;gap:10px}
+  .eventos{gap:66px}
+  .postal .info p{max-width:none}
+  .galeria{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .serie::before{left:31px}
+  .serie li,.serie li:nth-child(even){grid-template-columns:62px 1fr;min-height:96px}
+  .serie .bulbo,.serie li:nth-child(even) .bulbo{grid-column:1;grid-row:1}
+  .serie .lado,.serie li:nth-child(even) .lado{grid-column:2;grid-row:1;justify-content:flex-end;text-align:left;flex-direction:row-reverse}
+  .serie .marco{width:54px;height:54px;flex-basis:54px}
+  .itinerario-sec{background-attachment:scroll}
+  .lb-btn{display:none}.lb-foto{padding:60px 10px}
+  .vestimenta .lazo-esquina{width:150px}
+  .dress .ico{width:120px;height:120px}
+  .dress .ico-linea{width:68px;height:68px}
+  .etiqueta{padding:18px 26px 18px 54px;gap:16px}
+  .etiqueta .cordon{display:none}
+  .carta .acebo{width:130px;left:-22px;top:-40px}
+  .carta .sello{width:74px;height:74px;right:-6px}
+  .colinas svg{height:70px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  #nieve{display:none}
+}
+</style>
+</head>
+<body class="cerrada">
+
+<!-- símbolos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="brazo"><path d="M0 0V-44M0-15l-10-10M0-15l10-10M0-29l-8-8M0-29l8-8M0-44l-4-4M0-44l4-4"/></g>
+    <symbol id="copo" viewBox="-50 -50 100 100"><g class="copo"><use href="#brazo"/><use href="#brazo" transform="rotate(60)"/><use href="#brazo" transform="rotate(120)"/><use href="#brazo" transform="rotate(180)"/><use href="#brazo" transform="rotate(240)"/><use href="#brazo" transform="rotate(300)"/><circle r="5"/></g></symbol>
+    <symbol id="acebo" viewBox="0 0 120 80">
+      <path fill="#2c6e49" d="M60 44C52 38 46 30 34 30c2 4-1 6-5 6 2 3 0 6-4 7 3 2 2 5-1 7 10 2 20 0 36-6z"/>
+      <path fill="#1d4d33" d="M60 44c8-8 12-18 24-20-1 4 2 7 6 6-1 4 2 6 6 6-2 3 0 6 3 8-10 4-22 4-39 0z"/>
+      <path fill="none" stroke="#4d9a6c" stroke-width="1.2" d="M60 44C48 38 40 36 30 38M60 44c10-6 18-10 34-10"/>
+      <circle cx="56" cy="46" r="6" fill="#b8232f"/><circle cx="66" cy="47" r="6" fill="#d33a44"/><circle cx="61" cy="38" r="5.5" fill="#9b1a24"/>
+      <circle cx="54" cy="44" r="1.6" fill="#fff" opacity=".7"/><circle cx="64" cy="45" r="1.6" fill="#fff" opacity=".7"/>
+    </symbol>
+    <symbol id="mono" viewBox="0 0 100 60">
+      <path d="M50 30C38 14 16 4 8 12s4 30 42 18z"/><path d="M50 30C62 14 84 4 92 12s-4 30-42 18z"/>
+      <path d="M48 32L30 58l10-2 4 4 8-28zM52 32l18 26-10-2-4 4-8-28z"/>
+      <ellipse cx="50" cy="30" rx="8" ry="7"/>
+      <path d="M18 14c8 0 20 6 28 14M82 14c-8 0-20 6-28 14" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+    </symbol>
+    <symbol id="estrella" viewBox="0 0 100 100"><path fill="currentColor" d="M50 4l12 32 34 2-27 21 10 33-29-19-29 19 10-33L4 38l34-2z"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<!-- ============ APERTURA: SOBRE NAVIDEÑO ============ -->
+<div id="sobre" role="dialog" aria-label="Abrir invitación">
+  <div class="fondo"></div>
+  <div class="luces-fondo" aria-hidden="true"></div>
+  <div class="sobre-wrap">
+    <div class="sobre-nav" id="abrir" role="button" tabindex="0" aria-label="Abrir invitación">
+      <div class="marco">
+        <svg class="cuerpo" viewBox="0 0 300 200" preserveAspectRatio="none">
+          <defs>
+            <pattern id="forro" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#a51e28"/><use href="#copo" x="5" y="5" width="24" height="24" style="color:rgba(255,255,255,.35)"/></pattern>
+            <linearGradient id="bolsillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eef9"/></linearGradient>
+            <pattern id="copitos-s" width="46" height="46" patternUnits="userSpaceOnUse"><use href="#copo" x="6" y="8" width="10" height="10" style="color:rgba(58,107,184,.16)"/><use href="#copo" x="28" y="28" width="7" height="7" style="color:rgba(58,107,184,.13)"/></pattern>
+          </defs>
+          <rect width="300" height="200" fill="url(#forro)"/>
+          <path d="M0 0L150 112L300 0V200H0Z" fill="url(#bolsillo)"/>
+          <path d="M0 0L150 112L300 0V200H0Z" fill="url(#copitos-s)"/>
+          <path d="M0 200L132 104M300 200L168 104" stroke="rgba(31,63,122,.14)" stroke-width="1.2" fill="none"/>
+        </svg>
+        <div class="remite">Con amor,<br>Naty &amp; Gabo</div>
+        <div class="matasellos-s">S. MIGUEL<br>18 DIC<br>2027</div>
+        <div class="estampilla-s"><div><svg viewBox="0 0 120 80"><use href="#acebo"/></svg></div></div>
+      </div>
+      <div class="solapa"><svg viewBox="0 0 286 108" preserveAspectRatio="none">
+        <defs><linearGradient id="solapa-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edf3fb"/></linearGradient></defs>
+        <path d="M0 0H286L143 108Z" fill="url(#solapa-g)"/>
+        <path d="M14 5H272L143 98Z" fill="none" stroke="rgba(184,35,47,.55)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+        <path d="M0 0L143 108L286 0" fill="none" stroke="rgba(31,63,122,.22)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </svg></div>
+      <svg class="acebo-sello" viewBox="0 0 120 80"><use href="#acebo"/></svg>
+      <div class="sello-nav"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="sobre-nombres">Natalia <span class="amp">&amp;</span> Gabriel</div>
+    <p class="sobre-frase toca-sobre">Toca el sello para abrir</p>
+  </div>
+</div>
+
+<!-- ============ PORTADA ============ -->
+<header class="portada">
+  <div class="portada-inner">
+    <p class="eyebrow">Con amor</p>
+    <h1>Natalia <span class="amp">&amp;</span> Gabriel</h1>
+    <p class="regalo-txt">nos casamos y queremos que seas parte del regalo más bonito de nuestras vidas</p>
+    <p class="fecha"><svg viewBox="0 0 100 100"><use href="#copo"/></svg>18 · diciembre · 2027<svg viewBox="0 0 100 100"><use href="#copo"/></svg></p>
+  </div>
+  <div class="colinas" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 70Q180 20 360 56T720 50T1080 60T1440 40V110H0z" fill="#fff" opacity=".55"/><path d="M0 86Q240 50 480 78T960 72T1440 70V110H0z" fill="#f7faff"/></svg></div>
+</header>
+
+<!-- ============ BIENVENIDA + CUENTA REGRESIVA ============ -->
+<section id="bienvenida" class="bienvenida centro">
+  <div class="wrap reveal">
+    <p class="eyebrow">Con la bendición de Dios y de nuestros padres</p>
+    <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    <p class="frase">“El amor es paciente, es bondadoso… todo lo cree, todo lo espera, todo lo soporta. El amor nunca deja de ser.”</p>
+    <p class="cita">1 CORINTIOS 13</p>
+    <p style="margin-top:30px;max-width:580px;margin-inline:auto">Entre luces, villancicos y abrazos, uniremos nuestras vidas para siempre. Nada nos haría más felices que celebrarlo contigo en la época más mágica del año.</p>
+    <p class="eyebrow" style="margin-top:40px;margin-bottom:0">Faltan</p>
+    <div class="coronas" aria-label="Cuenta regresiva">
+      <div class="corona"><svg class="aro" viewBox="0 0 100 100" aria-hidden="true"><use href="#copo"/></svg><div class="num"><b id="d">0</b>DÍAS</div></div>
+      <div class="corona"><svg class="aro" viewBox="0 0 100 100" aria-hidden="true"><use href="#copo"/></svg><div class="num"><b id="h">0</b>HORAS</div></div>
+      <div class="corona"><svg class="aro" viewBox="0 0 100 100" aria-hidden="true"><use href="#copo"/></svg><div class="num"><b id="m">0</b>MIN</div></div>
+      <div class="corona"><svg class="aro" viewBox="0 0 100 100" aria-hidden="true"><use href="#copo"/></svg><div class="num"><b id="s">0</b>SEG</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PADRES Y PADRINOS ============ -->
+<section class="familia centro" id="padres">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Con el amor y la guía de</p>
+      <h2>Nuestros padres</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="padres reveal">
+      <div><small>Padres de la novia</small><p>Adriana Morales Ibarra<br>Fernando Ruiz Salgado</p></div>
+      <div><small>Padres del novio</small><p>Carmen Villaseñor Díaz<br>Ricardo Navarro Paz <span class="nota-cielo">✝</span></p><span class="nota-cielo">Que nos acompaña desde el cielo</span></div>
+    </div>
+    <div class="reveal">
+      <h2>Nuestros padrinos</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="padrinos reveal">
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 20h10v22H19z"/><path d="M24 20v-2" class="fino"/><path d="M24 16c-3-3-3-6 0-10 3 4 3 7 0 10z" class="relleno"/><circle cx="24" cy="12" r="7" class="fino" stroke-dasharray="1 2.5"/><path d="M24 30c-3-3-7-3-7 0s4 3 7 0c3-3 7-3 7 0s-4 3-7 0z" class="relleno-suave"/><path d="M24 30l-3 6M24 30l3 6" class="fino"/><path d="M15 42h18"/></svg></div><small>Velación</small><p>Mónica y Javier Lozano</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="30" r="10"/><circle cx="29" cy="27" r="10"/><path d="M26 13l3-4 3 4-3 4z" class="relleno"/><path d="M38 9v4M36 11h4M10 14v3M8.5 15.5h3" class="fino"/></svg></div><small>Anillos</small><p>Daniela y Óscar Reyes</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 24l3-11h18l3 11" class="fino"/><circle cx="18" cy="21" r="3.5" class="relleno-suave"/><circle cx="30" cy="21" r="3.5" class="relleno-suave"/><circle cx="24" cy="19" r="3.5" class="relleno-suave"/><circle cx="18" cy="21" r="3.5"/><circle cx="30" cy="21" r="3.5"/><circle cx="24" cy="19" r="3.5"/><path d="M10 24h28v18H10z" fill="#fff"/><path d="M10 30h28" class="fino"/><path d="M22 30h4v4h-4z" class="relleno"/></svg></div><small>Arras</small><p>Paola y Enrique Soto</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-5-7-15-9-17-2s8 10 17 2c9-8 19-5 17 2s-12 5-17-2z" class="fino"/><path d="M24 22c-5-7-15-9-17-2s8 10 17 2c9-8 19-5 17 2s-12 5-17-2z" class="fino cuentas"/><path d="M24 23v12" class="fino"/><path d="M24 23v12" class="fino cuentas"/><path d="M24 35v9M20.5 38.5h7"/></svg></div><small>Lazo</small><p>Karla y Miguel Ángel Ríos</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14c-5-3-11-4-17-3v24c6-1 12 0 17 3 5-3 11-4 17-3V11c-6-1-12 0-17 3z"/><path d="M24 14v24"/><path d="M33 17v8M30 20h6" class="fino"/><path d="M8 38c2 4 5 6 9 6" class="fino" stroke-dasharray="0.1 3.2" stroke-width="2.4"/><path d="M17 44l1 2" class="fino"/></svg></div><small>Biblia y rosario</small><p>Teresa y Alberto Cruz</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 20l5 12M29 20l-5 12M24 16v16" class="fino"/><path d="M12 20c-3 1-4 4-3 6 3 0 5-2 6-4M36 20c3 1 4 4 3 6-3 0-5-2-6-4" class="fino"/><circle cx="17" cy="15" r="5.5" class="relleno-suave"/><circle cx="31" cy="15" r="5.5" class="relleno-suave"/><circle cx="24" cy="10" r="5.5" class="relleno-suave"/><circle cx="17" cy="15" r="5.5"/><circle cx="31" cy="15" r="5.5"/><circle cx="24" cy="10" r="5.5"/><path d="M17 15.5c0-1.6 2.2-1.6 2.2 0s-3.2 2.6-4.4 0 2-4.5 5-3M31 15.5c0-1.6 2.2-1.6 2.2 0s-3.2 2.6-4.4 0 2-4.5 5-3M24 10.5c0-1.6 2.2-1.6 2.2 0s-3.2 2.6-4.4 0 2-4.5 5-3" class="fino"/><path d="M24 32c-3-3-7-2-6 1s5 1 6-1c1 2 5 4 6 1s-3-4-6-1z" class="relleno"/><path d="M22 34l-2 10M26 34l2 10M24 34v10" class="fino"/></svg></div><small>Ramo</small><p>Renata Ruiz Morales</p></div>
+    </div>
+    <div class="reveal" style="margin-top:60px">
+      <h2>Damas y caballeros de honor</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="padrinos honor reveal">
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6v6M29 6v6" class="fino"/><path d="M18 12c2 2 4 2 6 0 2 2 4 2 6 0l-1 9H19z" class="relleno-suave"/><path d="M19 21h10"/><path d="M19 21c-2 8-6 15-9 21 9 3 19 3 28 0-3-6-7-13-9-21z"/><path d="M22 24c-1 7-3 13-5 19M26 24c1 7 3 13 5 19" class="fino"/><path d="M24 21c-3-3-5-1-4 0s3 1 4 0c1 1 3 1 4 0s-1-3-4 0z" class="relleno"/></svg></div><small>Damas de honor</small><p>Sofía Ruiz<br>Andrea Navarro<br>Lucía Herrera<br>Valeria Campos</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6L8 11v32h32V11l-8-5"/><path d="M16 6l8 18 8-18"/><path d="M16 6l-4 10 4 2-2 3 10 13 10-13-2-3 4-2-4-10" class="relleno-suave"/><path d="M24 34v9" class="fino"/><path d="M24 11l-6-3v7zM24 11l6-3v7z" class="relleno"/><circle cx="24" cy="38" r="1" class="relleno"/><path d="M32 29c-2-2-4-1-3 1l3 3 3-3c1-2-1-3-3-1z" class="relleno"/></svg></div><small>Caballeros de honor</small><p>Diego Navarro<br>Sebastián Ortega<br>Emiliano Ruiz<br>Andrés Fuentes</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORIA: TENDEDERO ============ -->
+<section class="historia centro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Cómo empezó todo</p>
+      <h2>Nuestra historia</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="tendedero reveal">
+      <svg class="cuerda" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 150 1000 4" vector-effect="non-scaling-stroke"/></svg>
+      <div class="lucecitas" aria-hidden="true"></div>
+      <div class="polas">
+        <div class="momento"><div class="pola"><img loading="lazy" src="navidad-img/historia-1.jpg" alt="Posada navideña"><span class="anio">2019</span></div><h3>Nos conocimos</h3><p>En una posada, entre piñatas y ponche, cantando villancicos desafinados.</p></div>
+        <div class="momento"><div class="pola"><img loading="lazy" src="navidad-img/historia-2.jpg" alt="Paseo en la nieve"><span class="anio">2020</span></div><h3>Primera cita</h3><p>Un chocolate caliente que se enfrió porque no dejamos de platicar.</p></div>
+        <div class="momento"><div class="pola"><img loading="lazy" src="navidad-img/historia-3.jpg" alt="Árbol de Navidad"><span class="anio">2023</span></div><h3>Nuestro primer árbol</h3><p>Lo decoramos juntos en nuestro primer hogar. Desde entonces es tradición.</p></div>
+        <div class="momento"><div class="pola"><img loading="lazy" src="navidad-img/historia-4.jpg" alt="Anillo de compromiso"><span class="anio">2026</span></div><h3>¡Dijo que sí!</h3><p>En Nochebuena, bajo el árbol, con la familia como testigo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PALABRAS DE LOS NOVIOS ============ -->
+<section class="carta-sec oscuro centro" id="palabras">
+  <div class="wrap reveal" style="margin-bottom:46px">
+    <p class="eyebrow" style="color:#cfe0f7">De nuestro corazón al tuyo</p>
+    <h2 style="color:#fff">Palabras de los novios</h2>
+    <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+  </div>
+  <div class="carta reveal">
+    <svg class="acebo" viewBox="0 0 120 80" aria-hidden="true"><use href="#acebo"/></svg>
+    <div class="saludo">Querida familia y amigos:</div>
+    <p>Hay personas que hacen que la Navidad se sienta como estar en casa, y tú eres una de ellas.</p>
+    <p>Este diciembre vamos a unir nuestras vidas para siempre y, entre todas las luces, no imaginamos ese momento sin tu sonrisa cerca.</p>
+    <p>Gracias por cada abrazo, cada consejo y cada recuerdo que nos ha traído hasta aquí. Ven a celebrar con nosotros la noche más especial de nuestras vidas.</p>
+    <p class="firma">Con todo nuestro cariño,<br>Natalia &amp; Gabriel</p>
+    <div class="sello" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+  </div>
+</section>
+
+<!-- ============ ITINERARIO: COPOS ============ -->
+<section class="itinerario-sec oscuro centro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Una noche llena de luz</p>
+      <h2>Itinerario</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <ul class="serie reveal">
+      <li><div class="lado"><div><time>18:00</time><span>Ceremonia religiosa</span></div><div class="marco"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v8M21 7h6"/><path d="M14 22l10-10 10 10"/><path d="M16 20v22h16V20"/><path d="M8 42V30l8-6M40 42V30l-8-6"/><path d="M6 42h36"/><path d="M21 42v-7a3 3 0 0 1 6 0v7"/><circle cx="24" cy="25" r="2.5" class="fino"/></svg></div></div><div class="bulbo"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div></li>
+      <li><div class="lado"><div><time>20:30</time><span>Ponche y cóctel de bienvenida</span></div><div class="marco"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(13 42) rotate(12)"><path d="M-3.6 -25h7.2l-.6 7.6c-.3 2.6-1.8 3.7-3 3.7s-2.7-1.1-3-3.7z" class="relleno-suave"/><path d="M-4 -30h8l-1 13c-.3 3-2 4.5-3 4.5s-2.7-1.5-3-4.5z"/><path d="M0 -12.5v12.5M-4.5 0h9"/><circle cx="-1" cy="-19.5" r=".8" class="relleno"/><circle cx="1" cy="-22.5" r=".7" class="relleno"/></g><g transform="translate(35 42) rotate(-12)"><path d="M-3.6 -25h7.2l-.6 7.6c-.3 2.6-1.8 3.7-3 3.7s-2.7-1.1-3-3.7z" class="relleno-suave"/><path d="M-4 -30h8l-1 13c-.3 3-2 4.5-3 4.5s-2.7-1.5-3-4.5z"/><path d="M0 -12.5v12.5M-4.5 0h9"/><circle cx="-1" cy="-19.5" r=".8" class="relleno"/><circle cx="1" cy="-22.5" r=".7" class="relleno"/></g><path d="M24 2.5v3.5M19.5 4.5l1.8 1.8M28.5 4.5l-1.8 1.8" class="fino"/></svg></div></div><div class="bulbo"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div></li>
+      <li><div class="lado"><div><time>21:15</time><span>Entrada de los novios</span></div><div class="marco"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V22a16 16 0 0 1 32 0v20"/><path d="M13 42V23a11 11 0 0 1 22 0v19" class="fino"/><path d="M24 34c-6-4-8-7-6-10s5-1 6 1c1-2 4-4 6-1s0 6-6 10z" class="relleno"/><path d="M5 42h38"/><circle cx="8" cy="18" r="2" class="relleno-suave"/><circle cx="40" cy="18" r="2" class="relleno-suave"/></svg></div></div><div class="bulbo"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div></li>
+      <li><div class="lado"><div><time>21:45</time><span>Cena navideña</span></div><div class="marco"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="12"/><circle cx="24" cy="25" r="8" class="fino"/><path d="M6 8v8c0 2 1 3 2 3s2-1 2-3V8M8 8v34"/><path d="M41 8c-3 2-4 6-4 12h4v22"/><path d="M21 25c0-2 1-3 3-3" class="fino"/></svg></div></div><div class="bulbo"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div></li>
+      <li><div class="lado"><div><time>23:00</time><span>Vals y baile</span></div><div class="marco"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 34V10l20-5v24"/><path d="M18 16l20-5" class="fino"/><ellipse cx="13" cy="34" rx="5" ry="4" class="relleno"/><ellipse cx="33" cy="29" rx="5" ry="4" class="relleno"/><path d="M6 14c2-2 4-2 6 0M40 38c2 2 4 2 5 0" class="fino"/></svg></div></div><div class="bulbo"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div></li>
+      <li><div class="lado"><div><time>02:00</time><span>Tornafiesta con chocolate caliente</span></div><div class="marco"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34a18 18 0 0 1 36 0z"/><path d="M10 30c3-4 6-4 9-2 3-3 7-3 10 0 3-2 6-2 9 2" class="fino"/><circle cx="15" cy="24" r="1.6" class="relleno"/><circle cx="24" cy="21" r="1.6" class="relleno"/><circle cx="32" cy="24" r="1.6" class="relleno"/><path d="M18 20c1-2 3-3 5-3M27 18c2 0 4 1 5 3" class="fino"/><path d="M12 40h24" class="fino"/></svg></div></div><div class="bulbo"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MENÚ ============ -->
+<section class="menu-sec centro" id="menu">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Para consentirte</p>
+      <h2>Menú</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="menu-carta reveal">
+      <svg class="acebo-menu" viewBox="0 0 120 80" aria-hidden="true"><use href="#acebo"/></svg>
+      <div class="platillo"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h38c0 10-8 17-19 17S5 34 5 24z"/><path d="M11 24c-2-7 4-11 9-8 1-7 10-7 11 0 5-2 9 3 6 8" class="relleno-suave"/><path d="M20 16c2 3 2 5 2 8M31 16c-2 3-3 5-3 8" class="fino"/><path d="M17 43h14"/></svg></div><small>Entrada</small><h3>Ensalada navideña</h3><p>Manzana, nuez, arándanos y vinagreta de granada</p></div>
+      <div class="menu-sep" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+      <div class="platillo"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 26h34c0 9-7 15-17 15S7 35 7 26z"/><ellipse cx="24" cy="26" rx="17" ry="4" class="relleno-suave"/><path d="M4 44h40"/><path class="humito" d="M17 18c-3-4 3-5 0-10"/><path class="humito h2" d="M24 17c-3-4 3-5 0-10"/><path class="humito h3" d="M31 18c-3-4 3-5 0-10"/></svg></div><small>Crema</small><h3>Crema de castañas</h3><p>Con un toque de canela y pan tostado</p></div>
+      <div class="menu-sep" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+      <div class="platillo"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 38h40M9 43h30"/><g class="tapa-plato"><path d="M7 37a17 17 0 0 1 34 0z" class="relleno-suave"/><circle cx="24" cy="17" r="2.500"/><path d="M13 33c1-5 4-8 8-9" class="fino"/></g></svg></div><small>Plato fuerte</small><h3>Lomo relleno en salsa de ciruela</h3><p>Puré de camote y verduras al romero</p></div>
+      <div class="menu-sep" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+      <div class="platillo"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 42V30h30v12z"/><path d="M14 30V20h20v10z" class="relleno-suave"/><path d="M9 34c3 4 5 4 7.500 0 3 4 5 4 7.500 0 3 4 5 4 7.500 0 3 4 5 4 7.500 0" class="fino"/><path d="M5 42h38"/><g class="lat"><path transform="translate(24 13)" d="M0 5C-5 1.5-7-.8-7-3.4-7-5.6-5.4-7-3.6-7-2-7-.7-6.200 0-4.800.7-6.200 2-7 3.600-7 5.400-7 7-5.600 7-3.400 7-.8 5 1.500 0 5z" class="relleno"/></g></svg></div><small>Postre</small><h3>Tronco navideño de chocolate</h3><p>Acompañado de buñuelos con miel de piloncillo</p></div>
+      <div class="menu-sep" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+      <p class="menu-bebidas"><b>Para brindar</b>Ponche navideño, vino tinto y blanco, barra libre y chocolate caliente</p>
+    </div>
+    <p class="menu-nota reveal">Si eres vegetariano o tienes alguna alergia, cuéntanoslo al confirmar tu asistencia.</p>
+  </div>
+</section>
+
+<!-- ============ CÓDIGO DE VESTIMENTA ============ -->
+<section class="vestimenta centro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Para lucir increíble</p>
+      <h2>Código de vestimenta</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+      <h3 style="font-size:1.9rem">Formal de invierno</h3>
+    </div>
+    <div class="dress reveal">
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M25 5c0 4 0 7 1 11M39 5c0 4 0 7-1 11" class="fino"/><path d="M26 16c2-2 4-2 6 1 2-3 4-3 6-1l-1.5 12h-9z" class="relleno-suave"/><path d="M26 16c2-2 4-2 6 1 2-3 4-3 6-1l-1.5 12h-9z"/><path d="M27.5 28h9"/><path d="M29 28l-3-2.5v5zM35 28l3-2.5v5z" class="relleno"/><circle cx="32" cy="28" r="1.3" class="relleno"/><path d="M27.5 29.5C22 40 15 50 9 58c7 3 15 4 23 3 8 1 16 0 23-3-6-8-13-18-18.5-28.5"/><path d="M30 31c-3 10-6 19-9 29M34 31c3 10 6 19 9 29M32 31v30" class="fino"/><path d="M9 58c3 1 5 0 6-1 2 2 4 2 6 1 2 2 5 2 7 1 2 2 6 2 8 0 2 2 5 2 7 0 2 2 4 2 6 0 1 1 3 2 6 1" class="fino"/></svg></div><h3>Ellas</h3><p>Vestido largo</p></div>
+      <div><div class="ico"><svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 7l10 5 10-5 11 7c2 14 2 30 1 45H10C9 44 9 28 11 14z"/><path d="M27 10l5 6 5-6" class="fino"/><path d="M22 7l4 18-3 3 9 18M42 7l-4 18 3 3-9 18"/><path d="M27 16l5 2.5 5-2.5v6l-5-2.5-5 2.5z" class="relleno"/><circle cx="32" cy="19" r="1.4" class="relleno"/><path d="M32 22v24" class="fino"/><circle cx="32" cy="27" r=".9" class="relleno"/><circle cx="32" cy="33" r=".9" class="relleno"/><circle cx="32" cy="50" r="1.4"/><path d="M41 36h8" /><path d="M42 36l2-4 1.5 2 1.5-2.5 1 4.5" class="relleno-suave"/><path d="M15 40h7M15 47h7" class="fino"/><path d="M11 14c-3 2-4 6-4 10M53 14c3 2 4 6 4 10" class="fino"/></svg></div><h3>Ellos</h3><p>Traje oscuro y corbata</p></div>
+    </div>
+    <div class="reveal">
+      <p class="nota">Te sugerimos los colores de la temporada. El blanco y sus tonos están reservados para la novia.</p>
+      <p class="nota-frio"><svg viewBox="0 0 100 100"><use href="#copo"/></svg>Las noches de diciembre son frías: trae tu abrigo o rebozo más bonito</p>
+      <div class="paleta">
+        <div class="tono"><span style="background:#1f3f7a"></span><small>Azul noche</small></div>
+        <div class="tono"><span style="background:#7a1c2b"></span><small>Vino</small></div>
+        <div class="tono"><span style="background:#1d4d33"></span><small>Verde pino</small></div>
+        <div class="tono"><span style="background:#d9bf8a"></span><small>Champaña</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CEREMONIA Y RECEPCIÓN: POSTALES ============ -->
+<section id="eventos" class="eventos-sec centro">
+  <span class="copo-fondo" style="right:-30px;top:30px;--t:180px" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></span>
+  <span class="copo-fondo" style="left:-30px;bottom:20px;--t:140px" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></span>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Sábado 18 de diciembre de 2027</p>
+      <h2>¿Dónde y cuándo?</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="eventos" style="margin-top:60px">
+      <article class="postal reveal">
+        <div class="estampilla"><div class="dentro"><svg viewBox="0 0 100 100" style="color:#fff"><use href="#copo"/></svg>MÉXICO<br>2027</div></div>
+        <div class="matasellos">SAN MIGUEL<br>18 · DIC<br>2027</div>
+        <div class="foto" style="background-image:url(navidad-img/ceremonia.jpg)"><span>Ceremonia</span></div>
+        <div class="info">
+          <p class="eyebrow">Ceremonia religiosa</p>
+          <div class="hora">6:00 p.m.</div>
+          <h3>Parroquia de San Miguel Arcángel</h3>
+          <p>Plaza Principal s/n, Zona Centro, San Miguel de Allende, Gto.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Miguel+Arcangel+San+Miguel+de+Allende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
+        </div>
+      </article>
+      <article class="postal reveal">
+        <div class="estampilla verde"><div class="dentro"><svg viewBox="0 0 120 80"><use href="#acebo"/></svg>FELIZ<br>NAVIDAD</div></div>
+        <div class="matasellos">CON AMOR<br>18 · DIC<br>2027</div>
+        <div class="foto" style="background-image:url(navidad-img/recepcion.jpg)"><span>Recepción</span></div>
+        <div class="info">
+          <p class="eyebrow">Recepción</p>
+          <div class="hora">8:30 p.m.</div>
+          <h3>Hacienda Santa Clara</h3>
+          <p>Carretera San Miguel – Dolores km 8, San Miguel de Allende, Gto.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hacienda+San+Miguel+de+Allende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ ESTE LUGAR ============ -->
+<section class="lugar centro" id="lugar">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Un lugar lleno de magia</p>
+      <h2>¿Por qué este lugar?</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="lugar-foto reveal"><img loading="lazy" src="navidad-img/san-miguel.jpg" alt="Calle de San Miguel de Allende iluminada con estrellas navideñas"><span>San Miguel de Allende</span></div>
+    <p class="lugar-texto reveal">Elegimos San Miguel de Allende porque aquí pasamos nuestra primera Navidad como novios. En diciembre sus calles se llenan de estrellas, campanas y luces, y no imaginamos un lugar más mágico para decir “sí, acepto” rodeados de quienes más queremos.</p>
+    <div class="razones">
+      <div class="razon reveal"><div class="ico"><svg viewBox="0 0 100 100" class="estrella-luz" aria-hidden="true"><g stroke="#f2c14e" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M50 2v10M50 88v10M2 50h10M88 50h10M16 16l7 7M77 77l7 7M84 16l-7 7M23 77l-7 7"/></g><use href="#estrella" x="20" y="20" width="60" height="60"/></svg></div><h3>Sus calles iluminadas</h3><p>En diciembre, cientos de estrellas brillan sobre sus calles empedradas.</p></div>
+      <div class="razon reveal"><div class="ico"><svg viewBox="0 0 100 100" style="color:var(--azul-med)"><use href="#copo"/></svg></div><h3>Nuestra primera Navidad</h3><p>Aquí vivimos nuestra primera Navidad juntos, entre ponche y villancicos.</p></div>
+      <div class="razon reveal"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v6M21 7h6"/><path d="M14 22l10-12 10 12"/><path d="M16 20v22h16V20"/><path d="M8 42V28l8-6M40 42V28l-8-6"/><path d="M21 42v-7a3 3 0 0 1 6 0v7" fill="#fff"/><circle cx="24" cy="25" r="2.5" class="relleno-suave"/><path d="M4 42h40"/></svg></div><h3>La parroquia de nuestros sueños</h3><p>Desde la primera vez que la vimos supimos que ahí queríamos casarnos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOSPEDAJE ============ -->
+<section class="hospedaje oscuro centro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Para tu comodidad</p>
+      <h2>Hospedaje sugerido</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="hoteles">
+      <div class="hotel reveal"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34V16M4 26h40v8M44 34v-6"/><path d="M4 34v6M44 34v6"/><circle cx="12" cy="21" r="3"/><path d="M18 26v-4c0-2 1-3 3-3h17c3 0 6 3 6 7"/><path d="M28 14c-2-2-3-3-2-5s2-1 2 0c0-1 2-2 2 0s-1 3-2 5z" class="relleno"/></svg></div><div><h3>Hotel Casa de la Nieve</h3><p>A 3 min de la parroquia. Tarifa especial con el código <b>NAVIDADNYG</b>.</p><a href="#" onclick="return false">Reservar →</a></div></div>
+      <div class="hotel reveal"><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V12"/><path d="M24 18c-6 0-10-4-10-10 6 0 10 4 10 10zM24 18c6 0 10-4 10-10-6 0-10 4-10 10z" class="relleno-suave"/><path d="M24 28c-7 0-12-5-12-11 7 0 12 5 12 11zM24 28c7 0 12-5 12-11-7 0-12 5-12 11z"/><path d="M24 38c-6 0-10-3-11-8 6 0 10 3 11 8zM24 38c6 0 10-3 11-8-6 0-10 3-11 8z"/></svg></div><div><h3>Posada del Pino</h3><p>A 10 min de la hacienda. Habrá transporte de regreso al centro.</p><a href="#" onclick="return false">Reservar →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="galeria-sec oscuro centro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Sesión preboda</p>
+      <h2>Nuestros momentos</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    </div>
+    <div class="galeria reveal">
+      <a class="alta" href="navidad-img/galeria-1.jpg"><img loading="lazy" src="navidad-img/galeria-1.jpg" alt="Los novios bajo las luces navideñas"></a>
+      <a href="navidad-img/galeria-2.jpg"><img loading="lazy" src="navidad-img/galeria-2.jpg" alt="Los novios en la nieve"></a>
+      <a href="navidad-img/galeria-3.jpg"><img loading="lazy" src="navidad-img/galeria-3.jpg" alt="Abrazo en un día de invierno"></a>
+      <a class="ancha" href="navidad-img/galeria-4.jpg"><img loading="lazy" src="navidad-img/galeria-4.jpg" alt="La novia lanza el ramo frente a las montañas nevadas"></a>
+      <a class="alta" href="navidad-img/galeria-7.jpg"><img loading="lazy" src="navidad-img/galeria-7.jpg" alt="La novia en el bosque"></a>
+      <a href="navidad-img/galeria-5.jpg"><img loading="lazy" src="navidad-img/galeria-5.jpg" alt="Caminando sobre la nieve"></a>
+      <a href="navidad-img/galeria-6.jpg"><img loading="lazy" src="navidad-img/galeria-6.jpg" alt="Jugando en la nieve"></a>
+      <a class="ancha" href="navidad-img/galeria-10.jpg"><img loading="lazy" src="navidad-img/galeria-10.jpg" alt="Paseo por el bosque nevado"></a>
+      <a href="navidad-img/galeria-8.jpg"><img loading="lazy" src="navidad-img/galeria-8.jpg" alt="Sentados en una banca nevada"></a>
+      <a href="navidad-img/galeria-9.jpg"><img loading="lazy" src="navidad-img/galeria-9.jpg" alt="Un beso en la montaña"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESEO ============ -->
+<section class="deseo centro">
+  <div class="wrap reveal">
+    <svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><use href="#estrella"/></svg>
+    <p class="grande">Este año le pedimos a la estrella más brillante una sola cosa: tenerte con nosotros</p>
+    <p class="chico">Porque la familia y los amigos son el verdadero espíritu del amor</p>
+  </div>
+</section>
+
+<!-- ============ MESA DE REGALOS ============ -->
+<section class="regalos-sec centro">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Mesa de regalos</p>
+      <h2>Un detalle bajo el árbol</h2>
+      <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+      <p class="regalos-intro">Tu presencia es nuestro mejor regalo de Navidad. Si deseas tener un detalle con nosotros, te dejamos estas opciones.</p>
+    </div>
+    <div class="regalos-grid">
+      <div class="caja reveal"><svg class="mono" viewBox="0 0 100 60" aria-hidden="true"><use href="#mono"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-2 28H12z"/><path d="M18 20v-6a6 6 0 0 1 12 0v6"/><circle cx="18" cy="20" r="1.2" class="relleno"/><circle cx="30" cy="20" r="1.2" class="relleno"/><path d="M24 36c-5-3-6-6-5-8s4-1 5 1c1-2 4-3 5-1s0 5-5 8z" class="relleno-suave"/></svg></div><h3>Liverpool</h3><p>Número de evento</p><div class="dato">51987654</div><a class="btn" target="_blank" rel="noopener" href="https://mesaderegalos.liverpool.com.mx/">Ver mesa</a></div>
+      <div class="caja reveal"><svg class="mono" viewBox="0 0 100 60" aria-hidden="true"><use href="#mono"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v24H8z"/><path d="M6 14h36v6H6z"/><path d="M24 14v30"/><path d="M24 14c-3-6-11-8-12-4s7 4 12 4c5 0 13 0 12-4s-9-2-12 4z"/><path d="M14 30h4M30 30h4" class="fino"/></svg></div><h3>Amazon</h3><p>Lista de bodas</p><div class="dato">Natalia &amp; Gabriel</div><a class="btn" target="_blank" rel="noopener" href="https://www.amazon.com.mx/wedding">Ver lista</a></div>
+      <div class="caja reveal"><svg class="mono" viewBox="0 0 100 60" aria-hidden="true"><use href="#mono"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v24H6z"/><path d="M6 14l18 14 18-14"/><path d="M6 38l13-12M42 38L29 26" class="fino"/><circle cx="24" cy="28" r="4" class="relleno"/></svg></div><h3>Lluvia de sobres</h3><p>Habrá un buzón navideño especial en la recepción para tu sobre.</p><div class="dato">El día del evento</div></div>
+      <div class="caja reveal"><svg class="mono" viewBox="0 0 100 60" aria-hidden="true"><use href="#mono"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-10 18 10z"/><path d="M10 22v14M18 22v14M30 22v14M38 22v14"/><path d="M6 40h36M8 44h32"/><circle cx="24" cy="14" r="1.6" class="relleno"/><path d="M22 26c0-2 4-2 4 0s-4 2-4 4 4 2 4 0M24 24v10" class="fino"/></svg></div><h3>Transferencia</h3><p>BBVA · Natalia Ruiz Morales</p><div class="dato">CLABE 0000 0000 0000 0000 00</div><button class="btn" data-copiar="000000000000000000">Copiar CLABE</button></div>
+      <div class="caja reveal"><svg class="mono" viewBox="0 0 100 60" aria-hidden="true"><use href="#mono"/></svg><div class="ico"><svg class="ico-linea" viewBox="0 0 48 48" aria-hidden="true"><g class="avion"><path d="M6 25l36-15-10 30-9-10z" class="relleno-suave"/><path d="M42 10L23 30v10l5-6"/></g><path d="M4 41c4-3 8-3 12-1" class="fino" stroke-dasharray="2 3"/><g class="lat"><path transform="translate(12 12) scale(.75)" d="M0 5C-5 1.5-7-.8-7-3.4-7-5.6-5.4-7-3.6-7-2-7-.7-6.2 0-4.8.7-6.2 2-7 3.6-7 5.4-7 7-5.6 7-3.4 7-.8 5 1.5 0 5z" class="relleno"/></g></svg></div><h3>Luna de miel</h3><p>Ayúdanos a vivir el viaje de nuestros sueños. Al abrir el link podrás aportar para nuestra luna de miel la cantidad que tú gustes.</p><div class="dato">Fondo de luna de miel</div><a class="btn" target="_blank" rel="noopener" href="#">Abrir link</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIRMACIÓN ============ -->
+<section id="rsvp" class="rsvp centro">
+  <div class="wrap reveal">
+    <p class="eyebrow">Confirma tu asistencia</p>
+    <h2>¿Nos acompañas?</h2>
+    <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    <div class="etiqueta-wrap">
+      <div class="etiqueta">
+        <div class="num" id="pase-num">4</div>
+        <div class="txt"><small>PASES RESERVADOS PARA TI</small></div>
+      </div>
+    </div>
+    <p class="limite">Por favor confirma antes del <b>15 de noviembre de 2027</b></p>
+
+    <form class="form" id="form-rsvp">
+      <label>¿Asistirás?</label>
+      <div class="opciones">
+        <label><input type="radio" name="asiste" value="Sí asistiré" checked> ¡Sí, ahí estaré! 🎄</label>
+        <label><input type="radio" name="asiste" value="No podré asistir"> No podré ir 😢</label>
+      </div>
+      <label for="f-nombre">Nombre</label>
+      <input id="f-nombre" name="nombre" required placeholder="Tu nombre">
+      <div id="solo-asiste">
+        <label for="f-pases">¿Cuántas personas asistirán?</label>
+        <select id="f-pases" name="pases"></select>
+        <label for="f-alergias">¿Alguna alergia o restricción alimentaria?</label>
+        <input id="f-alergias" name="alergias" placeholder="Ej. vegetariano, sin gluten…">
+        <label for="f-cancion">Un villancico o canción que no puede faltar ♫</label>
+        <input id="f-cancion" name="cancion" placeholder="Ej. All I Want for Christmas Is You">
+      </div>
+      <label for="f-mensaje">Tu deseo para los novios</label>
+      <textarea id="f-mensaje" name="mensaje" rows="3" placeholder="¡Muchas felicidades y feliz Navidad!"></textarea>
+      <button type="submit" class="btn rojo">Enviar confirmación por WhatsApp</button>
+    </form>
+    <p class="adultos">Con mucho cariño, este evento es solo para adultos. ¡Gracias por tu comprensión!</p>
+  </div>
+</section>
+
+<!-- ============ HASHTAG ============ -->
+<section class="hashtag-sec oscuro centro">
+  <div class="wrap reveal">
+    <p class="eyebrow">Comparte tus fotos</p>
+    <h2>Con nuestro hashtag</h2>
+    <div class="orn"><svg viewBox="0 0 100 100"><use href="#copo"/></svg></div>
+    <div class="hashtag">#NavidadDeNatyYGabo</div>
+    <p style="color:#dce8fa;max-width:520px;margin:0 auto">Usa este hashtag en Instagram y Facebook para que podamos revivir la noche a través de tus ojos.</p>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2>¡Te esperamos!</h2>
+    <p class="gracias">Que el amor que nos une hoy sea el mismo que nos acompañe para siempre. Gracias por ser parte de nuestra historia.</p>
+    <p class="firma">NATALIA &amp; GABRIEL</p>
+  </div>
+</section>
+<div class="creditos">Invitación creada con 💙 por <a href="https://invitacionesdigitalesbodas.mx/" target="_blank" rel="noopener">invitacionesdigitalesbodas.mx</a></div>
+
+<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<button class="musica" id="musica" aria-label="Música" title="Música"><span class="tapa"></span><span class="bola">♫</span></button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Fotos"><div class="lb-pista"></div><button class="lb-btn lb-prev" aria-label="Anterior">&#8249;</button><button class="lb-btn lb-next" aria-label="Siguiente">&#8250;</button><button class="lb-cerrar" aria-label="Cerrar">&times;</button><div class="lb-puntos"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var WHATSAPP_NOVIOS = "5210000000000";             // número de prueba
+  var FECHA = new Date("2027-12-18T18:00:00-06:00"); // hora de la ceremonia
+  var NS = "http://www.w3.org/2000/svg";
+
+  // --- Personalización por enlace: ?invitado=Familia%20Pérez&pases=3 ---
+  var q = new URLSearchParams(location.search);
+  var invitado = q.get("invitado") || "Familia González";
+  var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
+  document.getElementById("pase-num").textContent = pases;
+  var sel = document.getElementById("f-pases");
+  for(var i=1;i<=pases;i++){ var o=document.createElement("option"); o.value=o.textContent=i; if(i===pases) o.selected=true; sel.appendChild(o); }
+
+  // --- Luces difusas detrás de la esfera ---
+  var lf = document.querySelector(".luces-fondo"), colores = ["#ff4d5a","#ffd36b","#4fa3ff","#4fd18a","#ffffff"];
+  for(var k=0;k<22;k++){
+    var b=document.createElement("i"), t=6+Math.random()*16;
+    b.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+t+"px;height:"+t+"px;background:"+colores[k%5]+";animation-delay:"+(-Math.random()*3)+"s";
+    lf.appendChild(b);
+  }
+  // --- Guirnalda de pino con luces ---
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function guirnalda(svg, ancho, alto, comba, columpios, conMoños){
+    svg.setAttribute("viewBox","0 0 "+ancho+" "+alto);
+    var verdes=["#173f2a","#1d4d33","#2c6e49","#3d8a5e","#4f9a6c"], focos=["#ff4d5a","#ffd36b","#4fa3ff","#4fd18a","#fff6d8"];
+    var g=document.createElementNS(NS,"g"), luces=document.createElementNS(NS,"g");
+    var tramo=ancho/columpios, path="";
+    function y(x){ var t=(x%tramo)/tramo; return 14+comba*Math.sin(Math.PI*t); }
+    for(var x=-10;x<=ancho+10;x+=3){
+      var yy=y(Math.max(0,x));
+      for(var n=0;n<4;n++){
+        var a=rnd(0,Math.PI*2), l=rnd(9,18);
+        path+='<path d="M'+x.toFixed(1)+' '+yy.toFixed(1)+'l'+(Math.cos(a)*l).toFixed(1)+' '+(Math.sin(a)*l*0.75).toFixed(1)+'" stroke="'+verdes[(Math.random()*5)|0]+'" stroke-width="'+rnd(1.6,2.6).toFixed(1)+'"/>';
+      }
+    }
+    g.setAttribute("stroke-linecap","round"); g.innerHTML=path; svg.appendChild(g);
+    var f=0, html="";
+    for(var x=tramo/12;x<ancho;x+=tramo/7){
+      var yy=y(x)+rnd(4,9), col=focos[f%5];
+      html+='<circle class="foco" cx="'+x.toFixed(1)+'" cy="'+(yy+6).toFixed(1)+'" r="9" fill="'+col+'" opacity=".35" style="filter:blur(4px);animation-delay:'+(-rnd(0,2)).toFixed(2)+'s"/>';
+      html+='<rect x="'+(x-3).toFixed(1)+'" y="'+(yy-2).toFixed(1)+'" width="6" height="4" rx="1" fill="#2c4a38"/>';
+      html+='<ellipse class="foco" cx="'+x.toFixed(1)+'" cy="'+(yy+6).toFixed(1)+'" rx="4.5" ry="6.5" fill="'+col+'" style="animation-delay:'+(-rnd(0,2)).toFixed(2)+'s"/>';
+      f++;
+    }
+    // bayas y piñitas
+    for(var x=tramo/5;x<ancho;x+=tramo/3.2){
+      var yy=y(x);
+      html+='<g transform="translate('+x.toFixed(1)+' '+(yy-2).toFixed(1)+')"><circle r="4" fill="#b8232f"/><circle cx="6" cy="2" r="3.6" fill="#d33a44"/><circle cx="2" cy="-5" r="3.4" fill="#9b1a24"/></g>';
+    }
+    if(conMoños){
+      for(var m=0;m<=columpios;m++){
+        var mx=Math.min(ancho-40,Math.max(40,m*tramo));
+        html+='<g transform="translate('+(mx-34)+' 0) scale(.68)"><use href="#mono" fill="#c42f39"/></g>';
+        // esfera colgante
+        html+='<line x1="'+mx+'" y1="30" x2="'+mx+'" y2="62" stroke="#c9d4e4" stroke-width="1"/><circle cx="'+mx+'" cy="72" r="10" fill="'+(m%2?"#3a6bb8":"#d6b25e")+'"/><circle cx="'+(mx-3)+'" cy="68" r="2.4" fill="#fff" opacity=".7"/>';
+      }
+    }
+    luces.innerHTML=html; svg.appendChild(luces);
+  }
+  document.querySelectorAll("[data-guirnalda]").forEach(function(c){
+    var s=document.createElementNS(NS,"svg"); s.setAttribute("preserveAspectRatio","xMidYMin slice"); c.appendChild(s);
+    guirnalda(s, 1440, 120, 46, 3, true);
+  });
+  document.querySelectorAll("[data-mini-guirnalda]").forEach(function(s){ guirnalda(s, 1000, 320, 120, 1, true); });
+
+  // --- Lucecitas del tendedero ---
+  var lu=document.querySelector(".tendedero .lucecitas");
+  if(lu){ for(var k=1;k<24;k++){ var t=k/24, e=document.createElement("i"); e.style.left=(-4+108*t)+"%"; e.style.top=(4+146*t*(1-t))+"px"; e.style.setProperty("--c",colores[k%4]); e.style.animationDelay=(-Math.random()*1.6)+"s"; lu.appendChild(e);} }
+
+  // --- Nieve que cae en toda la página ---
+  (function(){
+    var cv=document.getElementById("nieve"); if(!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx=cv.getContext("2d"), dpr=Math.min(2,window.devicePixelRatio||1), W,H, copos=[], sprites=[];
+    function sprite(r, cristal){
+      var s=document.createElement("canvas"), t=Math.ceil(r*2+8); s.width=s.height=t*dpr;
+      var c=s.getContext("2d"); c.scale(dpr,dpr); c.translate(t/2,t/2);
+      c.shadowColor="rgba(40,80,150,.45)"; c.shadowBlur=3;
+      if(cristal){
+        c.strokeStyle="rgba(255,255,255,.95)"; c.lineWidth=1.2; c.lineCap="round";
+        for(var i=0;i<6;i++){ c.save(); c.rotate(i*Math.PI/3); c.beginPath(); c.moveTo(0,0); c.lineTo(0,-r); c.moveTo(0,-r*.55); c.lineTo(-r*.25,-r*.78); c.moveTo(0,-r*.55); c.lineTo(r*.25,-r*.78); c.stroke(); c.restore(); }
+      } else { c.fillStyle="rgba(255,255,255,.95)"; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); }
+      return {img:s, t:t};
+    }
+    [1.2,1.8,2.5,3.2].forEach(function(r){ sprites.push(sprite(r,false)); });
+    [6,8,10].forEach(function(r){ sprites.push(sprite(r,true)); });
+    function tam(){ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.min(110,Math.round(W*H/11000)); copos=[];
+      for(var i=0;i<n;i++) copos.push(nuevo(true)); }
+    function nuevo(inicio){ var cr=Math.random()<.12, sp=cr?sprites[4+((Math.random()*3)|0)]:sprites[(Math.random()*4)|0];
+      return {x:Math.random()*W, y:inicio?Math.random()*H:-20, vy:rnd(.35,1.1)*(cr?.7:1), a:Math.random()*6, va:rnd(.005,.02), amp:rnd(.3,1), s:sp, rot:Math.random()*6, vr:rnd(-.01,.01), cr:cr}; }
+    tam(); addEventListener("resize",tam);
+    (function bucle(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<copos.length;i++){ var p=copos[i];
+        p.y+=p.vy; p.a+=p.va; p.x+=Math.sin(p.a)*p.amp; p.rot+=p.vr;
+        if(p.y>H+20) copos[i]=nuevo(false);
+        if(p.cr){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.drawImage(p.s.img,-p.s.t/2,-p.s.t/2,p.s.t,p.s.t); ctx.restore(); }
+        else ctx.drawImage(p.s.img,p.x-p.s.t/2,p.y-p.s.t/2,p.s.t,p.s.t);
+      }
+      requestAnimationFrame(bucle);
+    })();
+  })();
+
+  // --- Abrir el sobre y entrar ---
+  var musica = document.getElementById("musica");
+  // "Toca el sobre para abrir" a la mitad del espacio entre los nombres y el final de la pantalla
+  (function(){
+    var toca=document.querySelector(".toca-sobre"), wrap=document.querySelector(".sobre-wrap");
+    function ubicar(){
+      toca.style.marginTop="0px";
+      var abajo=wrap.getBoundingClientRect().bottom, alto=toca.offsetHeight;
+      toca.style.marginTop=Math.max(20,(window.innerHeight-abajo)/2-alto/2-9.5)+"px";
+    }
+    ubicar(); window.addEventListener("resize",ubicar);
+    if(document.fonts) document.fonts.ready.then(ubicar);
+  })();
+  var abrirSobre = document.getElementById("abrir");
+  abrirSobre.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); abrirSobre.click(); } });
+  abrirSobre.addEventListener("click", function(){
+    var sobre = document.getElementById("sobre");
+    if(sobre.classList.contains("abriendo")) return;
+    sobre.classList.add("abriendo");
+    // tocar(); // la música empieza en pausa; se activa con el botón ♫
+    setTimeout(function(){ sobre.classList.add("zoom"); }, 1050);
+    setTimeout(function(){ sobre.classList.add("abierto"); document.body.classList.remove("cerrada"); }, 2350);
+  });
+  var cancion = document.getElementById("cancion");
+  cancion.volume = 0.6;
+  function tocar(){
+    var pr = cancion.play();
+    musica.classList.add("sonando");
+    if(pr && pr.catch) pr.catch(function(){ musica.classList.remove("sonando"); });
+  }
+  musica.addEventListener("click", function(){
+    if(cancion.paused){ tocar(); toast("Música ♫"); }
+    else { cancion.pause(); musica.classList.remove("sonando"); toast("Música en pausa"); }
+  });
+
+  // --- Cuenta regresiva ---
+  var pad = function(n){ return String(n).padStart(2,"0"); };
+  function tick(){
+    var t = Math.max(0, FECHA - Date.now());
+    document.getElementById("d").textContent = Math.floor(t/864e5);
+    document.getElementById("h").textContent = pad(Math.floor(t%864e5/36e5));
+    document.getElementById("m").textContent = pad(Math.floor(t%36e5/6e4));
+    document.getElementById("s").textContent = pad(Math.floor(t%6e4/1e3));
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Aparecer al hacer scroll ---
+  var els = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  } else { els.forEach(function(e){ e.classList.add("in"); }); }
+
+  // --- Galería ---
+  var lb = document.getElementById("lightbox"), pista = lb.querySelector(".lb-pista"), puntos = lb.querySelector(".lb-puntos");
+  var fotos = Array.prototype.slice.call(document.querySelectorAll(".galeria a")), actual = 0;
+  fotos.forEach(function(a, i){
+    var d = document.createElement("div"); d.className = "lb-foto";
+    var im = document.createElement("img"); im.alt = a.querySelector("img").alt; im.draggable = false; im.dataset.src = a.getAttribute("href");
+    d.appendChild(im); pista.appendChild(d);
+    puntos.appendChild(document.createElement("i"));
+    a.addEventListener("click", function(e){ e.preventDefault(); abrir(i); });
+  });
+  function cargar(i){ var im = pista.children[i] && pista.children[i].querySelector("img"); if(im && !im.getAttribute("src")) im.src = im.dataset.src; }
+  function ir(i, animar){
+    actual = Math.max(0, Math.min(fotos.length - 1, i));
+    pista.classList.toggle("anima", animar !== false);
+    pista.style.transform = "translateX(" + (-actual * 100) + "%)";
+    [actual - 1, actual, actual + 1].forEach(cargar);
+    Array.prototype.forEach.call(puntos.children, function(p, k){ p.classList.toggle("on", k === actual); });
+  }
+  function abrir(i){ lb.classList.add("on"); document.body.style.overflow = "hidden"; ir(i, false); }
+  function cerrar(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+  lb.querySelector(".lb-prev").addEventListener("click", function(e){ e.stopPropagation(); ir(actual - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function(e){ e.stopPropagation(); ir(actual + 1); });
+  lb.querySelector(".lb-cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("on")) return;
+    if(e.key === "ArrowRight") ir(actual + 1);
+    else if(e.key === "ArrowLeft") ir(actual - 1);
+    else if(e.key === "Escape") cerrar();
+  });
+  var x0 = null, y0 = 0, dx = 0, movio = false;
+  lb.addEventListener("pointerdown", function(e){
+    if(e.target.closest("button")) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; movio = false; pista.classList.remove("anima");
+  });
+  lb.addEventListener("pointermove", function(e){
+    if(x0 === null) return;
+    dx = e.clientX - x0;
+    if(Math.abs(dx) > 6) movio = true;
+    var borde = (actual === 0 && dx > 0) || (actual === fotos.length - 1 && dx < 0) ? 0.35 : 1;
+    pista.style.transform = "translateX(calc(" + (-actual * 100) + "% + " + (dx * borde) + "px))";
+  });
+  function soltar(e){
+    if(x0 === null) return;
+    var ancho = lb.clientWidth, dy = e.clientY - y0;
+    x0 = null;
+    if(!movio){ if(!e.target.closest("img")) cerrar(); else ir(actual); return; }
+    if(Math.abs(dy) > 120 && Math.abs(dy) > Math.abs(dx)) { cerrar(); return; }
+    if(dx < -ancho * 0.18) ir(actual + 1); else if(dx > ancho * 0.18) ir(actual - 1); else ir(actual);
+  }
+  lb.addEventListener("pointerup", soltar);
+  lb.addEventListener("pointercancel", soltar);
+
+  // --- Copiar CLABE ---
+  document.querySelectorAll("[data-copiar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copiar) : Promise.reject()).then(
+        function(){ toast("CLABE copiada ✓"); }, function(){ toast("CLABE: " + b.dataset.copiar); });
+    });
+  });
+
+  // --- RSVP ---
+  var form = document.getElementById("form-rsvp");
+  var soloAsiste = document.getElementById("solo-asiste");
+  form.querySelectorAll('input[name="asiste"]').forEach(function(r){
+    r.addEventListener("change", function(){ soloAsiste.style.display = form.asiste.value.indexOf("Sí") === 0 ? "" : "none"; });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var si = form.asiste.value.indexOf("Sí") === 0;
+    var msg = "🎄 Confirmación boda Natalia & Gabriel\n\n" +
+      "Invitado: " + invitado + "\n" +
+      "Nombre: " + form.nombre.value + "\n" +
+      "Respuesta: " + form.asiste.value + "\n" +
+      (si ? "Personas: " + form.pases.value + " de " + pases + "\n" +
+            "Alergias: " + (form.alergias.value || "Ninguna") + "\n" +
+            "Canción: " + (form.cancion.value || "-") + "\n" : "") +
+      "Deseo: " + (form.mensaje.value || "-");
+    var url = "https://wa.me/" + WHATSAPP_NOVIOS + "?text=" + encodeURIComponent(msg);
+    var w = null; try { w = window.open(url, "_blank"); } catch(err) {}
+    if(!w){
+      var a = document.getElementById("rsvp-enlace");
+      if(!a){ a = document.createElement("a"); a.id = "rsvp-enlace"; a.className = "btn"; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "width:100%;margin-top:12px;background:#25D366;border-color:#25D366;color:#fff"; a.textContent = "Abrir WhatsApp para enviar"; form.appendChild(a); }
+      a.href = url; toast("Toca el botón verde para enviar");
+    }
+  });
+
+  var tt;
+  function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# invitacionesdigitalesbodas.mx
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # URL propia de cada cliente:  /i/nombre-del-bebe   →  api/ver.php
+  RewriteRule ^i/([a-z0-9-]+)/?$ api/ver.php?slug=$1 [QSA,L]
+</IfModule>
+
+# Nunca servir la configuración ni la base de datos
+<FilesMatch "^\.env|\.sql$|\.user\.ini$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(database|api/lib)(/|$)

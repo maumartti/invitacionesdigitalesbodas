@@ -1,0 +1,448 @@
+/* Rellena un diseño de boda con las respuestas del formulario (crear.html).
+   Lo carga /api/ver.php justo antes del script principal del diseño.
+   Todo se escribe con textContent: lo que escribe la pareja nunca se ejecuta como código. */
+(function(){
+  var nodo = document.getElementById("datos-cliente");
+  if(!nodo) return;
+  var C = JSON.parse(nodo.textContent), D = C.datos || {};
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+
+  // ---------- utilidades ----------
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function txt(el, t){ if(el) el.textContent = t; }
+  function ocultar(el){ if(el) el.style.display = "none"; }
+  function lineas(el, arr){ if(!el) return; el.textContent = ""; arr.forEach(function(t, i){ if(i) el.appendChild(document.createElement("br")); el.appendChild(document.createTextNode(t)); }); }
+  function fechaObj(f){ var p = (f || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+  function fechaLarga(f){ var d = fechaObj(f); return d ? d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear() : ""; }
+  function fechaConDia(f){ var d = fechaObj(f); return d ? DIAS[d.getDay()] + " " + fechaLarga(f) : ""; }
+  function hora12(h){ if(!h) return ""; var p = h.split(":"), n = +p[0]; return (n % 12 || 12) + ":" + p[1] + (n < 12 ? " a.m." : " p.m."); }
+  function mapa(lugar, dir){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([lugar, dir].filter(Boolean).join(", ")); }
+  function nombresConAmp(el, claseAmp){
+    if(!el) return;
+    el.textContent = "";
+    el.appendChild(document.createTextNode(D.novia + " "));
+    var s = document.createElement("span"); if(claseAmp) s.className = claseAmp; s.textContent = "&"; el.appendChild(s);
+    el.appendChild(document.createTextNode(" " + D.novio));
+  }
+  // Repite el primer elemento de una lista para cada dato
+  function repetir(cont, items, llenar){
+    if(!cont) return;
+    var modelos = $$(":scope > *", cont);
+    if(!modelos.length) return;
+    modelos.forEach(function(m){ m.remove(); });
+    items.forEach(function(it, i){ var n = modelos[i % modelos.length].cloneNode(true); llenar(n, it, i, modelos); cont.appendChild(n); });
+  }
+  // Oculta un bloque y el título que va justo antes
+  function ocultarConTitulo(el){ ocultar(el); if(el && el.previousElementSibling && el.previousElementSibling.querySelector("h2")) ocultar(el.previousElementSibling); }
+  function seccionDe(el){ return el ? el.closest("section") : null; }
+
+  // ---------- Ortografía: lo que escriben "así nomás" se ve bien escrito ----------
+  var ACENTOS = {
+    aqui:"aquí", alla:"allá", ahi:"ahí", asi:"así", tambien:"también", ademas:"además", despues:"después", mas:"más", jamas:"jamás", segun:"según",
+    dia:"día", dias:"días", ano:"año", anos:"años", cumpleanos:"cumpleaños", manana:"mañana", nino:"niño", ninos:"niños", senor:"señor", senora:"señora",
+    jardin:"jardín", salon:"salón", cancion:"canción", canciones:"canciones", corazon:"corazón", relacion:"relación", ocasion:"ocasión",
+    celebracion:"celebración", recepcion:"recepción", decision:"decisión", ilusion:"ilusión", pasion:"pasión", emocion:"emoción", union:"unión",
+    rio:"río", musica:"música", pelicula:"película", peliculas:"películas", cafe:"café", ultima:"última", ultimo:"último", unica:"única", unico:"único",
+    increible:"increíble", facil:"fácil", dificil:"difícil", rapido:"rápido", magico:"mágico", magica:"mágica", romantico:"romántico", romantica:"romántica",
+    sabado:"sábado", miercoles:"miércoles", proposito:"propósito", compania:"compañía", vehiculo:"vehículo", ingles:"inglés", frances:"francés",
+    mexico:"México", cancun:"Cancún", merida:"Mérida", queretaro:"Querétaro", leon:"León", yucatan:"Yucatán", michoacan:"Michoacán", tulum:"Tulum",
+    habia:"había", tenia:"tenía", sabia:"sabía", queria:"quería", decia:"decía", vivia:"vivía", habiamos:"habíamos", teniamos:"teníamos",
+    estabamos:"estábamos", ibamos:"íbamos", eramos:"éramos", pidio:"pidió", dio:"dio", conocio:"conoció", llego:"llegó",
+    invito:"invitó", empezo:"empezó", sorprendio:"sorprendió", arrodillo:"arrodilló", aceptacion:"aceptación", graduacion:"graduación", 
+  };
+  var NOMBRES = {
+    jose:"José", maria:"María", sofia:"Sofía", lucia:"Lucía", andres:"Andrés", ramon:"Ramón", martin:"Martín", julian:"Julián", sebastian:"Sebastián",
+    adrian:"Adrián", ivan:"Iván", ruben:"Rubén", hector:"Héctor", oscar:"Óscar", angel:"Ángel", raul:"Raúl", joaquin:"Joaquín", german:"Germán",
+    simon:"Simón", nicolas:"Nicolás", tomas:"Tomás", matias:"Matías", elias:"Elías", jesus:"Jesús", monica:"Mónica", veronica:"Verónica", ines:"Inés",
+    rocio:"Rocío", belen:"Belén", dario:"Darío", fabian:"Fabián", cristobal:"Cristóbal", agustin:"Agustín", benjamin:"Benjamín", valentin:"Valentín",
+    victor:"Víctor", efrain:"Efraín", hernan:"Hernán", ramiro:"Ramiro", alejandro:"Alejandro", rene:"René", noe:"Noé", ana:"Ana", maribel:"Maribel",
+    gonzalez:"González", hernandez:"Hernández", rodriguez:"Rodríguez", martinez:"Martínez", lopez:"López", perez:"Pérez", gomez:"Gómez",
+    sanchez:"Sánchez", ramirez:"Ramírez", gutierrez:"Gutiérrez", diaz:"Díaz", alvarez:"Álvarez", jimenez:"Jiménez", dominguez:"Domínguez",
+    vazquez:"Vázquez", velazquez:"Velázquez", mendez:"Méndez", nunez:"Núñez", garcia:"García", marquez:"Márquez", juarez:"Juárez", suarez:"Suárez",
+    ibanez:"Ibáñez", fernandez:"Fernández", gonzales:"Gonzales", ruiz:"Ruiz", chavez:"Chávez", nava:"Nava", avila:"Ávila", cardenas:"Cárdenas",
+    muñoz:"Muñoz", munoz:"Muñoz", nuñez:"Núñez", peña:"Peña", pena:"Peña", ordonez:"Ordóñez", pelaez:"Peláez", benitez:"Benítez", estevez:"Estévez",
+    galvan:"Galván", beltran:"Beltrán", roman:"Román", guzman:"Guzmán", leon:"León", rios:"Ríos", rosales:"Rosales", castaneda:"Castañeda",
+    briseno:"Briseño", saenz:"Sáenz", sainz:"Sainz", lazaro:"Lázaro", maximo:"Máximo", 
+  };
+  var MINUS = { de:1, del:1, la:1, las:1, los:1, y:1, e:1, el:1, en:1, a:1 };
+  function conAcento(palabra, dic){
+    var k = palabra.toLowerCase(), v = dic[k];
+    if(!v) return palabra;
+    if(palabra === palabra.toUpperCase() && palabra.length > 1) return v.toUpperCase();
+    if(palabra.charAt(0) === palabra.charAt(0).toUpperCase()) return v.charAt(0).toUpperCase() + v.slice(1);
+    return v;
+  }
+  // Nombres y lugares: "maria jose de la cruz" → "María José de la Cruz"
+  function nombre(s){
+    if(!s) return s;
+    s = String(s).replace(/\s+/g, " ").trim();
+    var i = 0;
+    return s.replace(/[A-Za-zÀ-ÿñÑ]+/g, function(w){
+      var k = w.toLowerCase(), primero = i++ === 0;
+      if(!primero && MINUS[k]) return k;
+      var v = NOMBRES[k] || ACENTOS[k] || k;
+      return v.charAt(0).toUpperCase() + v.slice(1);
+    });
+  }
+  // Textos: acentos comunes, mayúscula al inicio de cada oración y punto final
+  function pulir(s){
+    if(!s) return s;
+    s = String(s).replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").replace(/([,.;:!?])(?=[A-Za-zÀ-ÿñÑ¡¿])/g, "$1 ").trim();
+    s = s.replace(/[A-Za-zÀ-ÿñÑ]+/g, function(w){ return conAcento(w, ACENTOS); });
+    s = s.replace(/\bdijo que si\b/gi, function(m){ return m.slice(0, -2) + "sí"; });
+    s = s.replace(/(^|[.!?]\s+|[¡¿])([a-zà-ÿñ])/g, function(m, a, b){ return a + b.toUpperCase(); });
+    if(/[A-Za-zÀ-ÿñÑ0-9)]$/.test(s)) s += ".";
+    return s;
+  }
+  // Solo la primera letra en mayúscula (itinerario, menú, títulos cortos)
+  function inicial(s){ if(!s) return s; s = String(s).replace(/\s+/g, " ").trim(); s = s.replace(/[A-Za-zÀ-ÿñÑ]+/g, function(w){ return conAcento(w, ACENTOS); }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  (function(){
+    ["novia", "novio", "ceremonia_lugar", "recepcion_lugar"].forEach(function(k){ D[k] = nombre(D[k]); });
+    ["ceremonia_dir", "recepcion_dir"].forEach(function(k){ D[k] = inicial(D[k]); });
+    ["padres_novia", "padres_novio", "damas", "caballeros"].forEach(function(k){ D[k] = (D[k] || []).map(nombre); });
+    (D.padrinos || []).forEach(function(x){ x.rol = inicial(x.rol); x.nombres = nombre(x.nombres); });
+    (D.historia || []).forEach(function(x){ x.texto = pulir(x.texto); });
+    (D.itinerario || []).forEach(function(x){ x.actividad = inicial(x.actividad); });
+    (D.hoteles || []).forEach(function(x){ x.nombre = nombre(x.nombre); x.detalle = pulir(x.detalle); });
+    var M = D.menu || {}; Object.keys(M).forEach(function(k){ M[k] = inicial(M[k]); });
+    if(D.regalos && D.regalos.banco) D.regalos.banco = nombre(D.regalos.banco);
+    D.porque = pulir(D.porque);
+    document.title = D.novia + " & " + D.novio + " · Nos casamos";
+  })();
+
+  var tipoCeremonia = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Ceremonia maya", simbolica: "Ceremonia simbólica" }[D.ceremonia_tipo] || "Ceremonia";
+  // Código de vestimenta: "formal", "semiformal_noche", "playa_formal_dia"…
+  var VESTIMENTA = (function(v){
+    var m = /^(playa_)?(formal|semiformal)(_dia|_noche)?$/.exec(v || "") || [0, "", "formal", ""];
+    var playa = !!m[1], formal = m[2] === "formal";
+    var nombre = (playa ? "Playa " + m[2] : m[2].charAt(0).toUpperCase() + m[2].slice(1)) + (m[3] === "_dia" ? " de día" : m[3] === "_noche" ? " de noche" : "");
+    if(playa) return [nombre, formal ? "Vestido largo y ligero" : "Vestido fresco", formal ? "Guayabera o traje de lino" : "Guayabera o camisa de lino"];
+    return [nombre, formal ? "Vestido largo" : "Vestido de cóctel", formal ? "Traje y corbata" : "Traje, corbata opcional"];
+  })(D.vestimenta);
+
+  // ---------- Diseño: Rosa romántica minimalista (mariana-y-diego) ----------
+  function rosaRomantica(){
+    nombresConAmp($("#sobre .nombres"), "amp");
+    var mono = $("#sobre .monograma text");
+    if(mono){
+      var primero = Array.prototype.filter.call(mono.childNodes, function(n){ return n.nodeType === 3 && n.nodeValue.trim(); })[0];
+      if(primero) primero.nodeValue = D.novia.charAt(0).toUpperCase();
+      var tsp = mono.querySelectorAll("tspan"); if(tsp.length > 1) tsp[tsp.length - 1].textContent = D.novio.charAt(0).toUpperCase();
+      mono.parentNode.setAttribute("aria-label", D.novia.charAt(0) + " y " + D.novio.charAt(0));
+    }
+    nombresConAmp($(".portada h1"));
+    txt($(".portada .fecha"), fechaLarga(D.fecha));
+
+    // Padres, padrinos, damas y caballeros
+    var padres = $("#padres .padres"), cajas = padres ? $$(":scope > div", padres) : [];
+    [[cajas[0], D.padres_novia], [cajas[1], D.padres_novio]].forEach(function(x){ if(!x[0]) return; if(x[1] && x[1].length) lineas($("p", x[0]), x[1]); else ocultar(x[0]); });
+    if(!(D.padres_novia || []).length && !(D.padres_novio || []).length) ocultarConTitulo(padres);
+
+    var padrinos = $("#padres .padrinos");
+    if((D.padrinos || []).length){
+      var porRol = {};
+      $$(":scope > div", padrinos).forEach(function(c){ porRol[($("small", c).textContent || "").toLowerCase()] = c; });
+      repetir(padrinos, D.padrinos, function(n, it){
+        var modelo = porRol[it.rol.toLowerCase()];
+        if(modelo){ var ico = $(".ico", modelo), mio = $(".ico", n); if(ico && mio) mio.innerHTML = ico.innerHTML; }
+        txt($("small", n), it.rol); txt($("p", n), it.nombres);
+      });
+    } else ocultarConTitulo(padrinos);
+
+    var honor = $("#padres .honor"), hc = honor ? $$(":scope > div", honor) : [];
+    [[hc[0], D.damas], [hc[1], D.caballeros]].forEach(function(x){ if(!x[0]) return; if(x[1] && x[1].length) lineas($("p", x[0]), x[1]); else ocultar(x[0]); });
+    if(!(D.damas || []).length && !(D.caballeros || []).length){ ocultar(honor); ocultar($("#padres .honor-tit")); }
+    if(!(D.padres_novia || []).length && !(D.padres_novio || []).length && !(D.padrinos || []).length && !(D.damas || []).length && !(D.caballeros || []).length) ocultar($("#padres"));
+
+    // Historia
+    var linea = $(".historia .linea");
+    if((D.historia || []).length){
+      // Al final siempre: ¡Nos casamos! con la fecha de la boda
+      var hist = D.historia.concat([{ anio: (D.fecha || "").slice(0, 4), titulo: "¡Nos casamos!", texto: "Y el " + fechaLarga(D.fecha) + " queremos celebrarlo contigo." }]);
+      // Iconos del diseño: 0 conocerse · 1 citas y novios · 2 hogar · 3 anillo
+      var icos = $$(".momento .ico-hist", linea).map(function(e){ return e.innerHTML; });
+      var ICO = [/conocimos/i, /cita|beso|novios|te amo/i, /hogar|vivir/i, /dijo que s|casamos|pedida|anillo/i];
+      repetir(linea, hist, function(n, it){
+        var k = 1; ICO.some(function(re, j){ if(re.test(it.titulo)){ k = j; return true; } return false; });
+        if(icos[k]) $(".ico-hist", n).innerHTML = icos[k];
+        txt($(".anio", n), it.anio); if(!it.anio) ocultar($(".anio", n));
+        txt($("h3", n), it.titulo);
+        if(it.texto) txt($("p", n), it.texto); else ocultar($("p", n));
+      });
+    } else ocultar($("section.historia"));
+
+    nombresConAmp($("#palabras .firma"), "amp");
+
+    // Itinerario
+    if((D.itinerario || []).length){
+      var ICONOS = [/ceremonia|misa|iglesia/i, /hielo|c[oó]ctel|brindis|bienvenida/i, /entrada|recepci/i, /cena|comida|pastel|postre/i, /vals|baile|fiesta|mariachi|ramo|hora loca|show|m[uú]sica|dj/i, /chilaquil|tornafiesta|bye|fin|despedida/i];
+      var iconos = $$("ul.itinerario li .punto").map(function(p){ return p.innerHTML; });
+      repetir($("ul.itinerario"), D.itinerario, function(n, it){
+        txt($("time", n), it.hora); txt($("span", n), it.actividad);
+        var k = -1; ICONOS.some(function(re, j){ if(re.test(it.actividad)){ k = j; return true; } return false; });
+        if(k >= 0 && iconos[k] && $(".punto", n)) $(".punto", n).innerHTML = iconos[k];
+      });
+    } else ocultar($(".itinerario-sec"));
+
+    // Menú
+    var M = D.menu || {}, platillos = $$("#menu .platillo"), claves = ["entrada", "crema", "fuerte", "postre"], alguno = false;
+    platillos.forEach(function(pl, i){
+      var v = M[claves[i]];
+      if(v){ alguno = true; txt($("h3", pl), v); ocultar($("p", pl)); }
+      else { ocultar(pl); var sep = pl.nextElementSibling; if(sep && sep.classList.contains("menu-sep")) ocultar(sep); }
+    });
+    var beb = $("#menu .menu-bebidas");
+    if(M.bebidas){ alguno = true; var b = $("b", beb); beb.textContent = ""; beb.appendChild(b); beb.appendChild(document.createTextNode(M.bebidas)); }
+    else { ocultar(beb); }
+    var seps = $$("#menu .menu-sep").filter(function(s){ return s.style.display !== "none"; });
+    if(!M.bebidas && seps.length) ocultar(seps[seps.length - 1]);
+    if(!alguno) ocultar($("#menu"));
+
+    // Vestimenta
+    var vest = $("section.vestimenta");
+    if(vest){
+      txt($(".reveal h3", vest), VESTIMENTA[0]);
+      var dr = $$(".dress > div", vest);
+      var DIBUJOS = [
+        // Ellas: zapatilla elegante y bolsita de mano
+        '<svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 44c0-5 4-7 10-8 9-1 15-4 21-9l12-9c3-2 7 0 7 3v8c0 2-2 3-4 3-8 1-15 6-21 12-4 4-10 6-16 6-5 0-9-2-9-6z" class="relleno-suave"/><path d="M5 44c0-5 4-7 10-8 9-1 15-4 21-9l12-9c3-2 7 0 7 3v8c0 2-2 3-4 3-8 1-15 6-21 12-4 4-10 6-16 6-5 0-9-2-9-6z"/><path d="M51 31l2 23M49 55h7"/><path d="M18 36c8-1 16-5 23-11" class="fino"/><path d="M12 39c2-2 5-2 6 0-1 2-4 2-6 0z" class="fino"/></svg>',
+        // Ellos: moño
+        '<svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M27 28L9 18c-3-1-5 1-5 4v20c0 3 2 5 5 4l18-10z" class="relleno-suave"/><path d="M37 28l18-10c3-1 5 1 5 4v20c0 3-2 5-5 4L37 36z" class="relleno-suave"/><path d="M27 28L9 18c-3-1-5 1-5 4v20c0 3 2 5 5 4l18-10z"/><path d="M37 28l18-10c3-1 5 1 5 4v20c0 3-2 5-5 4L37 36z"/><rect x="27" y="25" width="10" height="14" rx="3"/><path d="M11 25l10 7M11 39l10-6M53 25l-10 7M53 39l-10-6" class="fino"/></svg>'
+      ];
+      dr.forEach(function(c, i){
+        ocultar($("h3", c)); ocultar($("p", c));
+        var s = $(".ico svg.ico-linea", c);
+        if(s && DIBUJOS[i]){ var tmp = document.createElement("div"); tmp.innerHTML = DIBUJOS[i]; s.parentNode.replaceChild(tmp.firstChild, s); }
+      });
+    }
+
+    // Dónde y cuándo
+    txt($("#eventos .eyebrow"), fechaConDia(D.fecha));
+    var ev = $$("#eventos .evento");
+    [[ev[0], tipoCeremonia, D.hora, D.ceremonia_lugar, D.ceremonia_dir], [ev[1], "Recepción", D.recepcion_hora || D.hora, D.recepcion_lugar, D.recepcion_dir]].forEach(function(x){
+      var e = x[0]; if(!e) return;
+      txt($(".info .eyebrow", e), x[1]); txt($(".hora", e), hora12(x[2]));
+      txt($("h3", e), x[3]);
+      var p = $(".info > p:not(.eyebrow)", e); if(x[4]) txt(p, x[4]); else ocultar(p);
+      var a = $("a.btn", e); if(a) a.href = mapa(x[3], x[4]);
+    });
+
+    // ¿Por qué este lugar?
+    if(D.porque){ txt($("#lugar .lugar-texto"), D.porque); ocultar($("#lugar .razones")); }
+    else ocultar($("#lugar"));
+
+    // Hospedaje
+    var hoteles = $(".hoteles");
+    if((D.hoteles || []).length){
+      repetir(hoteles, D.hoteles, function(n, it){
+        txt($("h3", n), it.nombre);
+        var p = $("p", n); if(it.detalle) txt(p, it.detalle); else ocultar(p);
+        var a = $("a", n); if(it.link){ a.href = it.link; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("onclick"); } else ocultar(a);
+      });
+    } else ocultar(seccionDe(hoteles));
+
+    // Galería
+    var gal = $(".galeria"), nf = (C.fotos || []).length;
+    if(gal && nf){
+      repetir(gal, C.fotos, function(n, url){ n.href = url; var im = $("img", n); im.src = url; im.alt = "Foto de " + D.novia + " y " + D.novio; });
+      if(nf < 4){
+        // Pocas fotos: que llenen bien el espacio
+        $$("a", gal).forEach(function(a){ a.classList.remove("alta", "ancha"); });
+        gal.style.gridTemplateColumns = "repeat(" + nf + ", 1fr)";
+        gal.style.gridAutoRows = nf === 1 ? "min(70vh, 460px)" : "min(56vh, 380px)";
+        if(nf === 1){ gal.style.maxWidth = "560px"; gal.style.marginLeft = gal.style.marginRight = "auto"; }
+      }
+    } else if(gal) ocultar(seccionDe(gal));
+
+    // Mesa de regalos
+    var R = D.regalos || {}, hay = false;
+    $$(".regalos-grid .regalo").forEach(function(r){
+      var t = ($("h3", r).textContent || "").toLowerCase(), a = $("a.btn, button.btn", r), dato = $(".dato", r);
+      if(t.indexOf("liverpool") === 0){
+        if(R.liverpool){ hay = true; txt(dato, R.liverpool); } else ocultar(r);
+      } else if(t.indexOf("amazon") === 0){
+        if(R.amazon){ hay = true; txt(dato, D.novia + " & " + D.novio); if(a) a.href = R.amazon; } else ocultar(r);
+      } else if(t.indexOf("lluvia") === 0){
+        if(R.sobres) hay = true; else ocultar(r);
+      } else if(t.indexOf("luna") === 0){
+        if(R.luna){ hay = true; var l = $("#link-luna") || a; if(l){ l.href = R.luna; l.target = "_blank"; l.rel = "noopener"; } } else ocultar(r);
+      } else if(t.indexOf("transferencia") === 0){
+        if(R.clabe){ hay = true; txt($("p", r), R.banco || "Transferencia"); txt(dato, "CLABE " + R.clabe.replace(/(\d{4})(?=\d)/g, "$1 ")); if(a) a.setAttribute("data-copiar", R.clabe); } else ocultar(r);
+      }
+    });
+    if(!hay) ocultar(seccionDe($(".regalos-grid")));
+
+    // Confirmación: general (sin pases) o personalizada (?para=Familia López&pases=4)
+    var Q = new URLSearchParams(location.search), para = (Q.get("para") || "").trim().slice(0, 60);
+    if(!Q.get("pases")){
+      window.IDB_GENERAL = true;
+      ocultar($("#rsvp .pase"));
+      // El diseño llena "¿Cuántas personas?" hasta 4; en la general va de 1 a 10
+      document.addEventListener("DOMContentLoaded", function(){
+        var sp = $("#f-pases"); if(!sp) return;
+        sp.innerHTML = ""; for(var i = 1; i <= 10; i++){ var o = document.createElement("option"); o.value = o.textContent = i; sp.appendChild(o); }
+      });
+    }
+    if(para){
+      var card = $("#sobre .sobre-card"), nom = $("#sobre .nombres");
+      if(card && nom){
+        var pp = document.createElement("p"); pp.className = "para"; pp.textContent = "Para";
+        var pi = document.createElement("p"); pi.className = "invitado"; pi.textContent = nombre(para);
+        nom.parentNode.insertBefore(pp, nom); nom.parentNode.insertBefore(pi, nom);
+      }
+      var fn = $("#f-nombre"); if(fn) fn.value = nombre(para);
+    }
+    var lim = $("#rsvp .limite");
+    if(D.limite){ var b2 = $("b", lim); txt(b2, fechaLarga(D.limite)); } else ocultar(lim);
+    if(!D.adultos) ocultar($("#rsvp .adultos"));
+
+    // Hashtag
+    var ht = $(".hashtag");
+    if(D.hashtag) txt(ht, D.hashtag); else ocultar(seccionDe(ht));
+
+    txt($("section.final p"), (D.novia + " & " + D.novio).toUpperCase());
+  }
+
+  var DISENOS = { "mariana-y-diego": rosaRomantica };
+  if(DISENOS[C.diseno]) DISENOS[C.diseno]();
+  $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
+
+  // ---------- Barra de la pareja, parte borrosa y pago ----------
+  if(!C.duena) return;
+  var css = document.createElement("style");
+  css.textContent =
+    ".idb-borroso{filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}" +
+    ".idb-panel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;width:min(94vw,460px);background:#fff;color:#3a1230;border-radius:22px;box-shadow:0 18px 50px rgba(58,18,48,.28);padding:20px 20px 18px;font:15px/1.45 Jost,system-ui,sans-serif;text-align:center;border:1px solid #f6d3e8}" +
+    ".idb-panel h3{font:500 1.35rem/1.2 'Bodoni Moda','Cormorant Garamond',serif;margin:0 0 6px;color:#3a1230}" +
+    ".idb-panel p{margin:0 0 12px;color:#7a5a6e;font-size:.9rem}" +
+    ".idb-paq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}" +
+    ".idb-paq button{border:1.5px solid #f3b6d9;background:#fff6fb;color:#3a1230;border-radius:16px;padding:12px 8px;font:inherit;cursor:pointer}" +
+    ".idb-paq button b{display:block;font-size:1.25rem;color:#c2418f}" +
+    ".idb-paq button.dest{background:#fec0e7;border-color:#fec0e7}" +
+    ".idb-paq button:disabled{opacity:.6;cursor:wait}" +
+    ".idb-mini{margin-top:10px;font-size:.8rem;color:#9a7f90}.idb-mini a{color:#c2418f}" +
+    ".idb-barra{position:fixed;top:0;left:0;right:0;z-index:99999;background:#3a1230;color:#fff;font:14px/1.4 Jost,system-ui,sans-serif;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}" +
+    ".idb-barra button,.idb-barra a{background:#fec0e7;color:#3a1230;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}" +
+    ".idb-cerrar{position:absolute;top:6px;right:8px;width:36px;height:36px;background:none;border:0;font-size:1.6rem;line-height:1;color:#9a7f90;cursor:pointer}" +
+    ".idb-espacio{height:240px}" +
+    ".idb-campo{display:block;width:100%;font:inherit;border:1.5px solid #f3b6d9;border-radius:14px;padding:11px 14px;margin:0 0 10px;background:#fff;color:#3a1230}" +
+    ".idb-enviar .idb-paq button{padding:13px 8px;font-weight:600}" +
+    ".idb-otros{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);z-index:99998;background:rgba(255,255,255,.95);color:#3a1230;border:1px solid #f3b6d9;border-radius:99px;padding:9px 18px;font:500 14px Jost,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(58,18,48,.16);transition:transform .35s ease;white-space:nowrap}.idb-otros.on{transform:translate(-50%,0)}" +
+    ".idb-abrir{position:fixed;right:14px;bottom:14px;z-index:99998;background:#fec0e7;color:#3a1230;border:0;border-radius:99px;padding:11px 18px;font:600 14px Jost,system-ui,sans-serif;box-shadow:0 8px 22px rgba(58,18,48,.22);cursor:pointer;display:none}.idb-abrir.on{display:block}" +
+    ".idb-panel{transition:transform .4s ease,opacity .4s ease}.idb-panel.oculto{opacity:0;transform:translate(-50%,120%);pointer-events:none}";
+  document.head.appendChild(css);
+
+  function aviso(t){ var tt = document.getElementById("toast"); if(tt){ tt.textContent = t; tt.classList.add("on"); setTimeout(function(){ tt.classList.remove("on"); }, 2600); } else alert(t); }
+  function copiar(t, msg){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ aviso(msg); }, function(){ prompt("Copia tu enlace:", t); }); }
+
+  if(C.pagada){
+    var barra = document.createElement("div"); barra.className = "idb-barra";
+    barra.appendChild(document.createTextNode(C.pago === "listo" ? "¡Pago confirmado! Tu invitación ya está lista para compartir." : "Tu invitación está lista para compartir."));
+    var bg = document.createElement("button"); bg.textContent = "Enviar general";
+    var bp = document.createElement("button"); bp.textContent = "Enviar con nombre y pases";
+    barra.appendChild(bg); barra.appendChild(bp);
+    document.body.appendChild(barra);
+    // Ventanita para armar el enlace
+    var cajaEnv = document.createElement("div"); cajaEnv.className = "idb-panel idb-enviar oculto";
+    function enlace(nom, pases){
+      var u = C.publica, q = [];
+      if(nom) q.push("para=" + encodeURIComponent(nom));
+      if(pases) q.push("pases=" + pases);
+      return q.length ? u + "?" + q.join("&") : u;
+    }
+    function abrirEnviar(personal){
+      cajaEnv.innerHTML = "";
+      var x = document.createElement("button"); x.type = "button"; x.className = "idb-cerrar"; x.textContent = "×"; x.setAttribute("aria-label", "Cerrar");
+      x.onclick = function(){ cajaEnv.classList.add("oculto"); };
+      var h3 = document.createElement("h3"); h3.textContent = personal ? "Invitación con nombre y pases" : "Invitación general";
+      cajaEnv.appendChild(x); cajaEnv.appendChild(h3);
+      var inN, inP;
+      if(personal){
+        inN = document.createElement("input"); inN.placeholder = "Nombre del invitado · Ej. Familia López"; inN.maxLength = 60; inN.className = "idb-campo";
+        inP = document.createElement("select"); inP.className = "idb-campo";
+        for(var i = 1; i <= 20; i++){ var o = document.createElement("option"); o.value = i; o.textContent = i + (i === 1 ? " pase" : " pases"); if(i === 2) o.selected = true; inP.appendChild(o); }
+        cajaEnv.appendChild(inN); cajaEnv.appendChild(inP);
+      } else {
+        var pg = document.createElement("p"); pg.style.display = "block"; pg.textContent = "Sin nombre ni pases: la misma para todos.";
+        cajaEnv.appendChild(pg);
+      }
+      var fila = document.createElement("div"); fila.className = "idb-paq";
+      var c1 = document.createElement("button"); c1.type = "button"; c1.textContent = "Copiar enlace";
+      var c2 = document.createElement("button"); c2.type = "button"; c2.className = "dest"; c2.textContent = "Enviar por WhatsApp";
+      function url(){ return personal ? enlace(inN.value.trim(), inP.value) : C.publica; }
+      function falta(){ if(personal && !inN.value.trim()){ inN.focus(); aviso("Escribe el nombre del invitado"); return true; } return false; }
+      c1.onclick = function(){ if(!falta()) copiar(url(), "Enlace copiado ✓"); };
+      c2.onclick = function(){
+        if(falta()) return;
+        var saludo = personal ? "¡Hola, " + inN.value.trim() + "! " : "";
+        window.open("https://wa.me/?text=" + encodeURIComponent(saludo + "¡Nos casamos! 💍 Te compartimos nuestra invitación: " + url()), "_blank");
+      };
+      fila.appendChild(c1); fila.appendChild(c2); cajaEnv.appendChild(fila);
+      cajaEnv.classList.remove("oculto");
+    }
+    bg.onclick = function(){ abrirEnviar(false); };
+    bp.onclick = function(){ abrirEnviar(true); };
+    document.body.appendChild(cajaEnv);
+    return;
+  }
+
+  var otros = document.createElement("a"); otros.className = "idb-otros"; otros.href = C.api.replace(/api\/$/, "") + "#disenos"; otros.textContent = "Probar otros diseños";
+  document.body.appendChild(otros);
+  window.addEventListener("scroll", function(){ otros.classList.toggle("on", window.scrollY > window.innerHeight * 0.8); }, { passive: true });
+
+  // Sin pagar: desde "Nuestros momentos" hacia abajo se ve borroso.
+  // APAGADO mientras se revisa el diseño: cambia a true para volver a ponerlo.
+  var BORROSO = false;
+  var corte = seccionDe($(".galeria")) || $(".itinerario-sec");
+  var secciones = $$("body > section, body > header, body > footer, body > .creditos");
+  var desde = corte ? secciones.indexOf(corte) : -1;
+  if(desde < 0) desde = Math.ceil(secciones.length / 2);
+  if(BORROSO) secciones.slice(desde).forEach(function(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); });
+  var esp = document.createElement("div"); esp.className = "idb-espacio"; document.body.appendChild(esp);
+
+  var panel = document.createElement("div"); panel.className = "idb-panel"; panel.setAttribute("role", "dialog");
+  var h = document.createElement("h3"); h.textContent = "Para ver tu invitación completa";
+  var p = document.createElement("p");
+  if(C.mp_estado === "pending" || C.mp_estado === "in_process" || C.pago === "pendiente")
+    p.textContent = "Tu pago está en proceso. En cuanto Mercado Pago lo confirme, tu invitación se desbloquea sola.";
+  else p.style.display = "none";
+  var cerrar = document.createElement("button"); cerrar.type = "button"; cerrar.className = "idb-cerrar"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.textContent = "×";
+  var abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "idb-abrir"; abrir.textContent = "Ver paquetes";
+  var cerrado = false;
+  cerrar.onclick = function(){ cerrado = true; panel.classList.add("oculto"); abrir.classList.add("on"); };
+  abrir.onclick = function(){ cerrado = false; panel.classList.remove("oculto"); abrir.classList.remove("on"); };
+  var paq = document.createElement("div"); paq.className = "idb-paq";
+  (C.paquetes || []).forEach(function(k){
+    var b = document.createElement("button"); b.type = "button"; if(k.clave === "premium") b.className = "dest";
+    b.appendChild(document.createTextNode("Paquete " + k.nombre));
+    var pr = document.createElement("b"); pr.textContent = "$" + Number(k.precio).toLocaleString("es-MX") + " MXN"; b.appendChild(pr);
+    b.onclick = function(){ pagar(k.clave, b); };
+    paq.appendChild(b);
+  });
+  var mini = document.createElement("div"); mini.className = "idb-mini";
+  if(C.prueba){ var pz = document.createElement("div"); pz.style.cssText = "margin-top:6px;color:#b45309"; pz.textContent = "Modo de prueba: no se cobra dinero real."; mini.appendChild(pz); }
+  if(C.pago === "fallo"){ var pf = document.createElement("p"); pf.style.color = "#b42318"; pf.textContent = "El pago no se completó. Puedes intentarlo de nuevo."; panel.appendChild(pf); }
+  panel.insertBefore(h, panel.firstChild); panel.insertBefore(cerrar, h); panel.appendChild(p); panel.appendChild(paq); panel.appendChild(mini);
+  document.body.appendChild(panel); document.body.appendChild(abrir);
+  // Aparece cuando llegan a la parte borrosa (no tapa el sobre ni la portada)
+  var primero = secciones[desde];
+  if(primero && "IntersectionObserver" in window && !C.pago){
+    panel.classList.add("oculto"); abrir.classList.add("on");
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(!cerrado && (e.isIntersecting || e.boundingClientRect.top < 0)){ panel.classList.remove("oculto"); abrir.classList.remove("on"); } }); }, { rootMargin: "0px 0px -30% 0px" }).observe(primero);
+  }
+
+  function pagar(paquete, boton){
+    $$(".idb-paq button").forEach(function(b){ b.disabled = true; });
+    boton.lastChild.textContent = "Abriendo pago…";
+    fetch(C.api + "pagar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: C.slug, token: C.token, paquete: paquete }) })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if(r.ok && r.pagada) { location.reload(); return; }
+        if(r.ok && r.ir) { location.href = r.ir; return; }
+        throw new Error(r.error || "No se pudo abrir el pago");
+      })
+      .catch(function(e){ aviso(e.message); $$(".idb-paq button").forEach(function(b){ b.disabled = false; }); boton.lastChild.textContent = "Intenta de nuevo"; });
+  }
+})();
