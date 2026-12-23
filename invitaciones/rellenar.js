@@ -316,7 +316,6 @@
 
   // ---------- Barra de la pareja, parte borrosa y pago ----------
   if(!C.duena) return;
-  if(window.self !== window.top) return;   // vista previa chiquita del formulario: sin botones
   var css = document.createElement("style");
   css.textContent =
     ".idb-borroso{filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}" +
@@ -413,7 +412,7 @@
   var p = document.createElement("p");
   if(C.mp_estado === "pending" || C.mp_estado === "in_process" || C.pago === "pendiente")
     p.textContent = "Tu pago está en proceso. En cuanto Mercado Pago lo confirme, tu invitación se desbloquea sola.";
-  else p.textContent = "Ahora solo la ves tú. Al pagarla se abre completa y puedes enviar el link por WhatsApp.";
+  else p.textContent = "Al pagarla se abre completa y puedes enviar el link por WhatsApp.";
   var cerrar = document.createElement("button"); cerrar.type = "button"; cerrar.className = "idb-cerrar"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.textContent = "×";
   var abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "idb-abrir"; abrir.textContent = "Ver paquetes";
   var cerrado = false;
