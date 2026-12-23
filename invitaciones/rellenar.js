@@ -347,7 +347,9 @@
     var cols = c.gridTemplateColumns.split(" ").map(parseFloat).filter(function(x){ return x > 0; }), n = cols.length;
     if(n < 2 || Math.max.apply(null, cols) - Math.min.apply(null, cols) > 2) return;
     var h = $$(":scope > *", g).filter(function(e){ var s = getComputedStyle(e); return s.display !== "none" && s.position !== "absolute"; });
-    if(!h.length || h.length % n === 0 || h.some(function(e){ var s = getComputedStyle(e); return /span [2-9]/.test(s.gridColumnStart + s.gridColumnEnd + s.gridRowStart + s.gridRowEnd); })) return;
+    // Una tarjeta que el diseño manda a todo lo ancho (luna de miel) también va del tamaño de las demás
+    var entera = h.some(function(e){ return getComputedStyle(e).gridColumnEnd === "-1"; });
+    if(!h.length || (h.length % n === 0 && !entera) || h.some(function(e){ var s = getComputedStyle(e); return /span [2-9]/.test(s.gridColumnStart + s.gridColumnEnd + s.gridRowStart + s.gridRowEnd); })) return;
     g.style.setProperty("--idb-ancho", "calc((100% - " + (parseFloat(c.columnGap) || 0) * (n - 1) + "px)/" + n + " - .1px)"); g.classList.add("idb-medio");
   }
   // Galería: si las últimas fotos dejan un hueco abajo, se ensanchan hasta llenarlo
