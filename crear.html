@@ -12,14 +12,15 @@
 <style>
 :root{--rosa:#fec0e7;--rosa-2:#fff3fa;--rosa-txt:#c2418f;--tinta:#3a1230;--suave:#7a5a6e;--linea:#f1d3e5;--fondo:#fffafc;--err:#b42318}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{font:16px/1.5 Jost,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);min-height:100vh}
 a{color:var(--rosa-txt)}
 .top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--linea);background:#fff;position:sticky;top:0;z-index:5}
 .top img{width:36px;height:36px;border-radius:50%}
 .top b{font:500 1.05rem 'Bodoni Moda',serif}
-.top .paso-de{margin-left:auto;font-size:.85rem;color:var(--suave)}
 .barra{height:4px;background:var(--linea)}.barra i{display:block;height:100%;background:var(--rosa-txt);width:0;transition:width .35s}
+.paso-de{max-width:560px;margin:14px auto -10px;padding:0 18px;font-size:.95rem;color:var(--suave)}.paso-de b{font-weight:600;color:var(--rosa-txt)}
 main{max-width:560px;margin:0 auto;padding:26px 18px 120px}
 h1,h2{font-family:'Bodoni Moda',serif;font-weight:400;line-height:1.15;margin:0 0 6px}
 h1{font-size:2rem}h2{font-size:1.65rem}
@@ -87,8 +88,21 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 .reloj-sel select{text-align:center;font-size:1.15rem;padding:12px 6px}
 .reloj-caja .btn{width:100%;margin-top:14px}
 .error{color:var(--err);font-size:.9rem;margin-top:14px;min-height:1px}
-.listo{text-align:center;padding-top:30px}
-.listo .anillo{font-size:3rem}
+.gratis{background:var(--rosa-2);border:1px solid var(--linea);border-radius:18px;padding:14px 16px;margin:0}
+.lista-ok li.gratis{display:block}.lista-ok li.gratis:before{content:none}
+.gratis b{display:block;font:400 1.25rem 'Bodoni Moda',serif;margin-bottom:4px}
+.listo{text-align:center;padding-top:6px}
+.listo h2{font-size:1.9rem;margin-bottom:16px}
+.lista-caja{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:20px 18px;text-align:left;box-shadow:0 12px 34px rgba(58,18,48,.08)}
+.lista-caja h3{font:600 1.15rem/1.3 Jost,sans-serif;margin:0 0 6px}
+.lista-caja p{margin:0 0 12px;color:var(--suave)}
+.lista-caja .precio-l{color:var(--tinta);font-size:1.05rem;margin-bottom:14px}
+.precio-l s{color:var(--suave);margin-right:6px}.precio-l b{color:var(--rosa-txt);font-size:1.3rem}
+.lista-caja .btn{width:100%}
+.lista-caja .nota{text-align:center;margin:10px 0 0}
+.mini-inv{display:block;position:relative;width:156px;height:300px;background:var(--rosa-2);margin:22px auto 6px;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(58,18,48,.18)}
+.mini-inv iframe{border:0;width:390px;height:750px;transform:scale(.4);transform-origin:0 0;pointer-events:none}
+.ver-l{display:inline-block;padding:10px;font-weight:500}
 @media (max-width:420px){.fila{grid-template-columns:1fr}.renglon:not(.it):not(.hotel){grid-template-columns:1fr auto}.renglon:not(.it):not(.hotel)>:nth-child(2){grid-column:1}.renglon:not(.it):not(.hotel) .quitar{grid-row:1/3;grid-column:2}.renglon.it{grid-template-columns:104px 1fr auto}}
 </style>
 </head>
@@ -96,9 +110,9 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 <header class="top">
   <img src="img/logo.jpg" alt="">
   <b>Haz la tuya</b>
-  <span class="paso-de" id="pasoDe"></span>
 </header>
 <div class="barra"><i id="barra"></i></div>
+<p class="paso-de" id="pasoDe" aria-live="polite" hidden></p>
 
 <main>
 <div class="ya-creada" id="yaCreada" hidden>Ya creaste tu invitación. <a href="#" id="verCreada">Verla aquí →</a></div>
@@ -113,6 +127,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   <div class="colores-f" id="coloresF"></div>
   <ul class="lista-ok">
     <li>Toma unos 5 minutos.</li>
+    <li class="gratis"><b>Crea tu invitación de boda</b>Prepararla es gratis (diseño y textos en borrador). Para publicarla y enviarla, pagas uno de nuestros paquetes.</li>
     <li>Lo que no sepas todavía, déjalo en blanco.</li>
     <li>Todo se guarda solo: si cierras, al volver sigue aquí.</li>
     <li>Al terminar ves tu invitación con tus datos.</li>
@@ -261,7 +276,13 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 <!-- 7 · Confirmaciones -->
 <section class="paso" data-paso="7">
   <h2>Confirmación de <em>asistencia</em></h2>
-  <p class="sub">Tus invitados te confirman por WhatsApp desde la invitación.</p>
+  <p class="sub">Tus invitados tocan un botón en la invitación y te llega su mensaje.</p>
+  <label>¿Quieres que te manden mensaje de confirmación de asistencia por WhatsApp?</label>
+  <div class="chips">
+    <label><input type="radio" name="confirmar" value="si" checked>Sí, por favor</label>
+    <label><input type="radio" name="confirmar" value="no">No, gracias</label>
+  </div>
+  <div id="conWhats">
   <label for="whatsapp">¿A qué WhatsApp llegan las confirmaciones?</label>
   <div class="tel">
     <select id="lada" name="lada" aria-label="Lada del país">
@@ -277,6 +298,8 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   </div>
   <label for="limite">Confirmar antes del <small>(opcional)</small></label>
   <input id="limite" name="limite" type="date">
+  </div>
+  <p class="nota" id="sinWhats" hidden>Tu invitación no llevará el formulario de confirmación.</p>
   <label class="check" style="margin-top:16px"><input type="checkbox" name="adultos"> El evento es solo para adultos</label>
   <label for="hashtag">Hashtag de la boda <small>(opcional)</small></label>
   <input id="hashtag" name="hashtag" maxlength="41" placeholder="#MarianaYDiego2027">
@@ -294,9 +317,16 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 
 <!-- 9 · Listo -->
 <section class="paso listo" data-paso="9">
-  <div class="anillo">💍</div>
-  <h2>¡<em>Lista</em>!</h2>
-  <p class="sub">Te llevamos a verla…</p>
+  <h2>¡Tu invitación está <em>lista</em>!</h2>
+  <div class="lista-caja">
+    <h3>Compártela hoy mismo</h3>
+    <p>Ahora solo la ves tú. Al pagarla se abre completa y puedes enviar el link por WhatsApp.</p>
+    <p class="precio-l" id="precioL"></p>
+    <button type="button" class="btn" id="pagarL">Pagar mi invitación</button>
+    <p class="nota">Un solo pago con Mercado Pago. <span id="pruebaL" hidden>Modo de prueba: no se cobra dinero real.</span></p>
+  </div>
+  <a class="mini-inv" id="miniL" aria-label="Ver mi invitación"></a>
+  <a class="ver-l" id="verL">Ver mi invitación primero</a>
 </section>
 
 <p class="error" id="error" role="alert"></p>
@@ -604,6 +634,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       menu: { entrada: g("menu_entrada"), crema: g("menu_crema"), fuerte: g("menu_fuerte"), postre: g("menu_postre"), bebidas: g("menu_bebidas") },
       vestimenta: g("vestimenta"),
       hoteles: filas("hoteles").filter(function(h){ return h.nombre; }),
+      confirmar: f.confirmar.value !== "no",
       regalos: { liverpool: g("liverpool"), amazon: g("amazon"), sobres: f.sobres.checked, luna: g("luna"), banco: g("banco"), clabe: g("clabe") },
       color: color, whatsapp: g("lada") + g("whatsapp").replace(/\D/g, ""), limite: g("limite"), adultos: f.adultos.checked, hashtag: g("hashtag"),
       _extra: { hist: hist, damas: g("damas"), caballeros: g("caballeros"), tel: g("whatsapp"), lada: f.lada.selectedIndex, mismo: mismo.checked, hashtagTocado: !!f.hashtag.dataset.tocado, itinerarioTocado: itinerarioTocado }
@@ -628,6 +659,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     var M = d.menu || {}; f.menu_entrada.value = M.entrada || ""; f.menu_crema.value = M.crema || ""; f.menu_fuerte.value = M.fuerte || ""; f.menu_postre.value = M.postre || ""; f.menu_bebidas.value = M.bebidas || "";
     var R = d.regalos || {}; f.liverpool.value = R.liverpool || ""; f.amazon.value = R.amazon || ""; f.sobres.checked = !!R.sobres; f.luna.value = R.luna || ""; f.banco.value = R.banco || ""; f.clabe.value = R.clabe || "";
     f.adultos.checked = !!d.adultos;
+    if(d.confirmar === false) f.querySelector('[name="confirmar"][value="no"]').checked = true;
     ["damas","caballeros"].forEach(function(k){ if(x[k] != null) f[k].value = x[k]; });
     Object.keys(x.hist || {}).forEach(function(k){ if(f["hito_anio_" + k]){ f["hito_anio_" + k].value = x.hist[k][0] || ""; f["hito_texto_" + k].value = x.hist[k][1] || ""; } });
     mismo.checked = !!x.mismo; if(x.hashtagTocado) f.hashtag.dataset.tocado = "1";
@@ -636,14 +668,24 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   }
   f.addEventListener("input", guardar); f.addEventListener("change", guardar);
 
+  // ---------- ¿Confirmaciones por WhatsApp? ----------
+  function verWhats(){
+    var si = f.confirmar.value !== "no";
+    document.getElementById("conWhats").hidden = !si; document.getElementById("sinWhats").hidden = si;
+    if(!si) mostrarError("");
+  }
+  Array.prototype.forEach.call(f.confirmar, function(r){ r.addEventListener("change", verWhats); });
+
   // ---------- Pasos ----------
+  var NOMBRES = ["", "Nombres", "Fecha y lugares", "Familia", "Su historia", "El gran día", "Hospedaje y regalos", "Confirmaciones", "Fotos"];
   var REQUERIDOS = { 1: ["novia", "novio"], 2: ["fecha", "hora", "ceremonia_lugar", "recepcion_lugar"], 7: ["whatsapp"] };
   function mostrarError(t){ err.textContent = t || ""; }
   function valido(){
-    var malos = (REQUERIDOS[actual] || []).filter(function(n){ var ok = !!valor(f[n]).trim(); f[n].classList.toggle("mal", !ok); return !ok; });
+    var sinWhats = f.confirmar.value === "no";
+    var malos = (REQUERIDOS[actual] || []).filter(function(n){ return !(n === "whatsapp" && sinWhats); }).filter(function(n){ var ok = !!valor(f[n]).trim(); f[n].classList.toggle("mal", !ok); return !ok; });
     if(malos.length){ mostrarError("Llena los campos marcados para seguir."); f[malos[0]].focus(); return false; }
     var tel = f.whatsapp.value.replace(/\D/g, "");
-    if(actual === 7 && (f.lada.value === "52" ? tel.length !== 10 : tel.length < 7)){ f.whatsapp.classList.add("mal"); mostrarError(f.lada.value === "52" ? "Escribe tu WhatsApp con 10 dígitos." : "Revisa tu número de WhatsApp."); return false; }
+    if(actual === 7 && !sinWhats && (f.lada.value === "52" ? tel.length !== 10 : tel.length < 7)){ f.whatsapp.classList.add("mal"); mostrarError(f.lada.value === "52" ? "Escribe tu WhatsApp con 10 dígitos." : "Revisa tu número de WhatsApp."); return false; }
     if(actual === 6 && f.clabe.value && f.clabe.value.replace(/\D/g, "").length !== 18){ f.clabe.classList.add("mal"); mostrarError("La CLABE tiene 18 dígitos."); return false; }
     mostrarError(""); return true;
   }
@@ -653,7 +695,8 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     if(n === 5) armarItinerario();
     if(n === 7) sugerirHashtag();
     document.getElementById("barra").style.width = (n / ULTIMO * 100) + "%";
-    document.getElementById("pasoDe").textContent = n > 0 && n <= ULTIMO ? "Paso " + n + " de " + ULTIMO : "";
+    var pd = document.getElementById("pasoDe"); pd.hidden = !(n > 0 && n <= ULTIMO); pd.innerHTML = "";
+    if(!pd.hidden){ var pb = document.createElement("b"); pb.textContent = "Paso " + n + " de " + ULTIMO; pd.append(pb, " · " + NOMBRES[n]); }
     btnAtras.style.display = n > 0 && n <= ULTIMO ? "" : "none";
     btnSig.textContent = n === 0 ? "Empezar" : n === ULTIMO ? "Crear mi invitación" : "Siguiente";
     document.querySelector(".acciones").style.display = n > ULTIMO ? "none" : "";
@@ -678,12 +721,36 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
           localStorage.setItem("idb-mis-invitaciones", JSON.stringify(mias.slice(0, 10)));
         }catch(e){}
         ir(ULTIMO + 1);
-        setTimeout(function(){ location.href = r.vista; }, 1800);
+        pantallaLista(r);
       })
       .catch(function(e){ mostrarError(e.message); btnSig.disabled = false; btnSig.textContent = "Crear mi invitación"; });
   }
 
+  // ---------- Pantalla final: ya está lista ----------
+  function pantallaLista(r){
+    var pesos = function(n){ return "$" + Number(n).toLocaleString("es-MX") + " MXN"; };
+    var caja = document.getElementById("precioL"), b = document.getElementById("pagarL"), texto = "Pagar " + pesos(r.precio);
+    caja.innerHTML = "";
+    if(r.antes > r.precio){ var s = document.createElement("s"); s.textContent = pesos(r.antes); caja.append("De ", s, " ahora "); }
+    var p = document.createElement("b"); p.textContent = pesos(r.precio); caja.append(p);
+    document.getElementById("pruebaL").hidden = !r.prueba;
+    // Vista previa: su propia invitación, con sus nombres y su color
+    var mini = document.getElementById("miniL"), v = document.createElement("iframe");
+    v.src = r.vista; v.tabIndex = -1; v.title = "Tu invitación"; mini.innerHTML = ""; mini.appendChild(v);
+    document.getElementById("miniL").href = document.getElementById("verL").href = r.vista;
+    b.textContent = texto;
+    b.onclick = function(){
+      b.disabled = true; b.textContent = "Abriendo pago…"; mostrarError("");
+      fetch("api/pagar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: r.slug, token: r.token, paquete: "esencial" }) })
+        .then(function(x){ return x.json(); })
+        .then(function(x){ if(x.ok && (x.ir || x.pagada)) location.href = x.ir || r.vista; else throw new Error(x.error || "No se pudo abrir el pago."); })
+        .catch(function(e){ mostrarError(e.message); b.disabled = false; b.textContent = texto; });
+    };
+    window.addEventListener("pageshow", function(){ b.disabled = false; b.textContent = texto; });
+  }
+
   restaurar();
+  verWhats();
   pintarColores();
   cargarFotos();
   siguientePadrino();

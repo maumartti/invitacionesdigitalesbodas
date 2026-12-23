@@ -11,8 +11,8 @@ const DISENOS_FORMULARIO = [
 ];
 
 const PAQUETES = [
-    'esencial' => ['nombre' => 'Esencial', 'precio_env' => 'PRECIO_ESENCIAL', 'precio' => 499],
-    'premium'  => ['nombre' => 'Premium',  'precio_env' => 'PRECIO_PREMIUM',  'precio' => 999],
+    'esencial' => ['nombre' => 'Esencial', 'precio_env' => 'PRECIO_ESENCIAL', 'precio' => 499, 'antes' => 999],
+    'premium'  => ['nombre' => 'Premium',  'precio_env' => 'PRECIO_PREMIUM',  'precio' => 999, 'antes' => 1499],
 ];
 
 function precio_paquete(string $p): float {
@@ -118,7 +118,8 @@ function limpiar_datos(array $d): array {
             'banco' => txt($d['regalos']['banco'] ?? '', 100),
             'clabe' => substr(preg_replace('/\D/', '', (string)($d['regalos']['clabe'] ?? '')), 0, 18),
         ],
-        'whatsapp' => substr(preg_replace('/\D/', '', (string)($d['whatsapp'] ?? '')), 0, 15),
+        'confirmar' => ($d['confirmar'] ?? true) !== false,
+        'whatsapp' => ($d['confirmar'] ?? true) === false ? '' : substr(preg_replace('/\D/', '', (string)($d['whatsapp'] ?? '')), 0, 15),
         'limite' => $limite,
         'adultos' => !empty($d['adultos']),
         'hashtag' => limpiar_hashtag($d['hashtag'] ?? ''),

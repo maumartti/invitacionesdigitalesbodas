@@ -297,6 +297,11 @@
     var lim = $("#rsvp .limite");
     if(D.limite){ var b2 = $("b", lim); txt(b2, fechaLarga(D.limite)); } else ocultar(lim);
     if(!D.adultos) ocultar($("#rsvp .adultos"));
+    // Sin confirmaciones por WhatsApp: se quita la sección (o queda solo el aviso de adultos)
+    if(D.confirmar === false){
+      if(D.adultos) ["#rsvp .eyebrow", "#rsvp h2", "#rsvp .pase", "#rsvp .limite", "#rsvp form"].forEach(function(s){ ocultar($(s)); });
+      else ocultar($("#rsvp"));
+    }
 
     // Hashtag
     var ht = $(".hashtag");
@@ -311,6 +316,7 @@
 
   // ---------- Barra de la pareja, parte borrosa y pago ----------
   if(!C.duena) return;
+  if(window.self !== window.top) return;   // vista previa chiquita del formulario: sin botones
   var css = document.createElement("style");
   css.textContent =
     ".idb-borroso{filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}" +
@@ -403,11 +409,11 @@
   var esp = document.createElement("div"); esp.className = "idb-espacio"; document.body.appendChild(esp);
 
   var panel = document.createElement("div"); panel.className = "idb-panel"; panel.setAttribute("role", "dialog");
-  var h = document.createElement("h3"); h.textContent = "Para ver tu invitación completa";
+  var h = document.createElement("h3"); h.textContent = "Tu invitación está lista, compártela hoy mismo";
   var p = document.createElement("p");
   if(C.mp_estado === "pending" || C.mp_estado === "in_process" || C.pago === "pendiente")
     p.textContent = "Tu pago está en proceso. En cuanto Mercado Pago lo confirme, tu invitación se desbloquea sola.";
-  else p.style.display = "none";
+  else p.textContent = "Ahora solo la ves tú. Al pagarla se abre completa y puedes enviar el link por WhatsApp.";
   var cerrar = document.createElement("button"); cerrar.type = "button"; cerrar.className = "idb-cerrar"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.textContent = "×";
   var abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "idb-abrir"; abrir.textContent = "Ver paquetes";
   var cerrado = false;
@@ -417,6 +423,7 @@
   (C.paquetes || []).forEach(function(k){
     var b = document.createElement("button"); b.type = "button"; if(k.clave === "premium") b.className = "dest";
     b.appendChild(document.createTextNode("Paquete " + k.nombre));
+    if(k.antes > k.precio){ var an = document.createElement("s"); an.style.cssText = "display:block;font-size:.85rem;color:#9a7f90"; an.textContent = "$" + Number(k.antes).toLocaleString("es-MX"); b.appendChild(an); }
     var pr = document.createElement("b"); pr.textContent = "$" + Number(k.precio).toLocaleString("es-MX") + " MXN"; b.appendChild(pr);
     b.onclick = function(){ pagar(k.clave, b); };
     paq.appendChild(b);

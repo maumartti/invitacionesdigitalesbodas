@@ -18,6 +18,7 @@ foreach (['novia' => 'el nombre de la novia', 'novio' => 'el nombre del novio', 
           'ceremonia_lugar' => 'el lugar de la ceremonia', 'recepcion_lugar' => 'el lugar de la recepción', 'whatsapp' => 'tu WhatsApp'] as $k => $n)
     if ($datos[$k] === '') $faltan[] = $n;
 if (strlen($datos['whatsapp']) > 0 && strlen($datos['whatsapp']) < 10) $faltan[] = 'un WhatsApp de 10 dígitos';
+if (!$datos['confirmar']) $faltan = array_values(array_diff($faltan, ['tu WhatsApp']));
 if ($faltan) responder_json(['ok' => false, 'error' => 'Falta ' . implode(', ', $faltan) . '.'], 400);
 $datos['whatsapp'] = whatsapp_completo($datos['whatsapp']);
 $correo = filter_var(trim((string)($p['correo'] ?? '')), FILTER_VALIDATE_EMAIL) ?: null;
@@ -69,7 +70,8 @@ try {
     $pdo->commit();
 
     $vista = url_sitio() . 'i/' . $slug . '?t=' . $token;
-    responder_json(['ok' => true, 'slug' => $slug, 'token' => $token, 'vista' => $vista, 'publica' => url_sitio() . 'i/' . $slug]);
+    responder_json(['ok' => true, 'slug' => $slug, 'token' => $token, 'vista' => $vista, 'publica' => url_sitio() . 'i/' . $slug,
+                    'precio' => precio_paquete('esencial'), 'antes' => PAQUETES['esencial']['antes'], 'prueba' => mp_es_prueba()]);
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) $pdo->rollBack();
     error_log('crear.php: ' . $e->getMessage());

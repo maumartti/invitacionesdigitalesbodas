@@ -68,12 +68,12 @@ $cfg = [
     'api' => $base . 'api/',
     'pago' => (string)($_GET['pago'] ?? ''),
     'mp_estado' => (string)($inv['mp_estado'] ?? ''),
-    'paquetes' => array_map(function ($k) { return ['clave' => $k, 'nombre' => PAQUETES[$k]['nombre'], 'precio' => precio_paquete($k)]; }, array_keys(PAQUETES)),
+    'paquetes' => array_map(function ($k) { return ['clave' => $k, 'nombre' => PAQUETES[$k]['nombre'], 'precio' => precio_paquete($k), 'antes' => PAQUETES[$k]['antes']]; }, array_keys(PAQUETES)),
     'prueba' => mp_es_prueba(),
     'whatsapp_negocio' => '529618021667',
 ];
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=4"></script>' . "\n";
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=5"></script>' . "\n";
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 
