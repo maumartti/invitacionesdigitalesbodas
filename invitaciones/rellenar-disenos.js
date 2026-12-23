@@ -482,6 +482,11 @@ window.IDB_LLENAR = function(U){
   }
 
   // ---------- 17 · Hashtag ----------
+  // Diseño sin lugar para el hashtag: va en el cierre, debajo de la firma
+  if(D.hashtag && !$(".hashtag, .hash")){
+    var fi = $(".cierre .firma, .final .firma");
+    if(fi){ var ph = nuevo("p", "Comparte tus fotos con nuestro hashtag"), bh = nuevo("p", D.hashtag); ph.style.margin = "22px 0 2px"; bh.style.cssText = "margin:0;font-weight:600;font-size:1.25em;overflow-wrap:anywhere"; fi.parentNode.insertBefore(ph, fi.nextSibling); ph.parentNode.insertBefore(bh, ph.nextSibling); }
+  }
   $$(".hashtag, .hash").forEach(function(h){
     if(D.hashtag){ txt(h, D.hashtag); $$("[data-copiar^='#']").forEach(function(b){ b.setAttribute("data-copiar", D.hashtag); }); return; }
     var s = h.closest("section"); if(s && !s.classList.contains("final")) ocultar(s); else { ocultar(h); if(h.nextElementSibling && /hashtag/i.test(h.nextElementSibling.textContent)) ocultar(h.nextElementSibling); }
