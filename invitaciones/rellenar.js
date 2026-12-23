@@ -380,6 +380,7 @@
     ".idb-paq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}" +
     ".idb-paq button{border:1.5px solid #f3b6d9;background:#fff6fb;color:#3a1230;border-radius:16px;padding:12px 8px;font:inherit;cursor:pointer}" +
     ".idb-paq button b{display:block;font-size:1.25rem;color:#c2418f}" +
+    ".idb-elegir{display:block;margin-top:9px;background:#c2418f;color:#fff;border-radius:99px;padding:9px 6px;font-weight:600;font-size:.92rem}.idb-paq button:hover .idb-elegir{background:#a93379}" +
     ".idb-paq button.dest{background:#fec0e7;border-color:#fec0e7}" +
     ".idb-paq button:disabled{opacity:.6;cursor:wait}" +
     ".idb-mini{margin-top:10px;font-size:.8rem;color:#9a7f90}.idb-mini a{color:#c2418f}" +
@@ -468,7 +469,21 @@
   var desde = corte ? secciones.indexOf(corte) : -1;
   if(desde < 0) desde = Math.ceil(secciones.length / 2);
   while(desde < secciones.length - 1 && secciones[desde].style.display === "none") desde++;   // si esa no aparece, empieza en la que sigue
-  if(BORROSO) secciones.slice(desde).forEach(function(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); });
+  function borrar(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); }
+  // En el itinerario se lee hasta la entrada de los novios (si no la pusieron, hasta antes de la cena); de ahí en adelante, borroso
+  var ratos = $$("time").map(function(t){ return t.closest("li, .parada"); }).filter(function(e, i, a){ return e && a.indexOf(e) === i && e.getClientRects().length; }), inicio = null;
+  var secIt = ratos.length ? secciones.filter(function(s){ return s.contains(ratos[0]); })[0] : null;
+  if(secIt){
+    var cual = function(re){ for(var i = 0; i < ratos.length; i++) if(re.test(ratos[i].textContent)) return i; return -1; };
+    var sig = cual(/entrada/i) + 1 || cual(/cena|comida|banquete/i); if(sig < 1) sig = Math.ceil(ratos.length / 2);
+    if(BORROSO){
+      ratos.slice(sig).forEach(borrar);
+      for(var nodo = ratos[ratos.length - 1]; nodo && nodo !== secIt; nodo = nodo.parentElement)
+        for(var her = nodo.nextElementSibling; her; her = her.nextElementSibling) if(her.getAttribute("aria-hidden") !== "true" && ratos.indexOf(her) < 0) borrar(her);
+    }
+    inicio = ratos[sig] || null; desde = secciones.indexOf(secIt) + 1;
+  }
+  if(BORROSO) secciones.slice(desde).forEach(borrar);
   var esp = document.createElement("div"); esp.className = "idb-espacio"; document.body.appendChild(esp);
 
   var panel = document.createElement("div"); panel.className = "idb-panel"; panel.setAttribute("role", "dialog");
@@ -488,6 +503,7 @@
     b.appendChild(document.createTextNode("Paquete " + k.nombre));
     if(k.antes > k.precio){ var an = document.createElement("s"); an.style.cssText = "display:block;font-size:.85rem;color:#9a7f90"; an.textContent = "$" + Number(k.antes).toLocaleString("es-MX"); b.appendChild(an); }
     var pr = document.createElement("b"); pr.textContent = "$" + Number(k.precio).toLocaleString("es-MX") + " MXN"; b.appendChild(pr);
+    var el = document.createElement("span"); el.className = "idb-elegir"; el.textContent = "Elegir y pagar"; b.appendChild(el);   // siempre al final: aquí se avisa "Abriendo pago…"
     b.onclick = function(){ pagar(k.clave, b); };
     paq.appendChild(b);
   });
@@ -497,12 +513,14 @@
   panel.insertBefore(h, panel.firstChild); panel.insertBefore(cerrar, h); panel.appendChild(p); panel.appendChild(paq); panel.appendChild(mini);
   document.body.appendChild(panel); document.body.appendChild(abrir);
   // Aparece cuando llegan a la parte borrosa (no tapa el sobre ni la portada)
-  var primero = secciones[desde];
+  var primero = inicio || secciones[desde];
   if(primero && "IntersectionObserver" in window && !C.pago){
     panel.classList.add("oculto"); abrir.classList.add("on");
     if(BORROSO) new IntersectionObserver(function(es){ es.forEach(function(e){ if(!cerrado && (e.isIntersecting || e.boundingClientRect.top < 0)){ panel.classList.remove("oculto"); abrir.classList.remove("on"); } }); }, { rootMargin: "0px 0px -30% 0px" }).observe(primero);
   }
 
+  // Si entran a pagar y se regresan, los botones vuelven a servir
+  window.addEventListener("pageshow", function(e){ if(e.persisted) $$(".idb-paq button").forEach(function(b){ b.disabled = false; b.lastChild.textContent = "Elegir y pagar"; }); });
   function pagar(paquete, boton){
     $$(".idb-paq button").forEach(function(b){ b.disabled = true; });
     boton.lastChild.textContent = "Abriendo pago…";

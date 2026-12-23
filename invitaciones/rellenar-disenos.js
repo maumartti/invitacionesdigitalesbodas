@@ -333,14 +333,19 @@ window.IDB_LLENAR = function(U){
       var c = o.it[0], v = $("h3, p", c), b = o.s.tagName !== "B" && $("b", c); if(c.classList.contains("menu-bebidas")){ c.textContent = ""; c.appendChild(o.s); c.appendChild(document.createTextNode(M[k])); return; }
       v = b || v; txt(v, M[k]); $$("p, em, i", c).forEach(function(e){ if(e !== v && !v.contains(e) && e.isConnected) ocultar(e); });
     }
-    var previo = null;
+    var previo = null, DIBM = {
+      crema: '<path d="M10 22h28v8a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z" class="relleno-suave"/><path d="M10 22h28v8a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z"/><path d="M10 27H5M38 27h5M12 22a12 8 0 0 1 24 0"/><circle cx="24" cy="11.500" r="2" class="relleno"/>',
+      bebidas: '<path d="M15 17h18l-1 6a8 8 0 0 1-16 0z" class="relleno-suave"/><path d="M14 8h20l-2 15a8 8 0 0 1-16 0zM24 31v9M16 40h16"/><path d="M15 17h18" class="fino"/>'
+    };
     ORDEN.forEach(function(k){
       var o = tiemposM[k];
       if(!M[k]){ if(o) o.it.forEach(ocultar); return; }
       if(!o){
         var ref = tiemposM.fuerte || tiemposM.entrada || tiemposM.postre; if(!ref) return;
         var cl = ref.it.map(function(e){ var x = e.cloneNode(true); x.style.display = ""; return x; });
-        o = { it: cl, s: cl.length === 2 ? cl[0] : $("small, h4", cl[0]) }; $$("svg, .ico", cl[0]).forEach(function(x){ if(x.parentNode && !x.closest("h4, small")) x.remove(); });
+        o = { it: cl, s: cl.length === 2 ? cl[0] : $("small, h4", cl[0]) }; var dib = $(".ico svg.ico-linea", cl[0]);
+        if(dib && DIBM[k]){ dib.setAttribute("viewBox", "0 0 48 48"); dib.innerHTML = DIBM[k]; }   // con su dibujo, para que quede parejo con los demás
+        else $$("svg, .ico", cl[0]).forEach(function(x){ if(x.parentNode && !x.closest("h4, small")) x.remove(); });
         txt(o.s, comoEl(ref.s.textContent, ROT[k]));
         // En su lugar: después del tiempo anterior
         var antesDe = previo ? previo.it[previo.it.length - 1].nextSibling : ref.it[0].parentNode.firstChild, pa = previo ? previo.it[0].parentNode : ref.it[0].parentNode;
