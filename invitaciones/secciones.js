@@ -150,6 +150,8 @@
     return !Array.prototype.some.call(e.querySelectorAll("svg,img,input,select,textarea,video,iframe,button"), function(x){ return seVe(x) && !x.parentElement.closest("svg") && !suelto(x); });
   }
   // TODO lo que se puede quitar de una sección: { els, t: caja | texto | dibujo | foto | numero | campo }
+  // ¿hay en c otro texto a la vista, además de e?
+  function quedaMas(c, e){ var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())) if(n.nodeValue.trim() && !e.contains(n) && !n.parentElement.closest(".idb-fuera")) return true; return false; }
   function cosas(b){
     var r = [], cajas = b.zona ? [] : partes(b), hechos = new Set(cajas), raiz = b.els;
     function raizDe(e){ return raiz.indexOf(e) >= 0; }
@@ -190,6 +192,10 @@
       var a = sube(e); if(a === e && e.closest("a") && !e.closest("a").textContent.trim() && lugar.has(e.closest("a"))) a = e.closest("a");
       if(!cajas.some(function(c){ return c === a || (!c.textContent.trim() && c.contains(a)); })) va(a, dib ? "dibujo" : "foto");
     });
+    // "Paola", "&" y "Andrés" en renglones separados son una sola cosa
+    for(var ti = 1; ti < r.length - 1; ti++) if(r[ti].t === "texto" && r[ti - 1].t === "texto" && r[ti + 1].t === "texto" && /^\s*(&|y|e)\s*$/i.test(r[ti].els[0].textContent) && r[ti].els[0].parentElement === r[ti - 1].els[0].parentElement && r[ti].els[0].parentElement === r[ti + 1].els[0].parentElement){ r[ti - 1].els = r[ti - 1].els.concat(r[ti].els, r[ti + 1].els); r.splice(ti, 2); }
+    // La "&" de adentro de los nombres, o un cuadro que ya solo tiene un texto, no llevan un segundo tache
+    r = r.filter(function(z){ if(z.t !== "texto") return true; var e = z.els[0], s = e.textContent.trim(); return !r.some(function(o){ if(o === z || o.t !== "texto") return false; return o.els.some(function(c){ return c !== e && c.contains(e) && (/^(&|y|e)$/i.test(s) || !quedaMas(c, e)); }); }); });
     // Un solo tache por cuadro: lo de adentro se borra escribiendo. Los dibujos y adornos se cambian o se quitan tocándolos
     return r.filter(function(z){ return z.t !== "dibujo" && (!/texto|foto/.test(z.t) || !cajas.some(function(c){ return c !== z.els[0] && c.contains(z.els[0]); })); });
   }

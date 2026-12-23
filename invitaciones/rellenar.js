@@ -520,14 +520,14 @@
       window.addEventListener("pageshow", function(e){ if(e.persisted){ gm.disabled = false; sm.textContent = "Pagar " + solo + " y cambiar"; } });
     }
     // Lo que no se puede cambiar en el editor: es Deluxe y se pide por WhatsApp, con sus detalles ya escritos
-    var bd = document.createElement("button"), cd = document.createElement("div"); bd.textContent = "¿Quieres algo más?"; barra.appendChild(bd); cd.className = "idb-panel oculto"; cd.setAttribute("role", "dialog"); cd.setAttribute("aria-label", "Diseño Deluxe");
+    var bd = document.createElement("button"), cd = document.createElement("div"); bd.textContent = "Cambiar a Deluxe"; barra.appendChild(bd); cd.className = "idb-panel oculto"; cd.setAttribute("role", "dialog"); cd.setAttribute("aria-label", "Cambiar a Deluxe");
     (function(){
       var xd = document.createElement("button"), hd = document.createElement("h3"), pd = document.createElement("p"), td = document.createElement("textarea"), fd = document.createElement("div"), gd = document.createElement("button");
       xd.type = gd.type = "button"; xd.className = "idb-cerrar"; xd.textContent = "×"; xd.setAttribute("aria-label", "Cerrar"); xd.onclick = function(){ cd.classList.add("oculto"); };
-      hd.textContent = "Diseño Deluxe"; hd.style.padding = "0 26px"; pd.style.display = "block"; pd.textContent = "Si quieres algo que no se puede cambiar en el editor, nosotros lo hacemos a tu medida. Se cobra aparte. Escribe los detalles y te contestamos por WhatsApp.";
+      hd.textContent = "Cambia a Deluxe"; hd.style.padding = "0 26px"; pd.style.display = "block"; pd.textContent = "Hacemos tu invitación a tu medida, con todo lo que imaginas. Escribe los detalles y te contestamos por WhatsApp.";
       td.className = "idb-campo"; td.rows = 4; td.maxLength = 1200; td.placeholder = "Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito"; td.setAttribute("aria-label", "Detalles que quieres en tu invitación"); td.style.cssText = "resize:vertical;text-align:left";
       fd.className = "idb-paq"; fd.style.gridTemplateColumns = "1fr"; gd.className = "dest"; gd.textContent = "Mandar por WhatsApp";
-      gd.onclick = function(){ var t = td.value.trim(); if(!t){ td.focus(); aviso("Escribe qué te gustaría"); return; } window.open("https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Quiero cambios especiales (Deluxe) en mi invitación 💍\n\nLo que quiero:\n" + t + "\n\nMi invitación: " + C.publica), "_blank", "noopener"); };
+      gd.onclick = function(){ var t = td.value.trim(); if(!t){ td.focus(); aviso("Escribe qué te gustaría"); return; } window.open("https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Quiero cambiar mi invitación a Deluxe 💍\n\nLo que quiero:\n" + t + "\n\nMi invitación: " + C.publica), "_blank", "noopener"); };
       fd.appendChild(gd); [xd, hd, pd, td, fd].forEach(function(e){ cd.appendChild(e); }); document.body.appendChild(cd);
     })();
     window.IDB_DELUXE = bd.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); cd.classList.remove("oculto"); };

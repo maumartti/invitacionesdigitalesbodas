@@ -78,7 +78,7 @@ if ($conEstilo) {
     if ($s !== false) $html = substr($html, 0, $s) . '<script>window.IDB_ORIG=[].map.call(document.querySelectorAll("style"),function(e){return{el:e,t:e.textContent}});</script>' . "\n" . substr($html, $s);
     $cab = '<script>window.IDB_DISENO=' . json_encode($clave) . ';window.IDB_ESTILO=' . json_encode($estilo ?: new stdClass(), JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n"
          . '<script src="' . htmlspecialchars($base) . 'invitaciones/estilo.js?v=10"></script>' . "\n"
-         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=9"></script>' . "\n"
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=10"></script>' . "\n"
          . ($editor || !empty($d['secciones']['d']) || !empty($estilo['sd']) ? '<script src="' . htmlspecialchars($base) . 'invitaciones/dibujos.js?v=4"></script>' . "\n" : '')
          . '<script>window.IDB_FOTOS=' . json_encode(['api' => $base . 'api/', 'f' => (object)($d['fotos_ed'] ?? [])], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) . ';</script>' . "\n"
          . '<script src="' . htmlspecialchars($base) . 'invitaciones/fotos.js?v=1"></script>' . "\n";
@@ -112,8 +112,8 @@ $cfg = [
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=3"></script>' . "\n")
           . ($editor && $premium ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=3"></script>' . "\n" : '')
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=23"></script>' . "\n"
-          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=13"></script>' . "\n" : '');
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=24"></script>' . "\n"
+          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=14"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 

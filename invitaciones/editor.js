@@ -2,8 +2,6 @@
    Lo abre el botón "Editar" de la barra (rellenar.js). Los cambios se ven al momento y se guardan con "Guardar". */
 window.IDB_EDITOR = function(C, aviso){
   var X = window.IDB_EST, S = window.IDB_SEC, F = window.IDB_FOT, E = window.IDB_ESTILO = Object.assign({ color: "", letra: "", lc: "", ft: "", fx: "", sello: "", sd: "" }, window.IDB_ESTILO || {});
-  var COLORES = [["Rosa", "#e08aa4"], ["Rojo", "#b3202e"], ["Vino", "#7a1f3d"], ["Naranja", "#d9742b"], ["Dorado", "#c79a3b"], ["Verde", "#3f7f58"], ["Olivo", "#7a8450"], ["Turquesa", "#2f9c9c"], ["Azul", "#3f72b8"], ["Marino", "#23376b"], ["Lila", "#a88bcf"], ["Morado", "#6f3f9a"], ["Café", "#855c3c"], ["Gris", "#6d6d72"]];
-  var LETRA = [["Negro", "#26221f"], ["Café", "#5b3a26"], ["Dorado", "#94702a"], ["Vino", "#7a1f3d"], ["Rosa", "#b34a6e"], ["Azul", "#23376b"], ["Verde", "#2d5a40"], ["Morado", "#573080"]];
   var pareja = C.datos.novia + " & " + C.datos.novio, sucio = false, tocando = false, sub = false, vuelta = 0, enviando = false, repetir = false, conColor = E.color;
 
   var css = document.createElement("style"); css.className = "idb-css";
@@ -16,9 +14,9 @@ window.IDB_EDITOR = function(C, aviso){
     ".idb-rest{display:block;border:0;background:none;padding:6px 0 0;font-size:.88rem!important;color:#7a5a6e!important}.idb-cuerpo h4{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem!important;font-weight:500!important}" +
     ".idb-ren{display:flex;align-items:center;gap:14px;width:100%;border:0;background:#fbf4f8;border-radius:14px;padding:11px 14px;margin:0 0 10px;text-align:left;min-height:64px}.idb-ren i{width:42px;height:42px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-ren b{display:block;font-weight:500}.idb-ren small{color:#7a5a6e;font-size:.84rem}" +
     ".idb-letra{margin:16px 0 0}.idb-letra label{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 7px}.idb-letra select{width:100%;font:16px Jost,system-ui,sans-serif;color:#3a1230;background:#fbf4f8;border:1px solid #f1d3e5;border-radius:12px;padding:11px 12px;min-height:46px}.idb-ejemplo{text-align:center;padding:14px 6px 4px;line-height:1.3;color:#3a1230}.idb-ejemplo.t{font-size:1.75rem;color:#a83279}.idb-ejemplo.x{font-size:1rem}" +
-    ".idb-seg{padding:0 0 12px!important}.idb-cuad{display:grid;grid-template-columns:repeat(12,1fr);border-radius:12px;overflow:hidden}.idb-cuad button{border:0;padding:0;aspect-ratio:1/.8;min-width:0;border-radius:0}.idb-cuad button.on{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 5px rgba(0,0,0,.45)}" +
-    ".idb-espectro{position:relative;height:190px;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}.idb-espectro i{display:none;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5);pointer-events:none}" +
-    ".idb-abajo{display:flex;gap:16px;align-items:center;margin:14px 0 12px}.idb-muestra{width:72px;height:72px;border-radius:12px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-puntos{display:grid;grid-template-columns:repeat(5,34px);gap:8px 14px}.idb-puntos button{width:34px;height:34px;border-radius:50%;border:0;padding:0}" +
+    ".idb-seg{padding:0 0 12px!important}.idb-cuad{display:grid;grid-template-columns:repeat(12,1fr);border-radius:12px;overflow:hidden}.idb-cuad button{border:0;padding:0;aspect-ratio:1/.62;min-width:0;border-radius:0}.idb-cuad button.on{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 5px rgba(0,0,0,.45)}" +
+    ".idb-espectro{position:relative;height:160px;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}.idb-espectro i{display:none;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5);pointer-events:none}" +
+    ".idb-zona{margin:0 0 12px}.idb-muestra{display:inline-block;vertical-align:middle;width:30px;height:30px;margin:-4px 10px -2px 0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}" +
     ".idb-dos{display:flex;gap:10px;padding:2px 0 10px}.idb-dos button{flex:1;border-radius:99px;min-height:46px;border:1.5px solid #f3b6d9;background:#fff}.idb-dos .g{background:#fec0e7;border-color:#fec0e7;font-weight:600}" +
     ".idb-sec{background:#fbf4f8;border-radius:14px;padding:8px 12px 10px;margin:0 0 10px}.idb-sec-n{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;font-weight:500!important}.idb-sec-b{display:flex;flex-wrap:wrap;gap:7px}.idb-sec-b button,.idb-ida button{border:1px solid #f1d3e5;background:#fff;border-radius:99px;padding:7px 13px;min-height:38px;font-size:.88rem!important}.idb-sec .idb-rojo{color:#a3262a!important}.idb-ida{display:flex;justify-content:space-between;align-items:center;gap:10px}" +
     ".idb-ideas{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px}.idb-ideas button{flex:none;border:1px solid #f1d3e5;background:#fbf4f8;border-radius:99px;padding:8px 13px;font-size:.88rem!important}.idb-campo-ed{display:block;font-size:.88rem;color:#7a5a6e;margin:0 0 10px}.idb-campo-ed input,.idb-campo-ed textarea{display:block;width:100%;margin:5px 0 0!important;font:16px/1.4 Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:12px;padding:10px 12px;background:#fff}" +
@@ -93,7 +91,7 @@ window.IDB_EDITOR = function(C, aviso){
   function elegir(n, k, suelto){
     if(suelto){ terminar(); quitarSel(); cinta.classList.remove("on"); }
     tabs.style.display = pie.style.display = "none"; bR.style.display = "none"; tit.textContent = n; cuerpo.innerHTML = ""; cuerpo.scrollTop = 0;
-    sub = true; serie++; var t2 = el("div", "", "idb-tabs idb-seg"), zona = el("div", "", "idb-zona"), abajo = el("div", "", "idb-abajo"), mu = el("i", "", "idb-muestra"), pts = el("div", "", "idb-puntos"), espera;
+    sub = true; serie++; var t2 = el("div", "", "idb-tabs idb-seg"), zona = el("div", "", "idb-zona"), mu = el("i", "", "idb-muestra"), espera;
     function usar(h, ya){
       recuerdaE("c" + serie); E[k] = h; if(k === "color") E.letra = E.lc = ""; mu.style.background = h || actualDe(k); cambio();
       clearTimeout(espera); espera = setTimeout(function(){ if(k === "color") aplicarColor(); else if(k === "sello") X.sello(E.sello); else X.letra(E.letra); marcas(); }, ya ? 0 : 60);
@@ -108,7 +106,7 @@ window.IDB_EDITOR = function(C, aviso){
       zona.appendChild(g); marcas();
     }
     function espectro(){
-      var g = el("div", "", "idb-espectro"), pt = el("i"); g.appendChild(pt); zona.appendChild(el("p", "Arrastra el dedo para crear tu propio color")); zona.appendChild(g);
+      var g = el("div", "", "idb-espectro"), pt = el("i"); g.appendChild(pt); zona.appendChild(g);
       // La bolita empieza en el color que se ve ahora
       var act = actualDe(k), mejor = 1e9, px = .5, py = 0, i, j, h, dd; function n(z, a){ return parseInt(z.slice(a, a + 2), 16); }
       for(i = 0; i <= 40; i++) for(j = 0; j <= 60; j++){ h = delEspectro(i / 40, j / 60); dd = [1, 3, 5].reduce(function(t, a){ return t + Math.pow(n(h, a) - n(act, a), 2); }, 0); if(dd < mejor){ mejor = dd; px = i / 40; py = j / 60; } }
@@ -120,9 +118,8 @@ window.IDB_EDITOR = function(C, aviso){
     }
     function ver(m){ modoColor = m; t2.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.textContent === m); }); zona.innerHTML = ""; (m === "Espectro" ? espectro : cuadricula)(); }
     ["Cuadrícula", "Espectro"].forEach(function(m){ var b = el("button", m); b.onclick = function(){ ver(m); }; t2.appendChild(b); });
-    mu.style.background = actualDe(k); abajo.appendChild(mu);
-    (k === "color" || k === "sello" ? COLORES : LETRA).slice(0, 10).forEach(function(c){ var b = el("button"); b.style.background = c[1]; b.setAttribute("aria-label", c[0]); b.title = c[0]; b.onclick = function(){ usar(c[1], true); }; pts.appendChild(b); });
-    abajo.appendChild(pts); cuerpo.appendChild(t2); cuerpo.appendChild(zona); cuerpo.appendChild(abajo);
+    mu.style.background = actualDe(k); tit.insertBefore(mu, tit.firstChild);   // el tono se ve arriba, junto al título
+    cuerpo.appendChild(t2); cuerpo.appendChild(zona);
     var f = el("div", "", "idb-dos"), a = el("button", k === "color" || k === "sello" ? "Color original" : "Automático"), l = el("button", "Listo", "g"); a.onclick = function(){ usar("", true); }; l.onclick = function(){ if(suelto) cerrar(); else abrir("Diseño"); }; if(suelto) sub = false; f.appendChild(a); f.appendChild(l); cuerpo.appendChild(f);
     ver(modoColor); caja.classList.add("on"); if(suelto) acomodar();
   }
@@ -185,7 +182,7 @@ window.IDB_EDITOR = function(C, aviso){
       cuerpo.appendChild(fuente("Fuente de títulos", "ft", pareja, "t")); cuerpo.appendChild(fuente("Fuente de texto", "fx", "Nos casamos y queremos compartir este día tan especial contigo.", "x"));
       // Guardar estos colores como otra versión (Premium) y pedir lo que aquí no se puede cambiar (Deluxe)
       if(window.IDB_VERSIONES || window.IDB_MEJORAR){ var gv = el("button", window.IDB_VERSIONES ? "Guardar estos colores como otra versión" : "Guarda hasta 10 versiones con Premium", "idb-grande"); gv.style.marginTop = "18px"; gv.onclick = function(){ var ya = function(){ cerrar(); modo(false); (window.IDB_VERSIONES || window.IDB_MEJORAR)(); }; if(sucio) enviar(ya); else ya(); }; cuerpo.appendChild(gv); }
-      if(window.IDB_DELUXE){ var dx = el("button", "¿Quieres algo que aquí no se puede cambiar?", "idb-rest"); dx.style.cssText = "margin:10px auto 6px;text-decoration:underline"; dx.onclick = function(){ cerrar(); modo(false); if(sucio) enviar(); window.IDB_DELUXE(); }; cuerpo.appendChild(dx); }
+      if(window.IDB_DELUXE){ var dx = el("button", "Cambiar a Deluxe", "idb-rest"); dx.style.cssText = "margin:10px auto 6px;text-decoration:underline"; dx.onclick = function(){ cerrar(); modo(false); if(sucio) enviar(); window.IDB_DELUXE(); }; cuerpo.appendChild(dx); }
     }
   }, actual = "Diseño";
   function abrir(n, quieto){
@@ -230,7 +227,7 @@ window.IDB_EDITOR = function(C, aviso){
       capa.appendChild(p); capa.appendChild(m); piezas.push([b, p, m]);
       taches(b);
     });
-    S.zonas().forEach(function(z){ if(!S.tapa(z.els[0])) taches(z); });   // lo del sobre ya abierto no se ve: ahí no van taches
+    S.zonas().forEach(taches);
     acomodar();
   }
   // Un tache en cada cosa: tarjeta, texto, dibujo, foto, número de la cuenta, pregunta…
@@ -251,18 +248,20 @@ window.IDB_EDITOR = function(C, aviso){
     var toda = sec && sec.els.every(S.vacio); if(toda){ sec.nombre = S.nombre(sec); S.quitar(sec); }
     recuerda(function(){ if(toda) S.regresar(sec); fuera.forEach(function(e){ S.meter(e); }); }); cambio(); repasar(); return true;
   }
+  function aLaVista(e){ if(e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; return !TARJ || !!e.closest(TARJ[2]) === tarjeta; }
   function acomodar(){
-    if(!tocando) return; var s = sobre(), o; partes(s); capa.style.display = s || caja.classList.contains("on") ? "none" : ""; if(s || caja.classList.contains("on")) return;
+    if(!tocando) return; var s = sobre(), o; partes(s); capa.style.display = caja.classList.contains("on") ? "none" : ""; if(caja.classList.contains("on")) return;
     o = capa.getBoundingClientRect();
     var ocupa = [], W = document.documentElement.clientWidth;
     piezas.map(function(z){   // primero se mide todo y luego se acomoda, para que no se trabe
+      if(!s !== !S.tapa(z[0].els[0]) || s && z[3] && !aLaVista(z[3])) return [null];   // con el sobre a la vista, solo sus taches; ya abierto, solo los de la invitación
       if(!z[3]) return [z[0].els[0].getBoundingClientRect().top - o.top + 22, z[0].els[z[0].els.length - 1].getBoundingClientRect().bottom - o.top];
       var q = z[3].getBoundingClientRect(); if(!q.width || !q.height) return [null];
       if(z[4] === "otra") return [q.bottom - o.top, q.left + q.width / 2];
       if(z[4] === "texto" && !z[3].matches("a,button")){ var u = (z[3].matches(".idb-toca") ? z[3] : z[3].querySelector(".idb-toca") || z[3]).getBoundingClientRect(); if(u.width) return [u.top - o.top, u.right]; }
       return z[4] === "caja" ? [q.top - o.top - 5, q.right + 1] : [q.top - o.top + 1, q.right - 2];
     }).forEach(function(m, i){
-      var z = piezas[i]; if(!z[3]){ z[1].style.top = m[0] + "px"; z[2].style.top = m[1] + "px"; var a = z[1].offsetWidth || 230; ocupa.push([m[0] + 17, W - 8 - a / 2, a / 2 + 12, 28]); return; }
+      var z = piezas[i]; if(!z[3]){ z[1].style.display = z[2].style.display = m[0] === null ? "none" : ""; if(m[0] === null) return; z[1].style.top = m[0] + "px"; z[2].style.top = m[1] + "px"; var a = z[1].offsetWidth || 230; ocupa.push([m[0] + 17, W - 8 - a / 2, a / 2 + 12, 28]); return; }
       z[1].style.display = m[0] === null ? "none" : ""; if(m[0] === null) return;
       // Si ya hay otro tache ahí, este se pone a un ladito
       var x = Math.max(18, Math.min(m[1], W - 18)), y = m[0], g = z[4] === "caja" || z[4] === "otra" ? 14 : 10, P = [[0, 0], [22, 0], [0, -20], [0, 20], [22, 20], [22, -20], [-22, 0], [-22, -20], [0, 40], [-22, 20], [0, -40], [-44, 0], [0, 60]], j, nx, ny;
@@ -280,10 +279,26 @@ window.IDB_EDITOR = function(C, aviso){
   // En una lista de nombres, al quitar uno también se va su renglón
   function salto(n){ var a = n.nextSibling, b = n.previousSibling; return a && a.tagName === "BR" && !a.classList.contains("idb-fuera") && S.tieneLugar(a) ? a : b && b.tagName === "BR" && !b.classList.contains("idb-fuera") && S.tieneLugar(b) ? b : null; }
   function solo(e, n){ return Array.prototype.every.call(e.childNodes, function(c){ return c === n || c.nodeType === 8 || (c.nodeType === 3 && !c.nodeValue.trim()) || (c.nodeType === 1 && !c.textContent.trim() && !c.querySelector("img")); }); }
+  // Los nombres se escriben juntos ("Paola & Andrés") aunque el diseño los tenga en tres partes
+  function dice(d){ return (d.t !== undefined && d.t !== null ? d.t : d.o).trim(); }
+  function editablesEn(r){ var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n, l = []; while((n = w.nextNode())){ var d = X.textoDe(n); if(d && d.o && n.parentElement.getClientRects().length && !n.parentElement.closest("svg")) l.push(d); } return l; }
+  function trio(n){
+    var z = S.zonaDe(n.parentElement) || S.de(n.parentElement); if(!z || n.parentElement.closest("svg,a,button,form")) return null;
+    var h = n.parentElement.closest("h1,.nom,.nombres"), l = h ? editablesEn(h) : [], i, k; function nombre(d){ return d.o.length < 40 && !/\d/.test(d.o); }
+    if(l.length === 2 && l.every(nombre)) return l;   // con un anillo o un dibujo en medio
+    l = []; z.els.forEach(function(e){ l = l.concat(editablesEn(e)); }); i = l.map(function(d){ return d.nodo; }).indexOf(n); if(i < 0) return null;
+    for(k = Math.max(0, i - 2); k <= i; k++){
+      var a = l[k], b = l[k + 1], c = l[k + 2]; if(!c || !/^(&|y|e)$/i.test(b.o) || !nombre(a) || !nombre(c)) continue;
+      var p = b.nodo.parentElement, j = 0; while(p && j < 3 && !(p.contains(a.nodo) && p.contains(c.nodo))){ p = p.parentElement; j++; } if(p && j < 3) return [a, b, c];
+    } return null;
+  }
+  function junta(T){ var v = T.map(dice); return (T.length === 2 ? v.filter(Boolean).join(" & ") : v.filter(Boolean).join(" ")).replace(/\s+/g, " "); }
+  function parte(v, n){ var m = /^(.*\S)\s+(&|y|e|\+)\s+(\S.*)$/i.exec(v) || /^(.*?)\s*(&|\+)\s*(.*)$/.exec(v) || [0, v, "", ""]; return n === 2 ? [m[1], m[3]] : [m[1], m[2], m[3]]; }
   // e: elemento · n: su pedacito de texto · d: ficha del texto · op: { nueva: sección agregada }
   function directo(e, n, d, op){
     terminar(); quitarSel(); op = op || {}; var s = document.createElement("idb-t"), a = document.createTextNode(/^\s/.test(n.nodeValue) ? " " : ""), c = document.createTextNode(/\s$/.test(n.nodeValue) ? " " : ""), z;
     s.textContent = n.nodeValue.replace(/[\s\u200b]+/g, " ").trim(); s.setAttribute("contenteditable", "plaintext-only"); if(s.contentEditable !== "plaintext-only") s.setAttribute("contenteditable", "true");
+    if(op.trio){ s.textContent = junta(op.trio); op.antes = op.trio.slice(1).map(function(x){ return x.nodo.nodeValue; }); op.trio.slice(1).forEach(function(x){ x.nodo.nodeValue = ""; }); }
     s.setAttribute("role", "textbox"); s.setAttribute("aria-label", "Escribe el texto"); s.spellcheck = false;
     n.parentNode.insertBefore(a, n); n.parentNode.insertBefore(s, n); n.parentNode.insertBefore(c, n); n.remove();
     z = ed = { e: e, n: n, d: d, s: s, a: a, c: c, antes: d.t, op: op }; z.vi = valor(z);
@@ -308,9 +323,15 @@ window.IDB_EDITOR = function(C, aviso){
     bar.style.top = y + "px"; bar.style.left = Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2)) + "px";
   }
   function terminar(){
-    if(!ed) return; var z = ed, v = valor(z), b = z.op.nueva, hubo = false; ed = null; z.a.remove(); z.c.remove(); z.s.replaceWith(z.n); bar.classList.remove("on"); document.body.classList.remove("idb-escribe");
+    if(!ed) return; var z = ed, v = valor(z), b = z.op.nueva, hubo = false; ed = null; if(z.op.trio) z.op.trio.slice(1).forEach(function(x, i){ x.nodo.nodeValue = z.op.antes[i]; }); z.a.remove(); z.c.remove(); z.s.replaceWith(z.n); bar.classList.remove("on"); document.body.classList.remove("idb-escribe");
     var link = null; if(z.lk){ link = z.u.value.trim(); if(link && !/^https?:\/\//i.test(link)) link = "https://" + link; if(link === z.lk.ahora) link = null; else if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(link)){ aviso("Revisa el link: no parece completo"); link = null; } }
-    if(b){
+    if(z.op.trio){
+      if(v !== z.vi){
+        var T = z.op.trio, av = T.map(function(x){ return x.t; }), el3 = T.map(function(x){ return x.nodo.parentElement; });
+        if(!v){ var com = el3[0]; while(com && !el3.every(function(q){ return com.contains(q); })) com = com.parentElement; if(com && S.tieneLugar(com) && editablesEn(com).length === T.length && quitarParte(com) || quitarParte(el3.filter(function(q, i){ return el3.indexOf(q) === i; }))) return; }
+        var r = parte(v, T.length); recuerda(function(){ T.forEach(function(x, i){ X.ponerTexto(x, av[i]); }); }); T.forEach(function(x, i){ X.ponerTexto(x, r[i]); }); hubo = true;
+      }
+    } else if(b){
       if(v !== z.vi || link){ var an = Object.assign({}, b.dato); recuerda(function(){ Object.assign(b.dato, an); S.escribir(b); }); X.ponerTexto(z.d, v); S.leer(b); if(link) b.dato.url = link; S.escribir(b); hubo = true; }
     } else {
       if(v !== z.vi){
@@ -345,11 +366,12 @@ window.IDB_EDITOR = function(C, aviso){
     }
     // Tocó el dibujito de un botón: es lo mismo que tocar su texto
     if(!(t = textoEn(x, y, raiz)) && !X.enSello(ev.target) && (f = ev.target.closest("a[href],button")) && !f.querySelector("img")){ t = f.classList.contains("idb-toca") ? f : f.querySelector(".idb-toca"); if(t) textoEn.n = editables(t)[0]; }
-    if(tarjeta){ if(t && t.closest(TARJ[2])) directo(t, textoEn.n, X.textoDe(textoEn.n)); return; }   // la tarjeta: solo sus letras
+    if(tarjeta){ if(t && t.closest(TARJ[2])){ var tt = trio(textoEn.n); if(tt) directo(tt[0].nodo.parentElement, tt[0].nodo, tt[0], { trio: tt }); else directo(t, textoEn.n, X.textoDe(textoEn.n)); } return; }   // la tarjeta: solo sus letras
     if(t && TARJ && t.closest(TARJ[2])) t = null;
     if(t && X.enSello(ev.target) && !X.enSello(t)) t = null;   // la tarjeta que va escondida detrás del sello
     if(t && X.enSello(t)){ elSello(); return; }
     var ci = !S.tapa(ev.target) && circulo(t || ev.target); if(ci){ var cq = ci.getBoundingClientRect(); if(!t || Math.hypot(x - cq.left - cq.width / 2, y - cq.top - cq.height / 2) > cq.width * .27){ quitarCirculo(ci); return; } }
+    var tr = t && textoEn.n && trio(textoEn.n); if(tr){ directo(tr[0].nodo.parentElement, tr[0].nodo, tr[0], { trio: tr }); return; }
     if(t && textoEn.n){
       // Dentro de un botón del formulario o de un dibujo no se puede escribir directo: ahí sí sale el cuadro
       if(X.enSello(t) || t.closest("form button") || t.namespaceURI !== "http://www.w3.org/1999/xhtml" || !X.textoDe(textoEn.n)) escribir(t); else directo(t, textoEn.n, X.textoDe(textoEn.n)); return;
@@ -386,23 +408,27 @@ window.IDB_EDITOR = function(C, aviso){
   function quitarCirculo(e){ hoja("Este círculo"); dos("Quitar círculo", function(){ cerrar(); if(quitarParte(e)) aviso("Quitado. Con Deshacer regresa."); }, "Dejarlo", cerrar); asoma(e); }
   // ---------- El sello: sus letras en un solo cuadro, su color y su dibujo ----------
   function elSello(){
-    elegir("Tu sello", "sello", true); var l = X.letrasSello(), dib = E.sd, a = el("div");
-    if(l.length && !dib){
-      var c = campo("Letras del sello", "input", l.map(function(d){ return d.t !== undefined && d.t !== null ? d.t : d.o; }).join(""), "Ej. P&A", 5), k = "s" + ++serie;
-      c[1].oninput = function(){
-        var av = l.map(function(d){ return d.t; }), v = Array.from(c[1].value.replace(/\s+/g, "")), n = l.length, r;
-        if(n === 2 && v.length === 3 && /[^A-ZÁÉÍÓÚÑ]/.test(v[1])) v.splice(1, 1); if(n === 3 && v.length === 2) v.splice(1, 0, "");
-        r = l.map(function(d, i){ return i < n - 1 ? v[i] || "" : v.slice(i).join(""); }); recuerda(function(){ l.forEach(function(d, i){ X.ponerTexto(d, av[i]); }); }, k); l.forEach(function(d, i){ X.ponerTexto(d, r[i]); }); cambio();
-      }; a.appendChild(c[0]);
-    }
-    var b = el("button", dib || !l.length ? "Cambiar el dibujo del sello" : "Poner un dibujo en vez de letras", "idb-grande"); b.style.margin = "0 0 14px"; b.onclick = dibujoDelSello; a.appendChild(b); cuerpo.insertBefore(a, cuerpo.firstChild);
+    hoja("Tu sello"); var l = X.letrasSello(), dib = E.sd;
+    function boton(t, f){ var b = el("button", t, "idb-grande"); b.style.margin = "0 0 10px"; b.onclick = f; cuerpo.appendChild(b); }
+    boton("Cambiar color", function(){ elegir("Color del sello", "sello", true); });
+    if(l.length && !dib) boton("Cambiar letras", letrasDelSello);
+    boton(dib || !l.length ? "Cambiar dibujo" : "Poner un dibujo", dibujoDelSello);
+  }
+  function letrasDelSello(){
+    hoja("Letras del sello"); var l = X.letrasSello();
+    var c = campo("Letras del sello", "input", l.map(function(d){ return d.t !== undefined && d.t !== null ? d.t : d.o; }).join(""), "Ej. P&A", 5), k = "s" + ++serie;
+    c[1].oninput = function(){
+      var av = l.map(function(d){ return d.t; }), v = Array.from(c[1].value.replace(/\s+/g, "")), n = l.length, r;
+      if(n === 2 && v.length === 3 && /[^A-ZÁÉÍÓÚÑ]/.test(v[1])) v.splice(1, 1); if(n === 3 && v.length === 2) v.splice(1, 0, "");
+      r = l.map(function(d, i){ return i < n - 1 ? v[i] || "" : v.slice(i).join(""); }); recuerda(function(){ l.forEach(function(d, i){ X.ponerTexto(d, av[i]); }); }, k); l.forEach(function(d, i){ X.ponerTexto(d, r[i]); }); cambio();
+    }; cuerpo.appendChild(c[0]); dos("Regresar", elSello, "Listo", cerrar); c[1].focus({ preventScroll: true });
   }
   function dibujoDelSello(){
     hoja("Dibujo del sello"); var D = window.IDB_DIBUJOS || {}, g = el("div", "", "idb-dibujos");
     function pon(id){ var a = E.sd || ""; if(a === id) return; recuerda(function(){ E.sd = a; S.dibujoSello(a); }); E.sd = id; S.dibujoSello(id); cambio(); marca(); }
     function marca(){ Array.prototype.forEach.call(g.children, function(b){ b.classList.toggle("on", b.value === (E.sd || "")); }); }
     Object.keys(D).forEach(function(id){ if(D[id][3]) return; var b = el("button"); b.value = id; b.title = D[id][0]; b.setAttribute("aria-label", D[id][0]); b.innerHTML = muestra(D[id]); b.onclick = function(){ pon(id); }; g.appendChild(b); });
-    dos("Sello original", function(){ pon(""); }, "Listo", elSello); cuerpo.appendChild(g); marca();
+    dos("Sello original", function(){ pon(""); }, "Listo", cerrar); cuerpo.appendChild(g); marca();
   }
   // Que lo que se está cambiando se vea arriba de la ventanita
   function asoma(e){ setTimeout(function(){ if(sobre()) return; var q = e.getBoundingClientRect(), t = innerHeight - caja.offsetHeight; if(q.bottom > t - 20 || q.top < 90) scrollBy({ top: q.top - Math.max(100, t / 2 - q.height / 2), behavior: "smooth" }); }, 60); }
