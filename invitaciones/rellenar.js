@@ -339,9 +339,14 @@
   if(window.IDB_FOT) window.IDB_FOT.aplicar(D.fotos_ed, D.enlaces, C.api);
   if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
 
+  // ---------- Hospedaje: dibujo, nombre y texto siempre al centro de su tarjeta ----------
+  var hoCss = document.createElement("style"); hoCss.className = "idb-css";
+  hoCss.textContent = ".hoteles,.hotel,.hotel *{text-align:center!important}.hotel,.hotel>.cuerpo{align-items:center!important}.hotel,.hotel>.cuerpo{flex-direction:column}.hotel{justify-content:center}.hotel .ico{margin-left:auto!important;margin-right:auto!important;flex:none!important}.hotel>div:not(.ico):not(.img):not(.foto):not(.hotel-foto){width:100%}" + (C.diseno === "daniela-y-alejandro" ? ".hotel{justify-content:flex-end}" : C.diseno === "natalia-y-gabriel" ? ".hotel .ico{width:58px}" : "");
+  document.head.appendChild(hoCss);
+
   // ---------- Si en el último renglón sobra una persona, un regalo o un hotel, va en medio ----------
   var enMedio = document.createElement("style"); enMedio.className = "idb-css";
-  enMedio.textContent = ".idb-medio{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}.idb-medio>*{flex:0 0 var(--idb-ancho)!important;width:auto!important;max-width:var(--idb-ancho)!important;min-width:0!important;box-sizing:border-box}";
+  enMedio.textContent = ".idb-centrado,.idb-centrado *{text-align:center!important}.idb-centrado *{justify-content:center}.idb-centrado>*{margin-left:auto;margin-right:auto}.idb-hueco{display:none!important}.idb-fila{grid-template-columns:var(--idb-solo)!important}.idb-solo{grid-template-columns:var(--idb-solo)!important;justify-content:center!important}.idb-solo>*{grid-column:1!important;grid-row:auto!important}.idb-medio{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}.idb-medio>*{flex:0 0 var(--idb-ancho)!important;width:auto!important;max-width:var(--idb-ancho)!important;min-width:0!important;box-sizing:border-box}";
   document.head.appendChild(enMedio);
   function centrar(g){
     g.classList.remove("idb-medio"); var c = getComputedStyle(g); if(c.display !== "grid") return;
@@ -361,14 +366,92 @@
     function tramo(a, b){ var m = /span (\d+)/.exec(a + " " + b); return m ? +m[1] : 1; }
     function huecos(){ return getComputedStyle(g).gridTemplateRows.split(" ").length * n - f.reduce(function(t, e){ var s = getComputedStyle(e); return t + tramo(s.gridColumnStart, s.gridColumnEnd) * tramo(s.gridRowStart, s.gridRowEnd); }, 0); }
     function pon(e, k){ e.classList.toggle("idb-ancha", !!k); e.style.gridColumn = k ? "span " + k : ""; e.style.gridRow = k ? "span 1" : ""; }
-    if(n < 2 || f.length < 3 || !huecos()) return;
-    for(j = 0; j <= n; j++){ pon(v, j); for(i = 1; i <= n; i++){ pon(u, i); if(!huecos()) return; } }
-    pon(u, 0); pon(v, 0);
+    if(n < 2 || f.length < 3 || !huecos()) return; var mejor = null;
+    for(j = 0; j <= n; j++){ pon(v, j); for(i = 1; i <= n; i++){ pon(u, i); if(!huecos() && (!mejor || g.offsetHeight < mejor[2] - 2)) mejor = [j, i, g.offsetHeight]; } }
+    pon(v, mejor ? mejor[0] : 0); pon(u, mejor ? mejor[1] : 0);
   }
-  function centrarTodo(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles,.linea").forEach(centrar); }
+  // Al quitar algo, lo que queda se reparte el espacio: nunca queda el hueco
+  function sinHueco(g){
+    if(g.closest("svg,.galeria,.carrusel,#carrusel")) return; var c = getComputedStyle(g); if(!/grid|flex/.test(c.display)) return;
+    var h = $$(":scope > *", g).filter(function(e){ var s = getComputedStyle(e); return s.display !== "none" && s.position !== "absolute"; });
+    var raya = h.filter(function(e){ return !e.textContent.trim() && !e.matches("img,svg,input,select,textarea,video") && !e.querySelector("img,svg,input,select,textarea,video"); });
+    if(raya.length && h.length - raya.length <= raya.length) raya.forEach(function(e){ e.classList.add("idb-hueco"); h.splice(h.indexOf(e), 1); });   // la línea que separaba dos cosas
+    if(c.display !== "grid" || !h.length) return;
+    var cols = c.gridTemplateColumns.split(" ").map(parseFloat); if(cols.length < 2) return;
+    if(h.length > 1){ if(h.length < cols.length && Math.max.apply(null, cols) - Math.min.apply(null, cols) > 2){ g.style.setProperty("--idb-solo", "repeat(" + h.length + ",minmax(0,1fr))"); g.classList.add("idb-fila"); } else centrar(g); return; }
+    var ancho = g.closest("form") ? 100 : Math.min(100, Math.max.apply(null, cols) / (g.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) * 100);
+    g.style.setProperty("--idb-solo", "minmax(0," + ancho.toFixed(2) + "%)"); g.classList.add("idb-solo");
+  }
+  function centrarTodo(){ $$(".idb-fila,.idb-solo,.idb-hueco,.idb-medio").forEach(function(e){ e.classList.remove("idb-fila", "idb-solo", "idb-hueco", "idb-medio"); }); repartir(); var ya = []; $$(".idb-fuera").forEach(function(e){ var g = e.parentElement; if(g && ya.indexOf(g) < 0){ ya.push(g); sinHueco(g); } }); sinFoto(); }
+  // Si junto al texto iba una foto que ya no está, el texto se va al centro
+  function sinFoto(){
+    $$(".idb-centrado").forEach(function(e){ e.classList.remove("idb-centrado"); });
+    $$("section").forEach(function(sec){
+      var t = $("h2,.titulo", sec); if(!t || !t.getClientRects().length || getComputedStyle(t).textAlign !== "center") return;
+      $$("div,article", sec).forEach(function(g){
+        if(g.offsetWidth < 240 || getComputedStyle(g).display !== "grid" || g.closest("form,svg,.galeria,.carrusel,#carrusel")) return;
+        var h = $$(":scope > *", g).filter(function(e){ return e.getClientRects().length && getComputedStyle(e).position !== "absolute"; });
+        if(h.length !== 1 || !h[0].textContent.trim() || g.contains(t) || !/start|left/.test(getComputedStyle(h[0]).textAlign)) return;
+        g.classList.add("idb-centrado"); sinHueco(g);
+      });
+    });
+  }
+  function repartir(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles,.linea").forEach(centrar); }
   window.IDB_CENTRAR = centrarTodo;
+
+  // ---------- Todo cabe: con cualquier texto, letra o emoji, nada se corta ni se sale de su cuadro ----------
+  // Primero se le da su espacio; si no alcanza, la letra se hace un poco más chica
+  var tocados = [], EMOJI = /(?:\ud83c[\udc00-\udfff]|\ud83d[\udc00-\udfff]|\ud83e[\udc00-\udfff]|[\u2600-\u27bf]\ufe0f)/;
+  function pon(e, p, v){ var t = tocados.filter(function(x){ return x[0] === e && x[1] === p; })[0]; if(!t) tocados.push([e, p, e.style.getPropertyValue(p), e.style.getPropertyPriority(p)]); e.style.setProperty(p, v, "important"); }
+  function redondo(e, k){ var r = k.borderTopLeftRadius, w = e.offsetWidth, h = e.offsetHeight; return w > 24 && Math.abs(w - h) < w * .2 && (r === "50%" || parseFloat(r) >= Math.min(w, h) / 2 - 1); }
+  function pintado(k){ return k.backgroundImage !== "none" || !/^(transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(k.backgroundColor) || parseFloat(k.borderTopWidth) > 0; }
+  var rgo = document.createRange();
+  function letrasDe(e){ var a = null; [].forEach.call(e.childNodes, function(n){ if(n.nodeType !== 3 || !n.nodeValue.trim()) return; rgo.selectNodeContents(n); [].forEach.call(rgo.getClientRects(), function(q){ if(!q.width) return; if(!a) a = { l: q.left, r: q.right, t: q.top, b: q.bottom }; else { a.l = Math.min(a.l, q.left); a.r = Math.max(a.r, q.right); a.t = Math.min(a.t, q.top); a.b = Math.max(a.b, q.bottom); } }); }); return a; }
+  // Los cuadros que limitan a un texto
+  function limites(e){
+    var r = [], p = e, k; for(; p && p !== document.body; p = p.parentElement){
+      k = getComputedStyle(p); if(/auto|scroll/.test(k.overflowX)) return null; if(k.display === "inline") continue;
+      if(redondo(p, k) && pintado(k)) r.push([p, 1]); else if(p !== e && p.offsetWidth < innerWidth * .97 && (pintado(k) || k.overflowX !== "visible")) r.push([p, 0]);
+      if(/^(SECTION|MAIN|FOOTER|HEADER)$/.test(p.tagName) || k.position === "fixed") break;
+    } return r;
+  }
+  function sobra(e, lim){
+    var a = letrasDe(e), W = document.documentElement.clientWidth, m = 0; if(!a) return 0; m = Math.max(4 - a.l, a.r - W + 4);
+    var al = parseFloat(getComputedStyle(e).fontSize), quita = Math.max(0, Math.min((a.b - a.t - al) / 2, al * .3)), t = a.t + quita, b = a.b - quita;
+    lim.forEach(function(x){
+      var q = x[0].getBoundingClientRect(), i = 0; if(!q.width) return;
+      if(x[1]){ var R = q.width / 2, cy = (q.top + q.bottom) / 2, h = Math.min(R, Math.max(Math.abs(t - cy), Math.abs(b - cy))); i = R - Math.sqrt(R * R - h * h) + Math.min(4, R * .08); } else i = 2;
+      m = Math.max(m, q.left + i - a.l, a.r - q.right + i); if(x[1] || getComputedStyle(x[0]).overflowY !== "visible") m = Math.max(m, q.top - t, b - q.bottom);
+    }); return m;
+  }
+  function soltar(){
+    tocados.forEach(function(t){ if(t[2]) t[0].style.setProperty(t[1], t[2], t[3]); else t[0].style.removeProperty(t[1]); }); tocados = [];
+  }
+  function caber(){
+    soltar();
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while((n = w.nextNode())){ var e = n.parentElement; if(!n.nodeValue.trim() || l.indexOf(e) >= 0 || !e.getClientRects().length || e.closest("script,style,noscript,svg,select,textarea,.idb-ui,.idb-barra,.idb-panel,.idb-otros,#toast,#lightbox,.particulas,.creditos")) continue; l.push(e); }
+    // Letra con degradado: su orilla recortaba los rabitos de la manuscrita y no dejaba ver los emojis
+    l.map(function(e){ for(var p = e, i = 0; p && i < 4; i++, p = p.parentElement){ var k = getComputedStyle(p); if(/text/.test(k.webkitBackgroundClip || k.backgroundClip || "")) return [p, k.backgroundImage, k.marginTop, k.marginBottom, k.marginLeft, k.marginRight, k.paddingTop, k.paddingBottom, k.paddingLeft, k.paddingRight, parseFloat(k.fontSize), k.display]; } return null; }).forEach(function(d, i, T){
+      if(!d || T.slice(0, i).some(function(o){ return o && o[0] === d[0]; })) return; var e = d[0];
+      if(EMOJI.test(e.textContent)){ var c = (d[1].match(/rgba?\([^)]+\)/g) || []), m = c[Math.floor(c.length / 2)]; if(m){ pon(e, "background", "none"); pon(e, "color", m); pon(e, "-webkit-text-fill-color", m); } return; }
+      var y = d[10] * .22, x = d[10] * .16; if(d[11] === "inline"){ pon(e, "padding", y + "px " + x + "px"); pon(e, "margin", "0 " + -x + "px"); return; }
+      [["top", 2, 6, y], ["bottom", 3, 7, y], ["left", 4, 8, x], ["right", 5, 9, x]].forEach(function(z){ pon(e, "padding-" + z[0], parseFloat(d[z[2]]) + z[3] + "px"); pon(e, "margin-" + z[0], parseFloat(d[z[1]]) - z[3] + "px"); });
+    });
+    l.forEach(function(e){
+      var lim = limites(e); if(!lim || sobra(e, lim) <= 1) return; var k = getComputedStyle(e), f0 = parseFloat(k.fontSize), f = f0, corrido = k.whiteSpace === "nowrap" || k.whiteSpace === "pre";
+      var red = lim.filter(function(x){ return x[1]; })[0], junto = red ? l.filter(function(o){ return red[0].contains(o); }) : [e], ini = junto.map(function(o){ return parseFloat(getComputedStyle(o).fontSize); });
+      if(red && red[0].children.length < 6){ var g = 0, W = red[0].offsetWidth, H = red[0].offsetHeight; while(g < .24 && junto.some(function(o){ return sobra(o, lim) > 1; })){ g += .06; pon(red[0], "width", W * (1 + g) + "px"); pon(red[0], "height", H * (1 + g) + "px"); pon(red[0], "flex-shrink", "0"); } }
+      var esp = parseFloat(k.letterSpacing); if(esp > 1 && !red && sobra(e, lim) > 1) pon(e, "letter-spacing", esp * .45 + "px");
+      while(f > f0 * .6 && junto.some(function(o){ return sobra(o, lim) > 1; })){ f *= .95; junto.forEach(function(o, i){ pon(o, "font-size", ini[i] * f / f0 + "px"); }); }
+      if(sobra(e, lim) > 1 && !red){ pon(e, "white-space", "normal"); pon(e, "overflow-wrap", "anywhere"); if(!corrido || sobra(e, lim) > 1) while(f > f0 * .55 && sobra(e, lim) > 1){ f *= .95; pon(e, "font-size", f + "px"); } }
+    });
+  }
+  function caberYa(){ clearTimeout(caberYa.t); caberYa.t = setTimeout(caber, 120); }
+  window.IDB_CABE = caberYa; caberYa.soltar = function(){ soltar(); caberYa(); }; document.addEventListener("DOMContentLoaded", caberYa); window.addEventListener("load", caberYa);
+  if(document.fonts){ if(document.fonts.ready) document.fonts.ready.then(caberYa); if(document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", caberYa); }
   centrarTodo(); document.addEventListener("DOMContentLoaded", centrarTodo); window.addEventListener("load", centrarTodo);
-  var anchoVisto = window.innerWidth; window.addEventListener("resize", function(){ if(window.innerWidth !== anchoVisto){ anchoVisto = window.innerWidth; centrarTodo(); } });
+  var anchoVisto = window.innerWidth; window.addEventListener("resize", function(){ if(window.innerWidth !== anchoVisto){ anchoVisto = window.innerWidth; centrarTodo(); caberYa(); } });
 
   // ---------- Barra de la pareja, parte borrosa y pago ----------
   if(!C.duena) return;
@@ -402,7 +485,7 @@
 
   if(C.pagada){
     var barra = document.createElement("div"); barra.className = "idb-barra";
-    barra.appendChild(document.createTextNode(C.pago === "listo" ? "¡Pago confirmado! Tu invitación ya está lista para compartir." : "Tu invitación está lista para compartir."));
+    barra.appendChild(document.createTextNode(C.pago === "listo" ? (C.premium ? "¡Pago confirmado! Ya tienes Premium." : "¡Pago confirmado! Tu invitación ya está lista para compartir.") : C.pago === "pendiente" && C.mejora ? "Tu pago está en proceso. En cuanto se confirme, cambia a Premium sola." : C.pago === "fallo" && C.mejora ? "El pago no se completó. Puedes intentarlo de nuevo." : "Tu invitación está lista para compartir."));
     var bg = document.createElement("button"); bg.textContent = "Invitación general";
     var bp = document.createElement("button"); bp.textContent = "Con nombre y pases";
     barra.appendChild(bg); barra.appendChild(bp);
@@ -410,13 +493,25 @@
     if(window.IDB_EST){
       var be = document.createElement("button"), abrirEditor = null; be.textContent = "Editar mi invitación"; barra.appendChild(be);
       be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
-      if(location.hash === "#editar") window.addEventListener("load", function(){ setTimeout(function(){ be.click(); }, 300); });
+      if(location.hash === "#editar"){ var yaEd = function(){ setTimeout(function(){ be.click(); }, 500); }; if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", yaEd); else yaEd(); }
     }
     // Paquete Premium: 20 fotos, video y canción (premium.js)
     if(C.premium && window.IDB_PREMIUM){
       var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); barra.appendChild(bx);
       bx.onclick = function(){ cajaEnv.classList.add("oculto"); abrirP(); };
       if(C.pago === "listo" && location.hash !== "#editar") window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
+    }
+    // Ya pagó Esencial: se cambia a Premium pagando solo la diferencia
+    if(C.mejora){
+      var solo = "$" + Number(C.mejora).toLocaleString("es-MX"), bm = document.createElement("button"), cm = document.createElement("div"); bm.textContent = "Cambiar a Premium"; barra.appendChild(bm); cm.className = "idb-panel oculto"; cm.setAttribute("role", "dialog"); cm.setAttribute("aria-label", "Cambiar a Premium");
+      var xm = document.createElement("button"), hm = document.createElement("h3"), pm = document.createElement("p"), um = document.createElement("ul"), qm = document.createElement("div"), gm = document.createElement("button"), sm = document.createElement("span");
+      xm.type = gm.type = "button"; xm.className = "idb-cerrar"; xm.textContent = "×"; xm.setAttribute("aria-label", "Cerrar"); xm.onclick = function(){ cm.classList.add("oculto"); };
+      hm.textContent = "Cambia a Premium por solo " + solo; pm.textContent = "Ya pagaste Esencial, así que solo pagas la diferencia. Todo lo que ya editaste se queda igual."; hm.style.padding = "0 26px"; pm.style.display = "block";
+      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Tu invitación dura 1 año después del evento", "Tu canción: la pides por WhatsApp y en 24 horas te mandamos tu link, ya con la canción"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
+      qm.className = "idb-paq"; qm.style.gridTemplateColumns = "1fr"; gm.className = "dest"; sm.className = "idb-elegir"; sm.style.marginTop = "0"; sm.textContent = "Pagar " + solo + " y cambiar"; gm.style.padding = "8px"; gm.appendChild(sm); gm.onclick = function(){ pagar("premium", gm); }; qm.appendChild(gm);
+      [xm, hm, pm, um, qm].forEach(function(e){ cm.appendChild(e); }); if(C.prueba){ var zm = document.createElement("div"); zm.className = "idb-mini"; zm.textContent = "Modo de prueba: no se cobra dinero real."; cm.appendChild(zm); }
+      document.body.appendChild(cm); bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });
+      window.addEventListener("pageshow", function(e){ if(e.persisted){ gm.disabled = false; sm.textContent = "Pagar " + solo + " y cambiar"; } });
     }
     if(C.pago && window.history.replaceState){ var qs = new URLSearchParams(location.search); qs = new URLSearchParams(qs.get("t") ? { t: qs.get("t") } : {}); history.replaceState(null, "", location.pathname + "?" + qs + location.hash); }
     document.body.appendChild(barra);

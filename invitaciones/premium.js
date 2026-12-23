@@ -72,8 +72,8 @@ window.IDB_PREMIUM = function(C, aviso, boton){
 
   // ---------- Canción: la pareja la pide y el negocio la sube ----------
   function bloqueCancion(){
-    var s = el("section"), h = el("h4", "Canción"), p = el("p"), i = el("input"), b = el("a", "Pedir mi canción", "g"); i.type = "text"; i.maxLength = 160; i.placeholder = "Nombre de la canción y artista"; i.setAttribute("aria-label", "Nombre de la canción y artista"); i.value = can.pedida; b.target = "_blank"; b.rel = "noopener"; b.setAttribute("role", "button");
-    function pinta(){ p.textContent = can.lista ? "Tu canción ya suena en tu invitación. Si quieres otra, pídela aquí." : can.pedida ? "Ya la pediste. En cuanto la pongamos, suena sola en tu invitación." : "Escribe cuál quieres y nosotros la ponemos."; rotulo(); }
+    var s = el("section"), h = el("h4", "Canción"), p = el("p"), i = el("input"), b = el("a", "Pedir mi canción por WhatsApp", "g"); i.type = "text"; i.maxLength = 160; i.placeholder = "Nombre de la canción y artista"; i.setAttribute("aria-label", "Nombre de la canción y artista"); i.value = can.pedida; b.target = "_blank"; b.rel = "noopener"; b.setAttribute("role", "button");
+    function pinta(){ p.textContent = can.lista ? "¡Listo! Tu canción ya suena en tu invitación. Si quieres otra, pídela aquí." : can.pedida ? "Ya la pediste. En 24 horas la agregamos y te mandamos por WhatsApp tu link, ya con la canción." : "1. Escribe tu canción y el artista. 2. Toca el botón y mándanos el mensaje por WhatsApp. En 24 horas la agregamos y te mandamos tu link, ya con la canción."; rotulo(); }
     function liga(){ b.href = "https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Ya pagué mi paquete Premium 💍\nQuiero esta canción: " + i.value.trim() + "\nMi invitación: " + C.publica); }
     i.oninput = liga; liga();
     b.onclick = function(ev){

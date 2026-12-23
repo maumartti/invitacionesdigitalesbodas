@@ -151,7 +151,7 @@ function limpiar_estilo($e): array {
     if (!is_array($e)) return [];
     $hex = function ($v) { return is_string($v) && preg_match('/^#[0-9a-f]{6}$/i', $v) ? strtolower($v) : ''; };
     $letra = function ($v) { return in_array($v, LETRAS_EDITOR, true) ? $v : ''; };
-    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
+    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'sello' => $hex($e['sello'] ?? ''), 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
     return implode('', $r) === '' ? [] : $r;
 }
 function limpiar_textos($t): array {
@@ -197,8 +197,20 @@ function limpiar_secciones($s): array {
     });
     $o = array_values(array_unique(lista($s['o'] ?? null, 120, $clave)));   // orden, si movieron alguna
     // Partes sueltas que quitaron (una tarjeta, un regalo, un texto): clave de la sección ~ lugar
-    $f = array_values(array_unique(lista($s['f'] ?? null, 300, function ($v) { $v = txt($v, 240); return preg_match('/^[\w:#.\- ]+~[\d.]+$/u', $v) ? $v : ''; })));
-    return $q || $mas || $o || $f ? ['o' => $o, 'q' => $q, 'f' => $f, 'mas' => $mas] : [];
+    $f = array_values(array_unique(lista($s['f'] ?? null, 900, function ($v) { $v = txt($v, 240); return preg_match('/^[\w:#.\- ]+~[\d.]+$/u', $v) ? $v : ''; })));
+    $lugar = function ($v) { $v = txt($v, 240); return preg_match('/^[\w:#.\- ]+~[\d.]+$/u', $v) ? $v : ''; };
+    // Dibujos cambiados (dibujos.js): lugar => clave del dibujo
+    $d = [];
+    if (is_array($s['d'] ?? null)) foreach (array_slice($s['d'], 0, 200, true) as $k => $v) if ($lugar((string)$k) !== '' && is_string($v) && preg_match('/^[abc]\d{1,3}$/', $v)) $d[(string)$k] = $v;
+    // Tarjetas agregadas (otro regalo, otra hora…)
+    $p = lista($s['p'] ?? null, 80, function ($x) use ($lugar) {
+        if (!is_array($x)) return null;
+        $r = ['id' => txt($x['id'] ?? '', 8), 'de' => $lugar($x['de'] ?? ''), 'tras' => $lugar($x['tras'] ?? '')];
+        if (!preg_match('/^n\d+$/', $r['id']) || $r['de'] === '') return null;
+        $r['t'] = array_map(function ($t) { return txt($t, 600); }, array_slice(array_values(is_array($x['t'] ?? null) ? $x['t'] : []), 0, 60));
+        return $r;
+    });
+    return $q || $mas || $o || $f || $d || $p ? ['o' => $o, 'q' => $q, 'f' => $f, 'd' => $d, 'p' => $p, 'mas' => $mas] : [];
 }
 
 function limpiar_hashtag($v): string {
@@ -246,17 +258,25 @@ function mp_api(string $metodo, string $ruta, ?array $cuerpo = null, array $extr
 
 // Revisa un pago en Mercado Pago y, si está aprobado y es de esta invitación, la desbloquea.
 // Devuelve el estado del pago (approved, pending, in_process, rejected…) o '' si no es de ninguna invitación.
+function precio_mejora(): float { return precio_paquete('premium') - precio_paquete('esencial'); }
+
 function verificar_pago(string $pagoId, ?int $soloInvitacion = null): string {
     if (!preg_match('/^\d{1,20}$/', $pagoId)) return '';
     $p = mp_api('GET', '/v1/payments/' . $pagoId);
-    if (!preg_match('/^inv:(\d+):(esencial|premium)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
+    if (!preg_match('/^inv:(\d+):(esencial|premium|mejora)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
     $id = (int)$m[1]; $paquete = $m[2];
     if ($soloInvitacion !== null && $soloInvitacion !== $id) return '';
     $estado = (string)($p['status'] ?? '');
     $monto = (float)($p['transaction_amount'] ?? 0);
     $pdo = bd();
+    if ($paquete === 'mejora') {   // de Esencial a Premium: solo la diferencia, y solo si Esencial ya está pagado
+        if ($estado === 'approved' && ($p['currency_id'] ?? '') === 'MXN' && precio_mejora() > 0 && $monto + 0.001 >= precio_mejora()) {
+            $pdo->prepare("UPDATE invitaciones SET paquete = 'premium', mp_pago_id = ?, mp_estado = ? WHERE id = ? AND pagada = 1")->execute([$pagoId, $estado, $id]);
+        }
+        return $estado;
+    }
     if ($estado === 'approved' && ($p['currency_id'] ?? '') === 'MXN' && $monto + 0.001 >= precio_paquete($paquete)) {
-        $pdo->prepare('UPDATE invitaciones SET pagada = 1, paquete = ?, mp_pago_id = ?, mp_estado = ?, pagada_at = COALESCE(pagada_at, NOW()) WHERE id = ?')
+        $pdo->prepare('UPDATE invitaciones SET pagada = 1, paquete = IF(paquete = \'premium\', \'premium\', ?), mp_pago_id = ?, mp_estado = ?, pagada_at = COALESCE(pagada_at, NOW()) WHERE id = ?')
             ->execute([$paquete, $pagoId, $estado, $id]);
     } else {
         $pdo->prepare('UPDATE invitaciones SET mp_estado = ? WHERE id = ? AND pagada = 0')->execute([$estado, $id]);

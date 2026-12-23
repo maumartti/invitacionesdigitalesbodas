@@ -14,3 +14,10 @@ Options -Indexes
 RedirectMatch 404 ^/(database|api/lib)(/|$)
 # Carpeta interna de Git: cerrada
 RedirectMatch 404 /\.git
+
+# Que el celular siempre pregunte si hay una versión más nueva de cada página
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

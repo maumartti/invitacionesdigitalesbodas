@@ -11,25 +11,27 @@ if (!isset(PAQUETES[$paquete])) responder_json(['ok' => false, 'error' => 'Elige
 
 try {
     asegurar_esquema_formulario();
-    $st = bd()->prepare('SELECT id, slug, token_edicion, pagada, nombre_festejado, correo FROM invitaciones WHERE slug = ? AND datos IS NOT NULL');
+    $st = bd()->prepare('SELECT id, slug, token_edicion, pagada, paquete, nombre_festejado, correo FROM invitaciones WHERE slug = ? AND datos IS NOT NULL');
     $st->execute([$slug]);
     $inv = $st->fetch();
     if (!$inv || !hash_equals($inv['token_edicion'], hash('sha256', $token))) responder_json(['ok' => false, 'error' => 'No encontramos tu invitación'], 403);
-    if ((int)$inv['pagada'] === 1) responder_json(['ok' => true, 'pagada' => true]);
+    // Ya pagó Esencial y quiere Premium: paga solo la diferencia
+    $mejora = (int)$inv['pagada'] === 1 && $inv['paquete'] !== 'premium' && $paquete === 'premium' && precio_mejora() > 0;
+    if ((int)$inv['pagada'] === 1 && !$mejora) responder_json(['ok' => true, 'pagada' => true]);
 
     $vista = url_sitio() . 'i/' . $inv['slug'] . '?t=' . $token;
-    $precio = precio_paquete($paquete);
+    $precio = $mejora ? precio_mejora() : precio_paquete($paquete);
     $pref = [
         'items' => [[
             'id' => 'invitacion-' . $paquete,
-            'title' => 'Invitación digital de boda · Paquete ' . PAQUETES[$paquete]['nombre'],
+            'title' => $mejora ? 'Invitación digital de boda · Cambio a Premium' : 'Invitación digital de boda · Paquete ' . PAQUETES[$paquete]['nombre'],
             'description' => $inv['nombre_festejado'],
             'category_id' => 'services',
             'quantity' => 1,
             'currency_id' => 'MXN',
             'unit_price' => $precio,
         ]],
-        'external_reference' => 'inv:' . $inv['id'] . ':' . $paquete,
+        'external_reference' => 'inv:' . $inv['id'] . ':' . ($mejora ? 'mejora' : $paquete),
         'back_urls' => ['success' => $vista . '&pago=listo', 'pending' => $vista . '&pago=pendiente', 'failure' => $vista . '&pago=fallo'],
         'auto_return' => 'approved',
         'statement_descriptor' => 'INVITACIONES BODAS',

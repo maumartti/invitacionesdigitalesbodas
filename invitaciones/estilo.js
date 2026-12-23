@@ -93,8 +93,14 @@
     var st = el.style; if(st) for(var i = 0; i < st.length; i++){ var v = st.getPropertyValue(st[i]); if(PROP.test(v)) o.s[st[i]] = v; }
     elems.set(el, o); return o;
   }
-  function color(hex){
-    if(FIJOS[DIS] || !elems) return;
+  // El botón del sobre también toma el tono elegido (en algunos diseños es dorado), con su letra siempre legible
+  function botonAlTono(hex){
+    var id = "idb-boton", s = document.getElementById(id), b = document.getElementById("abrir"); if(s) s.remove(); if(!hex || !b || b.tagName !== "BUTTON" || !b.textContent.trim() || SELLOS[DIS]) return;
+    var p = aLch.apply(null, deHex(hex)), c = dosD(aRgb(Math.max(.36, Math.min(.56, p[0])), p[1], p[2])); s = document.createElement("style"); s.id = id; s.className = "idb-css";
+    s.textContent = "#abrir{background:" + c + "!important;border-color:" + c + "!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 10px 26px " + c + "55!important}"; document.head.appendChild(s);
+  }
+  function color(hex){ if(window.IDB_CABE) window.IDB_CABE.soltar();
+    if(FIJOS[DIS] || !elems) return; botonAlTono(/^#[0-9a-f]{6}$/i.test(hex || "") ? hex : ""); if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ botonAlTono(tono ? hex : ""); });
     tono = /^#[0-9a-f]{6}$/i.test(hex || "") ? hacerTono(hex) : null;
     guardarHojas();
     escribirHojas();
@@ -105,7 +111,7 @@
     if(!elems || FIJOS[DIS]) return;
     if(!tono && !elementos.uso) return; elementos.uso = 1;
     document.querySelectorAll("[style],[fill],[stroke],[stop-color],[flood-color]").forEach(function(el){
-      if(el.closest(".idb-ui, .idb-panel, .idb-barra")) return;
+      if(el.closest(".idb-ui, .idb-panel, .idb-barra, .idb-ic")) return;
       var o = guardarElem(el), k;
       for(k in o.a) el.setAttribute(k, tono ? pintar(" " + o.a[k] + " ", tono).trim() : o.a[k]);
       for(k in o.s) if(!(k === "color" && el.hasAttribute("data-idb-letra"))) el.style.setProperty(k, tono ? pintar(" " + o.s[k] + " ", tono).trim() : o.s[k]);
@@ -132,7 +138,7 @@
   // ¿La sección tiene fondo claro? Se sabe porque su texto normal es oscuro
   function claraLa(e){ var s = e.closest("section,.papel,header,footer") || document.body, o = 0, c = 0; [].slice.call(s.querySelectorAll("p,h2,h3")).slice(0, 14).forEach(function(p){ if(chicas.get(p)) return; var l = luzDe(p); if(l) l[0] < .58 ? o++ : l[0] > .75 && c++; }); return o > 0 && c === 0; }
   function poner(e, c, svg){ e.setAttribute("data-idb-letra", e.style.color || "1"); if(svg) e.style.setProperty("fill", c, "important"); else { e.style.setProperty("color", c, "important"); e.style.setProperty("-webkit-text-fill-color", c, "important"); } }
-  function letra(hex){
+  function letra(hex){ if(window.IDB_CABE) window.IDB_CABE.soltar();
     var quitar = document.querySelectorAll("[data-idb-letra]");
     quitar.forEach(function(e){ var v = e.getAttribute("data-idb-letra"); e.style.removeProperty("color"); e.style.removeProperty("-webkit-text-fill-color"); e.style.removeProperty("fill"); e.style.removeProperty("font-weight"); if(v !== "1") e.style.setProperty("color", v); e.removeAttribute("data-idb-letra"); });
     if(quitar.length) elementos();
@@ -181,7 +187,7 @@
       return [e, tit ? "idb-t" : "idb-x", px];
     }).forEach(function(x){ if(x){ x[0].classList.add(x[1]); medidas.set(x[0], { px: x[2], ini: x[0].style.fontSize }); } });
   }
-  function letras(ft, fx){
+  function letras(ft, fx){ if(window.IDB_CABE) window.IDB_CABE.soltar();
     ft = ficha(ft) ? ft : ""; fx = ficha(fx) ? fx : "";
     if(!ft && !fx && !hoja) return;
     clasificar(); cargar([ft, fx]);
@@ -212,6 +218,26 @@
     });
   }
 
+  // ---------- Color del sello: no se quita, solo cambia de color ----------
+  // [qué es el sello en cada diseño, su color, qué tan claro es (0 a 1)]
+  var SELLOS = { "mariana-y-diego": ["#sobre svg.monograma", "#f3c6d0", .95], "paulina-y-adrian": ["#sobre svg.monograma", "#8e4a5c", .38], "valeria-y-emiliano": ["svg.sello", "#c9a050", .64], "renata-y-emilio": ["svg.lacre", "#8a4420", .36], "julia-y-matias": ["#sello", "#1f5c40", .28],
+    "ximena-y-joaquin": ["svg.sello-svg", "#c39a4e", .6], "itzel-y-santiago": ["#abrir", "#5b9880", .55], "regina-y-tomas": ["svg.sello-svg", "#c39a4e", .6], "sofia-y-mateo": ["svg.sello-svg", "#8fae85", .6], "isabela-y-rodrigo": ["#puertas svg.mono", "#d9b56a", .75], "lucia-y-andres": ["svg.corona", "#b8924a", .6],
+    "fernanda-y-patricio": ["#abrir", "#2f6b48", .34], "elena-y-nicolas": ["#abrir svg.monograma", "#b85c28", .45], "natalia-y-gabriel": [".sello-nav", "#a51f28", .28] };
+  var selFil = typeof WeakMap === "function" ? new WeakMap() : null;
+  function sello(hex){
+    var d = SELLOS[DIS], bien = /^#[0-9a-f]{6}$/i.test(hex || ""); if(!d || !selFil) return; var f = document.getElementById("idb-sello");
+    if(bien){
+      if(!f){ var c = document.createElement("div"); c.setAttribute("aria-hidden", "true"); c.className = "idb-ui"; c.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; c.innerHTML = '<svg width="0" height="0"><filter id="idb-sello" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/></feComponentTransfer></filter></svg>'; document.body.appendChild(c); f = document.getElementById("idb-sello"); }
+      // De la sombra al brillo pasando por el color elegido, para que siga pareciendo cera
+      var v = deHex(hex), m = d[2]; ["R", "G", "B"].forEach(function(n, i){ var t = [], k, x; for(k = 0; k <= 20; k++){ x = k / 20; t.push(((x <= m ? v[i] * (.22 + .78 * x / m) : v[i] + (255 - v[i]) * .82 * (x - m) / (1 - m)) / 255).toFixed(3)); } f.querySelector("feFunc" + n).setAttribute("tableValues", t.join(" ")); });
+    }
+    document.querySelectorAll(d[0]).forEach(function(e){
+      if(!selFil.has(e)){ if(!bien) return; var b = getComputedStyle(e).filter; selFil.set(e, b && b !== "none" ? b : ""); }
+      if(bien) e.style.setProperty("filter", ("url(#idb-sello) " + selFil.get(e)).trim(), "important"); else e.style.removeProperty("filter");
+    });
+  }
+  function enSello(e){ var d = SELLOS[DIS]; if(!d || !e || !e.closest) return false; var b = e.closest("button"); return !!(e.closest(d[0]) || b && b.querySelector(d[0])); }
+
   // La letra nueva llega unos instantes después: al llegar se vuelve a medir
   if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", caber);
 
@@ -224,8 +250,17 @@
       cuenta[o] = (cuenta[o] || 0) + 1; var x = { nodo: n, o: o, n: cuenta[o], crudo: n.nodeValue }; nodos.push(x); porNodo.set(n, x);
     }
   }
-  function ponerTexto(x, t){ x.t = t; x.nodo.nodeValue = t === undefined || t === null ? x.crudo : x.crudo.replace(/^(\s*)[\s\S]*?(\s*)$/, function(m, a, b){ return a + (t || (x.n ? "" : "\u200b")) + b; }); }
-  function textos(l){ prepararTextos(); (l || []).forEach(function(c){ var x = nodos.filter(function(y){ return y.o === c.o && y.n === c.n; })[0]; if(x) ponerTexto(x, c.t); }); }
+  // Las iniciales del sello están dibujadas varias veces (sombra, letra de enfrente, el sello de adentro): cambian juntas
+  function gemelos(x){
+    function sello(y){ return y.o.length === 1 && y.nodo.parentElement && !!y.nodo.parentElement.closest("svg,.sello,.mono,.monograma,.corona"); }
+    if(!nodos || !sello(x)) return []; var l = nodos.filter(function(y){ return y.o === x.o && sello(y); }), i = l.indexOf(x), dos = false;
+    if(i < 0) return []; try { var D = JSON.parse(document.getElementById("datos-cliente").textContent).datos; dos = x.o !== "&" && D.novia[0].toUpperCase() === D.novio[0].toUpperCase(); } catch(_){}
+    return l.filter(function(y, k){ return y !== x && (!dos || (k - i) % 2 === 0); });   // Ana y Andrés: cada A con las suyas
+  }
+  function ponerTexto(x, t){ pon1(x, t); gemelos(x).forEach(function(y){ pon1(y, t); }); }
+  function pon1(x, t){ x.t = t; x.nodo.nodeValue = t === undefined || t === null ? x.crudo : x.crudo.replace(/^(\s*)[\s\S]*?(\s*)$/, function(m, a, b){ return a + (t || (x.n ? "" : "\u200b")) + b; }); }
+  function textos(l){ prepararTextos(); (l || []).forEach(function(c){ var x = nodos.filter(function(y){ return y.o === c.o && y.n === c.n; })[0]; if(x) pon1(x, c.t); });
+    nodos.forEach(function(x){ if(x.t !== undefined && x.t !== null) gemelos(x).forEach(function(y){ if(y.t === undefined) pon1(y, x.t); }); }); }
 
   // ---------- Para las secciones copiadas o nuevas (secciones.js) ----------
   function clonado(e, c){   // la copia recuerda los colores y tamaños originales
@@ -237,7 +272,9 @@
 
   window.IDB_EST = {
     fotosCss: fotosCss, urlsCss: urlsCss, cambiaUrl: cambiaUrl, clonado: clonado, sumar: sumar, textoNuevo: textoNuevo,
+    sello: sello, enSello: enSello, selloDe: function(){ return SELLOS[DIS] ? SELLOS[DIS][1] : ""; },
     fijo: !!FIJOS[DIS], LETRAS: LETRAS, cargar: cargar, color: color, letra: letra, letras: letras, textos: textos, ponerTexto: ponerTexto,
+    vacios: function(){ return (nodos || []).filter(function(x){ return x.t === ""; }).map(function(x){ return x.nodo; }); },
     textoDe: function(n){ prepararTextos(); return porNodo.get(n); },
     cambios: function(){ return (nodos || []).filter(function(x){ return x.t !== undefined && x.t !== null && x.t !== x.o; }).map(function(x){ return { o: x.o, n: x.n, t: x.t }; }); },
     repasar: function(){ var e = window.IDB_ESTILO || {}; elementos(); letra(e.letra); letras(e.ft, e.fx); }
@@ -246,7 +283,7 @@
   if(E.color) color(E.color);
   if(E.ft || E.fx) cargar([E.ft, E.fx].filter(Boolean));
   document.addEventListener("DOMContentLoaded", function(){
-    var e = window.IDB_ESTILO || {}; if(!e.color && !e.letra && !e.lc && !e.ft && !e.fx){ letra(""); return; }
+    var e = window.IDB_ESTILO || {}; if(e.sello) sello(e.sello); if(!e.color && !e.letra && !e.lc && !e.ft && !e.fx){ letra(""); return; }
     if(e.color) color(e.color);   // ahora también los estilos que vienen dentro de la página
     elementos(); letras(e.ft, e.fx); letra(e.letra);
     // Adornos que el diseño dibuja un poco después, y títulos al abrir el sobre
