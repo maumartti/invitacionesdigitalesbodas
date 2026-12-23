@@ -17,7 +17,7 @@ window.IDB_EDITOR = function(C, aviso){
     ".idb-fila{display:flex;align-items:center;gap:14px;width:100%;border:0;background:#fbf4f8;border-radius:14px;padding:11px 14px;margin:0 0 10px;text-align:left;min-height:64px}.idb-fila i{width:42px;height:42px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-fila b{display:block;font-weight:500}.idb-fila small{color:#7a5a6e;font-size:.84rem}" +
     ".idb-letra{margin:16px 0 0}.idb-letra label{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 7px}.idb-letra select{width:100%;font:16px Jost,system-ui,sans-serif;color:#3a1230;background:#fbf4f8;border:1px solid #f1d3e5;border-radius:12px;padding:11px 12px;min-height:46px}.idb-ejemplo{text-align:center;padding:14px 6px 4px;line-height:1.3;color:#3a1230}.idb-ejemplo.t{font-size:1.75rem;color:#a83279}.idb-ejemplo.x{font-size:1rem}" +
     ".idb-seg{padding:0 0 12px!important}.idb-cuad{display:grid;grid-template-columns:repeat(12,1fr);border-radius:12px;overflow:hidden}.idb-cuad button{border:0;padding:0;aspect-ratio:1/.8;min-width:0;border-radius:0}.idb-cuad button.on{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 5px rgba(0,0,0,.45)}" +
-    ".idb-espectro{position:relative;height:210px;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}.idb-espectro i{display:none;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5);pointer-events:none}" +
+    ".idb-espectro{position:relative;height:190px;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}.idb-espectro i{display:none;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5);pointer-events:none}" +
     ".idb-abajo{display:flex;gap:16px;align-items:center;margin:14px 0 12px}.idb-muestra{width:72px;height:72px;border-radius:12px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-puntos{display:grid;grid-template-columns:repeat(5,34px);gap:8px 14px}.idb-puntos button{width:34px;height:34px;border-radius:50%;border:0;padding:0}" +
     ".idb-dos{display:flex;gap:10px;padding:2px 0 10px}.idb-dos button{flex:1;border-radius:99px;min-height:46px;border:1.5px solid #f3b6d9;background:#fff}.idb-dos .g{background:#fec0e7;border-color:#fec0e7;font-weight:600}" +
     ".idb-sec{background:#fbf4f8;border-radius:14px;padding:8px 12px 10px;margin:0 0 10px}.idb-sec-n{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;font-weight:500!important}.idb-sec-b{display:flex;flex-wrap:wrap;gap:7px}.idb-sec-b button,.idb-ida button{border:1px solid #f1d3e5;background:#fff;border-radius:99px;padding:7px 13px;min-height:38px;font-size:.88rem!important}.idb-sec .idb-rojo{color:#a3262a!important}.idb-ida{display:flex;justify-content:space-between;align-items:center;gap:10px}" +
@@ -64,7 +64,7 @@ window.IDB_EDITOR = function(C, aviso){
   function aHex(v){ return "#" + v.map(function(x){ return ("0" + Math.round(Math.max(0, Math.min(255, x))).toString(16)).slice(-2); }).join(""); }
   function delEspectro(x, y){ var p = y * 6, i = Math.min(5, Math.floor(p)), c = mez(TONOS[i], TONOS[i + 1], p - i); return aHex(x < .5 ? mez([255, 255, 255], c, x * 2) : mez(c, [0, 0, 0], (x - .5) * 2)); }
   function hsl(h, s, l){ var a = s * Math.min(l, 1 - l); return aHex([0, 8, 4].map(function(n){ var k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); })); }
-  var modoColor = "Cuadrícula";
+  var modoColor = "Espectro";
   function elegir(n, k){
     tabs.style.display = pie.style.display = "none"; bR.style.display = "none"; tit.textContent = n; cuerpo.innerHTML = ""; cuerpo.scrollTop = 0;
     var t2 = el("div", "", "idb-tabs idb-seg"), zona = el("div", "", "idb-zona"), abajo = el("div", "", "idb-abajo"), mu = el("i", "", "idb-muestra"), pts = el("div", "", "idb-puntos"), espera;
@@ -82,14 +82,18 @@ window.IDB_EDITOR = function(C, aviso){
       zona.appendChild(g); marcas();
     }
     function espectro(){
-      var g = el("div", "", "idb-espectro"), pt = el("i"); g.appendChild(pt); zona.appendChild(g);
+      var g = el("div", "", "idb-espectro"), pt = el("i"); g.appendChild(pt); zona.appendChild(el("p", "Arrastra el dedo para crear tu propio color")); zona.appendChild(g);
+      // La bolita empieza en el color que se ve ahora
+      var act = actualDe(k), mejor = 1e9, px = .5, py = 0, i, j, h, dd; function n(z, a){ return parseInt(z.slice(a, a + 2), 16); }
+      for(i = 0; i <= 40; i++) for(j = 0; j <= 60; j++){ h = delEspectro(i / 40, j / 60); dd = [1, 3, 5].reduce(function(t, a){ return t + Math.pow(n(h, a) - n(act, a), 2); }, 0); if(dd < mejor){ mejor = dd; px = i / 40; py = j / 60; } }
+      pt.style.cssText = "display:block;left:" + px * 100 + "%;top:" + py * 100 + "%;background:" + act;
       g.style.background = "linear-gradient(90deg,#fff,rgba(255,255,255,0) 50%,rgba(0,0,0,0) 50%,#000),linear-gradient(" + TONOS.map(function(c){ return "rgb(" + c + ")"; }).join(",") + ")";
       function en(ev){ var q = g.getBoundingClientRect(), x = Math.max(0, Math.min(1, (ev.clientX - q.left) / q.width)), y = Math.max(0, Math.min(1, (ev.clientY - q.top) / q.height)), h = delEspectro(x, y); pt.style.cssText = "display:block;left:" + x * 100 + "%;top:" + y * 100 + "%;background:" + h; usar(h); }
       g.onpointerdown = function(ev){ ev.preventDefault(); try { g.setPointerCapture(ev.pointerId); } catch(_){} g.onpointermove = en; en(ev); };
       g.onpointerup = g.onpointercancel = function(){ g.onpointermove = null; };
     }
     function ver(m){ modoColor = m; t2.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.textContent === m); }); zona.innerHTML = ""; (m === "Espectro" ? espectro : cuadricula)(); }
-    ["Cuadrícula", "Espectro"].forEach(function(m){ var b = el("button", m); b.onclick = function(){ ver(m); }; t2.appendChild(b); });
+    ["Espectro", "Cuadrícula"].forEach(function(m){ var b = el("button", m); b.onclick = function(){ ver(m); }; t2.appendChild(b); });
     mu.style.background = actualDe(k); abajo.appendChild(mu);
     (k === "color" ? COLORES : LETRA).slice(0, 10).forEach(function(c){ var b = el("button"); b.style.background = c[1]; b.setAttribute("aria-label", c[0]); b.title = c[0]; b.onclick = function(){ usar(c[1], true); }; pts.appendChild(b); });
     abajo.appendChild(pts); cuerpo.appendChild(t2); cuerpo.appendChild(zona); cuerpo.appendChild(abajo);
