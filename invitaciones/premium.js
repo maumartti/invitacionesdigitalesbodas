@@ -13,7 +13,7 @@ window.IDB_PREMIUM = function(C, aviso, boton){
     ".idb-pr .fs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 10px}.idb-pr .fs div{position:relative;aspect-ratio:1;border-radius:10px;background:#fbeaf4}.idb-pr .fs img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}.idb-pr .fs button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:1.5px solid #f0b9c4;background:#fff;color:#b3202e;font-size:1.1rem;line-height:1;padding:0}" +
     ".idb-pr label.sube,.idb-pr .g{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:99px;border:0;background:#fec0e7;text-align:center;text-decoration:none;padding:8px 14px}.idb-pr label.sube input{position:absolute;width:1px;height:1px;opacity:0}.idb-pr label.sube:focus-within{outline:3px solid #c2418f}.idb-pr .no{opacity:.55;pointer-events:none}" +
     ".idb-pr input[type=text]{display:block;width:100%;font:16px Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}.idb-pr video{display:block;max-width:100%;max-height:230px;margin:0 auto 10px;border-radius:12px;background:#000}.idb-pr .quita{display:block;margin:8px auto 0;border:0;background:none;color:#b3202e;font-weight:500;min-height:40px}" +
-    ".idb-pr .av{height:10px;border-radius:99px;background:#fbeaf4;overflow:hidden;margin:0 0 10px}.idb-pr .av i{display:block;height:100%;width:0;background:#c2418f;transition:width .25s}";
+    ".idb-pr .av{height:10px;border-radius:99px;background:#fbeaf4;overflow:hidden;margin:0 0 10px}.idb-pr .av i{display:block;height:100%;width:0;background:#c2418f;transition:width .25s}.idb-pr .ver{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}.idb-pr .ver i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-pr .ver a{flex:1 1 calc(100% - 92px);min-width:0;overflow-wrap:anywhere;color:#3a1230;font-weight:600}.idb-pr .ver button{border:1.5px solid #f3b6d9;background:#fff;border-radius:99px;min-height:40px;padding:0 12px;font-size:.92rem}.idb-pr .ver button{order:2;flex:1}.idb-pr .ver button:last-child{order:1;flex:none;padding:0;width:40px;color:#b3202e;font-size:1.2rem}";
   document.head.appendChild(css);
 
   function pide(accion, cuerpo, tipo){
@@ -83,14 +83,31 @@ window.IDB_PREMIUM = function(C, aviso, boton){
     [h, p, i, b].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
   }
 
+  // ---------- Otras versiones: la misma invitación en otros colores, cada una con su enlace ----------
+  function bloqueVersiones(){
+    var s = el("section"), h = el("h4", "Tus versiones"), p = el("p"), g = el("div"), i = el("input"), b = el("button", "Guardar la que tengo ahora", "g"), l = C.versiones = C.versiones || []; i.type = "text"; i.maxLength = 40; i.placeholder = "Nombre · Ej. Rosa"; i.setAttribute("aria-label", "Nombre de esta versión"); s.id = "idb-versiones";
+    function copia(v){ var u = C.publica + "?v=" + v.id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ aviso("Enlace de “" + v.nombre + "” copiado ✓"); }, function(){ prompt("Copia tu enlace:", u); }); }
+    function llega(r){ l = C.versiones = r.versiones; pinta(); }
+    function pinta(){
+      p.textContent = l.length ? "Llevas " + l.length + " de 10. Cada una tiene su enlace." : "Guarda hasta 10 colores distintos de tu invitación y manda el que quieras. Cada uno tiene su enlace."; g.innerHTML = "";
+      l.forEach(function(v){
+        var f = el("div", "", "ver"), d = el("i"), n = el("a", v.nombre), c = el("button", "Copiar enlace"), u = el("button", "Usar"), q = el("button", "×"); d.style.background = v.color || "linear-gradient(135deg,#fec0e7,#c2418f)"; n.href = C.publica + "?v=" + v.id; n.target = "_blank"; n.rel = "noopener"; q.setAttribute("aria-label", "Quitar versión " + v.nombre); u.title = "Ponerla como la principal";
+        c.onclick = function(){ copia(v); }; u.onclick = function(){ if(!confirm("¿Poner “" + v.nombre + "” como tu invitación principal? Los colores que tienes ahora se cambian; guárdalos antes si los quieres conservar.")) return; pide("usar-version", { id: v.id }).then(function(){ cambio = true; cerrar(); }, mal); };
+        q.onclick = function(){ if(confirm("¿Quitar la versión “" + v.nombre + "”? Su enlace ya no mostrará esos colores.")) pide("quitar-version", { id: v.id }).then(llega, mal); }; [d, n, c, u, q].forEach(function(e){ f.appendChild(e); }); g.appendChild(f);
+      }); i.style.display = b.style.display = l.length >= 10 ? "none" : "";
+    }
+    b.onclick = function(){ var n = i.value.trim(); if(!n){ i.focus(); aviso("Ponle un nombre, por ejemplo Rosa"); return; } b.disabled = true; pide("guardar-version", { nombre: n }).then(function(r){ i.value = ""; llega(r); aviso("Versión guardada ✓"); }, mal).then(function(){ b.disabled = false; }); };
+    [h, p, g, i, b].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
+  }
+
   function cerrar(){ if(ocupado){ aviso("Espera a que termine de subir"); return; } caja.classList.remove("on"); if(cambio) location.reload(); }
-  return function(){
+  return function(aVer){
     if(!caja){
       caja = el("div", "", "idb-ui idb-pr"); caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true"); caja.setAttribute("aria-label", "Completa tu Premium");
       var c = el("div", "", "idb-pr-c"), x = el("button", "×", "x"), l = el("button", "Listo", "g"); x.setAttribute("aria-label", "Cerrar"); x.onclick = l.onclick = cerrar;
-      c.appendChild(x); c.appendChild(el("h3", "Completa tu Premium")); c.appendChild(bloqueFotos()); c.appendChild(bloqueVideo()); c.appendChild(bloqueCancion()); c.appendChild(l); caja.appendChild(c); document.body.appendChild(caja);
+      c.appendChild(x); c.appendChild(el("h3", "Completa tu Premium")); c.appendChild(bloqueFotos()); c.appendChild(bloqueVideo()); c.appendChild(bloqueCancion()); c.appendChild(bloqueVersiones()); c.appendChild(l); caja.appendChild(c); document.body.appendChild(caja);
       document.addEventListener("keydown", function(k){ if(k.key === "Escape" && caja.classList.contains("on")) cerrar(); });
     }
-    caja.classList.add("on");
+    caja.classList.add("on"); if(aVer === "versiones") document.getElementById("idb-versiones").scrollIntoView({ block: "center" });
   };
 };

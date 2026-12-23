@@ -4,6 +4,7 @@
 //   ?accion=fotos          { fotos: [números en su orden] }
 //   ?accion=cancion        { pedida: "Canción – Artista" }
 //   ?accion=quitar-video
+//   ?accion=guardar-version { nombre }, usar-version { id }, quitar-version { id }   → otros colores, cada uno con su enlace
 //   ?accion=iniciar|pedazo|terminar   → subir el video (lib/archivos.php)
 require __DIR__ . '/lib/formulario.php';
 require_once __DIR__ . '/lib/archivos.php';
@@ -40,6 +41,26 @@ try {
         if ($t === '') responder_json(['ok' => false, 'error' => 'Escribe la canción y el artista'], 400);
         cambiar_datos($id, function ($d) use ($t) { $c = is_array($d['cancion'] ?? null) ? $d['cancion'] : []; if (($c['pedida'] ?? '') !== $t) { $c['pedida'] = $t; $c['fecha'] = date('Y-m-d H:i'); $c['falta'] = true; } $d['cancion'] = $c; return $d; });
         responder_json(['ok' => true]);
+    }
+    if (in_array($accion, ['guardar-version', 'usar-version', 'quitar-version'], true)) {
+        $p = json_decode(file_get_contents('php://input'), true);
+        $nombre = txt($p['nombre'] ?? '', 40); $vid = is_string($p['id'] ?? null) ? $p['id'] : ''; $error = '';
+        if ($accion === 'guardar-version' && $nombre === '') responder_json(['ok' => false, 'error' => 'Ponle un nombre a esta versión'], 400);
+        $d = cambiar_datos($id, function ($d) use ($accion, $nombre, $vid, &$error) {
+            $l = is_array($d['versiones'] ?? null) ? array_values($d['versiones']) : [];
+            if ($accion === 'guardar-version') {
+                if (count($l) >= VERSIONES_PREMIUM) { $error = 'Ya guardaste ' . VERSIONES_PREMIUM . '. Quita una para guardar otra.'; return $d; }
+                do { $n = bin2hex(random_bytes(3)); } while (in_array($n, array_column($l, 'id'), true));
+                $e = limpiar_estilo($d['estilo'] ?? null);
+                $l[] = ['id' => $n, 'nombre' => $nombre, 'estilo' => $e];
+            } else foreach ($l as $k => $x) if (($x['id'] ?? '') === $vid) {
+                if ($accion === 'usar-version') $d['estilo'] = limpiar_estilo($x['estilo'] ?? null); else unset($l[$k]);
+                break;
+            }
+            $d['versiones'] = array_values($l); return $d;
+        });
+        if ($error !== '') responder_json(['ok' => false, 'error' => $error], 400);
+        responder_json(['ok' => true, 'versiones' => array_map(function ($x) { return ['id' => $x['id'], 'nombre' => $x['nombre'], 'color' => $x['estilo']['color'] ?? '']; }, $d['versiones'])]);
     }
     if ($accion === 'quitar-video') {
         cambiar_datos($id, function ($d) { unset($d['video']); return $d; });

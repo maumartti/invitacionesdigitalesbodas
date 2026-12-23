@@ -382,7 +382,14 @@
     var ancho = g.closest("form") ? 100 : Math.min(100, Math.max.apply(null, cols) / (g.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) * 100);
     g.style.setProperty("--idb-solo", "minmax(0," + ancho.toFixed(2) + "%)"); g.classList.add("idb-solo");
   }
-  function centrarTodo(){ $$(".idb-fila,.idb-solo,.idb-hueco,.idb-medio").forEach(function(e){ e.classList.remove("idb-fila", "idb-solo", "idb-hueco", "idb-medio"); }); repartir(); var ya = []; $$(".idb-fuera").forEach(function(e){ var g = e.parentElement; if(g && ya.indexOf(g) < 0){ ya.push(g); sinHueco(g); } }); sinFoto(); }
+  function centrarTodo(){ $$(".idb-guarda").forEach(function(e){ e.classList.remove("idb-guarda"); }); $$(".idb-fila,.idb-solo,.idb-hueco,.idb-medio").forEach(function(e){ e.classList.remove("idb-fila", "idb-solo", "idb-hueco", "idb-medio"); }); repartir(); var ya = []; $$(".idb-fuera").forEach(function(e){ var g = e.parentElement; if(g && ya.indexOf(g) < 0){ ya.push(g); if(!guardar(g)) sinHueco(g); } }); sinFoto(); }
+  // Un renglón de una lista (22:00 · Baile): lo que queda no se mueve, para que siga parejo con los demás renglones
+  function guardar(g){
+    if(getComputedStyle(g).display !== "grid" || g.closest("form,svg")) return false; var c = g.classList[0], p = g.parentElement; if(!c && g.tagName !== "LI" || !p) return false;
+    var h = $$(":scope > *", p).filter(function(x){ return x !== g && x.tagName === g.tagName && (!c || x.classList.contains(c)) && x.children.length === g.children.length && getComputedStyle(x).display === "grid"; }); if(!h.length) return false;
+    var cols = getComputedStyle(h[0]).gridTemplateColumns.split(" ").map(parseFloat); if(cols.length < 2 || Math.max.apply(null, cols) - Math.min.apply(null, cols) < 3 || !$$(":scope > *", g).some(function(x){ return !x.classList.contains("idb-fuera") && x.textContent.trim(); })) return false;
+    $$(":scope > .idb-fuera", g).forEach(function(x){ x.classList.add("idb-guarda"); }); return true;
+  }
   // Si junto al texto iba una foto que ya no está, el texto se va al centro
   function sinFoto(){
     $$(".idb-centrado").forEach(function(e){ e.classList.remove("idb-centrado"); });
@@ -472,7 +479,6 @@
     ".idb-barra{position:fixed;top:0;left:0;right:0;z-index:99999;background:#3a1230;color:#fff;font:14px/1.4 Jost,system-ui,sans-serif;padding:10px 14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}" +
     ".idb-barra button,.idb-barra a{background:#fec0e7;color:#3a1230;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}" +
     ".idb-cerrar{position:absolute;top:6px;right:8px;width:36px;height:36px;background:none;border:0;font-size:1.6rem;line-height:1;color:#9a7f90;cursor:pointer}" +
-    ".idb-espacio{height:240px}" +
     ".idb-campo{display:block;width:100%;font:inherit;border:1.5px solid #f3b6d9;border-radius:14px;padding:11px 14px;margin:0 0 10px;background:#fff;color:#3a1230}" +
     ".idb-enviar .idb-paq button{padding:13px 8px;font-weight:600}" +
     ".idb-otros{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);z-index:99998;background:rgba(255,255,255,.95);color:#3a1230;border:1px solid #f3b6d9;border-radius:99px;padding:9px 18px;font:500 14px Jost,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(58,18,48,.16);transition:transform .35s ease;white-space:nowrap}.idb-otros.on{transform:translate(-50%,0)}" +
@@ -493,13 +499,13 @@
     if(window.IDB_EST){
       var be = document.createElement("button"), abrirEditor = null; be.textContent = "Editar mi invitación"; barra.appendChild(be);
       be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
-      if(location.hash === "#editar"){ var yaEd = function(){ setTimeout(function(){ be.click(); }, 500); }; if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", yaEd); else yaEd(); }
+      if(/^#(editar|tarjeta)$/.test(location.hash)){ var yaEd = function(){ setTimeout(function(){ be.click(); }, 500); }; if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", yaEd); else yaEd(); }
     }
     // Paquete Premium: 20 fotos, video y canción (premium.js)
     if(C.premium && window.IDB_PREMIUM){
-      var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); barra.appendChild(bx);
+      var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); window.IDB_VERSIONES = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); abrirP("versiones"); }; barra.appendChild(bx);
       bx.onclick = function(){ cajaEnv.classList.add("oculto"); abrirP(); };
-      if(C.pago === "listo" && location.hash !== "#editar") window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
+      if(C.pago === "listo" && !/^#(editar|tarjeta)$/.test(location.hash)) window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
     }
     // Ya pagó Esencial: se cambia a Premium pagando solo la diferencia
     if(C.mejora){
@@ -507,18 +513,33 @@
       var xm = document.createElement("button"), hm = document.createElement("h3"), pm = document.createElement("p"), um = document.createElement("ul"), qm = document.createElement("div"), gm = document.createElement("button"), sm = document.createElement("span");
       xm.type = gm.type = "button"; xm.className = "idb-cerrar"; xm.textContent = "×"; xm.setAttribute("aria-label", "Cerrar"); xm.onclick = function(){ cm.classList.add("oculto"); };
       hm.textContent = "Cambia a Premium por solo " + solo; pm.textContent = "Ya pagaste Esencial, así que solo pagas la diferencia. Todo lo que ya editaste se queda igual."; hm.style.padding = "0 26px"; pm.style.display = "block";
-      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Tu invitación dura 1 año después del evento", "Tu canción: la pides por WhatsApp y en 24 horas te mandamos tu link, ya con la canción"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
+      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 10 versiones de tu invitación en otros colores, cada una con su enlace", "Tu invitación dura 1 año después del evento", "Tu canción: la pides por WhatsApp y en 24 horas te mandamos tu link, ya con la canción"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
       qm.className = "idb-paq"; qm.style.gridTemplateColumns = "1fr"; gm.className = "dest"; sm.className = "idb-elegir"; sm.style.marginTop = "0"; sm.textContent = "Pagar " + solo + " y cambiar"; gm.style.padding = "8px"; gm.appendChild(sm); gm.onclick = function(){ pagar("premium", gm); }; qm.appendChild(gm);
       [xm, hm, pm, um, qm].forEach(function(e){ cm.appendChild(e); }); if(C.prueba){ var zm = document.createElement("div"); zm.className = "idb-mini"; zm.textContent = "Modo de prueba: no se cobra dinero real."; cm.appendChild(zm); }
-      document.body.appendChild(cm); bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });
+      document.body.appendChild(cm); window.IDB_MEJORAR = bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });
       window.addEventListener("pageshow", function(e){ if(e.persisted){ gm.disabled = false; sm.textContent = "Pagar " + solo + " y cambiar"; } });
     }
+    // Lo que no se puede cambiar en el editor: es Deluxe y se pide por WhatsApp, con sus detalles ya escritos
+    var bd = document.createElement("button"), cd = document.createElement("div"); bd.textContent = "¿Quieres algo más?"; barra.appendChild(bd); cd.className = "idb-panel oculto"; cd.setAttribute("role", "dialog"); cd.setAttribute("aria-label", "Diseño Deluxe");
+    (function(){
+      var xd = document.createElement("button"), hd = document.createElement("h3"), pd = document.createElement("p"), td = document.createElement("textarea"), fd = document.createElement("div"), gd = document.createElement("button");
+      xd.type = gd.type = "button"; xd.className = "idb-cerrar"; xd.textContent = "×"; xd.setAttribute("aria-label", "Cerrar"); xd.onclick = function(){ cd.classList.add("oculto"); };
+      hd.textContent = "Diseño Deluxe"; hd.style.padding = "0 26px"; pd.style.display = "block"; pd.textContent = "Si quieres algo que no se puede cambiar en el editor, nosotros lo hacemos a tu medida. Se cobra aparte. Escribe los detalles y te contestamos por WhatsApp.";
+      td.className = "idb-campo"; td.rows = 4; td.maxLength = 1200; td.placeholder = "Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito"; td.setAttribute("aria-label", "Detalles que quieres en tu invitación"); td.style.cssText = "resize:vertical;text-align:left";
+      fd.className = "idb-paq"; fd.style.gridTemplateColumns = "1fr"; gd.className = "dest"; gd.textContent = "Mandar por WhatsApp";
+      gd.onclick = function(){ var t = td.value.trim(); if(!t){ td.focus(); aviso("Escribe qué te gustaría"); return; } window.open("https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Quiero cambios especiales (Deluxe) en mi invitación 💍\n\nLo que quiero:\n" + t + "\n\nMi invitación: " + C.publica), "_blank", "noopener"); };
+      fd.appendChild(gd); [xd, hd, pd, td, fd].forEach(function(e){ cd.appendChild(e); }); document.body.appendChild(cd);
+    })();
+    window.IDB_DELUXE = bd.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); cd.classList.remove("oculto"); };
+    [].forEach.call(barra.querySelectorAll("button"), function(b){ if(b !== bd) b.addEventListener("click", function(){ cd.classList.add("oculto"); }); });
     if(C.pago && window.history.replaceState){ var qs = new URLSearchParams(location.search); qs = new URLSearchParams(qs.get("t") ? { t: qs.get("t") } : {}); history.replaceState(null, "", location.pathname + "?" + qs + location.hash); }
     document.body.appendChild(barra);
     // Ventanita para armar el enlace
     var cajaEnv = document.createElement("div"); cajaEnv.className = "idb-panel idb-enviar oculto";
+    var cual = null;   // Premium: qué versión de colores se manda
     function enlace(nom, pases){
       var u = C.publica, q = [];
+      if(cual && cual.value) q.push("v=" + cual.value);
       if(nom) q.push("para=" + encodeURIComponent(nom));
       if(pases) q.push("pases=" + pases);
       return q.length ? u + "?" + q.join("&") : u;
@@ -538,11 +559,12 @@
         cajaEnv.appendChild(inN); cajaEnv.appendChild(inP);
         inN.onkeydown = function(k){ if(k.key === "Enter"){ k.preventDefault(); c1.click(); } };
       }
+      cual = null; if((C.versiones || []).length){ cual = document.createElement("select"); cual.className = "idb-campo"; cual.setAttribute("aria-label", "Versión que mandas"); [{ id: "", nombre: "La principal" }].concat(C.versiones).forEach(function(v){ var o = document.createElement("option"); o.value = v.id; o.textContent = v.id ? "Versión " + v.nombre : v.nombre; cual.appendChild(o); }); cajaEnv.appendChild(cual); }
       var fila = document.createElement("div"); fila.className = "idb-paq"; fila.style.gridTemplateColumns = "1fr";
       var c1 = document.createElement("button"); c1.type = "button"; c1.className = "dest"; c1.textContent = "Copiar enlace";
       c1.onclick = function(){
         var n = personal ? inN.value.trim() : ""; if(personal && !n){ inN.focus(); aviso("Escribe el nombre del invitado"); return; }
-        copiar(personal ? enlace(n, inP.value) : C.publica, "Enlace copiado ✓");
+        copiar(personal ? enlace(n, inP.value) : enlace(), "Enlace copiado ✓");
         if(personal){ pg.textContent = "Listo, ya copiaste el de " + n + ". Pégaselo en WhatsApp y sigue con el próximo."; inN.value = ""; }
         else { c1.textContent = "Copiado ✓"; setTimeout(function(){ c1.textContent = "Copiar enlace"; }, 2500); }
       };
@@ -584,7 +606,6 @@
     inicio = ratos[sig] || null; desde = secciones.indexOf(secIt) + 1;
   }
   if(BORROSO) secciones.slice(desde).forEach(borrar);
-  var esp = document.createElement("div"); esp.className = "idb-espacio"; document.body.appendChild(esp);
 
   var panel = document.createElement("div"); panel.className = "idb-panel"; panel.setAttribute("role", "dialog");
   var h = document.createElement("h3"); h.textContent = "Tu invitación está lista, compártela hoy mismo";

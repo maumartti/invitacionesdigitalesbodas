@@ -1,7 +1,7 @@
 /* Panel "Personaliza los colores y tipografía". Solo lo ve la pareja, cuando su invitación ya está pagada.
    Lo abre el botón "Editar" de la barra (rellenar.js). Los cambios se ven al momento y se guardan con "Guardar". */
 window.IDB_EDITOR = function(C, aviso){
-  var X = window.IDB_EST, S = window.IDB_SEC, F = window.IDB_FOT, E = window.IDB_ESTILO = Object.assign({ color: "", letra: "", lc: "", ft: "", fx: "", sello: "" }, window.IDB_ESTILO || {});
+  var X = window.IDB_EST, S = window.IDB_SEC, F = window.IDB_FOT, E = window.IDB_ESTILO = Object.assign({ color: "", letra: "", lc: "", ft: "", fx: "", sello: "", sd: "" }, window.IDB_ESTILO || {});
   var COLORES = [["Rosa", "#e08aa4"], ["Rojo", "#b3202e"], ["Vino", "#7a1f3d"], ["Naranja", "#d9742b"], ["Dorado", "#c79a3b"], ["Verde", "#3f7f58"], ["Olivo", "#7a8450"], ["Turquesa", "#2f9c9c"], ["Azul", "#3f72b8"], ["Marino", "#23376b"], ["Lila", "#a88bcf"], ["Morado", "#6f3f9a"], ["Café", "#855c3c"], ["Gris", "#6d6d72"]];
   var LETRA = [["Negro", "#26221f"], ["Café", "#5b3a26"], ["Dorado", "#94702a"], ["Vino", "#7a1f3d"], ["Rosa", "#b34a6e"], ["Azul", "#23376b"], ["Verde", "#2d5a40"], ["Morado", "#573080"]];
   var pareja = C.datos.novia + " & " + C.datos.novio, sucio = false, tocando = false, sub = false, vuelta = 0, enviando = false, repetir = false, conColor = E.color;
@@ -14,7 +14,7 @@ window.IDB_EDITOR = function(C, aviso){
     ".idb-tabs{display:flex;gap:6px;padding:10px 14px 0}.idb-tabs button{flex:1;border:0;background:#fff3fa;border-radius:99px;padding:10px 6px;min-height:42px}.idb-tabs button.on{background:#fec0e7;font-weight:600}" +
     ".idb-cuerpo{overflow:auto;padding:12px 16px 8px;flex:1;-webkit-overflow-scrolling:touch}.idb-cuerpo p{margin:0 0 10px;font-size:.92rem;color:#6d5063}.idb-cuerpo h4{margin:4px 0 8px;font:600 .98rem Jost,system-ui,sans-serif}" +
     ".idb-rest{display:block;border:0;background:none;padding:6px 0 0;font-size:.88rem!important;color:#7a5a6e!important}.idb-cuerpo h4{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem!important;font-weight:500!important}" +
-    ".idb-fila{display:flex;align-items:center;gap:14px;width:100%;border:0;background:#fbf4f8;border-radius:14px;padding:11px 14px;margin:0 0 10px;text-align:left;min-height:64px}.idb-fila i{width:42px;height:42px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-fila b{display:block;font-weight:500}.idb-fila small{color:#7a5a6e;font-size:.84rem}" +
+    ".idb-ren{display:flex;align-items:center;gap:14px;width:100%;border:0;background:#fbf4f8;border-radius:14px;padding:11px 14px;margin:0 0 10px;text-align:left;min-height:64px}.idb-ren i{width:42px;height:42px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.idb-ren b{display:block;font-weight:500}.idb-ren small{color:#7a5a6e;font-size:.84rem}" +
     ".idb-letra{margin:16px 0 0}.idb-letra label{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin:0 0 7px}.idb-letra select{width:100%;font:16px Jost,system-ui,sans-serif;color:#3a1230;background:#fbf4f8;border:1px solid #f1d3e5;border-radius:12px;padding:11px 12px;min-height:46px}.idb-ejemplo{text-align:center;padding:14px 6px 4px;line-height:1.3;color:#3a1230}.idb-ejemplo.t{font-size:1.75rem;color:#a83279}.idb-ejemplo.x{font-size:1rem}" +
     ".idb-seg{padding:0 0 12px!important}.idb-cuad{display:grid;grid-template-columns:repeat(12,1fr);border-radius:12px;overflow:hidden}.idb-cuad button{border:0;padding:0;aspect-ratio:1/.8;min-width:0;border-radius:0}.idb-cuad button.on{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 5px rgba(0,0,0,.45)}" +
     ".idb-espectro{position:relative;height:190px;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}.idb-espectro i{display:none;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5);pointer-events:none}" +
@@ -32,11 +32,11 @@ window.IDB_EDITOR = function(C, aviso){
     "";
   css.textContent += ".idb-guia{position:fixed;left:0;right:0;top:0;z-index:100001;background:#3a1230;color:#fff;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;font:500 15px/1.25 Jost,system-ui,sans-serif;display:none;align-items:center;justify-content:center;gap:14px}body.idb-tocar .idb-guia{display:flex}.idb-guia div{max-width:640px}.idb-guia span{display:block}.idb-guia small{display:block;font:400 12.5px/1.3 Jost,system-ui,sans-serif;opacity:.92;margin-top:2px}.idb-guia button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;border:0;border-radius:99px;padding:0 15px;background:#fec0e7;color:#3a1230;font:600 14px Jost,system-ui,sans-serif;cursor:pointer}.idb-guia button:disabled{opacity:.4;cursor:default}" +
     "idb-t{outline:2.5px solid #c2418f;outline-offset:5px;border-radius:3px;background:rgba(255,255,255,.28);-webkit-user-select:text!important;user-select:text!important;pointer-events:auto!important;cursor:text;min-width:1ch;caret-color:#c2418f;white-space:pre-wrap}idb-t:empty::before{content:'\\200b'}" +
-    "@media (max-width:480px){.idb-cinta{flex-wrap:nowrap!important;gap:6px!important}.idb-cinta button{flex:1 1 auto;font-size:13px!important;padding:0 9px!important;min-height:44px;white-space:nowrap}}" +
+    ".idb-partes{display:flex;gap:4px;background:rgba(255,255,255,.13);border-radius:99px;padding:3px}.idb-partes button{background:none!important;color:#fff!important;padding:0 16px!important}.idb-partes button.on{background:#fff!important;color:#3a1230!important}.idb-partes button:disabled{opacity:.6}@media (max-width:480px){.idb-cinta{gap:6px!important}.idb-cinta button{flex:1 1 auto;font-size:14px!important;padding:0 9px!important;min-height:42px;white-space:nowrap}.idb-partes{flex:1 0 100%}}" +
     "body.idb-escribe :is(.idb-cinta,.idb-capa){visibility:hidden!important}.idb-bar{position:fixed;z-index:100000;width:max-content;max-width:min(94vw,400px);background:#fff;color:#3a1230;border-radius:18px;box-shadow:0 10px 34px rgba(58,18,48,.32);padding:8px;font:15px/1.3 Jost,system-ui,sans-serif;display:none}.idb-bar.on{display:block}.idb-bar .idb-campo-ed{display:block;margin:2px 4px 8px;font-size:.88rem;width:min(86vw,376px)}.idb-bar input{display:block;width:100%;font:16px Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:12px;padding:9px 11px;margin-top:4px;background:#fff}" +
     ".idb-bar div{display:flex;gap:8px}.idb-bar button{flex:1;min-height:42px;border-radius:99px;border:1.5px solid #f3b6d9;background:#fff;color:#3a1230;padding:0 18px;font:600 15px Jost,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.idb-bar .g{background:#fec0e7;border-color:#fec0e7}" +
     ".idb-tache{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;display:grid;place-items:center}.idb-tache::before{content:'×';width:27px;height:27px;border-radius:50%;background:#fff;color:#b3202e;border:1.5px solid #f0b9c4;box-shadow:0 2px 8px rgba(58,18,48,.25);display:grid;place-items:center;font:600 20px/1 Jost,system-ui,sans-serif}.idb-tache.chico{width:26px;height:26px;margin:-13px 0 0 -13px}.idb-tache.chico::before{width:20px;height:20px;font-size:16px;border-color:#f3cdd5;box-shadow:0 1px 4px rgba(58,18,48,.22)}.idb-tache.idb-otra::before{content:'+';background:#fec0e7;color:#3a1230;border-color:#fff}" +
-    "body.idb-tocar{-webkit-touch-callout:none}body.idb-tocar :not(input,textarea,idb-t){-webkit-user-select:none;user-select:none}.idb-dibujos{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:0 0 12px}.idb-dibujos h4{grid-column:1/-1;margin:6px 0 0}.idb-dibujos button{border:1.5px solid #f1d3e5;background:#fff;border-radius:14px;aspect-ratio:1;padding:9px;display:grid;place-items:center}.idb-dibujos button.on{border-color:#c2418f;background:#fff0f8}.idb-dibujos svg{width:100%;height:100%;fill:none;stroke:#8d2f66;color:#8d2f66;stroke-linecap:round;stroke-linejoin:round;overflow:visible}" +
+    "body.idb-tocar{-webkit-touch-callout:none}body.idb-tocar :not(input,textarea,idb-t){-webkit-user-select:none;user-select:none}.idb-dibujos{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:0 0 12px}.idb-dibujos h4{grid-column:1/-1;margin:6px 0 0}.idb-dibujos button{border:1.5px solid #f1d3e5;background:#fff;border-radius:14px;aspect-ratio:1;padding:9px;display:grid;place-items:center}.idb-largos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.idb-largos button{aspect-ratio:auto;min-height:54px;padding:6px 8px}.idb-dibujos button.on{border-color:#c2418f;background:#fff0f8}.idb-dibujos svg{width:100%;height:100%;fill:none;stroke:#8d2f66;color:#8d2f66;stroke-linecap:round;stroke-linejoin:round;overflow:visible}" +
     "";
   document.head.appendChild(css);
 
@@ -47,8 +47,8 @@ window.IDB_EDITOR = function(C, aviso){
   var tabs = el("div", "", "idb-tabs"), cuerpo = el("div", "", "idb-cuerpo"), pie = el("div", "", "idb-pie");
   var bR = el("button", "↺ Restaurar plantilla", "idb-rest"), bG = el("button", "Guardar cambios", "g"); cab.appendChild(bR); pie.appendChild(bG);
   [cab, tabs, cuerpo, pie].forEach(function(p){ caja.appendChild(p); }); document.body.appendChild(caja);
-  var cinta = el("div", "", "idb-ui idb-cinta"), listo = el("button", "Listo"); var guia = el("div", "", "idb-ui idb-guia"), des = el("button", "", "idb-des"), DICE = "Toca lo que quieras cambiar", AYUDA = "Con × lo quitas. Lo que dejes en blanco no sale.", est = el("span", DICE), ayu = el("small", AYUDA), bCol = el("button", "Colores y letras"), bSob = el("button", "Abrir sobre"); listo.textContent = "Terminar"; des.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>'; des.appendChild(document.createTextNode("Deshacer")); des.disabled = true; var gt = el("div"); gt.appendChild(est); gt.appendChild(ayu); guia.appendChild(gt); guia.appendChild(des); document.body.appendChild(guia);
-  cinta.appendChild(bSob); cinta.appendChild(bCol); cinta.appendChild(listo); document.body.appendChild(cinta);
+  var cinta = el("div", "", "idb-ui idb-cinta"), listo = el("button", "Listo"); var guia = el("div", "", "idb-ui idb-guia"), des = el("button", "", "idb-des"), DICE = "Toca lo que quieras cambiar", AYUDA = "Con × lo quitas. Lo que dejes en blanco no sale.", est = el("span", DICE), ayu = el("small", AYUDA), bCol = el("button", "Colores y letras"), bPar = el("div", "", "idb-partes"), bSob = el("button", "Sobre"), bTar = el("button", "Tarjeta"), bInv = el("button", "Invitación"); listo.textContent = "Terminar"; des.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>'; des.appendChild(document.createTextNode("Deshacer")); des.disabled = true; var gt = el("div"); gt.appendChild(est); gt.appendChild(ayu); guia.appendChild(gt); guia.appendChild(des); document.body.appendChild(guia);
+  [bSob, bTar, bInv].forEach(function(b){ bPar.appendChild(b); }); cinta.appendChild(bPar); cinta.appendChild(bCol); cinta.appendChild(listo); document.body.appendChild(cinta);
 
   // Cada cambio se guarda solo, un momento después
   function salir(e){ e.preventDefault(); e.returnValue = ""; }   // avisa solo si hay cambios sin guardar
@@ -56,7 +56,7 @@ window.IDB_EDITOR = function(C, aviso){
   // ---------- Deshacer ----------
   var hist = [], serie = 0;
   function recuerda(f, clave){ var u = hist[hist.length - 1]; if(clave && u && u.k === clave) return; hist.push({ f: f, k: clave }); if(hist.length > 80) hist.shift(); des.disabled = false; }
-  function recuerdaE(clave){ var a = Object.assign({}, E); recuerda(function(){ Object.assign(E, a); aplicarColor(); X.letras(E.ft, E.fx); X.sello(E.sello); }, clave); }
+  function recuerdaE(clave){ var a = Object.assign({}, E); recuerda(function(){ Object.assign(E, a); aplicarColor(); X.letras(E.ft, E.fx); X.sello(E.sello); S.dibujoSello(E.sd); }, clave); }
   des.onclick = function(){
     terminar(); var u = hist.pop(), dis = caja.classList.contains("on") && caja.contains(bR) && bR.style.display !== "none"; des.disabled = !hist.length; if(!u) return;
     u.f(); if(dis) abrir("Diseño", true); else cerrar(); repasar(); cambio();
@@ -79,7 +79,7 @@ window.IDB_EDITOR = function(C, aviso){
   var filas = [];
   function pintarFilas(){ filas.forEach(function(f){ var h = actualDe(f.k); f.i.style.background = h; f.s.textContent = (f.k === "lc" ? "Como “Padres de la novia” · " : "") + (E[f.k] ? h.toUpperCase() : f.k === "color" || f.k === "sello" ? "Original del diseño" : f.k === "lc" ? "Automático" : "Automático, combina solo"); }); }
   function fila(n, k){
-    var b = el("button", "", "idb-fila"), i = el("i"), d = el("span"), s = el("small"); d.appendChild(el("b", n)); d.appendChild(s); b.appendChild(i); b.appendChild(d);
+    var b = el("button", "", "idb-ren"), i = el("i"), d = el("span"), s = el("small"); d.appendChild(el("b", n)); d.appendChild(s); b.appendChild(i); b.appendChild(d);
     b.onclick = function(){ elegir(n, k); }; filas.push({ k: k, i: i, s: s }); return b;
   }
 
@@ -89,7 +89,7 @@ window.IDB_EDITOR = function(C, aviso){
   function aHex(v){ return "#" + v.map(function(x){ return ("0" + Math.round(Math.max(0, Math.min(255, x))).toString(16)).slice(-2); }).join(""); }
   function delEspectro(x, y){ var p = y * 6, i = Math.min(5, Math.floor(p)), c = mez(TONOS[i], TONOS[i + 1], p - i); return aHex(x < .5 ? mez([255, 255, 255], c, x * 2) : mez(c, [0, 0, 0], (x - .5) * 2)); }
   function hsl(h, s, l){ var a = s * Math.min(l, 1 - l); return aHex([0, 8, 4].map(function(n){ var k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); })); }
-  var modoColor = "Espectro";
+  var modoColor = "Cuadrícula";
   function elegir(n, k, suelto){
     if(suelto){ terminar(); quitarSel(); cinta.classList.remove("on"); }
     tabs.style.display = pie.style.display = "none"; bR.style.display = "none"; tit.textContent = n; cuerpo.innerHTML = ""; cuerpo.scrollTop = 0;
@@ -119,11 +119,10 @@ window.IDB_EDITOR = function(C, aviso){
       g.onpointerup = g.onpointercancel = function(){ g.onpointermove = null; };
     }
     function ver(m){ modoColor = m; t2.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.textContent === m); }); zona.innerHTML = ""; (m === "Espectro" ? espectro : cuadricula)(); }
-    ["Espectro", "Cuadrícula"].forEach(function(m){ var b = el("button", m); b.onclick = function(){ ver(m); }; t2.appendChild(b); });
+    ["Cuadrícula", "Espectro"].forEach(function(m){ var b = el("button", m); b.onclick = function(){ ver(m); }; t2.appendChild(b); });
     mu.style.background = actualDe(k); abajo.appendChild(mu);
     (k === "color" || k === "sello" ? COLORES : LETRA).slice(0, 10).forEach(function(c){ var b = el("button"); b.style.background = c[1]; b.setAttribute("aria-label", c[0]); b.title = c[0]; b.onclick = function(){ usar(c[1], true); }; pts.appendChild(b); });
     abajo.appendChild(pts); cuerpo.appendChild(t2); cuerpo.appendChild(zona); cuerpo.appendChild(abajo);
-    if(k !== "sello") cuerpo.appendChild(el("p", k === "color" ? "Toda la invitación cambia a tonos de ese color y las letras se acomodan solas. Las fotos no cambian." : "Si un color no se alcanza a leer, lo oscurecemos o aclaramos un poquito."));
     var f = el("div", "", "idb-dos"), a = el("button", k === "color" || k === "sello" ? "Color original" : "Automático"), l = el("button", "Listo", "g"); a.onclick = function(){ usar("", true); }; l.onclick = function(){ if(suelto) cerrar(); else abrir("Diseño"); }; if(suelto) sub = false; f.appendChild(a); f.appendChild(l); cuerpo.appendChild(f);
     ver(modoColor); caja.classList.add("on"); if(suelto) acomodar();
   }
@@ -149,7 +148,7 @@ window.IDB_EDITOR = function(C, aviso){
     var a = campo("Título", "input", d.tit, "El título que tú quieras", 80), c = campo("Texto (un renglón por línea)", "textarea", d.txt, "Escribe aquí lo que quieras contar", 1500), e = campo("Botón (opcional)", "input", d.bt, "Ej. Ver mapa", 40), u = campo("Enlace del botón", "input", d.url, "https://", 500); u[1].inputMode = "url";
     if(!b){ var ch = el("div", "", "idb-ideas"); IDEAS.forEach(function(t){ var q = el("button", t[0]); q.onclick = function(){ a[1].value = t[0]; c[1].placeholder = t[1]; c[1].focus(); }; ch.appendChild(q); }); cuerpo.appendChild(ch);
       var qs = S.quitadas(); if(qs.length){ cuerpo.appendChild(el("h4", "Recuperar una que borraste")); var rc = el("div", "", "idb-ideas"); qs.forEach(function(z){ var q = el("button", z.nombre || S.nombre(z)); q.onclick = function(){ S.regresar(z); recuerda(function(){ S.quitar(z); }); cambio(); cerrar(); repasar(); ir(z.els[0]); }; rc.appendChild(q); }); cuerpo.appendChild(rc); }
-      var fu = S.fuera(); if(fu.length){ cuerpo.appendChild(el("h4", "Recuperar algo que quitaste")); var rf = el("div", "", "idb-ideas"); fu.forEach(function(z){ var q = el("button", z.nombre); q.onclick = function(){ S.meter(z.el); recuerda(function(){ S.sacar(z.el); }); cambio(); cerrar(); repasar(); ir(z.el); }; rf.appendChild(q); }); cuerpo.appendChild(rf); } }
+      var fu = S.fuera(); if(fu.length){ cuerpo.appendChild(el("h4", "Recuperar algo que quitaste")); var rf = el("div", "", "idb-ideas"); fu.forEach(function(z){ var q = el("button", z.nombre); q.onclick = function(){ S.meterTodo(z.el); recuerda(function(){ S.sacar(z.el); }); cambio(); cerrar(); repasar(); ir(z.el); }; rf.appendChild(q); }); cuerpo.appendChild(rf); } }
     [a, c, e, u].forEach(function(z){ cuerpo.appendChild(z[0]); });
     var f = el("div", "", "idb-dos"), no = el("button", "Cancelar"), si = el("button", b ? "Listo" : "Agregar", "g"); no.onclick = cerrar;
     si.onclick = function(){
@@ -165,6 +164,15 @@ window.IDB_EDITOR = function(C, aviso){
   }
 
   // Abre el sobre sin salir de la edición
+  // Las partes que se editan: el sobre cerrado, la tarjeta que sale de él (si el diseño la trae) y la invitación
+  var TARJ = { "valeria-y-emiliano": ["#entrada", "abierto", ".carta"], "ximena-y-joaquin": ["#sobre", "abriendo", ".s-tarjeta"], "regina-y-tomas": ["#sobre", "abriendo", ".s-tarjeta"], "daniela-y-alejandro": ["#botella", "abriendo", ".perg-papel"] }[C.diseno], tarjeta = false;
+  bTar.style.display = TARJ ? "" : "none";
+  function partes(s){ var v = !s ? bInv : tarjeta ? bTar : bSob; [bSob, bTar, bInv].forEach(function(b){ b.classList.toggle("on", b === v); b.setAttribute("aria-pressed", b === v); }); }
+  function verTarjeta(si){ var r = TARJ && document.querySelector(TARJ[0]); if(!r) return; tarjeta = si; r.classList.toggle(TARJ[1], si); marcarTocables(); acomodar(); }
+  function volver(h){ terminar(); [bSob, bTar, bInv].forEach(function(b){ b.disabled = true; }); clearInterval(modo.t); enviar(function(){ removeEventListener("beforeunload", salir); location.hash = h; location.reload(); }); setTimeout(function(){ [bSob, bTar, bInv].forEach(function(b){ b.disabled = false; }); if(tocando) modo(true); }, 6000); }
+  bSob.onclick = function(){ terminar(); if(!sobre()) volver("editar"); else if(tarjeta) verTarjeta(false); };
+  bTar.onclick = function(){ terminar(); if(!sobre()) volver("tarjeta"); else if(!tarjeta) verTarjeta(true); };
+  bInv.onclick = function(){ terminar(); if(!sobre()) return; if(tarjeta) verTarjeta(false); entrar(); setTimeout(function(){ marcarTocables(); pildoras(); }, 2600); };
   function entrar(){ var a = botonSobre(), t = tocando; if(!a) return; tocando = false; a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); tocando = t; }
 
   var PARTES = {
@@ -173,9 +181,11 @@ window.IDB_EDITOR = function(C, aviso){
       cuerpo.appendChild(el("h4", "Colores"));
       if(X.fijo) cuerpo.appendChild(el("p", "Este diseño conserva su color de fondo. Sí puedes cambiar las letras, los textos y las secciones."));
       else cuerpo.appendChild(fila("Color de fondo", "color"));
-      if(X.selloDe()) cuerpo.appendChild(fila("Color del sello", "sello"));
       cuerpo.appendChild(fila("Color de letras", "letra")); cuerpo.appendChild(fila("Color de letras pequeñas", "lc")); pintarFilas();
       cuerpo.appendChild(fuente("Fuente de títulos", "ft", pareja, "t")); cuerpo.appendChild(fuente("Fuente de texto", "fx", "Nos casamos y queremos compartir este día tan especial contigo.", "x"));
+      // Guardar estos colores como otra versión (Premium) y pedir lo que aquí no se puede cambiar (Deluxe)
+      if(window.IDB_VERSIONES || window.IDB_MEJORAR){ var gv = el("button", window.IDB_VERSIONES ? "Guardar estos colores como otra versión" : "Guarda hasta 10 versiones con Premium", "idb-grande"); gv.style.marginTop = "18px"; gv.onclick = function(){ var ya = function(){ cerrar(); modo(false); (window.IDB_VERSIONES || window.IDB_MEJORAR)(); }; if(sucio) enviar(ya); else ya(); }; cuerpo.appendChild(gv); }
+      if(window.IDB_DELUXE){ var dx = el("button", "¿Quieres algo que aquí no se puede cambiar?", "idb-rest"); dx.style.cssText = "margin:10px auto 6px;text-decoration:underline"; dx.onclick = function(){ cerrar(); modo(false); if(sucio) enviar(); window.IDB_DELUXE(); }; cuerpo.appendChild(dx); }
     }
   }, actual = "Diseño";
   function abrir(n, quieto){
@@ -202,7 +212,7 @@ window.IDB_EDITOR = function(C, aviso){
     if(si){ est.textContent = DICE; }
   }
   listo.onclick = function(){ terminar(); modo(false); if(sucio) enviar(); if(conColor && !E.color) setTimeout(function(){ location.reload(); }, 900); };
-  bCol.onclick = function(){ abrir("Diseño"); }; bSob.onclick = function(){ if(!sobre()){ terminar(); bSob.disabled = true; bSob.textContent = "Volviendo…"; clearInterval(modo.t); enviar(function(){ removeEventListener("beforeunload", salir); location.hash = "editar"; location.reload(); }); setTimeout(function(){ bSob.disabled = false; if(tocando) modo(true); }, 6000); return; } entrar(); setTimeout(function(){ marcarTocables(); pildoras(); }, 2600); };
+  bCol.onclick = function(){ abrir("Diseño"); };
 
   // Botones de cada sección, encima de la invitación (no mueven nada del diseño)
   var capa = el("div", "", "idb-ui idb-capa"), piezas = []; document.body.appendChild(capa);
@@ -220,7 +230,7 @@ window.IDB_EDITOR = function(C, aviso){
       capa.appendChild(p); capa.appendChild(m); piezas.push([b, p, m]);
       taches(b);
     });
-    S.zonas().forEach(taches);
+    S.zonas().forEach(function(z){ if(!S.tapa(z.els[0])) taches(z); });   // lo del sobre ya abierto no se ve: ahí no van taches
     acomodar();
   }
   // Un tache en cada cosa: tarjeta, texto, dibujo, foto, número de la cuenta, pregunta…
@@ -242,7 +252,7 @@ window.IDB_EDITOR = function(C, aviso){
     recuerda(function(){ if(toda) S.regresar(sec); fuera.forEach(function(e){ S.meter(e); }); }); cambio(); repasar(); return true;
   }
   function acomodar(){
-    if(!tocando) return; var s = sobre(), o; bSob.textContent = s ? "Abrir sobre" : "Sobre"; capa.style.display = s || caja.classList.contains("on") ? "none" : ""; if(s || caja.classList.contains("on")) return;
+    if(!tocando) return; var s = sobre(), o; partes(s); capa.style.display = s || caja.classList.contains("on") ? "none" : ""; if(s || caja.classList.contains("on")) return;
     o = capa.getBoundingClientRect();
     var ocupa = [], W = document.documentElement.clientWidth;
     piezas.map(function(z){   // primero se mide todo y luego se acomoda, para que no se trabe
@@ -335,31 +345,65 @@ window.IDB_EDITOR = function(C, aviso){
     }
     // Tocó el dibujito de un botón: es lo mismo que tocar su texto
     if(!(t = textoEn(x, y, raiz)) && !X.enSello(ev.target) && (f = ev.target.closest("a[href],button")) && !f.querySelector("img")){ t = f.classList.contains("idb-toca") ? f : f.querySelector(".idb-toca"); if(t) textoEn.n = editables(t)[0]; }
+    if(tarjeta){ if(t && t.closest(TARJ[2])) directo(t, textoEn.n, X.textoDe(textoEn.n)); return; }   // la tarjeta: solo sus letras
+    if(t && TARJ && t.closest(TARJ[2])) t = null;
     if(t && X.enSello(ev.target) && !X.enSello(t)) t = null;   // la tarjeta que va escondida detrás del sello
+    if(t && X.enSello(t)){ elSello(); return; }
+    var ci = !S.tapa(ev.target) && circulo(t || ev.target); if(ci){ var cq = ci.getBoundingClientRect(); if(!t || Math.hypot(x - cq.left - cq.width / 2, y - cq.top - cq.height / 2) > cq.width * .27){ quitarCirculo(ci); return; } }
     if(t && textoEn.n){
       // Dentro de un botón del formulario o de un dibujo no se puede escribir directo: ahí sí sale el cuadro
       if(X.enSello(t) || t.closest("form button") || t.namespaceURI !== "http://www.w3.org/1999/xhtml" || !X.textoDe(textoEn.n)) escribir(t); else directo(t, textoEn.n, X.textoDe(textoEn.n)); return;
     }
-    if(X.selloDe() && document.elementsFromPoint(x, y).some(X.enSello)){ elegir("Color del sello", "sello", true); return; }
+    if(X.selloDe() && document.elementsFromPoint(x, y).some(X.enSello)){ elSello(); return; }
     var dd = document.getElementById("d"); if(dd && ["d", "h", "m", "s"].some(function(i){ var n = document.getElementById(i), q = n && n.getBoundingClientRect(); return q && x > q.left - 14 && x < q.right + 14 && y > q.top - 10 && y < q.bottom + 10; })){ fecha(); return; }
     var sec = S.de(ev.target) || S.zonaDe(ev.target), ad;
-    if(sec && !S.tapa(ev.target) && (ad = ev.target.closest("svg:not(.idb-ic)") && dibujoDe(ev.target) || S.adorno(x, y, sec))){ if(ad.tagName === "IMG") quitarAdorno(ad); else cambiarDibujo(ad); return; }
+    if(sec && !S.tapa(ev.target) && (ad = ev.target.closest("svg:not(.idb-ic)") && dibujoDe(ev.target) || S.adorno(x, y, sec))){ if(ad.tagName === "IMG" || esAdorno(ad)) quitarAdorno(ad); else cambiarDibujo(ad); return; }
     if((f = F.en(x, y, raiz))) cambiarFoto(f);
   }, true);
   function dibujoDe(e){ var s = e.closest("svg"), p; while(s && (p = s.parentElement && s.parentElement.closest("svg"))) s = p; if(!s || !S.tieneLugar(s)) return null; var q = s.getBoundingClientRect(); return q.width <= 420 && Math.min(q.width, q.height) <= 190 ? s : null; }
   // ---------- Dibujos: se cambian por otro o se quitan ----------
-  function cambiarDibujo(s){
-    var q = s.getBoundingClientRect(), D = window.IDB_DIBUJOS || {}; if(q.width / q.height > 2.2 || q.height / q.width > 2.2){ quitarAdorno(s); return; }
-    hoja("Cambia el dibujo"); var g = el("div", "", "idb-dibujos"), hoy = function(){ return s.getAttribute("data-idb-ic") || ""; };
+  function esAdorno(s){ var q = s.getBoundingClientRect(); return q.width / q.height > 2.2 || q.height / q.width > 2.2 || S.deTitulo(s); }
+  function cambiarDibujo(s, adorno){
+    var D = window.IDB_DIBUJOS || {}; hoja(adorno ? "Cambia el adorno" : "Cambia el dibujo"); var g = el("div", "", "idb-dibujos"), hoy = function(){ return s.getAttribute("data-idb-ic") || ""; };
     function pon(id){ var a = hoy(); if(a === id) return; recuerda(function(){ S.dibujo(s, a); }); S.dibujo(s, id); cambio(); marca(); }
     function marca(){ Array.prototype.forEach.call(g.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.value === hoy()); }); }
-    function grupo(t, s){ if(t) g.appendChild(el("h4", t)); Object.keys(D).forEach(function(id){ if((D[id][3] || "") !== s) return; var b = el("button"); b.value = id; b.title = D[id][0]; b.setAttribute("aria-label", D[id][0]); b.innerHTML = '<svg viewBox="0 0 ' + D[id][1] + " " + D[id][1] + '" stroke-width="' + D[id][1] / 24 + '">' + D[id][2] + "</svg>"; b.onclick = function(){ pon(id); }; g.appendChild(b); }); }
-    var ropa = /vest|dama|caballer|honor|ellas|ellos/i.test((S.de(s) ? S.nombre(S.de(s)) : "") + (s.parentElement ? s.parentElement.textContent : "")); if(!ropa) grupo("Boda", ""); grupo("Vestidos y accesorios", "v"); grupo("Trajes y accesorios", "t"); if(ropa) grupo("Boda", "");
-    dos("Quitar dibujo", function(){ cerrar(); quitarDibujo(s); }, "Listo", cerrar); var fila = cuerpo.lastChild, o = el("button", "Dibujo original", "idb-rest"); o.onclick = function(){ pon(""); };
+    function grupo(t, s){ var z = g; if(t) g.appendChild(el("h4", t)); if(s === "a"){ z = el("div", "", "idb-largos"); g.appendChild(z); } Object.keys(D).forEach(function(id){ if((D[id][3] || "") !== s) return; var b = el("button"); b.value = id; b.title = D[id][0]; b.setAttribute("aria-label", D[id][0]); b.innerHTML = muestra(D[id]);  b.onclick = function(){ pon(id); }; z.appendChild(b); }); }
+    var ropa = /vest|dama|caballer|honor|ellas|ellos/i.test((S.de(s) ? S.nombre(S.de(s)) : "") + (s.parentElement ? s.parentElement.textContent : "")); if(adorno) grupo("Adornos", "a"); if(!ropa) grupo(adorno ? "Dibujos" : "Boda", ""); if(!adorno){ grupo("Vestidos y accesorios", "v"); grupo("Trajes y accesorios", "t"); if(ropa) grupo("Boda", ""); }
+    dos(adorno ? "Quitar adorno" : "Quitar dibujo", function(){ cerrar(); quitarDibujo(s); }, "Listo", cerrar); var fila = cuerpo.lastChild, o = el("button", adorno ? "Adorno original" : "Dibujo original", "idb-rest"); o.onclick = function(){ pon(""); };
     cuerpo.appendChild(g); cuerpo.appendChild(o); marca(); asoma(s);
   }
   function quitarDibujo(s){ quitarParte(s); }
-  function quitarAdorno(s){ hoja("Este adorno"); cuerpo.appendChild(el("p", "¿Lo quitamos de tu invitación?")); dos("Dejarlo", cerrar, "Quitar adorno", function(){ cerrar(); quitarDibujo(s); }); asoma(s); }
+  function quitarAdorno(s){
+    hoja("Este adorno"); if(s.tagName !== "IMG"){ var c = el("button", "Cambiar adorno", "idb-grande"); c.onclick = function(){ cambiarDibujo(s, true); }; cuerpo.appendChild(c); c.style.marginBottom = "10px"; }
+    dos("Quitar adorno", function(){ cerrar(); quitarDibujo(s); }, "Dejarlo", cerrar); asoma(s);
+  }
+  function muestra(I){ var m = Array.isArray(I[1]) ? I[1] : [I[1], I[1]]; return '<svg viewBox="0 0 ' + m[0] + " " + m[1] + '" stroke-width="' + (m[0] > m[1] ? 1.3 : m[0] / 52) + '">' + I[2] + "</svg>"; }
+  // ---------- Los círculos con iniciales (damas, caballeros, padrinos…) ----------
+  function circulo(e){
+    var r = null, i, q, k; for(i = 0; e && i < 4 && S.de(e); i++, e = e.parentElement){ q = e.getBoundingClientRect(); k = getComputedStyle(e); if(e.namespaceURI === "http://www.w3.org/1999/xhtml" && S.tieneLugar(e) && q.width > 30 && q.width < 230 && Math.max(q.width, q.height) < Math.min(q.width, q.height) * 1.45 && (k.borderTopLeftRadius === "50%" || parseFloat(k.borderTopLeftRadius) >= q.width / 2 - 1) && /^[^\d\s]{1,3}$/.test(e.textContent.replace(/\s+/g, "")) && !e.querySelector("img,video")) r = e; }
+    return r;
+  }
+  function quitarCirculo(e){ hoja("Este círculo"); dos("Quitar círculo", function(){ cerrar(); if(quitarParte(e)) aviso("Quitado. Con Deshacer regresa."); }, "Dejarlo", cerrar); asoma(e); }
+  // ---------- El sello: sus letras en un solo cuadro, su color y su dibujo ----------
+  function elSello(){
+    elegir("Tu sello", "sello", true); var l = X.letrasSello(), dib = E.sd, a = el("div");
+    if(l.length && !dib){
+      var c = campo("Letras del sello", "input", l.map(function(d){ return d.t !== undefined && d.t !== null ? d.t : d.o; }).join(""), "Ej. P&A", 5), k = "s" + ++serie;
+      c[1].oninput = function(){
+        var av = l.map(function(d){ return d.t; }), v = Array.from(c[1].value.replace(/\s+/g, "")), n = l.length, r;
+        if(n === 2 && v.length === 3 && /[^A-ZÁÉÍÓÚÑ]/.test(v[1])) v.splice(1, 1); if(n === 3 && v.length === 2) v.splice(1, 0, "");
+        r = l.map(function(d, i){ return i < n - 1 ? v[i] || "" : v.slice(i).join(""); }); recuerda(function(){ l.forEach(function(d, i){ X.ponerTexto(d, av[i]); }); }, k); l.forEach(function(d, i){ X.ponerTexto(d, r[i]); }); cambio();
+      }; a.appendChild(c[0]);
+    }
+    var b = el("button", dib || !l.length ? "Cambiar el dibujo del sello" : "Poner un dibujo en vez de letras", "idb-grande"); b.style.margin = "0 0 14px"; b.onclick = dibujoDelSello; a.appendChild(b); cuerpo.insertBefore(a, cuerpo.firstChild);
+  }
+  function dibujoDelSello(){
+    hoja("Dibujo del sello"); var D = window.IDB_DIBUJOS || {}, g = el("div", "", "idb-dibujos");
+    function pon(id){ var a = E.sd || ""; if(a === id) return; recuerda(function(){ E.sd = a; S.dibujoSello(a); }); E.sd = id; S.dibujoSello(id); cambio(); marca(); }
+    function marca(){ Array.prototype.forEach.call(g.children, function(b){ b.classList.toggle("on", b.value === (E.sd || "")); }); }
+    Object.keys(D).forEach(function(id){ if(D[id][3]) return; var b = el("button"); b.value = id; b.title = D[id][0]; b.setAttribute("aria-label", D[id][0]); b.innerHTML = muestra(D[id]); b.onclick = function(){ pon(id); }; g.appendChild(b); });
+    dos("Sello original", function(){ pon(""); }, "Listo", elSello); cuerpo.appendChild(g); marca();
+  }
   // Que lo que se está cambiando se vea arriba de la ventanita
   function asoma(e){ setTimeout(function(){ if(sobre()) return; var q = e.getBoundingClientRect(), t = innerHeight - caja.offsetHeight; if(q.bottom > t - 20 || q.top < 90) scrollBy({ top: q.top - Math.max(100, t / 2 - q.height / 2), behavior: "smooth" }); }, 60); }
 
@@ -374,7 +418,6 @@ window.IDB_EDITOR = function(C, aviso){
     if(lk){ var u = campo("Enlace que abre este botón", "input", lk.ahora, "https://", 500); u[1].inputMode = "url"; u[1].onchange = function(){ var v = u[1].value.trim(); if(v && !/^https?:\/\//i.test(v)) v = "https://" + v; if(v && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v)){ aviso("Revisa el enlace"); return; } F.cambiarEnlace(lk, v); cambio(); }; cuerpo.appendChild(u[0]); }
     if(e.closest("form") && e.closest("button") && C.datos.confirmar !== false){ var w = campo("WhatsApp donde llegan las confirmaciones", "input", C.datos.whatsapp, "Ej. 52 961 123 4567", 20); w[1].inputMode = "tel"; w[1].onchange = function(){ var v = w[1].value.replace(/\D/g, ""); if(v.length === 10) v = "52" + v; if(v.length < 10){ aviso("Revisa el número"); return; } C.datos.whatsapp = v; extra.whatsapp = v; cambio(); }; cuerpo.appendChild(w[0]); }
     dos("Texto original", function(){ guarda(); ns.forEach(function(n){ X.ponerTexto(X.textoDe(n), null); }); cambio(); escribir(e); }, "Listo", cerrar);
-    if(X.enSello(e)){ var cs = el("button", "Color del sello", "idb-rest"); cs.onclick = function(){ elegir("Color del sello", "sello", true); }; cuerpo.appendChild(cs); }
     if(primero) primero.focus({ preventScroll: true });
     setTimeout(function(){ if(!sobre()){ var q = e.getBoundingClientRect(); scrollBy({ top: q.top - 90, behavior: "smooth" }); } }, 60);
   }
@@ -421,6 +464,6 @@ window.IDB_EDITOR = function(C, aviso){
   }
   bG.onclick = function(){ cerrar(); if(sucio) enviar(function(){ aviso("Cambios guardados ✓"); }); else aviso("Cambios guardados ✓"); };
   // Regresa colores y letras a los de la plantilla; lo escrito y las secciones no se tocan
-  bR.onclick = function(){ recuerdaE(); E.color = E.letra = E.lc = E.ft = E.fx = E.sello = ""; X.sello(""); aplicarColor(); X.letras("", ""); cambio(); abrir("Diseño"); aviso("Colores y letras originales"); };
-  return function(){ modo(true); };
+  bR.onclick = function(){ recuerdaE(); E.color = E.letra = E.lc = E.ft = E.fx = E.sello = E.sd = ""; X.sello(""); S.dibujoSello(""); aplicarColor(); X.letras("", ""); cambio(); abrir("Diseño"); aviso("Colores y letras originales"); };
+  return function(){ modo(true); if(location.hash === "#tarjeta"){ history.replaceState(null, "", location.pathname + location.search + "#editar"); if(TARJ && sobre()) verTarjeta(true); } };
 };

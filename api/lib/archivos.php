@@ -7,6 +7,7 @@ require_once __DIR__ . '/bd.php';
 const PEDAZO = 900 * 1024;
 const ARCHIVO_MAX = ['video' => 100 * 1024 * 1024, 'cancion' => 20 * 1024 * 1024];
 const FOTOS_PREMIUM = 20;
+const VERSIONES_PREMIUM = 10;
 
 function asegurar_archivos(): void {
     bd()->exec('CREATE TABLE IF NOT EXISTS invitacion_archivos (

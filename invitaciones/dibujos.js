@@ -102,3 +102,28 @@ window.IDB_DIBUJOS = {
   c43: ["Huella", 40, "<path d=\"M20 38C12 38 8 33 10 28C12 23 16 21 20 21C24 21 28 23 30 28C32 33 28 38 20 38Z\" class=\"iz-n\"/><ellipse cx=\"8.5\" cy=\"17\" rx=\"4\" ry=\"5.4\" transform=\"rotate(-22 8.5 17)\" class=\"iz-n\"/><ellipse cx=\"15.5\" cy=\"9\" rx=\"4\" ry=\"5.6\" transform=\"rotate(-6 15.5 9)\" class=\"iz-n\"/><ellipse cx=\"24.5\" cy=\"9\" rx=\"4\" ry=\"5.6\" transform=\"rotate(6 24.5 9)\" class=\"iz-n\"/><ellipse cx=\"31.5\" cy=\"17\" rx=\"4\" ry=\"5.4\" transform=\"rotate(22 31.5 17)\" class=\"iz-n\"/>"],
   c44: ["Vestido de gala", 48, "<path d=\"M19 4c0 3 0 5 1 8M29 4c0 3 0 5-1 8\"/><path d=\"M20 12c1.5-1.5 2.5-1.5 4 .5 1.5-2 2.5-2 4-.5l-1 8h-6z\" class=\"iz-n\"/><path d=\"M20 12c1.5-1.5 2.5-1.5 4 .5 1.5-2 2.5-2 4-.5l-1 8h-6z\"/><path d=\"M21 20.5C17 29 12 37 8 43c5 2 11 3 16 2.5 5 .5 11-.5 16-2.5-4-6-9-14-13-22.5\"/><path d=\"M23 22c-2 7-4 14-6 21M25 22c2 7 4 14 6 21\"/><path d=\"M21 20h6\" class=\"iz-n\"/>", "v"]
 };
+/* Adornos para debajo de los títulos: largos y delgaditos (lienzo de 200 x 30). Grupo "a" */
+(function(){
+  var D = window.IDB_DIBUJOS, n = 0, L = '<path d="M8 15h66M126 15h66"></path>', P = '<circle cx="78" cy="15" r="1.1" class="iz-n"></circle><circle cx="122" cy="15" r="1.1" class="iz-n"></circle>';
+  function pon(t, s){ D["d" + ++n] = [t, [200, 30], s, "a"]; }
+  function hojas(x0, x1, paso, sube){ var s = "", x, i = 0; for(x = x0; x <= x1; x += paso, i++) s += '<path d="M' + x + ' 15q3-' + sube + ' 9-' + sube + 'q-1 ' + (sube - 1) + '-9 ' + sube + 'M' + x + ' 15q3 ' + sube + ' 9 ' + sube + 'q-1-' + (sube - 1) + '-9-' + sube + '"></path>'; return s; }
+  function espejo(s){ return s + '<g transform="matrix(-1 0 0 1 200 0)">' + s + "</g>"; }
+  pon("Corazón", L + P + '<path d="M100 22s-8-4.800-8-10.200a4.300 4.300 0 0 1 8-2.200 4.300 4.300 0 0 1 8 2.200C108 17.200 100 22 100 22z"></path>');
+  pon("Rombo", L + P + '<path d="M100 7l7 8-7 8-7-8z"></path><circle cx="100" cy="15" r="1.300" class="iz-n"></circle>');
+  pon("Flor", L + P + '<g>' + [0, 72, 144, 216, 288].map(function(g){ return '<path transform="rotate(' + g + ' 100 15)" d="M100 13c-3.400-2.600-3.400-7.200 0-8.800 3.400 1.600 3.400 6.200 0 8.800z"></path>'; }).join("") + '<circle cx="100" cy="15" r="1.700"></circle></g>');
+  pon("Rama", '<path d="M50 15h100"></path>' + hojas(58, 138, 13, 6));
+  pon("Dos ramas", espejo('<path d="M22 15h66"></path><g transform="matrix(-1 0 0 1 110 0)">' + hojas(26, 78, 13, 5) + "</g>") + '<circle cx="100" cy="15" r="2.200"></circle>');
+  pon("Laurel con corazón", espejo('<path d="M26 20c20 3 42 0 60-6M34 20.500c-1-5 2-8 6-9 1 4-1 8-6 9zM48 20.500c-1-5 2-8 6-9 1 4-1 8-6 9zM62 18.700c-1-5 2-8 6-9 1 4-1 8-6 9zM41 21.200c3-1 7 0 8 4-4 1-7-1-8-4zM55 20.300c3-1 7 0 8 4-4 1-7-1-8-4zM69 17.500c3-1 7 0 8 4-4 1-7-1-8-4z"></path>') + '<path d="M100 20s-6-3.600-6-7.700a3.200 3.200 0 0 1 6-1.600 3.200 3.200 0 0 1 6 1.600c0 4.100-6 7.700-6 7.700z"></path>');
+  pon("Remolino", espejo('<path d="M94 15c-6-9-16-8-17-2-.8 5 6 6.500 7 2.500M84 15C70 24 52 22 40 15 34 11.500 26 11 14 15"></path>') + '<circle cx="100" cy="15" r="1.600" class="iz-n"></circle>');
+  pon("Moño", L + '<path d="M97 14c-5-6-14-7-15-2-1 6 9 7 15 3M103 14c5-6 14-7 15-2 1 6-9 7-15 3M98 16.500l-6 9M102 16.500l6 9"></path><rect x="97" y="12.500" width="6" height="4.500" rx="1.600"></rect>');
+  pon("Estrella", L + P + '<path d="M100 6l2.300 6.700L109 15l-6.700 2.300L100 24l-2.300-6.700L91 15l6.700-2.300z"></path>');
+  pon("Anillos", L + '<circle cx="95" cy="16" r="6.500"></circle><circle cx="105" cy="16" r="6.500"></circle><path d="M105 9.300l-2-2.600 2-1.800 2 1.800z"></path>');
+  pon("Infinito", L + '<path d="M100 15c-4-6-15-8-15 0s11 6 15 0 15-8 15 0-11 6-15 0z"></path>');
+  pon("Concha", L + '<path d="M100 23c-7-1-11-6-10-11 1-4 5-6 10-6s9 2 10 6c1 5-3 10-10 11zM100 23V6M100 23l-6-15M100 23l6-15"></path>');
+  pon("Mariposa", L + '<path d="M100 10v12M100 13c-3-7-13-9-13-3 0 4 6 6 13 5-6 1-8 3-7 6 2 3 6 0 7-4M100 13c3-7 13-9 13-3 0 4-6 6-13 5 6 1 8 3 7 6-2 3-6 0-7-4M100 10c-1-3-2-4-4-5M100 10c1-3 2-4 4-5"></path>');
+  pon("Hoja", L + P + '<path d="M92 21c0-9 6-14 17-14 0 10-6 15-17 14zM90 23c4-5 8-8 13-11"></path>');
+  pon("Puntitos", [60, 70, 80, 90, 100, 110, 120, 130, 140].map(function(x, i){ return '<circle cx="' + x + '" cy="15" r="' + (2.600 - Math.abs(i - 4) * .45).toFixed(2) + '"></circle>'; }).join(""));
+  pon("Olas", espejo('<path d="M20 15q5-6 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0"></path>'));
+  pon("Línea sencilla", '<path d="M40 15h120"></path>');
+  pon("Copo", L + P + '<g>' + [0, 60, 120].map(function(g){ return '<path transform="rotate(' + g + ' 100 15)" d="M100 5v20M97.500 7l2.500 2.500 2.500-2.500M97.500 23l2.500-2.500 2.500 2.500"></path>'; }).join("") + "</g>");
+})();

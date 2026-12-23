@@ -151,7 +151,7 @@ function limpiar_estilo($e): array {
     if (!is_array($e)) return [];
     $hex = function ($v) { return is_string($v) && preg_match('/^#[0-9a-f]{6}$/i', $v) ? strtolower($v) : ''; };
     $letra = function ($v) { return in_array($v, LETRAS_EDITOR, true) ? $v : ''; };
-    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'sello' => $hex($e['sello'] ?? ''), 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
+    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'sello' => $hex($e['sello'] ?? ''), 'sd' => is_string($e['sd'] ?? null) && preg_match('/^[abcd]\d{1,3}$/', $e['sd']) ? $e['sd'] : '', 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
     return implode('', $r) === '' ? [] : $r;
 }
 function limpiar_textos($t): array {
@@ -201,7 +201,7 @@ function limpiar_secciones($s): array {
     $lugar = function ($v) { $v = txt($v, 240); return preg_match('/^[\w:#.\- ]+~[\d.]+$/u', $v) ? $v : ''; };
     // Dibujos cambiados (dibujos.js): lugar => clave del dibujo
     $d = [];
-    if (is_array($s['d'] ?? null)) foreach (array_slice($s['d'], 0, 200, true) as $k => $v) if ($lugar((string)$k) !== '' && is_string($v) && preg_match('/^[abc]\d{1,3}$/', $v)) $d[(string)$k] = $v;
+    if (is_array($s['d'] ?? null)) foreach (array_slice($s['d'], 0, 200, true) as $k => $v) if ($lugar((string)$k) !== '' && is_string($v) && preg_match('/^[abcd]\d{1,3}$/', $v)) $d[(string)$k] = $v;
     // Tarjetas agregadas (otro regalo, otra hora…)
     $p = lista($s['p'] ?? null, 80, function ($x) use ($lugar) {
         if (!is_array($x)) return null;

@@ -36,7 +36,7 @@
     var p = aLch.apply(null, deHex(hex)), P = { L: p[0], C: p[1], H: p[2] }, k = Math.min(1.5, P.C / .12), memo = {};
     // Los amarillos oscuros se ven verdosos: se llevan hacia el ámbar
     function tono(L){ return P.H > 80 && P.H < 118 && L < .75 ? P.H - Math.min(38, (P.H - 62)) * Math.min(1, (.75 - L) / .35) : P.H; }
-    return function(r, g, b){
+    var f = function(r, g, b){
       var id = r << 16 | g << 8 | b; if(id in memo) return memo[id];
       var x = aLch(r, g, b), L = x[0], C = x[1], H = x[2], n = null;
       var whats = (r === 37 && g === 211 && b === 102) || (r === 18 && g === 140 && b === 126);
@@ -52,7 +52,7 @@
         n = [L + dL, Math.min(C * k, Math.max(P.C * 1.15, .02)), tono(L + dL)];
       }
       return (memo[id] = n ? aRgb(n[0], n[1], n[2]) : null);
-    };
+    }; f.p = P; return f;
   }
   function pintar(s, f){
     return s.replace(/(#|%23)([0-9a-fA-F]{6})(?![0-9a-zA-Z_-])/g, function(m, p, v){
@@ -103,7 +103,7 @@
     if(FIJOS[DIS] || !elems) return; botonAlTono(/^#[0-9a-f]{6}$/i.test(hex || "") ? hex : ""); if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ botonAlTono(tono ? hex : ""); });
     tono = /^#[0-9a-f]{6}$/i.test(hex || "") ? hacerTono(hex) : null;
     guardarHojas();
-    escribirHojas();
+    escribirHojas(); if(document.readyState !== "loading") ramos();
     if(tono) window.IDB_HEX = function(s){ return pintar(s, tono); };
     if(document.readyState !== "loading") elementos();
   }
@@ -153,6 +153,7 @@
       if(chica && l && l[0] > .5 && l[0] < .9 && claraLa(e)) return [e, dosD(aRgb(.5, l[1] * 1.1, l[2])), svg, true];
       return null;
     }).forEach(function(x){ if(!x) return; poner(x[0], x[1], x[2]); if(x[3] && +getComputedStyle(x[0]).fontWeight < 500) x[0].style.fontWeight = "500"; });
+    iconosBoton();
   }
 
   // ---------- Tipos de letra ----------
@@ -193,7 +194,7 @@
     clasificar(); cargar([ft, fx]);
     if(!hoja){ hoja = document.createElement("style"); hoja.className = "idb-css"; document.head.appendChild(hoja); }
     function regla(c, n){ var f = ficha(n); return "." + c + "{font-family:'" + f[0] + "'," + f[2] + "!important" + (f[4] ? ";text-transform:none!important;letter-spacing:0!important;font-style:normal!important;font-weight:400!important" : "") + "}"; }
-    hoja.textContent = (ft ? regla("idb-t", ft) : "") + (fx ? regla("idb-x", fx) : "");
+    hoja.textContent = (ft ? regla("idb-t", ft) : "") + (fx ? regla("idb-x", fx) : "") + (fx && !ft ? ".inicial" + regla("idb-t", fx) : "");
     document.querySelectorAll(".idb-t,.idb-x").forEach(function(e){
       var n = e.classList.contains("idb-t") ? ft : fx, m = medidas.get(e); if(!m) return;
       e.style.fontSize = m.ini; if(!n) return;
@@ -238,6 +239,41 @@
   }
   function enSello(e){ var d = SELLOS[DIS]; if(!d || !e || !e.closest) return false; var b = e.closest("button"); return !!(e.closest(d[0]) || b && b.querySelector(d[0])); }
 
+  // Las letras del sello, sin repetir las que solo son su sombra
+  function letrasSello(){
+    var d = SELLOS[DIS], r = [], v = !d ? null : [].filter.call(document.querySelectorAll(d[0]), function(e){ return e.closest("#sobre,#entrada,#puertas,#puerta") && e.getClientRects().length; })[0]; if(!v) return r; prepararTextos();
+    var w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())) if(porNodo.get(n)) r.push(porNodo.get(n));
+    var m = r.length / 2; if(r.length > 3 && m % 1 === 0 && r.slice(0, m).every(function(x, i){ return x.o === r[i + m].o; })) r = r.slice(0, m); return r;
+  }
+  // El dibujito de un botón ("Cómo llegar") siempre va del mismo color que sus letras
+  function iconosBoton(){
+    document.querySelectorAll("section a svg,section button svg,main a svg").forEach(function(s){
+      var b = s.closest("a,button"), q = s.getBoundingClientRect(), p, c; if(!b || s.parentElement.closest("svg") || !b.textContent.trim() || q.width > 40 || b.closest(".idb-ui")) return;
+      p = [].filter.call(b.querySelectorAll("*"), function(e){ return !e.closest("svg") && [].some.call(e.childNodes, function(n){ return n.nodeType === 3 && n.nodeValue.trim(); }); })[0] || b; c = getComputedStyle(p).webkitTextFillColor || getComputedStyle(p).color; if(!c || /, 0\)$/.test(c)) return;
+      s.style.setProperty("color", "inherit", "important"); if(getComputedStyle(s).color === c) c = "currentColor";   // así también cambia junto con la letra al pasar el dedo
+      [s].concat([].slice.call(s.querySelectorAll("*"))).forEach(function(e){ if(e.closest("defs")) return; e.style.removeProperty("stroke"); e.style.removeProperty("fill"); var k = getComputedStyle(e); if(k.stroke !== "none") e.style.setProperty("stroke", c, "important"); if(k.fill !== "none" && !/, 0\)$/.test(k.fill) && (e !== s || k.stroke === "none")) e.style.setProperty("fill", c, "important"); });
+    });
+  }
+
+  // ---------- Dorado floral: los arreglos de flores también toman el tono ----------
+  var RAMOS = DIS === "valeria-y-emiliano", hechas = {}, turno = 0;
+  function ramos(){
+    if(!RAMOS) return; var t = tono, yo = ++turno, l = [].slice.call(document.querySelectorAll("img.ramo")); if(!t && !ramos.uso) return; ramos.uso = 1;
+    l.forEach(function(i){ if(!i.idbRamo) i.idbRamo = i.getAttribute("src") || i.getAttribute("data-src"); });
+    if(!t){ l.forEach(function(i){ i.src = i.idbRamo; i.classList.remove("idb-ramo"); }); return; }
+    var us = l.map(function(i){ return i.idbRamo; }).filter(function(u, i, a){ return a.indexOf(u) === i; });
+    us.forEach(function(u){
+      var g = hechas[u]; if(!g){ g = hechas[u] = new Image(); g.src = u; }
+      (g.complete && g.naturalWidth ? Promise.resolve() : new Promise(function(ok, no){ g.addEventListener("load", ok); g.addEventListener("error", no); })).then(function(){
+        if(yo !== turno) return; var m = Math.min(1, 640 / Math.max(g.naturalWidth, g.naturalHeight)), c = document.createElement("canvas"), x, d, p, i, k, v, memo = {}; c.width = Math.round(g.naturalWidth * m); c.height = Math.round(g.naturalHeight * m); x = c.getContext("2d"); x.drawImage(g, 0, 0, c.width, c.height); d = x.getImageData(0, 0, c.width, c.height); p = d.data;
+        for(i = 0; i < p.length; i += 4){ if(!p[i + 3]) continue; k = (p[i] >> 2) << 12 | (p[i + 1] >> 2) << 6 | p[i + 2] >> 2; v = memo[k]; if(v === undefined) v = memo[k] = tinte(t, p[i], p[i + 1], p[i + 2]); p[i] = v[0]; p[i + 1] = v[1]; p[i + 2] = v[2]; }
+        x.putImageData(d, 0, 0); c.toBlob(function(b){ if(!b || yo !== turno) return; var n = URL.createObjectURL(b); l.forEach(function(i){ if(i.idbRamo === u){ i.src = n; i.classList.add("idb-ramo"); } }); });
+      }).catch(function(){ l.forEach(function(i){ if(i.idbRamo === u) i.classList.add("idb-ramo"); }); });
+    });
+  }
+  // Conserva la luz y la sombra de cada pétalo y hoja; el color es el elegido
+  function tinte(t, r, g, b){ var a = aLch(r, g, b), h = t.p, C = Math.min(.17, h.C * (.35 + a[1] * 5)) * (a[0] > .9 ? .45 : 1); return aRgb(a[0], C, h.H); }
+
   // La letra nueva llega unos instantes después: al llegar se vuelve a medir
   if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", caber);
 
@@ -273,13 +309,16 @@
   window.IDB_EST = {
     fotosCss: fotosCss, urlsCss: urlsCss, cambiaUrl: cambiaUrl, clonado: clonado, sumar: sumar, textoNuevo: textoNuevo,
     sello: sello, enSello: enSello, selloDe: function(){ return SELLOS[DIS] ? SELLOS[DIS][1] : ""; },
-    fijo: !!FIJOS[DIS], LETRAS: LETRAS, cargar: cargar, color: color, letra: letra, letras: letras, textos: textos, ponerTexto: ponerTexto,
+    selloSel: function(){ return SELLOS[DIS] && SELLOS[DIS][0]; }, letrasSello: letrasSello, fijo: !!FIJOS[DIS], LETRAS: LETRAS, cargar: cargar, color: color, letra: letra, letras: letras, textos: textos, ponerTexto: ponerTexto,
     vacios: function(){ return (nodos || []).filter(function(x){ return x.t === ""; }).map(function(x){ return x.nodo; }); },
     textoDe: function(n){ prepararTextos(); return porNodo.get(n); },
     cambios: function(){ return (nodos || []).filter(function(x){ return x.t !== undefined && x.t !== null && x.t !== x.o; }).map(function(x){ return { o: x.o, n: x.n, t: x.t }; }); },
     repasar: function(){ var e = window.IDB_ESTILO || {}; elementos(); letra(e.letra); letras(e.ft, e.fx); }
   };
 
+  // Mientras se pintan las flores no se asoma el color de antes
+  if(RAMOS && E.color){ var tapa = document.createElement("style"); tapa.className = "idb-css"; tapa.textContent = "img.ramo:not(.idb-ramo){visibility:hidden}img.ramo.idb-ramo{filter:drop-shadow(0 6px 10px rgba(60,40,40,.14))!important}"; document.head.appendChild(tapa); setTimeout(function(){ tapa.textContent = "img.ramo.idb-ramo{filter:drop-shadow(0 6px 10px rgba(60,40,40,.14))!important}"; }, 5000); }
+  else if(RAMOS){ var sinF = document.createElement("style"); sinF.className = "idb-css"; sinF.textContent = "img.ramo.idb-ramo{filter:drop-shadow(0 6px 10px rgba(60,40,40,.14))!important}"; document.head.appendChild(sinF); }
   if(E.color) color(E.color);
   if(E.ft || E.fx) cargar([E.ft, E.fx].filter(Boolean));
   document.addEventListener("DOMContentLoaded", function(){

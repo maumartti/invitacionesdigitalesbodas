@@ -128,7 +128,7 @@
   // Lo que se repite dentro de una sección (tarjetas, regalos, hoteles, platos, fotos…)
   var JUNTOS = /(^|\s)(razones|hoteles|regalos|regalos-grid|opciones|galeria|padrinos|polaroids|carrusel)(\s|$)/, NO = /^(P|SPAN|B|I|BR|SMALL|STRONG|EM|H[1-6]|SCRIPT|STYLE|svg|use|LABEL|INPUT|TIME)$/;
   var CUENTA = "#d,#h,#m,#s,#cuenta,.cuenta,.contador";
-  function seVe(e){ return e.getClientRects().length > 0; }
+  function seVe(e){ return e.getClientRects().length > 0 && !e.closest(".idb-fuera"); }
   function partes(b){
     var r = [];
     todos(b.els).forEach(function(c){
@@ -156,9 +156,18 @@
     function sube(e){ var p; while((p = e.parentElement) && !raizDe(p) && !raizDe(e) && !hechos.has(p) && lugar.has(p) && Array.prototype.every.call(p.childNodes, function(x){ return x === e || x.nodeType === 8 || (x.nodeType === 3 && !x.nodeValue.trim()) || (x.nodeType === 1 && (!seVe(x) || (!x.textContent.trim() && !x.matches("svg,img,input,button") && !x.querySelector("svg,img,input,button")))); })) e = p; return e; }
     function va(e, t){ if(!e || !lugar.has(e) || (raizDe(e) && !(b.els.length > 1 && e === b.els[0])) || hechos.has(e)) return; hechos.add(e); r.push({ els: [e], t: t }); }
     cajas.forEach(function(e){ r.push({ els: [e], t: "caja", otra: e.idbUltima && !e.closest(".galeria,.carrusel,.polaroids,#carrusel") && !!e.textContent.trim() }); });
-    // Cuenta regresiva: días, horas, minutos y segundos, uno por uno
+    // Cuenta regresiva: un solo tache para toda, con su letrero ("Faltan", "Cuenta regresiva")
     var num = ["d", "h", "m", "s"].map(function(i){ return document.getElementById(i); }).filter(function(e){ return e && seVe(e) && raiz.some(function(x){ return x.contains(e); }); }), celdas = [];
-    num.forEach(function(e){ while(e.parentElement && !raizDe(e.parentElement) && !num.some(function(o){ return !e.contains(o) && e.parentElement.contains(o); }) && num.length > 1) e = e.parentElement; celdas.push(e); va(e, "numero"); });
+    if(num.length){
+      var cu = num[0]; while(cu.parentElement && !num.every(function(o){ return cu.contains(o); })) cu = cu.parentElement;
+      while(cu.parentElement && !raizDe(cu) && !raizDe(cu.parentElement) && lugar.has(cu.parentElement) && cu.parentElement.children.length === 1) cu = cu.parentElement;
+      var gc = raizDe(cu) || !lugar.has(cu) ? num.map(function(e){ while(e.parentElement && !num.some(function(o){ return o !== e && e.parentElement.contains(o); })) e = e.parentElement; return e; }) : [cu], CR = /falta|cuenta|cada segundo|^\s*hasta el/i, v1, k1, g0 = gc[0], g1 = gc[gc.length - 1], ht = !b.zona && titulo(b);
+      ["previousElementSibling", "nextElementSibling"].forEach(function(d){ for(v1 = (d === "previousElementSibling" ? g0 : g1)[d], k1 = 0; v1 && k1 < 3; v1 = v1[d], k1++){ if(!v1.textContent.trim()) continue; if(v1.textContent.length > 60 || !CR.test(v1.textContent) || !lugar.has(v1)) break; gc.push(v1); } });
+      if(ht && gc.indexOf(ht) < 0 && ht.textContent.length < 60 && CR.test(ht.textContent) && !gc.some(function(x){ return x.contains(ht); })) gc.push(ht);
+      gc = gc.filter(function(x){ return lugar.has(x) && !raizDe(x); }); gc.forEach(function(x){ hechos.add(x); celdas.push(x); }); if(gc.length) r.push({ els: gc, t: "numero" });
+    }
+    // Un calendario es una sola cosa: un tache para todo el mes, no uno por día
+    todos(raiz).forEach(function(e){ if(e.children.length < 28 || e.closest("svg") || !lugar.has(e) || raizDe(e) || !seVe(e) || Array.prototype.filter.call(e.children, function(x){ return /^\s*\d{1,2}\s*$/.test(x.textContent); }).length < 28) return; hechos.add(e); celdas.push(e); r.push({ els: [e], t: "numero" }); });
     // Confirmación: cada pregunta con su letrero
     todos(raiz).filter(function(e){ return e.matches("input,select,textarea") && e.type !== "hidden"; }).forEach(function(e){
       if(hechos.has(e)) return; hechos.add(e); var l = e.closest("label"), g = [e], p;
@@ -181,8 +190,8 @@
       var a = sube(e); if(a === e && e.closest("a") && !e.closest("a").textContent.trim() && lugar.has(e.closest("a"))) a = e.closest("a");
       if(!cajas.some(function(c){ return c === a || (!c.textContent.trim() && c.contains(a)); })) va(a, dib ? "dibujo" : "foto");
     });
-    // Un solo tache por cuadro: lo de adentro se borra escribiendo o tocando el dibujo
-    return r.filter(function(z){ return !/texto|dibujo|foto/.test(z.t) || !cajas.some(function(c){ return c !== z.els[0] && c.contains(z.els[0]); }); });
+    // Un solo tache por cuadro: lo de adentro se borra escribiendo. Los dibujos y adornos se cambian o se quitan tocándolos
+    return r.filter(function(z){ return z.t !== "dibujo" && (!/texto|foto/.test(z.t) || !cajas.some(function(c){ return c !== z.els[0] && c.contains(z.els[0]); })); });
   }
   // El adorno que hay donde tocaron (ramos, flores, conchas…)
   function adorno(x, y, b){
@@ -195,20 +204,43 @@
   }
 
   // ---------- Dibujos cambiados ----------
+  function medidaDe(I){ return Array.isArray(I[1]) ? I[1] : [I[1], I[1]]; }
   function dibujo(s, id){
     var I = (window.IDB_DIBUJOS || {})[id], v = s.querySelector(":scope > .idb-ic"); if(v) v.remove();
-    cada(s.children, function(c){ c.classList.toggle("idb-ic0", !!I); }); if(!I){ s.removeAttribute("data-idb-ic"); return; }
-    s.setAttribute("data-idb-ic", id); var n = document.createElementNS("http://www.w3.org/2000/svg", "svg"), vb = (s.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
-    n.setAttribute("class", "idb-ic"); n.setAttribute("viewBox", "0 0 " + I[1] + " " + I[1]); n.setAttribute("x", vb.length === 4 ? vb[0] : 0); n.setAttribute("y", vb.length === 4 ? vb[1] : 0); n.setAttribute("width", vb.length === 4 ? vb[2] : "100%"); n.setAttribute("height", vb.length === 4 ? vb[3] : "100%");
+    cada(s.children, function(c){ c.classList.toggle("idb-ic0", !!I); }); s.style.overflow = ""; if(s.parentElement) s.parentElement.classList.remove("idb-sinraya"); if(!I){ s.removeAttribute("data-idb-ic"); return; }
+    s.setAttribute("data-idb-ic", id); var n = document.createElementNS("http://www.w3.org/2000/svg", "svg"), vb = cuadro(s), m = medidaDe(I);
+    n.setAttribute("class", "idb-ic"); n.setAttribute("viewBox", "0 0 " + m[0] + " " + m[1]); n.setAttribute("x", vb ? vb[0] : 0); n.setAttribute("y", vb ? vb[1] : 0); n.setAttribute("width", vb ? vb[2] : "100%"); n.setAttribute("height", vb ? vb[3] : "100%");
     n.innerHTML = I[2]; s.appendChild(n); tinta(s);   // trazos de dibujos.js, nunca de la pareja
   }
-  // El dibujo nuevo toma el color que tenía el de antes
+  function cuadro(s){ var v = (s.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number); return v.length === 4 ? v : null; }
+  // El dibujo nuevo toma el color y lo delgado del trazo que tenía el de antes
   function tinta(s){
-    var n = s.querySelector(":scope > .idb-ic"); if(!n) return; var c = "";
+    var n = s.querySelector(":scope > .idb-ic"); if(!n) return; var c = "", q = s.getBoundingClientRect(), vb = cuadro(s) || [0, 0, q.width || 100, q.height || 100], m = n.getAttribute("viewBox").split(" ").slice(2).map(Number), an = m[0] > m[1] * 2, px = an ? .9 : 1.15, u;
     function bien(v){ return v && v !== "none" && !/^url|, 0\)$|^rgb\(255, 255, 255\)/.test(v) ? v : ""; }
     [s].concat(Array.prototype.slice.call(s.querySelectorAll(".idb-ic0,.idb-ic0 *"))).some(function(e){ return (c = bien(getComputedStyle(e).stroke)); });
     if(!c) Array.prototype.some.call(s.querySelectorAll(".idb-ic0,.idb-ic0 *"), function(e){ return (c = bien(getComputedStyle(e).fill)); });
-    n.style.cssText = "display:inline;overflow:visible;fill:none;stroke-width:" + (+n.getAttribute("viewBox").split(" ")[2] / 26).toFixed(2) + ";stroke-linecap:round;stroke-linejoin:round;stroke:" + (c = c || getComputedStyle(s).color) + ";color:" + c + ";--iz-b:" + (function(m){ return m && m[0] * .3 + m[1] * .59 + m[2] * .11 > 175 ? "#26304a" : "#fff"; })(c.match(/[\d.]+/g));
+    c = c || getComputedStyle(s).color; var ancho = q.width || 48, alto = q.height || 48;
+    // Un adorno largo donde había uno chiquito: se dibuja a todo su largo, en medio, y las rayitas de los lados se van
+    if(an && cuadro(s) && ancho / alto < 2.2){
+      u = vb[2] / ancho; ancho = Math.min(210, Math.max(120, (s.parentElement ? s.parentElement.offsetWidth : 210) - 20)); alto = ancho * m[1] / m[0]; s.style.overflow = "visible"; if(s.parentElement) s.parentElement.classList.add("idb-sinraya");
+      n.setAttribute("width", ancho * u); n.setAttribute("height", alto * u); n.setAttribute("x", vb[0] + vb[2] / 2 - ancho * u / 2); n.setAttribute("y", vb[1] + vb[3] / 2 - alto * u / 2);
+    }
+    var grueso = px / Math.min(ancho / m[0], alto / m[1]);
+    n.style.cssText = "display:inline;overflow:visible;fill:none;stroke-width:" + Math.min(grueso, m[1] / (an ? 20 : 30)).toFixed(3) + ";stroke-linecap:round;stroke-linejoin:round;stroke:" + c + ";color:" + c + ";--iz-b:" + (function(m){ return m && m[0] * .3 + m[1] * .59 + m[2] * .11 > 175 ? "#26304a" : "#fff"; })(c.match(/[\d.]+/g));
+  }
+  // ---------- El dibujo o las letras de en medio del sello ----------
+  var MOTIVO = { "paulina-y-adrian": "use", "renata-y-emilio": "use", "julia-y-matias": "g[transform^='translate(60 60)']", "regina-y-tomas": "svg", "fernanda-y-patricio": "use", "elena-y-nicolas": "use", "natalia-y-gabriel": "use", "ximena-y-joaquin": "text,text~path" };
+  function dibujoSello(id){
+    var D = window.IDB_DISENO, I = (window.IDB_DIBUJOS || {})[id], S = X.selloSel && X.selloSel(); if(!S) return;
+    cada(document.querySelectorAll(S), function(e){
+      var s = e.matches("svg") ? e : e.querySelector("svg"), v; if(!s) return; if((v = s.querySelector(":scope > .idb-ic"))) v.remove();
+      var mo = Array.prototype.slice.call(s.querySelectorAll(MOTIVO[D] ? MOTIVO[D].split(",").map(function(x){ return ":scope > " + x; }).join(",") : ":scope > text,:scope > g.mono")).concat(Array.prototype.slice.call((e.matches("svg") ? s.parentElement : e).querySelectorAll(":scope > span"))), c = "";
+      if(!mo.length) return; mo.forEach(function(x){ x.classList.remove("idb-ic0"); });
+      if(!I) return; var k = getComputedStyle(mo[mo.length - 1]), vb = cuadro(s) || [0, 0, 100, 100], l = vb[2] * (D === "natalia-y-gabriel" ? .92 : .4), n = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      [mo[mo.length - 1]].concat(Array.prototype.slice.call(mo[mo.length - 1].querySelectorAll("*"))).some(function(x){ var g = getComputedStyle(x); return [x.namespaceURI === n.namespaceURI ? g.fill : "", g.color].some(function(z){ return (c = z && z !== "none" && !/^url|, 0\)$|^rgb\(0, 0, 0\)/.test(z) ? z : ""); }); }); if(D === "regina-y-tomas") c = "#7d5a1f";
+      mo.forEach(function(x){ x.classList.add("idb-ic0"); }); var m = medidaDe(I); n.setAttribute("class", "idb-ic"); n.setAttribute("viewBox", "0 0 " + m[0] + " " + m[1]); n.setAttribute("x", vb[0] + (vb[2] - l) / 2); n.setAttribute("y", vb[1] + (vb[3] - l) / 2); n.setAttribute("width", l); n.setAttribute("height", l);
+      c = c || k.color; n.style.cssText = "display:inline;overflow:visible;fill:none;stroke-width:" + (m[0] / 34).toFixed(2) + ";stroke-linecap:round;stroke-linejoin:round;stroke:" + c + ";color:" + c + ";--iz-b:transparent"; n.innerHTML = I[2]; s.appendChild(n);
+    });
   }
   function tintas(){ cada(document.querySelectorAll("svg[data-idb-ic]"), tinta); }
 
@@ -280,9 +312,17 @@
   function regresar(b){ b.q = false; b.els.forEach(function(e){ e.classList.remove("idb-quitada"); }); }
   function idNuevo(usados){ var id; do id = "n" + sig++; while(porClave(id) || (usados || []).indexOf(id) >= 0 || Array.prototype.some.call(document.querySelectorAll(".idb-pz"), function(e){ return e.idbDato && e.idbDato.id === id; })); return id; }
 
-  var css = document.createElement("style"); css.className = "idb-css"; css.textContent = ".idb-quitada,.idb-fuera,.idb-ic0{display:none!important}.iz-f{opacity:.8}.iz-s{fill:currentColor!important;fill-opacity:.15}.iz-m{fill:currentColor!important;fill-opacity:.45}.iz-o{fill:currentColor!important}.iz-n,.iz-w{fill:currentColor!important;stroke:none!important}.iz-b,.iz-b2{fill:var(--iz-b,#fff)!important}.iz-b2{stroke:none!important}.iz-lb{stroke:var(--iz-b,#fff)!important}.iz-p{stroke-width:5;stroke-dasharray:.1 6.2;opacity:.7}.idb-liso{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:none!important}.idb-liso::before,.idb-liso::after{display:none!important}.idb-video.idb-liso>*:not(:has(video)):not(video){display:none!important}html{overflow-x:clip}"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.className = "idb-css"; css.textContent = ".idb-quitada,.idb-fuera:not(.idb-guarda),.idb-ic0{display:none!important}.idb-guarda{visibility:hidden!important}.idb-sinraya::before,.idb-sinraya::after{display:none!important}.persona:has(>.idb-fuera .inicial){align-self:end}.idb-sinraya{justify-content:center!important}.iz-f{opacity:.8}.iz-s{fill:currentColor!important;fill-opacity:.07}.iz-m{fill:currentColor!important;fill-opacity:.13}.iz-o{fill:currentColor!important;fill-opacity:.1}.iz-n,.iz-w{fill:currentColor!important;stroke:none!important}.iz-b,.iz-b2{fill:none!important}.iz-w{fill-opacity:.35}.iz-p{stroke-width:5;stroke-dasharray:.1 6.2;opacity:.7}.idb-liso{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:none!important}.idb-liso::before,.idb-liso::after{display:none!important}.idb-video.idb-liso>*:not(:has(video)):not(video){display:none!important}html{overflow-x:clip}"; document.head.appendChild(css);
 
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(tintas, 0); setTimeout(tintas, 1300); var e = window.IDB_ESTILO || {}; if(e.sd) dibujoSello(e.sd); });
+
+  // ¿Es el adorno que va junto a un título?
+  function deTitulo(e){
+    for(var i = 0; e && i < 3 && !lugarRaiz(e); i++, e = e.parentElement){ if(i && e.textContent.trim()) return false; for(var d = 0, x, k; d < 2; d++) for(x = e, k = 0; k < 2 && (x = x[d ? "previousElementSibling" : "nextElementSibling"]); k++) if(x.matches("h1,h2,.titulo,.eyebrow") || x.querySelector("h1,h2,.titulo")) return true; }
+    return false;
+  }
   window.IDB_SEC = {
+    deTitulo: deTitulo, suelto: suelto, dibujoSello: dibujoSello,
     marcar: marcar,
     // Al abrir la página: después de llenar los datos y los textos cambiados, antes del código del diseño
     aplicar: function(s){
@@ -303,12 +343,12 @@
         });
       }
       var D = s.d && !Array.isArray(s.d) ? s.d : {}; if((s.f || []).length || Object.keys(D).length){ var N = mapa(); Object.keys(D).forEach(function(l){ if(N[l] && N[l].tagName === "svg" && !tapa(N[l])) dibujo(N[l], D[l]); }); (s.f || []).forEach(function(l){ if(N[l]) sacar(N[l]); }); }
-      document.addEventListener("DOMContentLoaded", function(){ setTimeout(tintas, 0); setTimeout(tintas, 1300); });
+      
       if((s.o || []).length){ movido = true; acomodar(segunClaves(s.o)); }
     },
-    cosas: cosas, zonas: function(){ return Z; }, sacar: sacar, meter: meter, tapa: tapa, rayas: rayas, vacio: vacio, adorno: adorno, dibujo: dibujo, tintas: tintas, otra: otra, tieneLugar: function(e){ return lugar.has(e); },
+    cosas: cosas, zonas: function(){ return Z; }, sacar: sacar, meter: meter, meterTodo: function(e){ cada(e.querySelectorAll(".idb-fuera"), meter); meter(e); }, tapa: tapa, rayas: rayas, vacio: vacio, adorno: adorno, dibujo: dibujo, tintas: tintas, otra: otra, tieneLugar: function(e){ return lugar.has(e); },
     zonaDe: function(e){ return Z.filter(function(z){ return z.els[0].contains(e); })[0]; },
-    fuera: function(){ return Array.prototype.filter.call(document.querySelectorAll(".idb-fuera"), function(e){ return lugar.has(e) && !e.closest(".idb-quitada"); }).map(function(e){ return { el: e, nombre: limpio(e.textContent) || "Foto" }; }); },
+    fuera: function(){ return Array.prototype.filter.call(document.querySelectorAll(".idb-fuera"), function(e){ return lugar.has(e) && !e.closest(".idb-quitada") && !e.parentElement.closest(".idb-fuera"); }).map(function(e){ return { el: e, nombre: (function(t){ return !t ? e.matches("img") || e.querySelector("img") ? "Foto" : "Adorno" : t.length < 4 && !/\d/.test(t) ? "Círculo " + t : t; })(limpio(e.textContent)) }; }); },
     // Lo que escribieron directo en una sección agregada
     leer: function(b){
       var c = b.els[0], h = c.querySelector("h2,.titulo"), a = c.querySelector(".idb-linea a"); function l(e){ return e.textContent.replace(/\s+/g, " ").trim(); }
