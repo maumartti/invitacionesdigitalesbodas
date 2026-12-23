@@ -219,18 +219,7 @@
       // Colores: blanco para la novia, el de las damas si lo dijeron, y los demás libres
       txt($(".nota", vest), "El blanco y sus tonos están reservados para la novia." + (D.damas_color ? " Las damas van de " + colorDamas(D.damas_color) + "." : "") + " Todos los colores restantes están disponibles.");
       txt($(".reveal h3", vest), VESTIMENTA[0]);
-      var dr = $$(".dress > div", vest);
-      var DIBUJOS = [
-        // Ellas: zapatilla elegante y bolsita de mano
-        '<svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 44c0-5 4-7 10-8 9-1 15-4 21-9l12-9c3-2 7 0 7 3v8c0 2-2 3-4 3-8 1-15 6-21 12-4 4-10 6-16 6-5 0-9-2-9-6z" class="relleno-suave"/><path d="M5 44c0-5 4-7 10-8 9-1 15-4 21-9l12-9c3-2 7 0 7 3v8c0 2-2 3-4 3-8 1-15 6-21 12-4 4-10 6-16 6-5 0-9-2-9-6z"/><path d="M51 31l2 23M49 55h7"/><path d="M18 36c8-1 16-5 23-11" class="fino"/><path d="M12 39c2-2 5-2 6 0-1 2-4 2-6 0z" class="fino"/></svg>',
-        // Ellos: moño
-        '<svg class="ico-linea" viewBox="0 0 64 64" aria-hidden="true"><path d="M27 28L9 18c-3-1-5 1-5 4v20c0 3 2 5 5 4l18-10z" class="relleno-suave"/><path d="M37 28l18-10c3-1 5 1 5 4v20c0 3-2 5-5 4L37 36z" class="relleno-suave"/><path d="M27 28L9 18c-3-1-5 1-5 4v20c0 3 2 5 5 4l18-10z"/><path d="M37 28l18-10c3-1 5 1 5 4v20c0 3-2 5-5 4L37 36z"/><rect x="27" y="25" width="10" height="14" rx="3"/><path d="M11 25l10 7M11 39l10-6M53 25l-10 7M53 39l-10-6" class="fino"/></svg>'
-      ];
-      dr.forEach(function(c, i){
-        ocultar($("h3", c)); ocultar($("p", c));
-        var s = $(".ico svg.ico-linea", c);
-        if(s && DIBUJOS[i]){ var tmp = document.createElement("div"); tmp.innerHTML = DIBUJOS[i]; s.parentNode.replaceChild(tmp.firstChild, s); }
-      });
+      $$(".dress > div", vest).forEach(function(c){ ocultar($("h3", c)); ocultar($("p", c)); });   // los dibujos son los del diseño
     }
 
     // Dónde y cuándo
@@ -425,13 +414,15 @@
   document.body.appendChild(otros);
   window.addEventListener("scroll", function(){ otros.classList.toggle("on", window.scrollY > window.innerHeight * 0.8); }, { passive: true });
 
-  // Sin pagar: desde "Nuestros momentos" hacia abajo se ve borroso.
-  var corte = seccionDe($(".galeria")) || $(".itinerario-sec");
+  // Sin pagar: desde "¿Dónde y cuándo?" (también esa sección) hacia abajo se ve borroso.
+  // APAGADO mientras se revisa el contenido. Para prenderlo: true
+  var BORROSO = false;
+  var corte = $("#eventos");
   var secciones = $$("body > section, body > header, body > footer, body > .creditos");
   var desde = corte ? secciones.indexOf(corte) : -1;
   if(desde < 0) desde = Math.ceil(secciones.length / 2);
-  while(desde < secciones.length - 1 && secciones[desde].style.display === "none") desde++;   // si no subieron fotos, empieza en la que sigue
-  secciones.slice(desde).forEach(function(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); });
+  while(desde < secciones.length - 1 && secciones[desde].style.display === "none") desde++;   // si esa no aparece, empieza en la que sigue
+  if(BORROSO) secciones.slice(desde).forEach(function(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); });
   var esp = document.createElement("div"); esp.className = "idb-espacio"; document.body.appendChild(esp);
 
   var panel = document.createElement("div"); panel.className = "idb-panel"; panel.setAttribute("role", "dialog");
@@ -463,7 +454,7 @@
   var primero = secciones[desde];
   if(primero && "IntersectionObserver" in window && !C.pago){
     panel.classList.add("oculto"); abrir.classList.add("on");
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if(!cerrado && (e.isIntersecting || e.boundingClientRect.top < 0)){ panel.classList.remove("oculto"); abrir.classList.remove("on"); } }); }, { rootMargin: "0px 0px -30% 0px" }).observe(primero);
+    if(BORROSO) new IntersectionObserver(function(es){ es.forEach(function(e){ if(!cerrado && (e.isIntersecting || e.boundingClientRect.top < 0)){ panel.classList.remove("oculto"); abrir.classList.remove("on"); } }); }, { rootMargin: "0px 0px -30% 0px" }).observe(primero);
   }
 
   function pagar(paquete, boton){
