@@ -112,7 +112,7 @@
     document.title = D.novia + " & " + D.novio + " · Nos casamos";
   })();
 
-  var tipoCeremonia = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Boda espiritual", simbolica: "Ceremonia simbólica" }[D.ceremonia_tipo] || "Ceremonia";
+  var tipoCeremonia = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Boda espiritual", civil_maya: "Ceremonia civil y espiritual", simbolica: "Ceremonia simbólica" }[D.ceremonia_tipo] || "Ceremonia";
   // Código de vestimenta: "formal", "semiformal_noche", "playa_formal_dia"…
   var VESTIMENTA = (function(v){
     var m = /^(playa_)?(formal|semiformal)(_dia|_noche)?$/.exec(v || "") || [0, "", "formal", ""];
@@ -385,7 +385,7 @@
   function centrarTodo(){ $$(".idb-guarda").forEach(function(e){ e.classList.remove("idb-guarda"); }); $$(".idb-fila,.idb-solo,.idb-hueco,.idb-medio").forEach(function(e){ e.classList.remove("idb-fila", "idb-solo", "idb-hueco", "idb-medio"); }); repartir(); var ya = []; $$(".idb-fuera").forEach(function(e){ var g = e.parentElement; if(g && ya.indexOf(g) < 0){ ya.push(g); if(!guardar(g)) sinHueco(g); } }); sinFoto(); }
   // Un renglón de una lista (22:00 · Baile): lo que queda no se mueve, para que siga parejo con los demás renglones
   function guardar(g){
-    if(getComputedStyle(g).display !== "grid" || g.closest("form,svg")) return false; var c = g.classList[0], p = g.parentElement; if(!c && g.tagName !== "LI" || !p) return false;
+    if(getComputedStyle(g).display !== "grid" || g.closest("form,svg")) return false; var c = g.classList[0], p = g.parentElement; if(!c && g.tagName !== "LI" || !p || !/\d/.test(g.textContent)) return false;
     var h = $$(":scope > *", p).filter(function(x){ return x !== g && x.tagName === g.tagName && (!c || x.classList.contains(c)) && x.children.length === g.children.length && getComputedStyle(x).display === "grid"; }); if(!h.length) return false;
     var cols = getComputedStyle(h[0]).gridTemplateColumns.split(" ").map(parseFloat); if(cols.length < 2 || Math.max.apply(null, cols) - Math.min.apply(null, cols) < 3 || !$$(":scope > *", g).some(function(x){ return !x.classList.contains("idb-fuera") && x.textContent.trim(); })) return false;
     $$(":scope > .idb-fuera", g).forEach(function(x){ x.classList.add("idb-guarda"); }); return true;
@@ -403,7 +403,7 @@
       });
     });
   }
-  function repartir(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles,.linea").forEach(centrar); }
+  function repartir(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles,.linea,.polas,.programa,.lugares").forEach(centrar); }
   window.IDB_CENTRAR = centrarTodo;
 
   // ---------- Todo cabe: con cualquier texto, letra o emoji, nada se corta ni se sale de su cuadro ----------
@@ -482,7 +482,7 @@
     ".idb-campo{display:block;width:100%;font:inherit;border:1.5px solid #f3b6d9;border-radius:14px;padding:11px 14px;margin:0 0 10px;background:#fff;color:#3a1230}" +
     ".idb-enviar .idb-paq button{padding:13px 8px;font-weight:600}" +
     ".idb-otros{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);z-index:99998;background:rgba(255,255,255,.95);color:#3a1230;border:1px solid #f3b6d9;border-radius:99px;padding:9px 18px;font:500 14px Jost,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(58,18,48,.16);transition:transform .35s ease;white-space:nowrap}.idb-otros.on{transform:translate(-50%,0)}" +
-    ".idb-abrir{position:fixed;right:14px;bottom:14px;z-index:99998;background:#fec0e7;color:#3a1230;border:0;border-radius:99px;padding:11px 18px;font:600 14px Jost,system-ui,sans-serif;box-shadow:0 8px 22px rgba(58,18,48,.22);cursor:pointer;display:none}.idb-abrir.on{display:block}" +
+    ".idb-abrir{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:99998;background:#fff;color:#3a1230;border:1px solid #f6d3e8;border-radius:99px;padding:6px 6px 6px 18px;font:500 14px/1.2 Jost,system-ui,sans-serif;box-shadow:0 8px 22px rgba(58,18,48,.25);cursor:pointer;display:none;align-items:center;gap:12px;white-space:nowrap}.idb-abrir b{background:#fec0e7;border-radius:99px;padding:11px 18px;font-weight:600}.idb-abrir.on{display:flex}body.idb-porpagar :is(#musica,.musica){margin-bottom:66px!important}" +
     ".idb-panel{transition:transform .4s ease,opacity .4s ease}.idb-panel.oculto{opacity:0;transform:translate(-50%,120%);pointer-events:none}";
   document.head.appendChild(css);
 
@@ -519,7 +519,17 @@
       document.body.appendChild(cm); window.IDB_MEJORAR = bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });
       window.addEventListener("pageshow", function(e){ if(e.persisted){ gm.disabled = false; sm.textContent = "Pagar " + solo + " y cambiar"; } });
     }
-    // Lo que no se puede cambiar en el editor: es Deluxe y se pide por WhatsApp, con sus detalles ya escritos
+    // Al terminar de editar: ¿quieres crear otra versión? (Premium la guarda; Esencial ve cómo cambiar a Premium)
+    window.IDB_AL_TERMINAR = function(){
+      var sigue = window.IDB_VERSIONES || window.IDB_MEJORAR; if(!sigue || window.IDB_AL_TERMINAR.ya || (C.versiones || []).length >= 10) return; window.IDB_AL_TERMINAR.ya = true;
+      var co = document.createElement("div"), ho = document.createElement("h3"), po = document.createElement("p"), fo = document.createElement("div"), so = document.createElement("button"), no = document.createElement("button"); co.className = "idb-panel oculto"; co.setAttribute("role", "dialog"); co.setAttribute("aria-label", "Crear otra versión");
+      function quita(){ co.classList.add("oculto"); setTimeout(function(){ co.remove(); }, 500); }
+      ho.textContent = "¡Tu invitación quedó lista!"; po.style.display = "block"; po.textContent = "¿Quieres crear otra versión en otros colores, con su propio enlace?"; so.type = no.type = "button"; so.className = "dest"; so.textContent = "Crear otra versión"; no.textContent = "No, así está bien";
+      fo.className = "idb-paq"; fo.style.gridTemplateColumns = "1fr"; fo.appendChild(so); fo.appendChild(no); no.onclick = quita; so.onclick = function(){ quita(); sigue(); };
+      [].forEach.call(barra.querySelectorAll("button"), function(b){ b.addEventListener("click", quita); }); [ho, po, fo].forEach(function(e){ co.appendChild(e); }); document.body.appendChild(co); co.offsetWidth; co.classList.remove("oculto");
+    };
+    // Lo que no se puede cambiar en el editor: es Deluxe y se pide por WhatsApp. Solo lo ve quien ya tiene Premium
+    if(C.premium && !C.deluxe){
     var bd = document.createElement("button"), cd = document.createElement("div"); bd.textContent = "Cambiar a Deluxe"; barra.appendChild(bd); cd.className = "idb-panel oculto"; cd.setAttribute("role", "dialog"); cd.setAttribute("aria-label", "Cambiar a Deluxe");
     (function(){
       var xd = document.createElement("button"), hd = document.createElement("h3"), pd = document.createElement("p"), td = document.createElement("textarea"), fd = document.createElement("div"), gd = document.createElement("button");
@@ -530,8 +540,9 @@
       gd.onclick = function(){ var t = td.value.trim(); if(!t){ td.focus(); aviso("Escribe qué te gustaría"); return; } window.open("https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Quiero cambiar mi invitación a Deluxe 💍\n\nLo que quiero:\n" + t + "\n\nMi invitación: " + C.publica), "_blank", "noopener"); };
       fd.appendChild(gd); [xd, hd, pd, td, fd].forEach(function(e){ cd.appendChild(e); }); document.body.appendChild(cd);
     })();
-    window.IDB_DELUXE = bd.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); cd.classList.remove("oculto"); };
+    bd.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); cd.classList.remove("oculto"); };
     [].forEach.call(barra.querySelectorAll("button"), function(b){ if(b !== bd) b.addEventListener("click", function(){ cd.classList.add("oculto"); }); });
+    }
     if(C.pago && window.history.replaceState){ var qs = new URLSearchParams(location.search); qs = new URLSearchParams(qs.get("t") ? { t: qs.get("t") } : {}); history.replaceState(null, "", location.pathname + "?" + qs + location.hash); }
     document.body.appendChild(barra);
     // Ventanita para armar el enlace
@@ -614,10 +625,12 @@
     p.textContent = "Tu pago está en proceso. En cuanto Mercado Pago lo confirme, tu invitación se desbloquea sola.";
   else p.textContent = "Al pagarla se abre completa y puedes enviar el link por WhatsApp.";
   var cerrar = document.createElement("button"); cerrar.type = "button"; cerrar.className = "idb-cerrar"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.textContent = "×";
-  var abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "idb-abrir"; abrir.textContent = "Ver paquetes";
-  var cerrado = false;
-  cerrar.onclick = function(){ cerrado = true; panel.classList.add("oculto"); abrir.classList.add("on"); };
-  abrir.onclick = function(){ cerrado = false; panel.classList.remove("oculto"); abrir.classList.remove("on"); };
+  var abrir = document.createElement("button"); abrir.type = "button"; abrir.className = "idb-abrir"; abrir.textContent = "Ya casi es tuya"; var ab = document.createElement("b"); ab.textContent = "Pagar mi invitación"; abrir.appendChild(ab);
+  var cerrado = false, enBorroso = false;
+  // Si cierran el pago, queda una tirita abajo mientras están en lo borroso: así siempre pueden regresar a pagar
+  function tirita(){ var si = cerrado && enBorroso; abrir.classList.toggle("on", si); document.body.classList.toggle("idb-porpagar", si); }
+  cerrar.onclick = function(){ cerrado = true; panel.classList.add("oculto"); tirita(); };
+  abrir.onclick = function(){ cerrado = false; panel.classList.remove("oculto"); tirita(); };
   var paq = document.createElement("div"); paq.className = "idb-paq";
   (C.paquetes || []).forEach(function(k){
     var b = document.createElement("button"); b.type = "button"; if(k.clave === "premium") b.className = "dest";
@@ -635,9 +648,14 @@
   document.body.appendChild(panel); document.body.appendChild(abrir);
   // Aparece cuando llegan a la parte borrosa (no tapa el sobre ni la portada)
   var primero = inicio || secciones[desde];
-  if(primero && "IntersectionObserver" in window && !C.pago){
-    panel.classList.add("oculto"); abrir.classList.add("on");
-    if(BORROSO) new IntersectionObserver(function(es){ es.forEach(function(e){ if(!cerrado && (e.isIntersecting || e.boundingClientRect.top < 0)){ panel.classList.remove("oculto"); abrir.classList.remove("on"); } }); }, { rootMargin: "0px 0px -30% 0px" }).observe(primero);
+  if(!primero) enBorroso = true;
+  else {
+    if(!C.pago) panel.classList.add("oculto");
+    var mirando = 0, mira = function(){
+      mirando = 0; var si = primero.getBoundingClientRect().top < innerHeight * .7 && scrollY > 40; if(si === enBorroso) return;
+      enBorroso = si; if(!cerrado && !C.pago) panel.classList.toggle("oculto", !si); tirita();
+    };
+    window.addEventListener("scroll", function(){ if(!mirando) mirando = requestAnimationFrame(mira); }, { passive: true });
   }
 
   // Si entran a pagar y se regresan, los botones vuelven a servir

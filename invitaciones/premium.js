@@ -3,7 +3,7 @@ window.IDB_PREMIUM = function(C, aviso, boton){
   var MAX = 20, fotos = (C.fotos_ids || []).slice(), video = C.video || "", can = C.cancion || { pedida: "", lista: false }, cambio = false, ocupado = 0, caja = null;
   function el(t, x, c){ var e = document.createElement(t); if(x) e.textContent = x; if(c) e.className = c; if(t === "button") e.type = "button"; return e; }
   function falta(){ return fotos.length <= 10 && !video || !video || !can.pedida; }
-  function rotulo(){ boton.textContent = falta() ? "Completa tu Premium" : "Mi Premium"; }
+  function rotulo(){ boton.textContent = "Fotos, video y canción"; }
   rotulo();
   var css = el("style"); css.className = "idb-css";
   css.textContent = ".idb-pr{position:fixed;inset:0;z-index:100003;background:rgba(58,18,48,.45);display:none;align-items:center;justify-content:center;padding:14px;font:16px/1.45 Jost,system-ui,sans-serif;color:#3a1230}.idb-pr.on{display:flex}.idb-pr *{box-sizing:border-box}" +
@@ -103,9 +103,9 @@ window.IDB_PREMIUM = function(C, aviso, boton){
   function cerrar(){ if(ocupado){ aviso("Espera a que termine de subir"); return; } caja.classList.remove("on"); if(cambio) location.reload(); }
   return function(aVer){
     if(!caja){
-      caja = el("div", "", "idb-ui idb-pr"); caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true"); caja.setAttribute("aria-label", "Completa tu Premium");
+      caja = el("div", "", "idb-ui idb-pr"); caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true"); caja.setAttribute("aria-label", "Fotos, video y canción");
       var c = el("div", "", "idb-pr-c"), x = el("button", "×", "x"), l = el("button", "Listo", "g"); x.setAttribute("aria-label", "Cerrar"); x.onclick = l.onclick = cerrar;
-      c.appendChild(x); c.appendChild(el("h3", "Completa tu Premium")); c.appendChild(bloqueFotos()); c.appendChild(bloqueVideo()); c.appendChild(bloqueCancion()); c.appendChild(bloqueVersiones()); c.appendChild(l); caja.appendChild(c); document.body.appendChild(caja);
+      c.appendChild(x); c.appendChild(el("h3", "Fotos, video y canción")); c.appendChild(bloqueFotos()); c.appendChild(bloqueVideo()); c.appendChild(bloqueCancion()); c.appendChild(bloqueVersiones()); c.appendChild(l); caja.appendChild(c); document.body.appendChild(caja);
       document.addEventListener("keydown", function(k){ if(k.key === "Escape" && caja.classList.contains("on")) cerrar(); });
     }
     caja.classList.add("on"); if(aVer === "versiones") document.getElementById("idb-versiones").scrollIntoView({ block: "center" });

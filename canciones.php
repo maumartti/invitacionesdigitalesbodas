@@ -22,12 +22,16 @@ if (isset($_GET['accion'])) {
     session_write_close();
     try {
         $id = (int)($_GET['inv'] ?? 0);
-        $st = bd()->prepare("SELECT id FROM invitaciones WHERE id = ? AND pagada = 1 AND paquete = 'premium' AND datos IS NOT NULL");
+        $st = bd()->prepare("SELECT id FROM invitaciones WHERE id = ? AND pagada = 1 AND paquete IN ('premium','deluxe') AND datos IS NOT NULL");
         $st->execute([$id]);
         if (!$st->fetchColumn()) responder_json(['ok' => false, 'error' => 'No encontramos esa invitación'], 404);
         if ($_GET['accion'] === 'quitar') {
             cambiar_datos($id, function ($d) { if (isset($d['cancion'])) { unset($d['cancion']['id'], $d['cancion']['k']); $d['cancion']['falta'] = true; } return $d; });
             limpiar_archivos($id, 'cancion');
+            responder_json(['ok' => true]);
+        }
+        if ($_GET['accion'] === 'deluxe') {   // ya pagó Deluxe (o se marcó por error): su botón "Cambiar a Deluxe" se quita o regresa
+            bd()->prepare("UPDATE invitaciones SET paquete = IF(paquete = 'deluxe', 'premium', 'deluxe') WHERE id = ?")->execute([$id]);
             responder_json(['ok' => true]);
         }
         if ($_GET['accion'] === 'lista') {
@@ -53,9 +57,9 @@ $lista = [];
 if ($dentro) {
     try {
         asegurar_esquema_formulario(); asegurar_archivos();
-        foreach (bd()->query("SELECT i.id, i.slug, i.nombre_festejado, i.whatsapp, i.pagada_at, i.datos FROM invitaciones i WHERE i.pagada = 1 AND i.paquete = 'premium' AND i.datos IS NOT NULL ORDER BY i.pagada_at DESC LIMIT 300") as $f) {
+        foreach (bd()->query("SELECT i.id, i.paquete, i.slug, i.nombre_festejado, i.whatsapp, i.pagada_at, i.datos FROM invitaciones i WHERE i.pagada = 1 AND i.paquete IN ('premium','deluxe') AND i.datos IS NOT NULL ORDER BY i.pagada_at DESC LIMIT 300") as $f) {
             $c = (json_decode($f['datos'], true) ?: [])['cancion'] ?? [];
-            $lista[] = ['id' => (int)$f['id'], 'slug' => $f['slug'], 'nombres' => $f['nombre_festejado'], 'tel' => preg_replace('/\D/', '', (string)$f['whatsapp']), 'pedida' => (string)($c['pedida'] ?? ''), 'url' => url_archivo($c, base_url()), 'falta' => !empty($c['falta']) && ($c['pedida'] ?? '') !== ''];
+            $lista[] = ['id' => (int)$f['id'], 'slug' => $f['slug'], 'deluxe' => $f['paquete'] === 'deluxe', 'nombres' => $f['nombre_festejado'], 'tel' => preg_replace('/\D/', '', (string)$f['whatsapp']), 'pedida' => (string)($c['pedida'] ?? ''), 'url' => url_archivo($c, base_url()), 'falta' => !empty($c['falta']) && ($c['pedida'] ?? '') !== ''];
         }
         // Primero las que faltan, luego las listas y al final las que no han pedido
         usort($lista, function ($a, $b) { $o = function ($x) { return $x['falta'] ? 0 : ($x['pedida'] !== '' ? 1 : 2); }; return $o($a) <=> $o($b); });
@@ -97,6 +101,7 @@ audio{width:100%;margin:0 0 8px}.e{display:inline-block;border-radius:99px;paddi
     <?php if ($x['url']) echo '<audio controls preload="none" src="' . $h($x['url']) . '"></audio>'; ?>
     <label class="b"><span><?= $x['url'] ? 'Cambiar canción (MP3)' : 'Subir canción (MP3)' ?></span><input type="file" accept=".mp3,audio/mpeg"></label>
     <p><a href="i/<?= $h($x['slug']) ?>" target="_blank" rel="noopener">Ver su invitación</a><?php if (strlen($x['tel']) >= 10) echo ' · <a href="https://wa.me/' . $h($x['tel']) . '" target="_blank" rel="noopener">Escribirles por WhatsApp</a>'; ?></p>
+    <button class="q dx" type="button" style="color:#a83279"><?= $x['deluxe'] ? 'Es Deluxe ✓ · Regresar a Premium' : 'Ya pagó Deluxe' ?></button>
     <?php if ($x['url']) echo '<button class="q" type="button">Quitar canción</button>'; ?>
   </div>
   <?php endforeach; ?>
@@ -106,7 +111,8 @@ audio{width:100%;margin:0 0 8px}.e{display:inline-block;border-radius:99px;paddi
     var SELLO = <?= json_encode($_SESSION['sello'] ?? '') ?>;
     function pide(q, inv, cuerpo){ return fetch("canciones.php?accion=" + q + "&inv=" + inv, { method: "POST", headers: { "X-Sello": SELLO, "Content-Type": "application/octet-stream" }, body: cuerpo || "" }).then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error); return r; }); }
     document.querySelectorAll(".t").forEach(function(t){
-      var inv = t.dataset.inv, i = t.querySelector("input"), l = i.parentNode, s = l.querySelector("span"), q = t.querySelector(".q"), antes = s.textContent;
+      var inv = t.dataset.inv, i = t.querySelector("input"), l = i.parentNode, s = l.querySelector("span"), q = t.querySelector(".q:not(.dx)"), dx = t.querySelector(".dx"), antes = s.textContent;
+      dx.onclick = function(){ if(confirm(dx.textContent.indexOf("Ya pagó") >= 0 ? "¿Marcar esta invitación como Deluxe?" : "¿Regresarla a Premium?")) pide("deluxe", inv).then(function(){ location.reload(); }, function(e){ alert(e.message); }); };
       i.onchange = function(){
         var a = i.files[0]; if(!a) return; l.classList.add("no"); s.textContent = "Subiendo… 0%";
         pide("iniciar", inv, JSON.stringify({ bytes: a.size })).then(function(r){

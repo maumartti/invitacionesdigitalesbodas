@@ -16,7 +16,7 @@ try {
     $inv = $st->fetch();
     if (!$inv || !hash_equals($inv['token_edicion'], hash('sha256', $token))) responder_json(['ok' => false, 'error' => 'No encontramos tu invitación'], 403);
     // Ya pagó Esencial y quiere Premium: paga solo la diferencia
-    $mejora = (int)$inv['pagada'] === 1 && $inv['paquete'] !== 'premium' && $paquete === 'premium' && precio_mejora() > 0;
+    $mejora = (int)$inv['pagada'] === 1 && !es_premium($inv['paquete']) && $paquete === 'premium' && precio_mejora() > 0;
     if ((int)$inv['pagada'] === 1 && !$mejora) responder_json(['ok' => true, 'pagada' => true]);
 
     $vista = url_sitio() . 'i/' . $inv['slug'] . '?t=' . $token;

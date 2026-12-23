@@ -137,6 +137,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       <label><input type="radio" name="ceremonia_tipo" value="civil">Civil</label>
       <label><input type="radio" name="ceremonia_tipo" value="religiosa_civil">Religiosa y civil</label>
       <label><input type="radio" name="ceremonia_tipo" value="maya">Boda espiritual</label>
+      <label><input type="radio" name="ceremonia_tipo" value="civil_maya">Civil y espiritual</label>
     </div>
     <label for="ceremonia_lugar">¿Dónde es tu ceremonia?</label>
     <input id="ceremonia_lugar" name="ceremonia_lugar" required maxlength="120" placeholder="Ej. Parroquia de San Francisco">
@@ -193,7 +194,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 <!-- 4 · Historia -->
 <section class="paso" data-paso="4">
   <h2>Su <em>historia</em> <span class="opcional">opcional</span></h2>
-  <p class="sub">Contesten las que quieran: con el año y unas líneas armamos su historia en orden. Escríbanlo como ustedes lo contarían (“Nos conocimos en…”).</p>
+  <p class="sub">Contesten las que quieran: con el año y unas líneas armamos su historia en orden. Escríbanlo como ustedes lo contarían (“Nos conocimos en un café”) y nosotros le ponemos palabras bonitas.</p>
   <div id="hitos"></div>
   <p class="nota">Al final agregamos solitos “¡Nos casamos!” con la fecha de su boda.</p>
   <label for="palabras">Palabras de los novios para sus invitados <small>(opcional)</small></label>
@@ -318,6 +319,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   <button type="button" class="btn" id="sig">Empezar</button>
 </div></div>
 
+<script src="endulzar.js?v=1"></script>
 <script>
 (function(){
   var DISENOS = {
@@ -412,7 +414,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   function aMin(h){ if(!h) return null; var p = h.split(":"); return +p[0] * 60 + +p[1]; }
   function deMin(m){ m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
   function relativo(h){ var c = aMin(valor(f.hora)) || 0, m = aMin(h); if(m === null) return 99999; return m < c - 60 ? m + 1440 : m; }
-  var TIPOS = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Boda espiritual" };
+  var TIPOS = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Boda espiritual", civil_maya: "Ceremonia civil y espiritual" };
   // Momentos que se pueden agregar, con la hora sugerida (minutos después de la entrada de los novios)
   var MOMENTOS = [
     ["Romper el hielo", null], ["Entrada de los novios", 0], ["Brindis", 15], ["Cena", 30], ["Vals", 90], ["¡Que empiece la fiesta!", 105],
@@ -597,6 +599,9 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       hist[h[0]] = [a, x];
       if(a || x) historia.push({ anio: a, titulo: h[1], texto: x });
     });
+    // Lo que cuentan se guarda como lo escribieron (en _extra) y en la invitación sale con palabras bonitas
+    var dulces = window.IDB_ENDULZAR ? IDB_ENDULZAR(historia.map(function(h){ return h.texto; }).concat(g("porque"))) : null;
+    if(dulces) historia.forEach(function(h, i){ h.texto = dulces[i]; });
     return {
       novia: g("novia"), novio: g("novio"), fecha: g("fecha"), hora: g("hora"),
       ceremonia_tipo: f.ceremonia_tipo.value, ceremonia_lugar: g("ceremonia_lugar"), ceremonia_dir: g("ceremonia_dir"),
@@ -604,7 +609,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       padres_novia: todos("padres_novia[]"), padres_novio: todos("padres_novio[]"),
       padrinos: filas("padrinos").filter(function(p){ return p.nombres; }),
       damas: renglones("damas"), caballeros: renglones("caballeros"),
-      historia: historia, palabras: g("palabras"), porque: g("porque"), razones: todos("razones[]"),
+      historia: historia, palabras: g("palabras"), porque: dulces ? dulces[dulces.length - 1] : g("porque"), razones: todos("razones[]"),
       itinerario: filas("itinerario").filter(function(x){ return x.actividad; }),
       menu: { entrada: g("menu_entrada"), crema: g("menu_crema"), fuerte: g("menu_fuerte"), postre: g("menu_postre"), bebidas: g("menu_bebidas") },
       vestimenta: g("vestimenta"), damas_color: g("damas_color"),
@@ -612,7 +617,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       confirmar: f.confirmar.value !== "no",
       regalos: { liverpool: g("liverpool"), amazon: g("amazon"), sobres: f.sobres.checked, luna: g("luna"), banco: g("banco"), clabe: g("clabe") },
       color: color, whatsapp: g("lada") + g("whatsapp").replace(/\D/g, ""), limite: g("limite"), adultos: f.adultos.checked, hashtag: g("hashtag"),
-      _extra: { hist: hist, damas: g("damas"), caballeros: g("caballeros"), tel: g("whatsapp"), lada: f.lada.selectedIndex, mismo: mismo.checked, hashtagTocado: !!f.hashtag.dataset.tocado, itinerarioTocado: itinerarioTocado }
+      _extra: { hist: hist, porque: g("porque"), damas: g("damas"), caballeros: g("caballeros"), tel: g("whatsapp"), lada: f.lada.selectedIndex, mismo: mismo.checked, hashtagTocado: !!f.hashtag.dataset.tocado, itinerarioTocado: itinerarioTocado }
     };
   }
   function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify({ d: leer(), paso: actual, correo: f.correo.value })); }catch(e){} }
@@ -636,6 +641,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     f.adultos.checked = !!d.adultos;
     if(d.confirmar === false) f.querySelector('[name="confirmar"][value="no"]').checked = true;
     ["damas","caballeros"].forEach(function(k){ if(x[k] != null) f[k].value = x[k]; });
+    if(x.porque != null) f.porque.value = x.porque;
     Object.keys(x.hist || {}).forEach(function(k){ if(f["hito_anio_" + k]){ f["hito_anio_" + k].value = x.hist[k][0] || ""; f["hito_texto_" + k].value = x.hist[k][1] || ""; } });
     mismo.checked = !!x.mismo; if(x.hashtagTocado) f.hashtag.dataset.tocado = "1";
     if(s.correo) f.correo.value = s.correo;

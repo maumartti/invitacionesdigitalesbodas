@@ -11,7 +11,7 @@ $duena = $token !== '' && hash_equals($inv['token_edicion'], hash('sha256', $tok
 
 // Regreso de Mercado Pago: revisar el pago enseguida (sin esperar el aviso)
 $pagoId = (string)($_GET['payment_id'] ?? $_GET['collection_id'] ?? '');
-if ($duena && (!(int)$inv['pagada'] || ($inv['paquete'] ?? '') !== 'premium') && $pagoId !== '') {
+if ($duena && (!(int)$inv['pagada'] || !es_premium($inv['paquete'] ?? '')) && $pagoId !== '') {
     try {
         verificar_pago($pagoId, (int)$inv['id']);
         $st = bd()->prepare('SELECT pagada, paquete, mp_estado FROM invitaciones WHERE id = ?');
@@ -33,7 +33,7 @@ $d = json_decode($inv['datos'], true) ?: [];
 $base = base_url();
 
 // Premium: otra versión de colores con su propio enlace ( ?v=clave ). La pareja siempre edita la principal.
-$versiones = $pagada && ($inv['paquete'] ?? '') === 'premium' && is_array($d['versiones'] ?? null) ? $d['versiones'] : [];
+$versiones = $pagada && es_premium($inv['paquete'] ?? '') && is_array($d['versiones'] ?? null) ? $d['versiones'] : [];
 if (!$duena && is_string($_GET['v'] ?? null)) foreach ($versiones as $ver) if (($ver['id'] ?? '') === $_GET['v']) $d['estilo'] = limpiar_estilo($ver['estilo'] ?? null);
 unset($d['versiones']);
 $nombres = $d['novia'] . ' & ' . $d['novio'];
@@ -52,7 +52,7 @@ $p = $w !== false ? strrpos(substr($html, 0, $w), '<script>') : false;
 if ($p !== false) $html = substr($html, 0, $p) . '<!--DATOS-CLIENTE-->' . str_replace($demo, $jsStr($nombres), substr($html, $p));
 
 // Paquete Premium: la canción que eligió la pareja, cuando ya la subieron (canciones.php)
-$premium = $pagada && ($inv['paquete'] ?? '') === 'premium';
+$premium = $pagada && es_premium($inv['paquete'] ?? '');
 $cancion = $premium ? url_archivo($d['cancion'] ?? null, $base) : '';
 if ($cancion !== '') $html = preg_replace('#(<audio id="cancion"[^>]*>).*?(</audio>)#s', '$1<source src="' . htmlspecialchars($cancion) . '" type="audio/mpeg">$2', $html, 1);
 
@@ -78,7 +78,7 @@ if ($conEstilo) {
     if ($s !== false) $html = substr($html, 0, $s) . '<script>window.IDB_ORIG=[].map.call(document.querySelectorAll("style"),function(e){return{el:e,t:e.textContent}});</script>' . "\n" . substr($html, $s);
     $cab = '<script>window.IDB_DISENO=' . json_encode($clave) . ';window.IDB_ESTILO=' . json_encode($estilo ?: new stdClass(), JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n"
          . '<script src="' . htmlspecialchars($base) . 'invitaciones/estilo.js?v=10"></script>' . "\n"
-         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=10"></script>' . "\n"
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=12"></script>' . "\n"
          . ($editor || !empty($d['secciones']['d']) || !empty($estilo['sd']) ? '<script src="' . htmlspecialchars($base) . 'invitaciones/dibujos.js?v=4"></script>' . "\n" : '')
          . '<script>window.IDB_FOTOS=' . json_encode(['api' => $base . 'api/', 'f' => (object)($d['fotos_ed'] ?? [])], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) . ';</script>' . "\n"
          . '<script src="' . htmlspecialchars($base) . 'invitaciones/fotos.js?v=1"></script>' . "\n";
@@ -103,6 +103,7 @@ $cfg = [
     'prueba' => mp_es_prueba(),
     'whatsapp_negocio' => '529618021667',
     'premium' => $premium,
+    'deluxe' => $pagada && ($inv['paquete'] ?? '') === 'deluxe',
     'versiones' => $editor ? array_map(function ($x) { return ['id' => $x['id'], 'nombre' => $x['nombre'], 'color' => $x['estilo']['color'] ?? '']; }, $versiones) : [],
     'mejora' => $editor && !$premium ? max(0, precio_mejora()) : 0,
     'video' => $premium ? url_archivo($d['video'] ?? null, $base) : '',
@@ -111,9 +112,9 @@ $cfg = [
 ];
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=3"></script>' . "\n")
-          . ($editor && $premium ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=3"></script>' . "\n" : '')
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=24"></script>' . "\n"
-          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=14"></script>' . "\n" : '');
+          . ($editor && $premium ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=4"></script>' . "\n" : '')
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=26"></script>' . "\n"
+          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=16"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 

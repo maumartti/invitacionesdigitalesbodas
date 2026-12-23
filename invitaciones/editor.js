@@ -22,9 +22,9 @@ window.IDB_EDITOR = function(C, aviso){
     ".idb-ideas{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px}.idb-ideas button{flex:none;border:1px solid #f1d3e5;background:#fbf4f8;border-radius:99px;padding:8px 13px;font-size:.88rem!important}.idb-campo-ed{display:block;font-size:.88rem;color:#7a5a6e;margin:0 0 10px}.idb-campo-ed input,.idb-campo-ed textarea{display:block;width:100%;margin:5px 0 0!important;font:16px/1.4 Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:12px;padding:10px 12px;background:#fff}" +
     ".idb-pie{display:flex;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #f6e3ee}.idb-pie button{flex:1;border-radius:99px;min-height:46px;border:1.5px solid #f3b6d9;background:#fff}.idb-pie .g{background:#fec0e7;border-color:#fec0e7;font-weight:600}.idb-pie button:disabled{opacity:.55}" +
     ".idb-grande{width:100%;border:0;border-radius:99px;background:#fec0e7;min-height:48px;font-weight:600!important}.idb-ed textarea{width:100%;font:16px/1.4 Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:14px;padding:11px 13px;margin:0 0 10px;resize:vertical;min-height:52px;background:#fff}" +
-    "body.idb-tocar :is(.idb-toca){outline:1px dashed rgba(194,65,143,.42);outline-offset:2px;cursor:pointer}.idb-toca.idb-sel{outline:2.5px solid #c2418f!important}" +
+    "body.idb-tocar :is(.idb-toca){outline:1px dashed rgba(194,65,143,.42);outline-offset:2px;cursor:pointer}body.idb-tocar :is(.idb-enbloque.idb-toca,.idb-enbloque .idb-toca,.idb-caja .idb-toca,.idb-ensello,footer,footer .idb-toca,.creditos,.creditos .idb-toca):not(.idb-sel){outline-color:transparent}body.idb-tocar .idb-caja.idb-contexto{outline:1px dashed rgba(194,65,143,.5);outline-offset:3px}.idb-bloque{position:absolute;border:1px dashed rgba(194,65,143,.5);border-radius:8px;pointer-events:none}.idb-toca.idb-sel{outline:2.5px solid #c2418f!important}" +
     ".idb-cinta{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#3a1230;color:#fff;padding:9px 12px calc(10px + env(safe-area-inset-bottom));font:14px/1.3 Jost,system-ui,sans-serif;display:none;gap:7px 8px;align-items:center;justify-content:center;flex-wrap:wrap}.idb-cinta.on{display:flex}.idb-cinta.on:has(~.idb-cinta.on){visibility:hidden}.idb-cinta span{flex:1 0 100%;text-align:center}.idb-cinta button{border:0;border-radius:99px;background:#fec0e7;color:#3a1230;font:600 14px Jost,system-ui,sans-serif;min-height:42px;padding:0 16px;cursor:pointer}" +
-    ".idb-capa{position:absolute;left:0;top:0;width:100%;height:0;z-index:99990}.idb-pil{position:absolute;display:flex;gap:6px;right:8px;pointer-events:none}.idb-pil button,.idb-mas-b{pointer-events:auto;border:1px solid #f3b6d9;background:rgba(255,255,255,.95);color:#3a1230;border-radius:99px;font:500 13px Jost,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer;box-shadow:0 3px 10px rgba(58,18,48,.16)}.idb-pil .idb-rojo{color:#a3262a}.idb-mas-b{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap}" +
+    "body.idb-tocar{padding-bottom:var(--idb-abajo,90px)!important}body.idb-tocar .idb-conmas{margin-bottom:calc(var(--idb-mb,0px) + 50px)!important}.idb-capa{position:absolute;left:0;top:0;width:100%;height:0;z-index:99990}.idb-pil{position:absolute;display:flex;gap:6px;right:8px;pointer-events:none}.idb-pil button,.idb-mas-b{pointer-events:auto;border:1px solid #f3b6d9;background:rgba(255,255,255,.95);color:#3a1230;border-radius:99px;font:500 13px Jost,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer;box-shadow:0 3px 10px rgba(58,18,48,.16)}.idb-pil .idb-rojo{color:#a3262a}.idb-mas-b{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap}" +
     "body.idb-tocar .idb-barra{display:none}.idb-vista{display:block;width:100%;height:170px;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#fbf4f8}.idb-elige{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:99px;background:#fec0e7;min-height:48px;font-weight:600;margin:0 0 10px;cursor:pointer}.idb-elige input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}";
   css.textContent += ".idb-pil .idb-fl{min-width:38px;padding:0;font-size:17px;line-height:1}.idb-pil button:disabled{opacity:.35}" +
     "";
@@ -135,7 +135,7 @@ window.IDB_EDITOR = function(C, aviso){
     g.appendChild(la); g.appendChild(s); g.appendChild(ej); return g;
   }
 
-  // ---------- Secciones: agregar, duplicar y borrar ----------
+  // ---------- Secciones: agregar y borrar ----------
   function ir(e){ setTimeout(function(){ var q = e.getBoundingClientRect(); scrollTo({ top: Math.max(0, q.top + scrollY - 70), behavior: "smooth" }); }, 30); }
   // Ideas de cosas que la invitación no trae; en gris va un ejemplo de qué escribir
   var IDEAS = [["Despedida de soltera", "Dónde será\nQuiénes van"], ["Despedida de soltero", "Dónde será\nQuiénes van"], ["Nuestra luna de miel", "Ej. Serán 10 días por el Caribe"], ["Transporte", "De dónde sale, a qué hora y a qué hora regresa"], ["Tornaboda", "Dónde sigue la fiesta y a qué hora"], ["Estacionamiento", "Si hay valet o dónde se pueden estacionar"], ["Cómo estará el clima", "Ej. Refresca en la noche, trae algo para cubrirte"], ["Qué hacer en la ciudad", "Lugares para comer y pasear"], ["En memoria de", "Los nombres de quienes los acompañan desde el cielo"], ["Preguntas frecuentes", "Ej. ¿Puedo llevar acompañante?"]];
@@ -143,9 +143,7 @@ window.IDB_EDITOR = function(C, aviso){
   function formulario(tras, b){
     var d = b ? b.dato : {}; hoja(b ? "Editar sección" : "Agregar sección");
     var a = campo("Título", "input", d.tit, "El título que tú quieras", 80), c = campo("Texto (un renglón por línea)", "textarea", d.txt, "Escribe aquí lo que quieras contar", 1500), e = campo("Botón (opcional)", "input", d.bt, "Ej. Ver mapa", 40), u = campo("Enlace del botón", "input", d.url, "https://", 500); u[1].inputMode = "url";
-    if(!b){ var ch = el("div", "", "idb-ideas"); IDEAS.forEach(function(t){ var q = el("button", t[0]); q.onclick = function(){ a[1].value = t[0]; c[1].placeholder = t[1]; c[1].focus(); }; ch.appendChild(q); }); cuerpo.appendChild(ch);
-      var qs = S.quitadas(); if(qs.length){ cuerpo.appendChild(el("h4", "Recuperar una que borraste")); var rc = el("div", "", "idb-ideas"); qs.forEach(function(z){ var q = el("button", z.nombre || S.nombre(z)); q.onclick = function(){ S.regresar(z); recuerda(function(){ S.quitar(z); }); cambio(); cerrar(); repasar(); ir(z.els[0]); }; rc.appendChild(q); }); cuerpo.appendChild(rc); }
-      var fu = S.fuera(); if(fu.length){ cuerpo.appendChild(el("h4", "Recuperar algo que quitaste")); var rf = el("div", "", "idb-ideas"); fu.forEach(function(z){ var q = el("button", z.nombre); q.onclick = function(){ S.meterTodo(z.el); recuerda(function(){ S.sacar(z.el); }); cambio(); cerrar(); repasar(); ir(z.el); }; rf.appendChild(q); }); cuerpo.appendChild(rf); } }
+    if(!b){ var ch = el("div", "", "idb-ideas"); IDEAS.forEach(function(t){ var q = el("button", t[0]); q.onclick = function(){ a[1].value = t[0]; c[1].placeholder = t[1]; c[1].focus(); }; ch.appendChild(q); }); cuerpo.appendChild(ch); }
     [a, c, e, u].forEach(function(z){ cuerpo.appendChild(z[0]); });
     var f = el("div", "", "idb-dos"), no = el("button", "Cancelar"), si = el("button", b ? "Listo" : "Agregar", "g"); no.onclick = cerrar;
     si.onclick = function(){
@@ -155,7 +153,7 @@ window.IDB_EDITOR = function(C, aviso){
       if(v.bt && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v.url)){ aviso("Pega el enlace del botón"); u[1].focus(); return; }
       if(!v.bt) v.url = "";
       if(b){ var an = Object.assign({}, b.dato); recuerda(function(){ Object.assign(b.dato, an); S.escribir(b); }); Object.assign(b.dato, v); S.escribir(b); } else { b = S.agregar(tras, v); if(!b){ aviso("No se pudo agregar aquí"); return; } recuerda(function(){ S.quitar(b); }); }
-      X.letras(E.ft, E.fx); X.letra(E.letra); cambio(); cerrar(); modo(true); ir(b.els[0]);
+      X.letras(E.ft, E.fx); X.letra(E.letra); S.tintas(); cambio(); cerrar(); modo(true); ir(b.els[0]);
     };
     f.appendChild(no); f.appendChild(si); cuerpo.appendChild(f); caja.classList.add("on");
   }
@@ -180,9 +178,6 @@ window.IDB_EDITOR = function(C, aviso){
       else cuerpo.appendChild(fila("Color de fondo", "color"));
       cuerpo.appendChild(fila("Color de letras", "letra")); cuerpo.appendChild(fila("Color de letras pequeñas", "lc")); pintarFilas();
       cuerpo.appendChild(fuente("Fuente de títulos", "ft", pareja, "t")); cuerpo.appendChild(fuente("Fuente de texto", "fx", "Nos casamos y queremos compartir este día tan especial contigo.", "x"));
-      // Guardar estos colores como otra versión (Premium) y pedir lo que aquí no se puede cambiar (Deluxe)
-      if(window.IDB_VERSIONES || window.IDB_MEJORAR){ var gv = el("button", window.IDB_VERSIONES ? "Guardar estos colores como otra versión" : "Guarda hasta 10 versiones con Premium", "idb-grande"); gv.style.marginTop = "18px"; gv.onclick = function(){ var ya = function(){ cerrar(); modo(false); (window.IDB_VERSIONES || window.IDB_MEJORAR)(); }; if(sucio) enviar(ya); else ya(); }; cuerpo.appendChild(gv); }
-      if(window.IDB_DELUXE){ var dx = el("button", "Cambiar a Deluxe", "idb-rest"); dx.style.cssText = "margin:10px auto 6px;text-decoration:underline"; dx.onclick = function(){ cerrar(); modo(false); if(sucio) enviar(); window.IDB_DELUXE(); }; cuerpo.appendChild(dx); }
     }
   }, actual = "Diseño";
   function abrir(n, quieto){
@@ -201,68 +196,100 @@ window.IDB_EDITOR = function(C, aviso){
   function estado(t){ est.textContent = t; clearTimeout(estado.t); if(t === "Guardado ✓") estado.t = setTimeout(function(){ est.textContent = DICE; }, 2200); }
   function botonSobre(){ return document.getElementById("abrir") || document.getElementById("sobre"); }
   function sobre(){ var a = botonSobre(); if(!a || !a.getClientRects().length) return null; var r = a; while(r.parentElement && r.parentElement !== document.body) r = r.parentElement; var c = getComputedStyle(r); return c.visibility !== "hidden" && +c.opacity > .1 && c.pointerEvents !== "none" ? r : null; }
-  function marcarTocables(){ document.querySelectorAll("body *").forEach(function(e){ if(!e.classList.contains("idb-toca") && !e.closest(".idb-ui,.idb-nueva,.idb-barra,.idb-panel") && editables(e).length) e.classList.add("idb-toca"); }); }
+  function marcarTocables(){ document.querySelectorAll("body *").forEach(function(e){ if(!e.classList.contains("idb-toca") && !e.closest(".idb-ui,.idb-nueva,.idb-barra,.idb-panel") && editables(e).length) e.classList.add("idb-toca"); if(e.classList.contains("idb-toca")) e.classList.toggle("idb-ensello", !!X.enSello(e)); }); }
   function modo(si){
     terminar();
     tocando = si; document.body.classList.toggle("idb-tocar", si); cinta.classList.toggle("on", si && !caja.classList.contains("on")); quitarSel(); clearInterval(modo.t);
-    if(si){ marcarTocables(); pildoras(); modo.t = setInterval(acomodar, 350); } else { capa.innerHTML = ""; piezas = []; caja.classList.remove("on"); }
+    if(si){ marcarTocables(); pildoras(); modo.t = setInterval(acomodar, 350); } else { capa.innerHTML = ""; piezas = []; sinLugar(); caja.classList.remove("on"); }
+    libre();
     if(si){ est.textContent = DICE; }
   }
-  listo.onclick = function(){ terminar(); modo(false); if(sucio) enviar(); if(conColor && !E.color) setTimeout(function(){ location.reload(); }, 900); };
+  listo.onclick = function(){ terminar(); modo(false); if(sucio) enviar(); if(conColor && !E.color){ setTimeout(function(){ location.reload(); }, 900); return; } if(window.IDB_AL_TERMINAR) window.IDB_AL_TERMINAR(); };
   bCol.onclick = function(){ abrir("Diseño"); };
 
   // Botones de cada sección, encima de la invitación (no mueven nada del diseño)
   var capa = el("div", "", "idb-ui idb-capa"), piezas = []; document.body.appendChild(capa);
+  function sinLugar(){ document.querySelectorAll(".idb-conmas").forEach(function(e){ e.classList.remove("idb-conmas"); e.style.removeProperty("--idb-mb"); }); }
+  // Las barras de arriba y de abajo no tapan nada: al final de la página queda lugar y el botón de música se sube
+  function libre(){
+    var m = document.getElementById("musica"), b = document.body; while(m && m !== b && getComputedStyle(m).position !== "fixed") m = m.parentElement; if(m === b) m = null; b.style.removeProperty("--idb-abajo"); if(m){ ["top", "bottom"].forEach(function(p){ m.style.removeProperty(p); }); }
+    if(!tocando) return; var h = cinta.offsetHeight || libre.h || 64; libre.h = h; b.style.setProperty("--idb-abajo", h + 26 + "px");
+    if(m && getComputedStyle(m).position === "fixed"){ var q = m.getBoundingClientRect(); if(q.width && q.top < innerHeight / 2) m.style.setProperty("top", guia.offsetHeight + 8 + "px", "important"); else m.style.setProperty("bottom", h + 12 + "px", "important"); }
+  }
+  addEventListener("resize", function(){ clearTimeout(libre.t); libre.t = setTimeout(libre, 200); });
   function pildoras(){
-    capa.innerHTML = ""; piezas = []; document.querySelectorAll(".idb-caja").forEach(function(e){ e.classList.remove("idb-caja"); });
+    capa.innerHTML = ""; piezas = []; sinLugar(); document.querySelectorAll(".idb-caja,.idb-enbloque").forEach(function(e){ e.classList.remove("idb-caja", "idb-enbloque", "idb-contexto"); });
     S.lista().forEach(function(b){
       var p = el("div", "", "idb-pil"), q;
       if(S.esNueva(b)){ q = el("button", "Escribir más"); q.onclick = function(){ formulario(null, b); }; p.appendChild(q); }
-      if(S.duplicable(b)){ q = el("button", "Duplicar"); q.onclick = function(){ var c = S.duplicar(b); if(!c) return; recuerda(function(){ S.quitar(c); }); X.letra(E.letra); cambio(); repasar(); ir(c.els[0]); aviso("Sección duplicada"); }; p.appendChild(q); }
-      q = el("button", "Borrar sección", "idb-rojo"); q.onclick = function(){
-        b.nombre = S.nombre(b); var dato = S.esNueva(b) ? b.dato : null, l = S.lista(), prev = l[l.indexOf(b) - 1] || l[1]; S.quitar(b);
-        recuerda(function(){ if(dato) S.agregar(prev, dato); else S.regresar(b); }); cambio(); repasar(); estado("Borraste “" + b.nombre + "”. Si fue sin querer, toca Deshacer.");
-      }; p.appendChild(q);
+      q = el("button", "Borrar sección", "idb-rojo"); q.onclick = function(){ borrarSeccion(b); }; p.appendChild(q);
       var m = el("button", "+ Agregar sección", "idb-mas-b"); m.onclick = function(){ formulario(b); };
       capa.appendChild(p); capa.appendChild(m); piezas.push([b, p, m]);
       taches(b);
+      // "+ Agregar padrino", "+ Agregar hotel"…: en medio, debajo de lo que se repite
+      S.agregables(b).forEach(function(k){
+        var o = el("button", "+ " + k.t, "idb-mas-b idb-otra-b"), mb = parseFloat(getComputedStyle(k.g).marginBottom) || 0;
+        o.onclick = function(){
+          var c = k.linea ? S.otraLinea(k.e) : S.otra(k.e); recuerda(function(){ S.sacar(c); }); X.letra(E.letra); cambio(); repasar();
+          if(k.linea){ var n = Array.prototype.filter.call(c.childNodes, function(x){ return x.nodeType === 3 && x.nodeValue.trim(); })[0], d = n && X.textoDe(n); if(d){ directo(c, n, d); if(ed) getSelection().selectAllChildren(ed.s); return; } }
+          aviso("Agregado. Toca el texto para cambiarlo.");
+        };
+        k.g.style.setProperty("--idb-mb", Math.max(0, mb) + "px"); k.g.classList.add("idb-conmas"); capa.appendChild(o); piezas.push([b, o, null, k.g, "otra", k.e.parentElement]);
+      });
     });
     S.zonas().forEach(taches);
     acomodar();
+  }
+  function borrarSeccion(b){
+    b.nombre = S.nombre(b); var dato = S.esNueva(b) ? b.dato : null, l = S.lista(), prev = l[l.indexOf(b) - 1] || l[1]; S.quitar(b);
+    recuerda(function(){ if(dato) S.agregar(prev, dato); else S.regresar(b); }); cambio(); repasar(); estado("Borraste “" + b.nombre + "”. Si fue sin querer, toca Deshacer.");
   }
   // Un tache en cada cosa: tarjeta, texto, dibujo, foto, número de la cuenta, pregunta…
   var QUE = { caja: "Quitar ", texto: "Quitar ", dibujo: "Quitar dibujo ", foto: "Quitar foto ", numero: "Quitar ", campo: "Quitar pregunta " };
   function taches(b){
     S.cosas(b).forEach(function(k){
-      if(k.t === "caja") k.els[0].classList.add("idb-caja");
+      if(k.t === "caja"){ k.els[0].classList.add("idb-caja"); k.els[0].classList.toggle("idb-contexto", !!k.els[0].textContent.trim()); }
       var e = k.els[0], t = el("button", "", "idb-tache" + (k.t === "caja" ? "" : " chico")), n = k.els.map(function(x){ return x.textContent; }).join(" ").replace(/\s+/g, " ").trim().slice(0, 40);
-      t.setAttribute("aria-label", QUE[k.t] + n); t.title = "Quitar"; t.onclick = function(){ quitarParte(k.els); }; capa.appendChild(t); piezas.push([b, t, null, e, k.t]);
-      if(k.otra){ var m = el("button", "", "idb-tache idb-otra"); m.setAttribute("aria-label", "Agregar otro igual"); m.title = "Agregar otro"; m.onclick = function(){ var c = S.otra(e); recuerda(function(){ S.sacar(c); }); X.letra(E.letra); cambio(); repasar(); aviso("Agregado. Toca el texto para cambiarlo."); }; capa.appendChild(m); piezas.push([b, m, null, e, "otra"]); }
+      t.setAttribute("aria-label", QUE[k.t] + n); t.title = "Quitar"; t.onclick = function(){ if(k.toda) borrarSeccion(b); else quitarParte(k.els); }; capa.appendChild(t);
+      // Un bloque de varios textos lleva un solo cuadro alrededor de todo
+      var m = null; if((k.t === "texto" && !e.matches("a,button")) || k.t === "numero"){ m = el("div", "", "idb-bloque"); capa.appendChild(m); k.els.forEach(function(x){ x.classList.add("idb-enbloque"); }); }
+      piezas.push([b, t, m, e, k.t, k.els]);
     });
   }
   // Quita una o varias cosas. Si la tarjeta o la sección se queda vacía, también se va
   function quitarParte(l){
-    l = [].concat(l); var fuera = [], sec = S.de(l[0]), p = l[0].parentElement; l.forEach(function(e){ if(S.sacar(e))fuera.push(e); }); if(!fuera.length) return false;
-    while(p && S.tieneLugar(p) && !(sec && sec.els.indexOf(p) >= 0) && !S.zonas().some(function(z){ return z.els[0] === p; }) && S.vacio(p)){ S.sacar(p); fuera.push(p); p = p.parentElement; }
+    l = [].concat(l); var fuera = [], sec = S.de(l[0]), pp = l.map(function(e){ return e.parentElement; }), p; l.forEach(function(e){ if(S.sacar(e))fuera.push(e); }); if(!fuera.length) return false;
+    for(var pi = 0; pi < pp.length; pi++) for(p = pp[pi]; p && fuera.indexOf(p) >= 0; ) p = p.parentElement, pp[pi] = p;
+    for(pi = 0; pi < pp.length; pi++) if((p = pp[pi]) && !p.closest(".idb-fuera")) while(p && S.tieneLugar(p) && !(sec && sec.els.indexOf(p) >= 0) && !S.zonas().some(function(z){ return z.els[0] === p; }) && S.vacio(p)){ S.sacar(p); fuera.push(p); p = p.parentElement; }
     if(!(sec && sec.els.indexOf(fuera[fuera.length - 1]) >= 0)) S.rayas(fuera[fuera.length - 1]).forEach(function(x){ if(S.sacar(x)) fuera.push(x); });
     var toda = sec && sec.els.every(S.vacio); if(toda){ sec.nombre = S.nombre(sec); S.quitar(sec); }
     recuerda(function(){ if(toda) S.regresar(sec); fuera.forEach(function(e){ S.meter(e); }); }); cambio(); repasar(); return true;
   }
   function aLaVista(e){ if(e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; return !TARJ || !!e.closest(TARJ[2]) === tarjeta; }
+  function textosDe(l){ var r = []; l.forEach(function(e){ var t = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), n; while((n = t.nextNode())) if(n.nodeValue.trim() && !n.parentElement.closest(".idb-fuera,script,style")) r.push(n); }); return r; }
   function acomodar(){
     if(!tocando) return; var s = sobre(), o; partes(s); capa.style.display = caja.classList.contains("on") ? "none" : ""; if(caja.classList.contains("on")) return;
     o = capa.getBoundingClientRect();
     var ocupa = [], W = document.documentElement.clientWidth;
-    piezas.map(function(z){   // primero se mide todo y luego se acomoda, para que no se trabe
+    var medidas = piezas.map(function(z){   // primero se mide todo y luego se acomoda, para que no se trabe
       if(!s !== !S.tapa(z[0].els[0]) || s && z[3] && !aLaVista(z[3])) return [null];   // con el sobre a la vista, solo sus taches; ya abierto, solo los de la invitación
       if(!z[3]) return [z[0].els[0].getBoundingClientRect().top - o.top + 22, z[0].els[z[0].els.length - 1].getBoundingClientRect().bottom - o.top];
       var q = z[3].getBoundingClientRect(); if(!q.width || !q.height) return [null];
-      if(z[4] === "otra") return [q.bottom - o.top, q.left + q.width / 2];
+      if(z[4] === "otra"){ var qp = z[5].getBoundingClientRect(); return [q.bottom - o.top + 25, qp.left + qp.width / 2]; }
+      if(z[2]){   // el cuadro de todo el bloque
+        var k = [1e9, 1e9, -1e9, -1e9], rg = document.createRange(); (z[6] = z[6] || (z[4] === "numero" ? z[5] : textosDe(z[5]))).forEach(function(n){ if(n.nodeType === 3) rg.selectNodeContents(n); var g = (n.nodeType === 3 ? rg : n).getBoundingClientRect(); if(!g.width) return; k = [Math.min(k[0], g.left), Math.min(k[1], g.top), Math.max(k[2], g.right), Math.max(k[3], g.bottom)]; });
+        if(k[2] > k[0]){ k[0] = Math.max(5, k[0] - 8); k[2] = Math.min(W - 5, k[2] + 8); return [k[1] - 5 - o.top, k[2], k[0], k[3] - k[1] + 10]; }
+      }
       if(z[4] === "texto" && !z[3].matches("a,button")){ var u = (z[3].matches(".idb-toca") ? z[3] : z[3].querySelector(".idb-toca") || z[3]).getBoundingClientRect(); if(u.width) return [u.top - o.top, u.right]; }
       return z[4] === "caja" ? [q.top - o.top - 5, q.right + 1] : [q.top - o.top + 1, q.right - 2];
-    }).forEach(function(m, i){
-      var z = piezas[i]; if(!z[3]){ z[1].style.display = z[2].style.display = m[0] === null ? "none" : ""; if(m[0] === null) return; z[1].style.top = m[0] + "px"; z[2].style.top = m[1] + "px"; var a = z[1].offsetWidth || 230; ocupa.push([m[0] + 17, W - 8 - a / 2, a / 2 + 12, 28]); return; }
-      z[1].style.display = m[0] === null ? "none" : ""; if(m[0] === null) return;
+    }); medidas.forEach(function(m, i){
+      var z = piezas[i]; if(!z[3]){ z[1].style.display = z[2].style.display = m[0] === null ? "none" : ""; if(m[0] === null) return;
+        // Que "Borrar sección" no tape el primer texto
+        for(var bi = i + 1; bi < piezas.length && piezas[bi][0] === z[0]; bi++) if(medidas[bi].length > 3 || piezas[bi][4] === "texto" && medidas[bi][0] !== null){ if(medidas[bi][0] > m[0] - 30 && medidas[bi][0] < m[0] + 38 && medidas[bi][1] > W - 150) m[0] = medidas[bi][0] - 47; break; }
+        z[1].style.top = m[0] + "px"; z[2].style.top = m[1] + "px"; var a = z[1].offsetWidth || 230; ocupa.push([m[0] + 17, W - 8 - a / 2, a / 2 + 12, 28]); return; }
+      z[1].style.display = m[0] === null ? "none" : ""; if(z[2]) z[2].style.display = m.length < 4 ? "none" : ""; if(m[0] === null) return;
+      if(m.length > 3){ z[2].style.left = m[2] + "px"; z[2].style.top = m[0] + "px"; z[2].style.width = m[1] - m[2] + "px"; z[2].style.height = m[3] + "px"; }
+      if(z[4] === "otra"){ var an = z[1].offsetWidth / 2; z[1].style.top = m[0] + "px"; z[1].style.left = Math.max(an + 6, Math.min(m[1], W - an - 6)) + "px"; ocupa.push([m[0], m[1], an + 12, 26]); return; }
       // Si ya hay otro tache ahí, este se pone a un ladito
       var x = Math.max(18, Math.min(m[1], W - 18)), y = m[0], g = z[4] === "caja" || z[4] === "otra" ? 14 : 10, P = [[0, 0], [22, 0], [0, -20], [0, 20], [22, 20], [22, -20], [-22, 0], [-22, -20], [0, 40], [-22, 20], [0, -40], [-44, 0], [0, 60]], j, nx, ny;
       for(j = 0; j < P.length; j++){ nx = Math.max(18, Math.min(x + P[j][0], W - 18)); ny = y + P[j][1]; if(!ocupa.some(function(c){ return Math.abs(c[1] - nx) < (c[2] || c[4] + g) && Math.abs(c[0] - ny) < (c[3] || c[4] + g - 1); })) break; }
@@ -311,7 +338,7 @@ window.IDB_EDITOR = function(C, aviso){
       var mapa = /maps|goo\.gl/i.test(lk.ahora) || /llegar|mapa|maps|ubicaci/i.test(e.textContent), u = campo(mapa ? "Link de Google Maps" : "Link que abre este botón", "input", lk.ahora, mapa ? "Pega aquí el link de Google Maps" : "https://", 500); u[1].inputMode = "url"; u[1].onfocus = function(){ u[1].select(); };
       u[1].onkeydown = function(k){ if(k.key === "Enter"){ k.preventDefault(); terminar(); } }; bar.appendChild(u[0]); z.lk = lk; z.u = u[1];
     }
-    var f = el("div"), no = el("button", "Quitar"), si = el("button", "Listo", "g"); no.onclick = function(){ s.textContent = ""; terminar(); }; si.onclick = function(){ terminar(); }; f.appendChild(no); f.appendChild(si); bar.appendChild(f);
+    var f = el("div"), si = el("button", "Listo", "g"); si.onclick = function(){ terminar(); }; f.appendChild(si); bar.appendChild(f);
     document.body.classList.add("idb-escribe"); bar.classList.add("on"); s.focus({ preventScroll: true });
     var g = getSelection(), r = document.createRange(); r.selectNodeContents(s); r.collapse(false); g.removeAllRanges(); g.addRange(r);
     (function sigue(){ if(ed !== z) return; pegar(z); requestAnimationFrame(sigue); })();
@@ -397,7 +424,7 @@ window.IDB_EDITOR = function(C, aviso){
   function quitarDibujo(s){ quitarParte(s); }
   function quitarAdorno(s){
     hoja("Este adorno"); if(s.tagName !== "IMG"){ var c = el("button", "Cambiar adorno", "idb-grande"); c.onclick = function(){ cambiarDibujo(s, true); }; cuerpo.appendChild(c); c.style.marginBottom = "10px"; }
-    dos("Quitar adorno", function(){ cerrar(); quitarDibujo(s); }, "Dejarlo", cerrar); asoma(s);
+    var q = el("button", "Quitar adorno", "idb-grande"); q.onclick = function(){ cerrar(); quitarDibujo(s); }; cuerpo.appendChild(q); asoma(s);
   }
   function muestra(I){ var m = Array.isArray(I[1]) ? I[1] : [I[1], I[1]]; return '<svg viewBox="0 0 ' + m[0] + " " + m[1] + '" stroke-width="' + (m[0] > m[1] ? 1.3 : m[0] / 52) + '">' + I[2] + "</svg>"; }
   // ---------- Los círculos con iniciales (damas, caballeros, padrinos…) ----------
@@ -405,7 +432,7 @@ window.IDB_EDITOR = function(C, aviso){
     var r = null, i, q, k; for(i = 0; e && i < 4 && S.de(e); i++, e = e.parentElement){ q = e.getBoundingClientRect(); k = getComputedStyle(e); if(e.namespaceURI === "http://www.w3.org/1999/xhtml" && S.tieneLugar(e) && q.width > 30 && q.width < 230 && Math.max(q.width, q.height) < Math.min(q.width, q.height) * 1.45 && (k.borderTopLeftRadius === "50%" || parseFloat(k.borderTopLeftRadius) >= q.width / 2 - 1) && /^[^\d\s]{1,3}$/.test(e.textContent.replace(/\s+/g, "")) && !e.querySelector("img,video")) r = e; }
     return r;
   }
-  function quitarCirculo(e){ hoja("Este círculo"); dos("Quitar círculo", function(){ cerrar(); if(quitarParte(e)) aviso("Quitado. Con Deshacer regresa."); }, "Dejarlo", cerrar); asoma(e); }
+  function quitarCirculo(e){ hoja("Este círculo"); var q = el("button", "Quitar círculo", "idb-grande"); q.onclick = function(){ cerrar(); if(quitarParte(e)) aviso("Quitado. Con Deshacer regresa."); }; cuerpo.appendChild(q); asoma(e); }
   // ---------- El sello: sus letras en un solo cuadro, su color y su dibujo ----------
   function elSello(){
     hoja("Tu sello"); var l = X.letrasSello(), dib = E.sd;

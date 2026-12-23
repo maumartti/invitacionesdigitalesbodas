@@ -18,7 +18,7 @@ try {
     $st->execute([$slug]);
     $inv = $st->fetch();
     if (!$inv || !hash_equals((string)$inv['token_edicion'], hash('sha256', $token))) responder_json(['ok' => false, 'error' => 'Este enlace no permite editar'], 403);
-    if ((int)$inv['pagada'] !== 1 || $inv['paquete'] !== 'premium') responder_json(['ok' => false, 'error' => 'Esto viene en el paquete Premium'], 402);
+    if ((int)$inv['pagada'] !== 1 || !es_premium($inv['paquete'])) responder_json(['ok' => false, 'error' => 'Esto viene en el paquete Premium'], 402);
     $id = (int)$inv['id'];
     $accion = (string)($_GET['accion'] ?? '');
 

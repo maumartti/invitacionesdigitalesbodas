@@ -84,7 +84,7 @@ function lista($v, int $max, callable $f): array {
 function limpiar_datos(array $d): array {
     $fecha = preg_match('/^\d{4}-\d\d-\d\d$/', (string)($d['fecha'] ?? '')) ? $d['fecha'] : '';
     $hora  = function ($h) { return preg_match('/^\d\d:\d\d$/', (string)$h) ? $h : ''; };
-    $tipo  = in_array($d['ceremonia_tipo'] ?? '', ['religiosa', 'civil', 'religiosa_civil', 'maya', 'simbolica'], true) ? $d['ceremonia_tipo'] : 'religiosa';
+    $tipo  = in_array($d['ceremonia_tipo'] ?? '', ['religiosa', 'civil', 'religiosa_civil', 'maya', 'civil_maya', 'simbolica'], true) ? $d['ceremonia_tipo'] : 'religiosa';
     $vest  = preg_match('/^(playa_)?(formal|semiformal)(_dia|_noche)?$/', (string)($d['vestimenta'] ?? '')) ? $d['vestimenta'] : '';
     $limite = preg_match('/^\d{4}-\d\d-\d\d$/', (string)($d['limite'] ?? '')) ? $d['limite'] : '';
     return [
@@ -105,11 +105,11 @@ function limpiar_datos(array $d): array {
         'caballeros' => lista($d['caballeros'] ?? [], 12, function ($x) { return txt($x, 60); }),
         'historia' => lista($d['historia'] ?? [], 8, function ($x) {
             if (!is_array($x)) return null;
-            $t = txt($x['texto'] ?? '', 300); $a = preg_replace('/\D/', '', txt($x['anio'] ?? '', 4));
+            $t = txt($x['texto'] ?? '', 360); $a = preg_replace('/\D/', '', txt($x['anio'] ?? '', 4));
             return $t === '' && $a === '' ? null : ['anio' => $a, 'titulo' => txt($x['titulo'] ?? '', 40), 'texto' => $t];
         }),
         'palabras' => txt($d['palabras'] ?? '', 700),
-        'porque' => txt($d['porque'] ?? '', 500),
+        'porque' => txt($d['porque'] ?? '', 560),
         'razones' => lista($d['razones'] ?? [], 3, function ($x) { return txt($x, 40); }),
         'itinerario' => lista($d['itinerario'] ?? [], 12, function ($x) {
             if (!is_array($x)) return null;
@@ -258,6 +258,8 @@ function mp_api(string $metodo, string $ruta, ?array $cuerpo = null, array $extr
 
 // Revisa un pago en Mercado Pago y, si está aprobado y es de esta invitación, la desbloquea.
 // Devuelve el estado del pago (approved, pending, in_process, rejected…) o '' si no es de ninguna invitación.
+// Deluxe trae todo lo de Premium
+function es_premium($paquete): bool { return in_array($paquete, ['premium', 'deluxe'], true); }
 function precio_mejora(): float { return precio_paquete('premium') - precio_paquete('esencial'); }
 
 function verificar_pago(string $pagoId, ?int $soloInvitacion = null): string {
@@ -271,12 +273,12 @@ function verificar_pago(string $pagoId, ?int $soloInvitacion = null): string {
     $pdo = bd();
     if ($paquete === 'mejora') {   // de Esencial a Premium: solo la diferencia, y solo si Esencial ya está pagado
         if ($estado === 'approved' && ($p['currency_id'] ?? '') === 'MXN' && precio_mejora() > 0 && $monto + 0.001 >= precio_mejora()) {
-            $pdo->prepare("UPDATE invitaciones SET paquete = 'premium', mp_pago_id = ?, mp_estado = ? WHERE id = ? AND pagada = 1")->execute([$pagoId, $estado, $id]);
+            $pdo->prepare("UPDATE invitaciones SET paquete = IF(paquete = 'deluxe', paquete, 'premium'), mp_pago_id = ?, mp_estado = ? WHERE id = ? AND pagada = 1")->execute([$pagoId, $estado, $id]);
         }
         return $estado;
     }
     if ($estado === 'approved' && ($p['currency_id'] ?? '') === 'MXN' && $monto + 0.001 >= precio_paquete($paquete)) {
-        $pdo->prepare('UPDATE invitaciones SET pagada = 1, paquete = IF(paquete = \'premium\', \'premium\', ?), mp_pago_id = ?, mp_estado = ?, pagada_at = COALESCE(pagada_at, NOW()) WHERE id = ?')
+        $pdo->prepare('UPDATE invitaciones SET pagada = 1, paquete = IF(paquete IN (\'premium\', \'deluxe\'), paquete, ?), mp_pago_id = ?, mp_estado = ?, pagada_at = COALESCE(pagada_at, NOW()) WHERE id = ?')
             ->execute([$paquete, $pagoId, $estado, $id]);
     } else {
         $pdo->prepare('UPDATE invitaciones SET mp_estado = ? WHERE id = ? AND pagada = 0')->execute([$estado, $id]);
