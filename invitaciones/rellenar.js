@@ -112,7 +112,7 @@
     document.title = D.novia + " & " + D.novio + " · Nos casamos";
   })();
 
-  var tipoCeremonia = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Ceremonia maya", simbolica: "Ceremonia simbólica" }[D.ceremonia_tipo] || "Ceremonia";
+  var tipoCeremonia = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Boda espiritual", simbolica: "Ceremonia simbólica" }[D.ceremonia_tipo] || "Ceremonia";
   // Código de vestimenta: "formal", "semiformal_noche", "playa_formal_dia"…
   var VESTIMENTA = (function(v){
     var m = /^(playa_)?(formal|semiformal)(_dia|_noche)?$/.exec(v || "") || [0, "", "formal", ""];

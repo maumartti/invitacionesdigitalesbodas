@@ -157,7 +157,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       <label><input type="radio" name="ceremonia_tipo" value="religiosa" checked>Religiosa</label>
       <label><input type="radio" name="ceremonia_tipo" value="civil">Civil</label>
       <label><input type="radio" name="ceremonia_tipo" value="religiosa_civil">Religiosa y civil</label>
-      <label><input type="radio" name="ceremonia_tipo" value="maya">Ceremonia maya</label>
+      <label><input type="radio" name="ceremonia_tipo" value="maya">Boda espiritual</label>
     </div>
     <label for="ceremonia_lugar">¿Dónde es tu ceremonia?</label>
     <input id="ceremonia_lugar" name="ceremonia_lugar" required maxlength="120" placeholder="Ej. Parroquia de San Francisco">
@@ -435,7 +435,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   function aMin(h){ if(!h) return null; var p = h.split(":"); return +p[0] * 60 + +p[1]; }
   function deMin(m){ m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
   function relativo(h){ var c = aMin(valor(f.hora)) || 0, m = aMin(h); if(m === null) return 99999; return m < c - 60 ? m + 1440 : m; }
-  var TIPOS = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Ceremonia maya" };
+  var TIPOS = { religiosa: "Ceremonia religiosa", civil: "Ceremonia civil", religiosa_civil: "Ceremonia religiosa y civil", maya: "Boda espiritual" };
   // Momentos que se pueden agregar, con la hora sugerida (minutos después de la entrada de los novios)
   var MOMENTOS = [
     ["Romper el hielo", null], ["Entrada de los novios", 0], ["Brindis", 15], ["Cena", 30], ["Vals", 90], ["¡Que empiece la fiesta!", 105],
