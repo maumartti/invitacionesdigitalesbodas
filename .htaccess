@@ -12,3 +12,5 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/(database|api/lib)(/|$)
+# Carpeta interna de Git: cerrada
+RedirectMatch 404 /\.git

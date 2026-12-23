@@ -1,6 +1,7 @@
 <?php
 // Revisión rápida de la conexión. No muestra contraseñas.
-// Ábrela en el navegador: /api/revisar.php  — y bórrala del servidor cuando todo funcione.
+// Solo funciona en la terminal del servidor, desde la carpeta del sitio:  php api/revisar.php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 header('Content-Type: text/plain; charset=utf-8');
 header('X-Robots-Tag: noindex');
 $raiz = dirname(__DIR__);
