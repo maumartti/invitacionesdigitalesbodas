@@ -362,7 +362,7 @@
     for(j = 0; j <= n; j++){ pon(v, j); for(i = 1; i <= n; i++){ pon(u, i); if(!huecos()) return; } }
     pon(u, 0); pon(v, 0);
   }
-  function centrarTodo(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles").forEach(centrar); }
+  function centrarTodo(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles,.linea").forEach(centrar); }
   centrarTodo(); document.addEventListener("DOMContentLoaded", centrarTodo); window.addEventListener("load", centrarTodo);
   var anchoVisto = window.innerWidth; window.addEventListener("resize", function(){ if(window.innerWidth !== anchoVisto){ anchoVisto = window.innerWidth; centrarTodo(); } });
 
