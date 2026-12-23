@@ -125,7 +125,7 @@
   var chicas = typeof WeakMap === "function" ? new WeakMap() : null;
   function esChica(e){
     if(chicas.has(e)) return chicas.get(e);
-    var cs = getComputedStyle(e), r = e.namespaceURI === "http://www.w3.org/1999/xhtml" && cs.textTransform === "uppercase" && parseFloat(cs.fontSize) < 15.5 && parseFloat(cs.letterSpacing) > .8 && !e.closest("a,button,h1,h2,form label,.cuenta,.contador,#cuenta");
+    var cs = getComputedStyle(e), r = e.namespaceURI === "http://www.w3.org/1999/xhtml" && (cs.textTransform === "uppercase" || (/[A-ZÁÉÍÓÚÑ]{3}/.test(e.textContent) && e.textContent === e.textContent.toUpperCase())) && parseFloat(cs.fontSize) < 16.5 && parseFloat(cs.letterSpacing) > .8 && !e.closest("a,button,h1,h2,form label,.cuenta,.contador,#cuenta");
     chicas.set(e, r); return r;
   }
   function luzDe(e){ var m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).color); return m && m[4] !== "0" ? aLch(+m[1], +m[2], +m[3]) : null; }
