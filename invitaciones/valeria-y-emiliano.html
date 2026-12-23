@@ -132,14 +132,8 @@ body.cerrada .barra{opacity:0;pointer-events:none}
 .baja svg{width:30px;height:30px;fill:none;stroke:var(--oro);stroke-width:1.6}
 @keyframes baja{50%{transform:translateY(6px)}}
 .portada > .ramo{display:none}
-@media(min-width:960px){
-  .portada{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1180px;margin:0 auto;padding:84px 4vw 16px;overflow:visible}
-  .portada .lado-foto{position:relative}
-  .portada .foto{height:auto;aspect-ratio:4/5;max-height:76vh;margin:0 auto;border-radius:300px 300px 20px 20px;-webkit-mask-image:none;mask-image:none;border:7px solid #fff8e8;box-shadow:0 0 0 1px var(--linea),0 0 0 12px rgba(255,248,232,.5),0 30px 60px rgba(110,72,20,.25)}
-  .portada .sello-p{margin:-58px auto 0}
-  .portada .texto{padding:0}
-  .portada > .ramo{display:block}.portada .ramo.si{top:40px;left:-20px}
-}
+/* En computadora: la foto ocupa todo lo ancho arriba y el texto va abajo, igual que en el celular */
+@media(min-width:960px){.portada{overflow:visible}.portada .foto{width:100vw;margin-left:calc(50% - 50vw);height:min(80svh,860px)}.portada .foto i{background-position:50% 3%}}
 
 /* CUENTA */
 .cuenta{display:flex;justify-content:center;gap:clamp(8px,2.6vw,20px)}
@@ -148,12 +142,12 @@ body.cerrada .barra{opacity:0;pointer-events:none}
 .cuenta small{font-size:.92rem;color:var(--suave)}
 
 /* HISTORIA */
-.historia{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,40px);align-items:center;text-align:left}
-.historia .marco{aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:5px solid #fff8e8;box-shadow:0 0 0 1px var(--linea),0 14px 30px rgba(110,72,20,.2)}
+.historia{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,30px);text-align:center}.historia > div:not(.marco){max-width:600px;margin:0 auto}
+.historia .marco{width:min(340px,76vw);margin:0 auto;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fff8e8;box-shadow:0 0 0 1px var(--linea),0 14px 30px rgba(110,72,20,.2)}
 .historia .marco i{display:block;width:100%;height:100%;background:url("https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=900&q=75") 45% 30%/cover;filter:sepia(.15)}
 .historia h3{font-family:var(--script);font-weight:400;font-size:clamp(2.2rem,7vw,2.9rem);line-height:1.1;margin:0 0 8px}
 .historia p{margin:0 0 12px}
-@media(max-width:700px){.historia{grid-template-columns:1fr;text-align:center}.historia .marco{width:min(280px,76vw);margin:0 auto;aspect-ratio:1;border-radius:50%}}
+@media(max-width:700px){.historia .marco{width:min(280px,76vw)}}
 
 /* DETALLES */
 .detalles{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -541,7 +535,6 @@ footer .cora{display:inline-block;width:9px;height:9px;margin-left:2px;vertical-
     <div class="historia">
       <div class="marco"><i role="img" aria-label="Valeria y Emiliano en un campo dorado"></i></div>
       <div>
-        <h3 class="oro-txt">Un amor dorado</h3>
         <p>Nos conocimos una tarde de otoño en una librería del centro: los dos buscábamos el mismo libro y solo quedaba uno. Lo compartimos, y desde entonces compartimos todo.</p>
         <p>Seis años después, al atardecer y entre campos dorados, Emiliano preguntó y Valeria dijo que sí.</p>
         <p>Hoy queremos celebrar este nuevo comienzo con quienes más queremos: ustedes.</p>
