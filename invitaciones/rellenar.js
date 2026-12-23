@@ -373,6 +373,7 @@
   var css = document.createElement("style");
   css.textContent =
     ".idb-borroso{filter:blur(9px);pointer-events:none;user-select:none;-webkit-user-select:none}" +
+    ".idb-borroso::before,.idb-borroso::after,.idb-borroso *,.idb-borroso *::before,.idb-borroso *::after{animation:none!important}" +   // sin esto el celular recalcula lo borroso a cada instante
     ".idb-panel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;width:min(94vw,460px);background:#fff;color:#3a1230;border-radius:22px;box-shadow:0 18px 50px rgba(58,18,48,.28);padding:20px 20px 18px;font:15px/1.45 Jost,system-ui,sans-serif;text-align:center;border:1px solid #f6d3e8}" +
     ".idb-panel h3{font:500 1.35rem/1.2 'Bodoni Moda','Cormorant Garamond',serif;margin:0 0 6px;color:#3a1230}" +
     ".idb-panel p{margin:0 0 12px;color:#7a5a6e;font-size:.9rem}" +
