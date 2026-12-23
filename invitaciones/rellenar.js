@@ -334,6 +334,7 @@
   else if(window.IDB_LLENAR) window.IDB_LLENAR({ C: C, D: D, $: $, $$: $$, txt: txt, ocultar: ocultar, lineas: lineas, mapa: mapa, hora12: hora12, nombre: nombre, pulir: pulir, inicial: inicial,
     fechaLarga: fechaLarga, cap: function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, vestimenta: VESTIMENTA, tipoCeremonia: tipoCeremonia, colorDamas: colorDamas });
   $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
+  if(C.video && window.IDB_SEC) window.IDB_SEC.video(C.video);
   if(window.IDB_EST) window.IDB_EST.textos(D.textos);
   if(window.IDB_FOT) window.IDB_FOT.aplicar(D.fotos_ed, D.enlaces, C.api);
   if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
@@ -365,6 +366,7 @@
     pon(u, 0); pon(v, 0);
   }
   function centrarTodo(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles,.linea").forEach(centrar); }
+  window.IDB_CENTRAR = centrarTodo;
   centrarTodo(); document.addEventListener("DOMContentLoaded", centrarTodo); window.addEventListener("load", centrarTodo);
   var anchoVisto = window.innerWidth; window.addEventListener("resize", function(){ if(window.innerWidth !== anchoVisto){ anchoVisto = window.innerWidth; centrarTodo(); } });
 
@@ -401,8 +403,8 @@
   if(C.pagada){
     var barra = document.createElement("div"); barra.className = "idb-barra";
     barra.appendChild(document.createTextNode(C.pago === "listo" ? "¡Pago confirmado! Tu invitación ya está lista para compartir." : "Tu invitación está lista para compartir."));
-    var bg = document.createElement("button"); bg.textContent = "Enviar general";
-    var bp = document.createElement("button"); bp.textContent = "Enviar con nombre y pases";
+    var bg = document.createElement("button"); bg.textContent = "Invitación general";
+    var bp = document.createElement("button"); bp.textContent = "Con nombre y pases";
     barra.appendChild(bg); barra.appendChild(bp);
     // Color, letras y textos (editor.js)
     if(window.IDB_EST){
@@ -410,6 +412,13 @@
       be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
       if(location.hash === "#editar") window.addEventListener("load", function(){ setTimeout(function(){ be.click(); }, 300); });
     }
+    // Paquete Premium: 20 fotos, video y canción (premium.js)
+    if(C.premium && window.IDB_PREMIUM){
+      var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); barra.appendChild(bx);
+      bx.onclick = function(){ cajaEnv.classList.add("oculto"); abrirP(); };
+      if(C.pago === "listo" && location.hash !== "#editar") window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
+    }
+    if(C.pago && window.history.replaceState){ var qs = new URLSearchParams(location.search); qs = new URLSearchParams(qs.get("t") ? { t: qs.get("t") } : {}); history.replaceState(null, "", location.pathname + "?" + qs + location.hash); }
     document.body.appendChild(barra);
     // Ventanita para armar el enlace
     var cajaEnv = document.createElement("div"); cajaEnv.className = "idb-panel idb-enviar oculto";
@@ -419,34 +428,30 @@
       if(pases) q.push("pases=" + pases);
       return q.length ? u + "?" + q.join("&") : u;
     }
+    // General: el mismo enlace para todos. Con nombre y pases: un enlace distinto para cada invitado
     function abrirEnviar(personal){
       cajaEnv.innerHTML = "";
       var x = document.createElement("button"); x.type = "button"; x.className = "idb-cerrar"; x.textContent = "×"; x.setAttribute("aria-label", "Cerrar");
       x.onclick = function(){ cajaEnv.classList.add("oculto"); };
-      var h3 = document.createElement("h3"); h3.textContent = personal ? "Invitación con nombre y pases" : "Invitación general";
-      cajaEnv.appendChild(x); cajaEnv.appendChild(h3);
-      var inN, inP;
+      var h3 = document.createElement("h3"), pg = document.createElement("p"), inN, inP; h3.textContent = personal ? "Con nombre y pases" : "Invitación general"; pg.style.display = "block";
+      pg.textContent = personal ? "Cada invitado lleva su propio enlace." : "Es la misma para todos. Copia el enlace y pégalo en WhatsApp.";
+      cajaEnv.appendChild(x); cajaEnv.appendChild(h3); cajaEnv.appendChild(pg);
       if(personal){
-        inN = document.createElement("input"); inN.placeholder = "Nombre del invitado · Ej. Familia López"; inN.maxLength = 60; inN.className = "idb-campo";
-        inP = document.createElement("select"); inP.className = "idb-campo";
+        inN = document.createElement("input"); inN.placeholder = "Nombre del invitado · Ej. Familia López"; inN.setAttribute("aria-label", "Nombre del invitado"); inN.maxLength = 60; inN.className = "idb-campo";
+        inP = document.createElement("select"); inP.className = "idb-campo"; inP.setAttribute("aria-label", "Pases");
         for(var i = 1; i <= 20; i++){ var o = document.createElement("option"); o.value = i; o.textContent = i + (i === 1 ? " pase" : " pases"); if(i === 2) o.selected = true; inP.appendChild(o); }
         cajaEnv.appendChild(inN); cajaEnv.appendChild(inP);
-      } else {
-        var pg = document.createElement("p"); pg.style.display = "block"; pg.textContent = "Sin nombre ni pases: la misma para todos.";
-        cajaEnv.appendChild(pg);
+        inN.onkeydown = function(k){ if(k.key === "Enter"){ k.preventDefault(); c1.click(); } };
       }
-      var fila = document.createElement("div"); fila.className = "idb-paq";
-      var c1 = document.createElement("button"); c1.type = "button"; c1.textContent = "Copiar enlace";
-      var c2 = document.createElement("button"); c2.type = "button"; c2.className = "dest"; c2.textContent = "Enviar por WhatsApp";
-      function url(){ return personal ? enlace(inN.value.trim(), inP.value) : C.publica; }
-      function falta(){ if(personal && !inN.value.trim()){ inN.focus(); aviso("Escribe el nombre del invitado"); return true; } return false; }
-      c1.onclick = function(){ if(!falta()) copiar(url(), "Enlace copiado ✓"); };
-      c2.onclick = function(){
-        if(falta()) return;
-        var saludo = personal ? "¡Hola, " + inN.value.trim() + "! " : "";
-        window.open("https://wa.me/?text=" + encodeURIComponent(saludo + "¡Nos casamos! 💍 Te compartimos nuestra invitación: " + url()), "_blank");
+      var fila = document.createElement("div"); fila.className = "idb-paq"; fila.style.gridTemplateColumns = "1fr";
+      var c1 = document.createElement("button"); c1.type = "button"; c1.className = "dest"; c1.textContent = "Copiar enlace";
+      c1.onclick = function(){
+        var n = personal ? inN.value.trim() : ""; if(personal && !n){ inN.focus(); aviso("Escribe el nombre del invitado"); return; }
+        copiar(personal ? enlace(n, inP.value) : C.publica, "Enlace copiado ✓");
+        if(personal){ pg.textContent = "Listo, ya copiaste el de " + n + ". Pégaselo en WhatsApp y sigue con el próximo."; inN.value = ""; }
+        else { c1.textContent = "Copiado ✓"; setTimeout(function(){ c1.textContent = "Copiar enlace"; }, 2500); }
       };
-      fila.appendChild(c1); fila.appendChild(c2); cajaEnv.appendChild(fila);
+      fila.appendChild(c1); cajaEnv.appendChild(fila);
       cajaEnv.classList.remove("oculto");
     }
     bg.onclick = function(){ abrirEnviar(false); };

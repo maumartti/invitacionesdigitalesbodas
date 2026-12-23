@@ -4,6 +4,7 @@
 //  /i/{slug}?t=CLAVE    → la pareja: completa si pagó; si no, con la parte de abajo borrosa y el botón de pago
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) { http_response_code(404); exit; }
 require_once __DIR__ . '/formulario.php';
+require_once __DIR__ . '/archivos.php';
 
 $token = (string)($_GET['t'] ?? '');
 $duena = $token !== '' && hash_equals($inv['token_edicion'], hash('sha256', $token));
@@ -45,6 +46,11 @@ $w = strpos($html, 'var WHATSAPP_NOVIOS');
 $p = $w !== false ? strrpos(substr($html, 0, $w), '<script>') : false;
 if ($p !== false) $html = substr($html, 0, $p) . '<!--DATOS-CLIENTE-->' . str_replace($demo, $jsStr($nombres), substr($html, $p));
 
+// Paquete Premium: la canción que eligió la pareja, cuando ya la subieron (canciones.php)
+$premium = $pagada && ($inv['paquete'] ?? '') === 'premium';
+$cancion = $premium ? url_archivo($d['cancion'] ?? null, $base) : '';
+if ($cancion !== '') $html = preg_replace('#(<audio id="cancion"[^>]*>).*?(</audio>)#s', '$1<source src="' . htmlspecialchars($cancion) . '" type="audio/mpeg">$2', $html, 1);
+
 // Rutas del diseño (fotos, música) → carpeta /invitaciones
 $html = preg_replace('#(?<=["\'(])(?=(?:(?:[\w-]+-)?img|musica)/[\w.%-])#', $base . 'invitaciones/', $html);
 $html = str_replace('href="../index.html"', 'href="' . $base . '"', $html);
@@ -66,8 +72,8 @@ if ($conEstilo) {
     $s = $t !== false ? strrpos(substr($html, 0, $t), '<script>') : false;
     if ($s !== false) $html = substr($html, 0, $s) . '<script>window.IDB_ORIG=[].map.call(document.querySelectorAll("style"),function(e){return{el:e,t:e.textContent}});</script>' . "\n" . substr($html, $s);
     $cab = '<script>window.IDB_DISENO=' . json_encode($clave) . ';window.IDB_ESTILO=' . json_encode($estilo ?: new stdClass(), JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n"
-         . '<script src="' . htmlspecialchars($base) . 'invitaciones/estilo.js?v=4"></script>' . "\n"
-         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=3"></script>' . "\n"
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/estilo.js?v=5"></script>' . "\n"
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=4"></script>' . "\n"
          . '<script>window.IDB_FOTOS=' . json_encode(['api' => $base . 'api/', 'f' => (object)($d['fotos_ed'] ?? [])], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) . ';</script>' . "\n"
          . '<script src="' . htmlspecialchars($base) . 'invitaciones/fotos.js?v=1"></script>' . "\n";
     $fin = strpos($html, '</head>');
@@ -90,11 +96,16 @@ $cfg = [
     'paquetes' => array_map(function ($k) { return ['clave' => $k, 'nombre' => PAQUETES[$k]['nombre'], 'precio' => precio_paquete($k), 'antes' => PAQUETES[$k]['antes']]; }, array_keys(PAQUETES)),
     'prueba' => mp_es_prueba(),
     'whatsapp_negocio' => '529618021667',
+    'premium' => $premium,
+    'video' => $premium ? url_archivo($d['video'] ?? null, $base) : '',
+    'cancion' => $editor && $premium ? ['pedida' => (string)($d['cancion']['pedida'] ?? ''), 'lista' => $cancion !== ''] : null,
+    'fotos_ids' => $editor && $premium ? array_values(array_map('intval', $d['fotos'] ?? [])) : [],
 ];
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=3"></script>' . "\n")
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=18"></script>' . "\n"
-          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=7"></script>' . "\n" : '');
+          . ($editor && $premium ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=1"></script>' . "\n" : '')
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=19"></script>' . "\n"
+          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=8"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 

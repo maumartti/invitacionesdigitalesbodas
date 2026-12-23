@@ -1,6 +1,6 @@
 /* Secciones que la pareja quita, duplica o agrega después de pagar. Usa a estilo.js (IDB_EST); el panel vive en editor.js.
    También las cambian de lugar.
-   Se guarda: { o: [claves en su orden, solo si movieron alguna], q: [claves quitadas], mas: [ {id, tras, de, t:[textos]} | {id, tras, m, tit, txt, bt, url} ] }  (en orden de la página)
+   Se guarda: { o: [claves en su orden, solo si movieron alguna], q: [claves quitadas], f: [partes quitadas: clave~lugar], mas: [ {id, tras, de, t:[textos]} | {id, tras, m, tit, txt, bt, url} ] }  (en orden de la página)
    Todo texto se escribe con textContent: nunca entra HTML de la pareja. */
 (function(){
   var X = window.IDB_EST; if(!X) return;
@@ -60,8 +60,8 @@
   function titulo(b){ return busca(b, "h2,.titulo"); }
   function nombre(b){
     if(b.dato && b.dato.tit !== undefined) return limpio(b.dato.tit || b.dato.txt) || "Sección nueva";
+    if(busca(b, "#d,#cuenta,.cuenta,.contador") && !busca(b, "form")) return "Cuenta regresiva";
     var h = titulo(b), t = h && limpio(h.textContent); if(t) return t;
-    if(busca(b, "#d,#cuenta,.cuenta,.contador")) return "Cuenta regresiva";
     var w = b.els[0].innerText; t = limpio(w && w.split("\n").filter(function(x){ return x.trim().length > 2; })[0]); if(t) return t;
     return busca(b, "img") ? "Foto" : "Adorno";
   }
@@ -79,8 +79,37 @@
     [c].concat(Array.prototype.slice.call(c.querySelectorAll("*"))).forEach(function(x){ x.classList.remove("reveal", "aparece", "idb-toca", "idb-sel"); });
     c.classList.add("idb-mas"); return c;
   }
+  // ---------- Partes sueltas (una tarjeta, un regalo, un texto): cada una tiene su lugar fijo ----------
+  var lugar = new WeakMap();
+  function numerar(b){
+    function va(e, c){ lugar.set(e, c); cada(e.children, function(h, i){ va(h, c + "." + i); }); }
+    b.els.forEach(function(e, i){ if(!lugar.has(e)) va(e, b.k + "~" + i); });
+  }
+  function todos(els){ var r = []; els.forEach(function(e){ r.push(e); cada(e.querySelectorAll("*"), function(x){ r.push(x); }); }); return r; }
+  function sacar(e){ if(!lugar.has(e)) return false; e.classList.add("idb-fuera"); return true; }
+  function meter(e){ e.classList.remove("idb-fuera"); }
+  // Lo que se repite dentro de una sección (tarjetas, regalos, hoteles, platos, fotos…)
+  var JUNTOS = /(^|\s)(razones|hoteles|regalos|regalos-grid|opciones|galeria|padrinos|polaroids|carrusel)(\s|$)/, NO = /^(P|SPAN|B|I|BR|SMALL|STRONG|EM|H[1-6]|SCRIPT|STYLE|svg|use|LABEL|INPUT|TIME)$/;
+  function partes(b){
+    var r = [];
+    if(busca(b, "form,#d,#h,#cuenta,.cuenta,.contador")) return r;
+    todos(b.els).forEach(function(c){
+      if(c.closest("svg,button,.cuenta,.contador,#cuenta,.idb-fuera")) return;
+      var fijo = JUNTOS.test(c.getAttribute("class") || ""), g = {};
+      cada(c.children, function(h){ if(NO.test(h.tagName) || !lugar.has(h) || !h.getClientRects().length || /absolute|fixed/.test(getComputedStyle(h).position) || !(h.textContent.trim() || h.querySelector("img"))) return; var k = fijo ? h.tagName : h.tagName + "." + clase(h); (g[k] = g[k] || []).push(h); });
+      Object.keys(g).forEach(function(k){ if(g[k].length < 2 && !fijo || /^DIV\.$/.test(k)) return; g[k].forEach(function(h){ if(h.offsetWidth >= 50 && h.offsetHeight >= 28) r.push(h); }); });
+    });
+    // "¿Por qué este lugar?": también cada razón escrita como renglón suelto
+    if(/por qu[eé]/i.test((titulo(b) || {}).textContent || "")) todos(b.els).forEach(function(e){
+      if(e.tagName === "P" && e !== titulo(b) && lugar.has(e) && !/eyebrow|caps|titulo|lado/.test(e.className) && e.offsetHeight && e.textContent.trim().length > 3 && (titulo(b).compareDocumentPosition(e) & 4) && !r.some(function(o){ return o.contains(e); })) r.push(e);
+    });
+    // Si una parte está dentro de otra, manda la de afuera
+    return r.filter(function(e){ return !r.some(function(o){ return o !== e && o.contains(e) && r.filter(function(h){ return o.contains(h); }).length < 3; }); });
+  }
+
   function copiar(b, id){
-    return { k: id, els: b.els.map(clonar), origen: b.els, dato: { id: id, de: b.dato && b.dato.de ? b.dato.de : b.k } };
+    var els = b.els.map(clonar), a = todos(b.els); todos(els).forEach(function(e, i){ var l = lugar.get(a[i]); if(l) lugar.set(e, id + l.slice(l.indexOf("~"))); });
+    return { k: id, els: els, origen: b.els, dato: { id: id, de: b.dato && b.dato.de ? b.dato.de : b.k } };
   }
 
   // ---------- Sección nueva: toma el fondo, el título y el adorno de una sección del mismo diseño ----------
@@ -134,13 +163,13 @@
   function regresar(b){ b.q = false; b.els.forEach(function(e){ e.classList.remove("idb-quitada"); }); }
   function idNuevo(){ var id; do id = "n" + sig++; while(porClave(id)); return id; }
 
-  var css = document.createElement("style"); css.className = "idb-css"; css.textContent = ".idb-quitada{display:none!important}html{overflow-x:clip}"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.className = "idb-css"; css.textContent = ".idb-quitada,.idb-fuera{display:none!important}html{overflow-x:clip}"; document.head.appendChild(css);
 
   window.IDB_SEC = {
     marcar: marcar,
     // Al abrir la página: después de llenar los datos y los textos cambiados, antes del código del diseño
     aplicar: function(s){
-      B = B.filter(function(b){ return b.els[0].isConnected; }); marcar(); if(!s) return;
+      B = B.filter(function(b){ return b.els[0].isConnected; }); marcar(); B.forEach(numerar); if(!s) return;
       (s.mas || []).forEach(function(d){
         var tras = porClave(d.tras) || porClave(d.de) || porClave(d.m), b; if(!tras) return;
         if(d.de){
@@ -150,7 +179,27 @@
         poner(b, tras);
       });
       (s.q || []).forEach(function(k){ var b = porClave(k); if(b) quitar(b); });
+      if((s.f || []).length){ var de = {}; B.forEach(function(b){ todos(b.els).forEach(function(e){ var l = lugar.get(e); if(l) de[l] = e; }); }); s.f.forEach(function(l){ if(de[l]) sacar(de[l]); }); }
       if((s.o || []).length){ movido = true; acomodar(segunClaves(s.o)); }
+    },
+    partes: partes, sacar: sacar, meter: meter,
+    fuera: function(){ return Array.prototype.filter.call(document.querySelectorAll(".idb-fuera"), function(e){ return lugar.has(e) && !e.closest(".idb-quitada"); }).map(function(e){ return { el: e, nombre: limpio(e.textContent) || "Foto" }; }); },
+    // Lo que escribieron directo en una sección agregada
+    leer: function(b){
+      var c = b.els[0], h = c.querySelector("h2,.titulo"), a = c.querySelector(".idb-linea a"); function l(e){ return e.textContent.replace(/\s+/g, " ").trim(); }
+      b.dato.tit = l(h).slice(0, 80); b.dato.txt = Array.prototype.map.call(c.querySelectorAll("p.idb-linea"), l).filter(Boolean).join("\n"); if(a) b.dato.bt = l(a).slice(0, 40);
+    },
+    // Paquete Premium: sección con el video de la pareja, después de la galería (se mueve y se quita como las demás)
+    video: function(url){
+      B = B.filter(function(b){ return b.els[0].isConnected; }); marcar();
+      var g = B.filter(function(b){ return busca(b, ".galeria,.polaroids,#carrusel"); })[0] || B[Math.floor(B.length * .7)], m = g && modelo(g); if(!m) return;
+      var b = nueva(m, { id: "n0", tit: "Nuestro video", txt: "" }), c = b.els[0], v = document.createElement("video");
+      c.classList.remove("idb-nueva"); c.classList.add("idb-video"); v.src = url + "#t=0.1"; v.controls = true; v.setAttribute("playsinline", ""); v.preload = "metadata";
+      v.style.cssText = "display:block;width:auto;max-width:min(100%,760px);max-height:min(78vh,720px);margin:1.4em auto 0;border-radius:16px;background:#000;position:relative;z-index:1;box-shadow:0 14px 36px rgba(0,0,0,.18)";
+      v.addEventListener("play", function(){ var a = document.getElementById("cancion"); if(a && !a.paused){ a.pause(); v.idbSeguia = true; } });
+      ["pause", "ended"].forEach(function(q){ v.addEventListener(q, function(){ var a = document.getElementById("cancion"); if(v.idbSeguia && a && !v.seeking){ v.idbSeguia = false; a.play().catch(function(){}); } }); });
+      c.idbCont.appendChild(v); var ref = g.els[g.els.length - 1]; ref.parentNode.insertBefore(c, ref.nextSibling);
+      B.splice(B.indexOf(g) + 1, 0, { k: "video", els: [c] }); if(window.IDB_FOT) IDB_FOT.marcarCopia([c], "n0", null);
     },
     lista: function(){ ordenar(); return B.filter(visible); },
     reordenar: reordenar,
@@ -166,7 +215,8 @@
     agregar: function(tras, d){ d.id = idNuevo(); var m = modelo(tras); if(!m) return null; var b = nueva(m, d); poner(b, tras); return b; },
     escribir: escribir,
     estado: function(){
-      ordenar(); var ant = "", q = [], mas = [];
+      ordenar(); var ant = "", q = [], mas = [], f = [];
+      cada(document.querySelectorAll(".idb-fuera"), function(e){ var l = lugar.get(e); if(l) f.push(l); });
       B.forEach(function(b){
         if(b.dato){
           if(b.q) return;   // una copia borrada ya no se guarda
@@ -177,7 +227,7 @@
         } else if(b.q) q.push(b.k);
         ant = b.k;
       });
-      return { o: movido ? B.filter(function(b){ return !(b.dato && b.q); }).map(function(b){ return b.k; }) : [], q: q, mas: mas };
+      return { o: movido ? B.filter(function(b){ return !(b.dato && b.q); }).map(function(b){ return b.k; }) : [], q: q, f: f, mas: mas };
     }
   };
 })();

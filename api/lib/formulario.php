@@ -196,7 +196,9 @@ function limpiar_secciones($s): array {
         return $r['tit'] === '' && $r['txt'] === '' ? null : $r;
     });
     $o = array_values(array_unique(lista($s['o'] ?? null, 120, $clave)));   // orden, si movieron alguna
-    return $q || $mas || $o ? ['o' => $o, 'q' => $q, 'mas' => $mas] : [];
+    // Partes sueltas que quitaron (una tarjeta, un regalo, un texto): clave de la sección ~ lugar
+    $f = array_values(array_unique(lista($s['f'] ?? null, 300, function ($v) { $v = txt($v, 240); return preg_match('/^[\w:#.\- ]+~[\d.]+$/u', $v) ? $v : ''; })));
+    return $q || $mas || $o || $f ? ['o' => $o, 'q' => $q, 'f' => $f, 'mas' => $mas] : [];
 }
 
 function limpiar_hashtag($v): string {

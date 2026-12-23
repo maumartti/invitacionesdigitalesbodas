@@ -113,7 +113,7 @@
   }
 
   // ---------- Partes con letra ----------
-  var FUERA = "script,style,select,option,textarea,input,.idb-ui,.idb-panel,.idb-barra,.idb-otros,.idb-abrir,#toast,#lightbox,audio,noscript,defs,symbol";
+  var FUERA = "script,style,select,option,textarea,input,.idb-ui,.idb-panel,.idb-barra,.idb-otros,.idb-abrir,video,#toast,#lightbox,audio,noscript,defs,symbol";
   function conLetra(){
     var r = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, v = new Set();
     while((n = w.nextNode())){ if(!n.nodeValue.trim()) continue; var e = n.parentElement; if(v.has(e)) continue; v.add(e); if(!e.closest(FUERA)) r.push(e); }
@@ -224,7 +224,7 @@
       cuenta[o] = (cuenta[o] || 0) + 1; var x = { nodo: n, o: o, n: cuenta[o], crudo: n.nodeValue }; nodos.push(x); porNodo.set(n, x);
     }
   }
-  function ponerTexto(x, t){ x.t = t; x.nodo.nodeValue = t === undefined || t === null ? x.crudo : x.crudo.replace(/^(\s*)[\s\S]*?(\s*)$/, function(m, a, b){ return a + t + b; }); }
+  function ponerTexto(x, t){ x.t = t; x.nodo.nodeValue = t === undefined || t === null ? x.crudo : x.crudo.replace(/^(\s*)[\s\S]*?(\s*)$/, function(m, a, b){ return a + (t || (x.n ? "" : "\u200b")) + b; }); }
   function textos(l){ prepararTextos(); (l || []).forEach(function(c){ var x = nodos.filter(function(y){ return y.o === c.o && y.n === c.n; })[0]; if(x) ponerTexto(x, c.t); }); }
 
   // ---------- Para las secciones copiadas o nuevas (secciones.js) ----------

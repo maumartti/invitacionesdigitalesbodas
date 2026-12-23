@@ -31,6 +31,13 @@ window.IDB_EDITOR = function(C, aviso){
   css.textContent += ".idb-pil .idb-fl{min-width:38px;padding:0;font-size:17px;line-height:1}.idb-pil button:disabled{opacity:.35}" +
     ".idb-orden{position:relative;user-select:none;-webkit-user-select:none}.idb-or{display:flex;align-items:center;gap:4px;background:#fbf4f8;border-radius:14px;margin:0 0 8px;padding:2px 6px 2px 0;min-height:50px}.idb-or.lleva{background:#fec0e7;box-shadow:0 8px 20px rgba(58,18,48,.22);position:relative;z-index:2}.idb-or b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
     ".idb-or .idb-asa{width:46px;height:48px;display:grid;place-items:center;touch-action:none;cursor:grab;font-size:1.25rem;color:#a83279;flex:none}.idb-or button{flex:none;width:42px;height:42px;border:1px solid #f1d3e5;background:#fff;border-radius:50%;padding:0;font-size:1.05rem!important}.idb-or button:disabled{opacity:.35}";
+  css.textContent += ".idb-guia{position:fixed;left:0;right:0;top:0;z-index:100001;background:#3a1230;color:#fff;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;font:500 15px/1.25 Jost,system-ui,sans-serif;display:none;align-items:center;justify-content:center;gap:14px}body.idb-tocar .idb-guia{display:flex}.idb-guia button{flex:none;display:flex;align-items:center;gap:6px;min-height:42px;border:0;border-radius:99px;padding:0 15px;background:#fec0e7;color:#3a1230;font:600 14px Jost,system-ui,sans-serif;cursor:pointer}.idb-guia button:disabled{opacity:.4;cursor:default}" +
+    "idb-t{outline:2.5px solid #c2418f;outline-offset:5px;border-radius:3px;background:rgba(255,255,255,.28);-webkit-user-select:text!important;user-select:text!important;pointer-events:auto!important;cursor:text;min-width:1ch;caret-color:#c2418f;white-space:pre-wrap}idb-t:empty::before{content:'\\200b'}" +
+    "@media (max-width:480px){.idb-cinta{flex-wrap:nowrap!important;gap:6px!important}.idb-cinta button{flex:1 1 auto;font-size:13px!important;padding:0 9px!important;min-height:44px;white-space:nowrap}}" +
+    "body.idb-escribe :is(.idb-cinta,.idb-capa){visibility:hidden!important}.idb-bar{position:fixed;z-index:100000;width:max-content;max-width:min(94vw,400px);background:#fff;color:#3a1230;border-radius:18px;box-shadow:0 10px 34px rgba(58,18,48,.32);padding:8px;font:15px/1.3 Jost,system-ui,sans-serif;display:none}.idb-bar.on{display:block}.idb-bar .idb-campo-ed{display:block;margin:2px 4px 8px;font-size:.88rem;width:min(86vw,376px)}.idb-bar input{display:block;width:100%;font:16px Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:12px;padding:9px 11px;margin-top:4px;background:#fff}" +
+    ".idb-bar div{display:flex;gap:8px}.idb-bar button{flex:1;min-height:42px;border-radius:99px;border:1.5px solid #f3b6d9;background:#fff;color:#3a1230;padding:0 18px;font:600 15px Jost,system-ui,sans-serif;cursor:pointer;white-space:nowrap}.idb-bar .g{background:#fec0e7;border-color:#fec0e7}" +
+    ".idb-tache{position:absolute;width:44px;height:44px;margin:-14px -14px 0 0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;display:grid;place-items:center}.idb-tache::before{content:'×';width:27px;height:27px;border-radius:50%;background:#fff;color:#b3202e;border:1.5px solid #f0b9c4;box-shadow:0 2px 8px rgba(58,18,48,.25);display:grid;place-items:center;font:600 20px/1 Jost,system-ui,sans-serif}" +
+    ".idb-pil .idb-mano{touch-action:none;cursor:grab}.idb-lleva-ch{position:fixed;z-index:100002;pointer-events:none;background:#c2418f;color:#fff;border-radius:99px;padding:11px 18px;font:600 15px Jost,system-ui,sans-serif;transform:translate(-50%,-50%);box-shadow:0 10px 26px rgba(58,18,48,.35);max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.idb-raya{position:fixed;left:0;right:0;height:6px;margin-top:-3px;background:#c2418f;z-index:100001;pointer-events:none;box-shadow:0 0 0 3px rgba(255,255,255,.75)}body.idb-arrastra .idb-capa{visibility:hidden}";
   document.head.appendChild(css);
 
   function el(t, texto, clase){ var e = document.createElement(t); if(texto) e.textContent = texto; if(clase) e.className = clase; if(t === "button") e.type = "button"; return e; }
@@ -40,11 +47,21 @@ window.IDB_EDITOR = function(C, aviso){
   var tabs = el("div", "", "idb-tabs"), cuerpo = el("div", "", "idb-cuerpo"), pie = el("div", "", "idb-pie");
   var bR = el("button", "↺ Restaurar plantilla", "idb-rest"), bG = el("button", "Guardar cambios", "g"); cab.appendChild(bR); pie.appendChild(bG);
   [cab, tabs, cuerpo, pie].forEach(function(p){ caja.appendChild(p); }); document.body.appendChild(caja);
-  var cinta = el("div", "", "idb-ui idb-cinta"), listo = el("button", "Listo"); var est = el("span", "Toca cualquier texto o foto"), bCol = el("button", "Colores y letras"), bSob = el("button", "Abrir sobre"), bOrd = el("button", "Mover secciones"); listo.textContent = "Terminar"; cinta.appendChild(est); cinta.appendChild(bSob); cinta.appendChild(bCol); cinta.appendChild(bOrd); cinta.appendChild(listo); document.body.appendChild(cinta);
+  var cinta = el("div", "", "idb-ui idb-cinta"), listo = el("button", "Listo"); var guia = el("div", "", "idb-ui idb-guia"), des = el("button", "", "idb-des"), DICE = "Puedes editar cualquier texto: tócalo y escribe ahí mismo", est = el("span", DICE), bCol = el("button", "Colores y letras"), bSob = el("button", "Abrir sobre"), bOrd = el("button", "Mover secciones"); listo.textContent = "Terminar"; des.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>'; des.appendChild(document.createTextNode("Deshacer")); des.disabled = true; guia.appendChild(est); guia.appendChild(des); document.body.appendChild(guia);
+  cinta.appendChild(bSob); cinta.appendChild(bCol); cinta.appendChild(bOrd); cinta.appendChild(listo); document.body.appendChild(cinta);
 
   // Cada cambio se guarda solo, un momento después
   function salir(e){ e.preventDefault(); e.returnValue = ""; }   // avisa solo si hay cambios sin guardar
   function cambio(){ sucio = true; addEventListener("beforeunload", salir); vuelta++; bG.disabled = false; bG.textContent = "Guardar cambios"; estado("Guardando…"); clearTimeout(cambio.t); cambio.t = setTimeout(function(){ enviar(); }, 1100); }
+  // ---------- Deshacer ----------
+  var hist = [], serie = 0;
+  function recuerda(f, clave){ var u = hist[hist.length - 1]; if(clave && u && u.k === clave) return; hist.push({ f: f, k: clave }); if(hist.length > 80) hist.shift(); des.disabled = false; }
+  function recuerdaE(clave){ var a = Object.assign({}, E); recuerda(function(){ Object.assign(E, a); aplicarColor(); X.letras(E.ft, E.fx); }, clave); }
+  des.onclick = function(){
+    terminar(); var u = hist.pop(), dis = caja.classList.contains("on") && caja.contains(bR) && bR.style.display !== "none"; des.disabled = !hist.length; if(!u) return;
+    u.f(); if(dis) abrir("Diseño", true); else cerrar(); repasar(); cambio();
+  };
+  function repasar(){ marcarTocables(); if(window.IDB_CENTRAR) window.IDB_CENTRAR(); pildoras(); }
   function aplicarColor(){ X.letra(""); X.color(E.color); clearTimeout(aplicarColor.t); aplicarColor.t = setTimeout(function(){ X.letra(E.letra); pintarFilas(); }, 420); }
 
   // ---------- Colores: dos filas, como "Principal / Texto" ----------
@@ -75,9 +92,9 @@ window.IDB_EDITOR = function(C, aviso){
   var modoColor = "Espectro";
   function elegir(n, k){
     tabs.style.display = pie.style.display = "none"; bR.style.display = "none"; tit.textContent = n; cuerpo.innerHTML = ""; cuerpo.scrollTop = 0;
-    sub = true; var t2 = el("div", "", "idb-tabs idb-seg"), zona = el("div", "", "idb-zona"), abajo = el("div", "", "idb-abajo"), mu = el("i", "", "idb-muestra"), pts = el("div", "", "idb-puntos"), espera;
+    sub = true; serie++; var t2 = el("div", "", "idb-tabs idb-seg"), zona = el("div", "", "idb-zona"), abajo = el("div", "", "idb-abajo"), mu = el("i", "", "idb-muestra"), pts = el("div", "", "idb-puntos"), espera;
     function usar(h, ya){
-      E[k] = h; if(k === "color") E.letra = E.lc = ""; mu.style.background = h || actualDe(k); cambio();
+      recuerdaE("c" + serie); E[k] = h; if(k === "color") E.letra = E.lc = ""; mu.style.background = h || actualDe(k); cambio();
       clearTimeout(espera); espera = setTimeout(function(){ if(k === "color") aplicarColor(); else X.letra(E.letra); marcas(); }, ya ? 0 : 60);
     }
     function marcas(){ zona.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.value === E[k]); }); }
@@ -117,19 +134,21 @@ window.IDB_EDITOR = function(C, aviso){
     var l = X.LETRAS.filter(function(f){ return clave === "ft" || !f[4]; }).map(function(f){ return f[0]; });
     [""].concat(PRIMERO.filter(function(f){ return l.indexOf(f) >= 0; }), l.filter(function(f){ return PRIMERO.indexOf(f) < 0; })).forEach(function(f){ var o = el("option", f || "Original del diseño"); o.value = f; s.appendChild(o); });
     function ver(){ var f = X.LETRAS.filter(function(y){ return y[0] === E[clave]; })[0], o = document.querySelector(clave === "ft" ? ".idb-t,h2,.titulo" : ".idb-x,section p"); ej.style.fontFamily = f ? "'" + f[0] + "'," + f[2] : o ? getComputedStyle(o).fontFamily : ""; }
-    s.value = E[clave] || ""; s.onchange = function(){ E[clave] = s.value; X.letras(E.ft, E.fx); cambio(); ver(); }; ver();
+    s.value = E[clave] || ""; s.onchange = function(){ recuerdaE(); E[clave] = s.value; X.letras(E.ft, E.fx); cambio(); ver(); }; ver();
     g.appendChild(la); g.appendChild(s); g.appendChild(ej); return g;
   }
 
   // ---------- Secciones: agregar, duplicar y borrar ----------
   function ir(e){ setTimeout(function(){ var q = e.getBoundingClientRect(); scrollTo({ top: Math.max(0, q.top + scrollY - 70), behavior: "smooth" }); }, 30); }
-  var IDEAS = ["Nuestra historia", "Unas palabras", "Nuestros padres", "Nuestros padrinos", "Damas y caballeros", "Itinerario", "Menú", "Hospedaje", "Transporte", "Nuestra canción", "Regalos"];
+  // Ideas de cosas que la invitación no trae; en gris va un ejemplo de qué escribir
+  var IDEAS = [["Despedida de soltera", "Dónde será\nQuiénes van"], ["Despedida de soltero", "Dónde será\nQuiénes van"], ["Nuestra luna de miel", "Ej. Serán 10 días por el Caribe"], ["Transporte", "De dónde sale, a qué hora y a qué hora regresa"], ["Tornaboda", "Dónde sigue la fiesta y a qué hora"], ["Estacionamiento", "Si hay valet o dónde se pueden estacionar"], ["Cómo estará el clima", "Ej. Refresca en la noche, trae algo para cubrirte"], ["Qué hacer en la ciudad", "Lugares para comer y pasear"], ["En memoria de", "Los nombres de quienes los acompañan desde el cielo"], ["Preguntas frecuentes", "Ej. ¿Puedo llevar acompañante?"]];
   function campo(n, t, v, ay, max){ var l = el("label", n, "idb-campo-ed"), i = document.createElement(t); i.value = v || ""; i.placeholder = ay; i.maxLength = max; if(t === "textarea") i.rows = 4; l.appendChild(i); return [l, i]; }
   function formulario(tras, b){
     var d = b ? b.dato : {}; hoja(b ? "Editar sección" : "Agregar sección");
-    var a = campo("Título", "input", d.tit, "Ej. Transporte", 80), c = campo("Texto (un renglón por línea)", "textarea", d.txt, "Escribe aquí lo que quieras contar", 1500), e = campo("Botón (opcional)", "input", d.bt, "Ej. Ver mapa", 40), u = campo("Enlace del botón", "input", d.url, "https://", 500); u[1].inputMode = "url";
-    if(!b){ var ch = el("div", "", "idb-ideas"); IDEAS.forEach(function(t){ var q = el("button", t); q.onclick = function(){ a[1].value = t; c[1].focus(); }; ch.appendChild(q); }); cuerpo.appendChild(ch);
-      var qs = S.quitadas(); if(qs.length){ cuerpo.appendChild(el("h4", "Recuperar una que borraste")); var rc = el("div", "", "idb-ideas"); qs.forEach(function(z){ var q = el("button", z.nombre || S.nombre(z)); q.onclick = function(){ S.regresar(z); cambio(); cerrar(); marcarTocables(); pildoras(); ir(z.els[0]); }; rc.appendChild(q); }); cuerpo.appendChild(rc); } }
+    var a = campo("Título", "input", d.tit, "El título que tú quieras", 80), c = campo("Texto (un renglón por línea)", "textarea", d.txt, "Escribe aquí lo que quieras contar", 1500), e = campo("Botón (opcional)", "input", d.bt, "Ej. Ver mapa", 40), u = campo("Enlace del botón", "input", d.url, "https://", 500); u[1].inputMode = "url";
+    if(!b){ var ch = el("div", "", "idb-ideas"); IDEAS.forEach(function(t){ var q = el("button", t[0]); q.onclick = function(){ a[1].value = t[0]; c[1].placeholder = t[1]; c[1].focus(); }; ch.appendChild(q); }); cuerpo.appendChild(ch);
+      var qs = S.quitadas(); if(qs.length){ cuerpo.appendChild(el("h4", "Recuperar una que borraste")); var rc = el("div", "", "idb-ideas"); qs.forEach(function(z){ var q = el("button", z.nombre || S.nombre(z)); q.onclick = function(){ S.regresar(z); recuerda(function(){ S.quitar(z); }); cambio(); cerrar(); repasar(); ir(z.els[0]); }; rc.appendChild(q); }); cuerpo.appendChild(rc); }
+      var fu = S.fuera(); if(fu.length){ cuerpo.appendChild(el("h4", "Recuperar algo que quitaste")); var rf = el("div", "", "idb-ideas"); fu.forEach(function(z){ var q = el("button", z.nombre); q.onclick = function(){ S.meter(z.el); recuerda(function(){ S.sacar(z.el); }); cambio(); cerrar(); repasar(); ir(z.el); }; rf.appendChild(q); }); cuerpo.appendChild(rf); } }
     [a, c, e, u].forEach(function(z){ cuerpo.appendChild(z[0]); });
     var f = el("div", "", "idb-dos"), no = el("button", "Cancelar"), si = el("button", b ? "Listo" : "Agregar", "g"); no.onclick = cerrar;
     si.onclick = function(){
@@ -138,27 +157,40 @@ window.IDB_EDITOR = function(C, aviso){
       if(v.url && !/^https?:\/\//i.test(v.url)) v.url = "https://" + v.url;
       if(v.bt && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v.url)){ aviso("Pega el enlace del botón"); u[1].focus(); return; }
       if(!v.bt) v.url = "";
-      if(b){ Object.assign(b.dato, v); S.escribir(b); } else { b = S.agregar(tras, v); if(!b){ aviso("No se pudo agregar aquí"); return; } }
+      if(b){ var an = Object.assign({}, b.dato); recuerda(function(){ Object.assign(b.dato, an); S.escribir(b); }); Object.assign(b.dato, v); S.escribir(b); } else { b = S.agregar(tras, v); if(!b){ aviso("No se pudo agregar aquí"); return; } recuerda(function(){ S.quitar(b); }); }
       X.letras(E.ft, E.fx); X.letra(E.letra); cambio(); cerrar(); modo(true); ir(b.els[0]);
     };
     f.appendChild(no); f.appendChild(si); cuerpo.appendChild(f); caja.classList.add("on");
   }
 
-  // ---------- Mover secciones: se arrastran o se suben y bajan con las flechas ----------
-  function mover(b, paso){
-    var l = S.lista(), i = l.indexOf(b), j = i + paso; if(i < 0 || j < 0 || j >= l.length) return false;
-    l.splice(i, 1); l.splice(j, 0, b); S.reordenar(l); cambio(); return true;
+  // ---------- Mover secciones arrastrándolas ----------
+  function reordena(l){ var antes = S.lista(); if(l.every(function(b, i){ return b === antes[i]; })) return; recuerda(function(){ S.reordenar(antes); }); S.reordenar(l); cambio(); }
+  // Con la manita, sobre la misma invitación: la raya rosa dice dónde va a quedar
+  function arrastrar(b, ev){
+    ev.preventDefault(); var l = S.lista(), y = ev.clientY, xx = ev.clientX, donde = l.indexOf(b), ch = el("div", S.nombre(b), "idb-ui idb-lleva-ch"), ra = el("div", "", "idb-ui idb-raya"), vivo = true;
+    document.body.appendChild(ch); document.body.appendChild(ra); document.body.classList.add("idb-arrastra"); var hs = document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior = "auto";
+    function orilla(i){ if(i < l.length) return l[i].els[0].getBoundingClientRect().top; var u = l[i - 1].els; return u[u.length - 1].getBoundingClientRect().bottom; }
+    function paso(){
+      if(!vivo) return; var al = innerHeight, v = y < 130 ? -(130 - y) / 5 : y > al - 110 ? (y - al + 110) / 5 : 0; if(v) scrollBy(0, Math.max(-24, Math.min(24, v)));
+      var mejor = 1e9, i, d; for(i = 0; i <= l.length; i++){ d = Math.abs(orilla(i) - y); if(d < mejor){ mejor = d; donde = i; } }
+      ch.style.left = Math.max(90, Math.min(innerWidth - 90, xx)) + "px"; ch.style.top = y + "px"; ra.style.top = Math.max(60, Math.min(al - 8, orilla(donde))) + "px"; requestAnimationFrame(paso);
+    }
+    function va(m){ y = m.clientY; xx = m.clientX; }
+    function fin(m){
+      vivo = false; document.removeEventListener("pointermove", va); document.removeEventListener("pointerup", fin); document.removeEventListener("pointercancel", fin); ch.remove(); ra.remove(); document.body.classList.remove("idb-arrastra"); document.documentElement.style.scrollBehavior = hs;
+      if(m.type === "pointerup"){ var i = l.indexOf(b), n = l.slice(); n.splice(i, 1); n.splice(donde > i ? donde - 1 : donde, 0, b); reordena(n); }
+      pildoras(); ir(b.els[0]);
+    }
+    document.addEventListener("pointermove", va); document.addEventListener("pointerup", fin); document.addEventListener("pointercancel", fin); paso();
   }
   function ordenarHoja(){
-    hoja("Mueve tus secciones"); cuerpo.appendChild(el("p", "Arrastra desde ≡ o usa las flechas para poner cada sección a la altura que quieras."));
+    hoja("Mueve tus secciones"); cuerpo.appendChild(el("p", "Agarra una sección de la manita y arrástrala a donde la quieras."));
     var caj = el("div", "", "idb-orden"), l = S.lista(), filasO; cuerpo.appendChild(caj);
-    function flechas(){ filasO = Array.prototype.slice.call(caj.children); filasO.forEach(function(f, i){ f.sube.disabled = i === 0; f.baja.disabled = i === filasO.length - 1; }); }
-    function guardarOrden(){ flechas(); S.reordenar(filasO.map(function(f){ return f.b; })); cambio(); }
+    function guardarOrden(){ filasO = Array.prototype.slice.call(caj.children); reordena(filasO.map(function(f){ return f.b; })); }
     l.forEach(function(b){
-      var f = el("div", "", "idb-or"), asa = el("span", "≡", "idb-asa"), n = S.nombre(b); f.b = b; f.sube = el("button", "↑"); f.baja = el("button", "↓"); f.sube.setAttribute("aria-label", "Subir " + n); f.baja.setAttribute("aria-label", "Bajar " + n);
-      f.appendChild(asa); f.appendChild(el("b", n)); f.appendChild(f.sube); f.appendChild(f.baja); caj.appendChild(f);
-      f.sube.onclick = function(){ if(f.previousElementSibling){ caj.insertBefore(f, f.previousElementSibling); guardarOrden(); } };
-      f.baja.onclick = function(){ if(f.nextElementSibling){ caj.insertBefore(f.nextElementSibling, f); guardarOrden(); } };
+      var f = el("div", "", "idb-or"), asa = el("span", "✋", "idb-asa"), n = S.nombre(b); f.b = b; asa.tabIndex = 0; asa.setAttribute("role", "button"); asa.setAttribute("aria-label", "Mover " + n);
+      f.appendChild(asa); f.appendChild(el("b", n)); caj.appendChild(f);
+      asa.onkeydown = function(k){ var s = k.key === "ArrowUp" ? f.previousElementSibling : k.key === "ArrowDown" ? f.nextElementSibling : null; if(!s) return; k.preventDefault(); caj.insertBefore(k.key === "ArrowUp" ? f : s, k.key === "ArrowUp" ? s : f); asa.focus(); guardarOrden(); };
       asa.onpointerdown = function(ev){
         ev.preventDefault(); var y = ev.clientY, dedo = f.getBoundingClientRect().top - y, movio = false, t; f.classList.add("lleva");
         function sigue(){
@@ -174,7 +206,7 @@ window.IDB_EDITOR = function(C, aviso){
         document.addEventListener("pointermove", va); document.addEventListener("pointerup", suelta); document.addEventListener("pointercancel", suelta);
       };
     });
-    flechas(); var q = el("div", "", "idb-dos"), li = el("button", "Listo", "g"); li.onclick = function(){ cerrar(); pildoras(); }; q.appendChild(li); cuerpo.appendChild(q);
+    var q = el("div", "", "idb-dos"), li = el("button", "Listo", "g"); li.onclick = function(){ cerrar(); pildoras(); }; q.appendChild(li); cuerpo.appendChild(q);
   }
 
   // Abre el sobre sin salir de la edición
@@ -191,6 +223,7 @@ window.IDB_EDITOR = function(C, aviso){
     }
   }, actual = "Diseño";
   function abrir(n, quieto){
+    terminar();
     var alto = quieto ? cuerpo.scrollTop : 0; sub = false;
     actual = n || actual; tabs.style.display = pie.style.display = ""; bR.style.display = "none"; tit.textContent = actual === "Diseño" ? "Personaliza los colores y tipografías" : actual;
     tabs.style.display = "none"; quitarSel();
@@ -202,72 +235,138 @@ window.IDB_EDITOR = function(C, aviso){
   // ---------- Todo se edita tocándolo en la invitación ----------
   function editables(e){ return Array.prototype.filter.call(e.childNodes, function(n){ return n.nodeType === 3 && X.textoDe(n); }); }
   function quitarSel(){ document.querySelectorAll(".idb-sel").forEach(function(e){ e.classList.remove("idb-sel"); }); }
-  function estado(t){ est.textContent = t; clearTimeout(estado.t); if(t === "Guardado ✓") estado.t = setTimeout(function(){ est.textContent = "Toca cualquier texto o foto"; }, 2200); }
+  function estado(t){ est.textContent = t; clearTimeout(estado.t); if(t === "Guardado ✓") estado.t = setTimeout(function(){ est.textContent = DICE; }, 2200); }
   function botonSobre(){ return document.getElementById("abrir") || document.getElementById("sobre"); }
   function sobre(){ var a = botonSobre(); if(!a || !a.getClientRects().length) return null; var r = a; while(r.parentElement && r.parentElement !== document.body) r = r.parentElement; var c = getComputedStyle(r); return c.visibility !== "hidden" && +c.opacity > .1 && c.pointerEvents !== "none" ? r : null; }
   function marcarTocables(){ document.querySelectorAll("body *").forEach(function(e){ if(!e.classList.contains("idb-toca") && !e.closest(".idb-ui,.idb-nueva,.idb-barra,.idb-panel") && editables(e).length) e.classList.add("idb-toca"); }); }
   function modo(si){
+    terminar();
     tocando = si; document.body.classList.toggle("idb-tocar", si); cinta.classList.toggle("on", si && !caja.classList.contains("on")); quitarSel(); clearInterval(modo.t);
     if(si){ marcarTocables(); pildoras(); modo.t = setInterval(acomodar, 350); } else { capa.innerHTML = ""; piezas = []; caja.classList.remove("on"); }
+    if(si){ est.textContent = DICE; }
   }
-  listo.onclick = function(){ modo(false); if(sucio) enviar(); if(conColor && !E.color) setTimeout(function(){ location.reload(); }, 900); };
+  listo.onclick = function(){ terminar(); modo(false); if(sucio) enviar(); if(conColor && !E.color) setTimeout(function(){ location.reload(); }, 900); };
   bCol.onclick = function(){ abrir("Diseño"); }; bOrd.onclick = ordenarHoja; bSob.onclick = function(){ entrar(); setTimeout(function(){ marcarTocables(); pildoras(); }, 2600); };
 
   // Botones de cada sección, encima de la invitación (no mueven nada del diseño)
   var capa = el("div", "", "idb-ui idb-capa"), piezas = []; document.body.appendChild(capa);
   function pildoras(){
     capa.innerHTML = ""; piezas = [];
-    S.lista().forEach(function(b, i, todas){
-      var p = el("div", "", "idb-pil"), q;
-      [["↑", -1, "Subir sección"], ["↓", 1, "Bajar sección"]].forEach(function(f){ var g = el("button", f[0], "idb-fl"); g.setAttribute("aria-label", f[2]); g.disabled = f[1] < 0 ? i === 0 : i === todas.length - 1; g.onclick = function(){ if(mover(b, f[1])){ pildoras(); ir(b.els[0]); } }; p.appendChild(g); });
-      if(S.duplicable(b)){ q = el("button", "Duplicar"); q.onclick = function(){ var c = S.duplicar(b); if(!c) return; X.letra(E.letra); marcarTocables(); cambio(); pildoras(); ir(c.els[0]); aviso("Sección duplicada"); }; p.appendChild(q); }
-      q = el("button", "Borrar", "idb-rojo"); q.onclick = function(){ b.nombre = S.nombre(b); var antes = S.esNueva(b) ? b.dato : null, prev = S.lista()[S.lista().indexOf(b) - 1]; S.quitar(b); cambio(); pildoras(); deshacer(b, antes, prev); }; p.appendChild(q);
+    S.lista().forEach(function(b){
+      var p = el("div", "", "idb-pil"), q = el("button", "✋ Mover", "idb-mano"); q.onpointerdown = function(ev){ arrastrar(b, ev); }; q.setAttribute("aria-label", "Mover " + S.nombre(b)); q.onkeydown = function(k){ if(k.key === "Enter" || k.key === " "){ k.preventDefault(); ordenarHoja(); } }; p.appendChild(q);
+      if(S.esNueva(b)){ q = el("button", "Escribir más"); q.onclick = function(){ formulario(null, b); }; p.appendChild(q); }
+      if(S.duplicable(b)){ q = el("button", "Duplicar"); q.onclick = function(){ var c = S.duplicar(b); if(!c) return; recuerda(function(){ S.quitar(c); }); X.letra(E.letra); cambio(); repasar(); ir(c.els[0]); aviso("Sección duplicada"); }; p.appendChild(q); }
+      q = el("button", "Borrar", "idb-rojo"); q.onclick = function(){
+        b.nombre = S.nombre(b); var dato = S.esNueva(b) ? b.dato : null, l = S.lista(), prev = l[l.indexOf(b) - 1] || l[1]; S.quitar(b);
+        recuerda(function(){ if(dato) S.agregar(prev, dato); else S.regresar(b); }); cambio(); repasar(); estado("Borraste “" + b.nombre + "”. Si fue sin querer, toca Deshacer.");
+      }; p.appendChild(q);
       var m = el("button", "+ Agregar sección", "idb-mas-b"); m.onclick = function(){ formulario(b); };
       capa.appendChild(p); capa.appendChild(m); piezas.push([b, p, m]);
+      // Un tachecito en cada cosa de la sección
+      S.partes(b).forEach(function(e){ var t = el("button", "", "idb-tache"); t.setAttribute("aria-label", "Quitar " + (e.textContent.replace(/\s+/g, " ").trim().slice(0, 40) || "foto")); t.onclick = function(){ quitarParte(e); }; capa.appendChild(t); piezas.push([b, t, null, e]); });
     });
     acomodar();
   }
+  function quitarParte(e){ if(!S.sacar(e)) return false; recuerda(function(){ S.meter(e); }); cambio(); repasar(); return true; }
   function acomodar(){
-    if(!tocando) return; var s = sobre(), o = capa.getBoundingClientRect(); bSob.style.display = s ? "" : "none"; capa.style.display = s || caja.classList.contains("on") ? "none" : ""; if(s || caja.classList.contains("on")) return;
+    if(!tocando) return; var s = sobre(), o; bSob.style.display = s ? "" : "none"; capa.style.display = s || caja.classList.contains("on") ? "none" : ""; if(s || caja.classList.contains("on")) return;
     o = capa.getBoundingClientRect();
-    piezas.forEach(function(z){ var a = z[0].els[0].getBoundingClientRect(), f = z[0].els[z[0].els.length - 1].getBoundingClientRect(); z[1].style.top = a.top - o.top + 22 + "px"; z[2].style.top = f.bottom - o.top + "px"; });
+    piezas.map(function(z){   // primero se mide todo y luego se acomoda, para que no se trabe
+      if(z[3]){ var q = z[3].getBoundingClientRect(); return [q.width ? q.top - o.top : null, Math.min(q.right, o.right - 16) - o.left]; }
+      return [z[0].els[0].getBoundingClientRect().top - o.top + 22, z[0].els[z[0].els.length - 1].getBoundingClientRect().bottom - o.top];
+    }).forEach(function(m, i){
+      var z = piezas[i]; if(z[3]){ z[1].style.display = m[0] === null ? "none" : ""; z[1].style.top = m[0] + "px"; z[1].style.left = Math.min(m[1] - 30 + (z[3].tagName === "P" ? 20 : 0), innerWidth - 46) + "px"; } else { z[1].style.top = m[0] + "px"; z[2].style.top = m[1] + "px"; }
+    });
   }
-  var lazo = el("div", "", "idb-ui idb-cinta"), dT = el("span"), dB = el("button", "Deshacer"); lazo.style.zIndex = 100001; lazo.appendChild(dT); lazo.appendChild(dB); document.body.appendChild(lazo);
-  function deshacer(b, dato, prev){
-    dT.textContent = "Borraste “" + (b.nombre || "la sección") + "”"; lazo.classList.add("on"); clearTimeout(deshacer.t); deshacer.t = setTimeout(function(){ lazo.classList.remove("on"); }, 7000);
-    dB.onclick = function(){ lazo.classList.remove("on"); if(dato && prev) b = S.agregar(prev, dato) || b; else S.regresar(b); cambio(); marcarTocables(); pildoras(); ir(b.els[0]); };
+
+  // ---------- Escribir directo sobre la invitación ----------
+  var ed = null, bar = el("div", "", "idb-ui idb-bar"); document.body.appendChild(bar);
+  bar.addEventListener("mousedown", function(ev){ if(ev.target.tagName !== "INPUT") ev.preventDefault(); });
+  bar.addEventListener("focusout", soltar);
+  function soltar(){ var z = ed; setTimeout(function(){ var a = document.activeElement; if(z && ed === z && a !== z.s && !bar.contains(a) && document.hasFocus()) terminar(); }, 160); }
+  function valor(z){ return z.s.textContent.replace(/[\s\u200b]+/g, " ").trim().slice(0, 600); }
+  function solo(e, n){ return Array.prototype.every.call(e.childNodes, function(c){ return c === n || c.nodeType === 8 || (c.nodeType === 3 && !c.nodeValue.trim()) || (c.nodeType === 1 && !c.textContent.trim() && !c.querySelector("img")); }); }
+  // e: elemento · n: su pedacito de texto · d: ficha del texto · op: { nueva: sección agregada }
+  function directo(e, n, d, op){
+    terminar(); quitarSel(); op = op || {}; var s = document.createElement("idb-t"), a = document.createTextNode(/^\s/.test(n.nodeValue) ? " " : ""), c = document.createTextNode(/\s$/.test(n.nodeValue) ? " " : ""), z;
+    s.textContent = n.nodeValue.replace(/[\s\u200b]+/g, " ").trim(); s.setAttribute("contenteditable", "plaintext-only"); if(s.contentEditable !== "plaintext-only") s.setAttribute("contenteditable", "true");
+    s.setAttribute("role", "textbox"); s.setAttribute("aria-label", "Escribe el texto"); s.spellcheck = false;
+    n.parentNode.insertBefore(a, n); n.parentNode.insertBefore(s, n); n.parentNode.insertBefore(c, n); n.remove();
+    z = ed = { e: e, n: n, d: d, s: s, a: a, c: c, antes: d.t, op: op }; z.vi = valor(z);
+    s.onkeydown = function(k){ k.stopPropagation(); if(k.key === "Enter" || k.key === "Escape"){ k.preventDefault(); terminar(); } else if(k.key === " " && s.closest("button")){ k.preventDefault(); document.execCommand("insertText", false, "\u00a0"); } };
+    s.onkeyup = function(k){ if(k.key === " " && s.closest("button")) k.preventDefault(); };
+    s.onpaste = function(k){ k.preventDefault(); document.execCommand("insertText", false, (k.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ")); };
+    s.oninput = function(){ if(!sucio){ sucio = true; addEventListener("beforeunload", salir); } }; s.onblur = soltar;
+    bar.innerHTML = ""; var lk = op.nueva ? (e.closest("a") ? { ahora: op.nueva.dato.url } : null) : F.enlace(e);
+    if(lk){
+      var mapa = /maps|goo\.gl/i.test(lk.ahora) || /llegar|mapa|maps|ubicaci/i.test(e.textContent), u = campo(mapa ? "Link de Google Maps" : "Link que abre este botón", "input", lk.ahora, mapa ? "Pega aquí el link de Google Maps" : "https://", 500); u[1].inputMode = "url"; u[1].onfocus = function(){ u[1].select(); };
+      u[1].onkeydown = function(k){ if(k.key === "Enter"){ k.preventDefault(); terminar(); } }; bar.appendChild(u[0]); z.lk = lk; z.u = u[1];
+    }
+    var f = el("div"), no = el("button", "Quitar"), si = el("button", "Listo", "g"); no.onclick = function(){ s.textContent = ""; terminar(); }; si.onclick = function(){ terminar(); }; f.appendChild(no); f.appendChild(si); bar.appendChild(f);
+    document.body.classList.add("idb-escribe"); bar.classList.add("on"); s.focus({ preventScroll: true });
+    var g = getSelection(), r = document.createRange(); r.selectNodeContents(s); r.collapse(false); g.removeAllRanges(); g.addRange(r);
+    (function sigue(){ if(ed !== z) return; pegar(z); requestAnimationFrame(sigue); })();
+    setTimeout(function(){ if(ed !== z || sobre()) return; var q = s.getBoundingClientRect(), v = vista(); if(q.top < v[0] + 70) scrollBy({ top: q.top - v[0] - 90, behavior: "smooth" }); else if(q.bottom + bar.offsetHeight + 24 > v[1]) scrollBy({ top: q.bottom + bar.offsetHeight + 30 - v[1], behavior: "smooth" }); }, 380);
+  }
+  function vista(){ var v = window.visualViewport; return v ? [v.offsetTop, v.offsetTop + v.height] : [0, innerHeight]; }
+  function pegar(z){
+    var q = z.s.getBoundingClientRect(), v = vista(), w = bar.offsetWidth, h = bar.offsetHeight, y = q.bottom + 13; if(y + h > v[1] - 6) y = q.top - h - 13; y = Math.max(v[0] + 60, Math.min(v[1] - h - 6, y));
+    bar.style.top = y + "px"; bar.style.left = Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2)) + "px";
+  }
+  function terminar(){
+    if(!ed) return; var z = ed, v = valor(z), b = z.op.nueva, hubo = false; ed = null; z.a.remove(); z.c.remove(); z.s.replaceWith(z.n); bar.classList.remove("on"); document.body.classList.remove("idb-escribe");
+    var link = null; if(z.lk){ link = z.u.value.trim(); if(link && !/^https?:\/\//i.test(link)) link = "https://" + link; if(link === z.lk.ahora) link = null; else if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(link)){ aviso("Revisa el link: no parece completo"); link = null; } }
+    if(b){
+      if(v !== z.vi || link){ var an = Object.assign({}, b.dato); recuerda(function(){ Object.assign(b.dato, an); S.escribir(b); }); X.ponerTexto(z.d, v); S.leer(b); if(link) b.dato.url = link; S.escribir(b); hubo = true; }
+    } else {
+      if(v !== z.vi){
+        hubo = true; var ob = z.e.closest("a") && solo(z.e.closest("a"), z.e) ? z.e.closest("a") : z.e;
+        if(!v && solo(z.e, z.n) && S.sacar(ob)) recuerda(function(){ S.meter(ob); });
+        else { X.ponerTexto(z.d, v); recuerda(function(){ X.ponerTexto(z.d, z.antes); }); }
+      }
+      if(link){ var va = z.lk.ahora; F.cambiarEnlace(z.lk, link); recuerda(function(){ F.cambiarEnlace(z.lk, va); }); hubo = true; aviso("Link guardado ✓"); }
+    }
+    if(hubo){ cambio(); repasar(); } else if(sucio && !enviando) cambio();
   }
 
   // ¿Qué tocó? Primero el texto exacto; si no, la foto que hay ahí
   function arriba(e){ while(e.parentElement && e.parentElement !== document.body && e.parentElement.tagName !== "MAIN") e = e.parentElement; return e; }
   function textoEn(x, y, raiz){
-    var mejor = null, area = 1e12, rg = document.createRange();
+    textoEn.n = editables(raiz)[0]; var mejor = null, area = 1e12, rg = document.createRange();
     var fijo = getComputedStyle(raiz).position === "fixed";
     raiz.querySelectorAll(".idb-toca").forEach(function(e){
       if(!e.getClientRects().length || (fijo && e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return;
-      editables(e).forEach(function(n){ rg.selectNodeContents(n); Array.prototype.forEach.call(rg.getClientRects(), function(q){ if(x >= q.left - 7 && x <= q.right + 7 && y >= q.top - 5 && y <= q.bottom + 5 && q.width * q.height < area){ mejor = e; area = q.width * q.height; } }); });
+      editables(e).forEach(function(n){ rg.selectNodeContents(n); Array.prototype.forEach.call(rg.getClientRects(), function(q){ if(x >= q.left - 7 && x <= q.right + 7 && y >= q.top - 5 && y <= q.bottom + 5 && q.width * q.height < area){ mejor = e; textoEn.n = n; area = q.width * q.height; } }); });
     });
     return mejor || (raiz.classList.contains("idb-toca") ? raiz : null);
   }
   document.addEventListener("click", function(ev){
     if(!tocando || !ev.isTrusted && !window.IDB_PRUEBA || ev.target.closest(".idb-ui,.idb-barra,.idb-panel,#musica,.musica,#toast")) return;
-    ev.preventDefault(); ev.stopPropagation();
+    ev.preventDefault(); ev.stopPropagation(); if(ev.target.closest("idb-t")) return; terminar();
     var x = ev.clientX, y = ev.clientY, raiz = arriba(ev.target), t, f;
-    var nv = ev.target.closest(".idb-nueva"); if(nv && ev.target.closest(".idb-linea,h2,.titulo")){ formulario(null, S.de(nv)); return; }
-    if((t = textoEn(x, y, raiz))){ escribir(t); return; }
+    var nv = ev.target.closest(".idb-nueva"); if(nv && (f = ev.target.closest(".idb-linea,h2,.titulo"))){
+      var w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT), k, m = null; while((k = w.nextNode())) if(!m || k.nodeValue.length > m.nodeValue.length) m = k;
+      if(m) directo(m.parentElement, m, { nodo: m, crudo: m.nodeValue, n: 1 }, { nueva: S.de(nv) }); return;
+    }
+    // Tocó el dibujito de un botón: es lo mismo que tocar su texto
+    if(!(t = textoEn(x, y, raiz)) && (f = ev.target.closest("a[href],button")) && !f.querySelector("img")){ t = f.classList.contains("idb-toca") ? f : f.querySelector(".idb-toca"); if(t) textoEn.n = editables(t)[0]; }
+    if(t && textoEn.n){
+      // Dentro de un botón del formulario o de un dibujo no se puede escribir directo: ahí sí sale el cuadro
+      if(t.closest("form button") || t.namespaceURI !== "http://www.w3.org/1999/xhtml" || !X.textoDe(textoEn.n)) escribir(t); else directo(t, textoEn.n, X.textoDe(textoEn.n)); return;
+    }
     var dd = document.getElementById("d"); if(dd && ["d", "h", "m", "s"].some(function(i){ var n = document.getElementById(i), q = n && n.getBoundingClientRect(); return q && x > q.left - 14 && x < q.right + 14 && y > q.top - 10 && y < q.bottom + 10; })){ fecha(); return; }
     if((f = F.en(x, y, raiz))) cambiarFoto(f);
   }, true);
 
-  function hoja(t){ sub = false; quitarSel(); tabs.style.display = pie.style.display = "none"; bR.style.display = "none"; tit.textContent = t; cuerpo.innerHTML = ""; cuerpo.scrollTop = 0; cinta.classList.remove("on"); caja.classList.add("on"); acomodar(); }
+  function hoja(t){ terminar(); sub = false; quitarSel(); tabs.style.display = pie.style.display = "none"; bR.style.display = "none"; tit.textContent = t; cuerpo.innerHTML = ""; cuerpo.scrollTop = 0; cinta.classList.remove("on"); caja.classList.add("on"); acomodar(); }
   function dos(a, fa, b, fb){ var f = el("div", "", "idb-dos"), p = el("button", a), q = el("button", b, "g"); p.onclick = fa; q.onclick = fb; f.appendChild(p); f.appendChild(q); cuerpo.appendChild(f); return q; }
   function escribir(e){
     hoja("Cambia el texto"); e.classList.add("idb-sel");
-    var ns = editables(e), lk = F.enlace(e), primero;
-    ns.forEach(function(n, i){ var d = X.textoDe(n), a = document.createElement("textarea"); a.maxLength = 600; a.value = d.t !== undefined && d.t !== null ? d.t : d.o; a.rows = Math.min(5, Math.ceil(a.value.length / 38) || 1); a.setAttribute("aria-label", "Texto " + (i + 1)); a.oninput = function(){ X.ponerTexto(d, a.value.replace(/\s+/g, " ").trim()); cambio(); }; cuerpo.appendChild(a); primero = primero || a; });
+    var ns = editables(e), lk = F.enlace(e), primero, k = "s" + ++serie, av = ns.map(function(n){ return X.textoDe(n).t; }); function guarda(){ recuerda(function(){ ns.forEach(function(n, i){ X.ponerTexto(X.textoDe(n), av[i]); }); }, k); }
+    ns.forEach(function(n, i){ var d = X.textoDe(n), a = document.createElement("textarea"); a.maxLength = 600; a.value = d.t !== undefined && d.t !== null ? d.t : d.o; a.rows = Math.min(5, Math.ceil(a.value.length / 38) || 1); a.setAttribute("aria-label", "Texto " + (i + 1)); a.oninput = function(){ guarda(); X.ponerTexto(d, a.value.replace(/\s+/g, " ").trim()); cambio(); }; cuerpo.appendChild(a); primero = primero || a; });
     if(lk){ var u = campo("Enlace que abre este botón", "input", lk.ahora, "https://", 500); u[1].inputMode = "url"; u[1].onchange = function(){ var v = u[1].value.trim(); if(v && !/^https?:\/\//i.test(v)) v = "https://" + v; if(v && !/^https?:\/\/[^\s]+\.[^\s]+/i.test(v)){ aviso("Revisa el enlace"); return; } F.cambiarEnlace(lk, v); cambio(); }; cuerpo.appendChild(u[0]); }
     if(e.closest("form") && e.closest("button") && C.datos.confirmar !== false){ var w = campo("WhatsApp donde llegan las confirmaciones", "input", C.datos.whatsapp, "Ej. 52 961 123 4567", 20); w[1].inputMode = "tel"; w[1].onchange = function(){ var v = w[1].value.replace(/\D/g, ""); if(v.length === 10) v = "52" + v; if(v.length < 10){ aviso("Revisa el número"); return; } C.datos.whatsapp = v; extra.whatsapp = v; cambio(); }; cuerpo.appendChild(w[0]); }
-    dos("Texto original", function(){ ns.forEach(function(n){ X.ponerTexto(X.textoDe(n), null); }); cambio(); escribir(e); }, "Listo", cerrar);
+    dos("Texto original", function(){ guarda(); ns.forEach(function(n){ X.ponerTexto(X.textoDe(n), null); }); cambio(); escribir(e); }, "Listo", cerrar);
     if(primero) primero.focus({ preventScroll: true });
     setTimeout(function(){ if(!sobre()){ var q = e.getBoundingClientRect(); scrollBy({ top: q.top - 90, behavior: "smooth" }); } }, 60);
   }
@@ -277,11 +376,12 @@ window.IDB_EDITOR = function(C, aviso){
   // ---------- Fotos y fondos ----------
   function cambiarFoto(f){
     hoja("Cambia la foto"); var v = document.createElement("img"), l = el("label", "Elegir foto", "idb-elige"), i = document.createElement("input"); v.className = "idb-vista"; v.alt = ""; v.src = f.ahora; i.type = "file"; i.accept = "image/*"; l.appendChild(i); cuerpo.appendChild(v); cuerpo.appendChild(l);
-    dos("Foto original", function(){ F.cambiar(f, 0); v.src = f.ahora; cambio(); }, "Listo", cerrar);
+    function guarda(){ var id = F.fotos()[f.k] || 0; recuerda(function(){ F.cambiar(f, id); }); }
+    dos("Foto original", function(){ guarda(); F.cambiar(f, 0); v.src = f.ahora; cambio(); }, "Listo", cerrar);
     i.onchange = function(){
       var a = i.files[0]; if(!a) return; l.firstChild.nodeValue = "Subiendo…"; i.disabled = true;
       achicar(a).then(function(d){ return fetch(C.api + "editar-foto.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug: C.slug, token: C.token, foto: d }) }); })
-        .then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error); F.cambiar(f, r.id); v.src = f.ahora; cambio(); l.firstChild.nodeValue = "Elegir otra"; })
+        .then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error); guarda(); F.cambiar(f, r.id); v.src = f.ahora; cambio(); l.firstChild.nodeValue = "Elegir otra"; })
         .catch(function(e){ aviso(e && e.message && e.message !== "Failed to fetch" ? e.message : "No se pudo subir la foto"); l.firstChild.nodeValue = "Elegir foto"; }).then(function(){ i.disabled = false; i.value = ""; });
     };
   }
@@ -303,7 +403,7 @@ window.IDB_EDITOR = function(C, aviso){
 
   // ---------- Guardar y restaurar ----------
   function enviar(ok){
-    clearTimeout(cambio.t); if(enviando){ repetir = ok || true; return; } enviando = true; var v = vuelta;
+    clearTimeout(cambio.t); if(ed && !ok){ cambio.t = setTimeout(function(){ enviar(); }, 1500); return; } if(enviando){ repetir = ok || true; return; } enviando = true; var v = vuelta;
     bG.disabled = true; bG.textContent = "Guardando…";
     fetch(C.api + "editar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ slug: C.slug, token: C.token, estilo: E, textos: X.cambios(), secciones: S.estado(), fotos: F.fotos(), enlaces: F.enlaces() }, extra)) })
       .then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error || "No se pudo guardar"); if(v === vuelta){ sucio = false; removeEventListener("beforeunload", salir); bG.textContent = "Guardado ✓"; estado("Guardado ✓"); } if(typeof ok === "function") ok(); })
@@ -312,6 +412,6 @@ window.IDB_EDITOR = function(C, aviso){
   }
   bG.onclick = function(){ enviar(function(){ aviso("Cambios guardados ✓"); cerrar(); }); };
   // Regresa colores y letras a los de la plantilla; lo escrito y las secciones no se tocan
-  bR.onclick = function(){ E.color = E.letra = E.lc = E.ft = E.fx = ""; aplicarColor(); X.letras("", ""); cambio(); abrir("Diseño"); aviso("Colores y letras originales"); };
-  return function(){ modo(true); abrir(); };
+  bR.onclick = function(){ recuerdaE(); E.color = E.letra = E.lc = E.ft = E.fx = ""; aplicarColor(); X.letras("", ""); cambio(); abrir("Diseño"); aviso("Colores y letras originales"); };
+  return function(){ modo(true); };
 };

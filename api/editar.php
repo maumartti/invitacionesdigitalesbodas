@@ -13,7 +13,8 @@ if ($slug === '' || $token === '') responder_json(['ok' => false, 'error' => 'Da
 
 try {
     $pdo = bd();
-    $st = $pdo->prepare('SELECT id, token_edicion, pagada, datos FROM invitaciones WHERE slug = ?');
+    $pdo->beginTransaction();   // para no pisar la foto, el video o la canción que se guarden al mismo tiempo
+    $st = $pdo->prepare('SELECT id, token_edicion, pagada, datos FROM invitaciones WHERE slug = ? FOR UPDATE');
     $st->execute([$slug]);
     $inv = $st->fetch();
     if (!$inv || !hash_equals((string)$inv['token_edicion'], hash('sha256', $token))) responder_json(['ok' => false, 'error' => 'Este enlace no permite editar'], 403);
@@ -38,6 +39,7 @@ try {
     $wa = preg_replace('/\D/', '', is_string($p['whatsapp'] ?? null) ? $p['whatsapp'] : '');
     if (strlen($wa) >= 10 && strlen($wa) <= 15) $d['whatsapp'] = $wa;
     $pdo->prepare('UPDATE invitaciones SET datos = ? WHERE id = ?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $inv['id']]);
+    $pdo->commit();
     responder_json(['ok' => true]);
 } catch (Throwable $e) {
     error_log('editar.php: ' . $e->getMessage());
