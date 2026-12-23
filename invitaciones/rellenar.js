@@ -47,7 +47,7 @@
     rio:"río", musica:"música", pelicula:"película", peliculas:"películas", cafe:"café", ultima:"última", ultimo:"último", unica:"única", unico:"único",
     increible:"increíble", facil:"fácil", dificil:"difícil", rapido:"rápido", magico:"mágico", magica:"mágica", romantico:"romántico", romantica:"romántica",
     sabado:"sábado", miercoles:"miércoles", proposito:"propósito", compania:"compañía", vehiculo:"vehículo", ingles:"inglés", frances:"francés",
-    mexico:"México", cancun:"Cancún", merida:"Mérida", queretaro:"Querétaro", leon:"León", yucatan:"Yucatán", michoacan:"Michoacán", tulum:"Tulum",
+    mexico:"México", oaxaca:"Oaxaca", coctel:"cóctel", camion:"camión", avion:"avión", codigo:"código", telefono:"teléfono", habitacion:"habitación", cancun:"Cancún", merida:"Mérida", queretaro:"Querétaro", leon:"León", yucatan:"Yucatán", michoacan:"Michoacán", tulum:"Tulum",
     habia:"había", tenia:"tenía", sabia:"sabía", queria:"quería", decia:"decía", vivia:"vivía", habiamos:"habíamos", teniamos:"teníamos",
     estabamos:"estábamos", ibamos:"íbamos", eramos:"éramos", pidio:"pidió", dio:"dio", conocio:"conoció", llego:"llegó",
     invito:"invitó", empezo:"empezó", sorprendio:"sorprendió", arrodillo:"arrodilló", aceptacion:"aceptación", graduacion:"graduación", 
@@ -219,6 +219,7 @@
       // Colores: blanco para la novia, el de las damas si lo dijeron, y los demás libres
       txt($(".nota", vest), "El blanco y sus tonos están reservados para la novia." + (D.damas_color ? " Las damas van de " + colorDamas(D.damas_color) + "." : "") + " Todos los colores restantes están disponibles.");
       txt($(".reveal h3", vest), VESTIMENTA[0]);
+      $$(".colores", vest).forEach(ocultar);
       $$(".dress > div", vest).forEach(function(c){ ocultar($("h3", c)); ocultar($("p", c)); });   // los dibujos son los del diseño
     }
 
@@ -329,7 +330,10 @@
 
   var DISENOS = { "mariana-y-diego": rosaRomantica };
   if(DISENOS[C.diseno]) DISENOS[C.diseno]();
+  else if(window.IDB_LLENAR) window.IDB_LLENAR({ C: C, D: D, $: $, $$: $$, txt: txt, ocultar: ocultar, lineas: lineas, mapa: mapa, hora12: hora12, nombre: nombre, pulir: pulir, inicial: inicial,
+    fechaLarga: fechaLarga, cap: function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, vestimenta: VESTIMENTA, tipoCeremonia: tipoCeremonia, colorDamas: colorDamas });
   $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
+  if(window.IDB_EST) window.IDB_EST.textos(D.textos);
 
   // ---------- Barra de la pareja, parte borrosa y pago ----------
   if(!C.duena) return;
@@ -365,6 +369,11 @@
     var bg = document.createElement("button"); bg.textContent = "Enviar general";
     var bp = document.createElement("button"); bp.textContent = "Enviar con nombre y pases";
     barra.appendChild(bg); barra.appendChild(bp);
+    // Color, letras y textos (editor.js)
+    if(window.IDB_EST){
+      var be = document.createElement("button"), abrirEditor = null; be.textContent = "Editar colores, letras y textos"; barra.appendChild(be);
+      be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
+    }
     document.body.appendChild(barra);
     // Ventanita para armar el enlace
     var cajaEnv = document.createElement("div"); cajaEnv.className = "idb-panel idb-enviar oculto";
@@ -417,8 +426,10 @@
   // Sin pagar: desde "¿Dónde y cuándo?" (también esa sección) hacia abajo se ve borroso.
   // Para apagarlo mientras se revisa el contenido: false
   var BORROSO = true;
-  var corte = $("#eventos");
-  var secciones = $$("body > section, body > header, body > footer, body > .creditos");
+  var corte = $("#eventos") || $("#ubicacion");
+  // Diseños sin esos nombres: la sección que se titula "Dónde y cuándo"
+  if(!corte) $$("h2").some(function(h){ if(/^\s*¿?\s*d[oó]nde y cu[aá]ndo/i.test(h.textContent)){ corte = h.closest("section"); return true; } return false; });
+  var secciones = $$("body > section, body > main > *, body > header, body > footer, body > .creditos");
   var desde = corte ? secciones.indexOf(corte) : -1;
   if(desde < 0) desde = Math.ceil(secciones.length / 2);
   while(desde < secciones.length - 1 && secciones[desde].style.display === "none") desde++;   // si esa no aparece, empieza en la que sigue

@@ -1,0 +1,34 @@
+<?php
+// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…] }
+// Guarda el color, las letras y los textos que cambió la pareja. Solo con su clave y con la invitación ya pagada.
+require __DIR__ . '/lib/formulario.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') responder_json(['ok' => false, 'error' => 'Usa POST'], 405);
+$crudo = file_get_contents('php://input');
+if (strlen($crudo) > 400 * 1024) responder_json(['ok' => false, 'error' => 'Son demasiados cambios'], 413);
+$p = json_decode($crudo, true);
+$slug = is_array($p) && is_string($p['slug'] ?? null) ? $p['slug'] : '';
+$token = is_array($p) && is_string($p['token'] ?? null) ? $p['token'] : '';
+if ($slug === '' || $token === '') responder_json(['ok' => false, 'error' => 'Datos inválidos'], 400);
+
+try {
+    $pdo = bd();
+    $st = $pdo->prepare('SELECT id, token_edicion, pagada, datos FROM invitaciones WHERE slug = ?');
+    $st->execute([$slug]);
+    $inv = $st->fetch();
+    if (!$inv || !hash_equals((string)$inv['token_edicion'], hash('sha256', $token))) responder_json(['ok' => false, 'error' => 'Este enlace no permite editar'], 403);
+    if ((int)$inv['pagada'] !== 1) responder_json(['ok' => false, 'error' => 'Podrás editarla cuando esté pagada'], 402);
+
+    $d = json_decode((string)$inv['datos'], true);
+    if (!is_array($d)) responder_json(['ok' => false, 'error' => 'Esta invitación no se puede editar'], 400);
+    unset($d['estilo'], $d['textos']);
+    $estilo = limpiar_estilo($p['estilo'] ?? null);
+    $textos = limpiar_textos($p['textos'] ?? null);
+    if ($estilo) $d['estilo'] = $estilo;
+    if ($textos) $d['textos'] = $textos;
+    $pdo->prepare('UPDATE invitaciones SET datos = ? WHERE id = ?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $inv['id']]);
+    responder_json(['ok' => true]);
+} catch (Throwable $e) {
+    error_log('editar.php: ' . $e->getMessage());
+    responder_json(['ok' => false, 'error' => 'No se pudo guardar. Intenta de nuevo.'], 500);
+}

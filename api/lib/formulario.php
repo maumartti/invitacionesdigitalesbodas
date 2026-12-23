@@ -8,6 +8,21 @@ require_once __DIR__ . '/bd.php';
 // 'demo' = nombres de la pareja de ejemplo dentro del código del diseño (se cambian por los del cliente).
 const DISENOS_FORMULARIO = [
     'mariana-y-diego' => ['nombre' => 'Rosa romántica minimalista', 'demo' => 'Mariana & Diego'],
+    'paulina-y-adrian' => ['nombre' => 'Europeo', 'demo' => 'Paulina & Adrián'],
+    'valeria-y-emiliano' => ['nombre' => 'Dorado floral', 'demo' => 'Valeria & Emiliano'],
+    'renata-y-emilio' => ['nombre' => 'Otoño', 'demo' => 'Renata & Emilio'],
+    'julia-y-matias' => ['nombre' => 'Verde selva', 'demo' => 'Julia & Matías'],
+    'ximena-y-joaquin' => ['nombre' => 'Natural verde olivo', 'demo' => 'Ximena & Joaquín'],
+    'itzel-y-santiago' => ['nombre' => 'Maya Quintana Roo', 'demo' => 'Itzel & Santiago'],
+    'regina-y-tomas' => ['nombre' => 'Playero', 'demo' => 'Regina & Tomás'],
+    'daniela-y-alejandro' => ['nombre' => 'Arena', 'demo' => 'Daniela & Alejandro'],
+    'sofia-y-mateo' => ['nombre' => 'Jardín', 'demo' => 'Sofía & Mateo'],
+    'isabela-y-rodrigo' => ['nombre' => 'De gala', 'demo' => 'Isabela & Rodrigo'],
+    'lucia-y-andres' => ['nombre' => 'Estilo Hobbiton', 'demo' => 'Lucía & Andrés'],
+    'camila-y-sebastian' => ['nombre' => 'Rosas rojas', 'demo' => 'Camila & Sebastián'],
+    'fernanda-y-patricio' => ['nombre' => 'Estilo Irlanda', 'demo' => 'Fernanda & Patricio'],
+    'elena-y-nicolas' => ['nombre' => 'Safari de amor', 'demo' => 'Elena & Nicolás'],
+    'natalia-y-gabriel' => ['nombre' => 'Boda navideña', 'demo' => 'Natalia & Gabriel'],
 ];
 
 const PAQUETES = [
@@ -126,8 +141,26 @@ function limpiar_datos(array $d): array {
         'limite' => $limite,
         'adultos' => !empty($d['adultos']),
         'hashtag' => limpiar_hashtag($d['hashtag'] ?? ''),
-        'color' => in_array($d['color'] ?? '', ['rojo', 'amarillo', 'azul', 'naranja', 'verde', 'morado', 'cafe'], true) ? $d['color'] : '',
+        'color' => in_array($d['color'] ?? '', ['rojo', 'amarillo', 'azul', 'naranja', 'verde', 'morado', 'cafe', 'rosa'], true) ? $d['color'] : '',
     ];
+}
+
+// Lo que la pareja cambia después de pagar (editar.php)
+const LETRAS_EDITOR = ['Great Vibes', 'Pinyon Script', 'Dancing Script', 'Parisienne', 'Alex Brush', 'Allura', 'Sacramento', 'Playfair Display', 'Cormorant Garamond', 'Lora',
+    'Cinzel', 'Italiana', 'Marcellus', 'EB Garamond', 'Montserrat', 'Inter', 'Nunito', 'Source Sans 3', 'Outfit', 'Jost'];
+function limpiar_estilo($e): array {
+    if (!is_array($e)) return [];
+    $hex = function ($v) { return is_string($v) && preg_match('/^#[0-9a-f]{6}$/i', $v) ? strtolower($v) : ''; };
+    $letra = function ($v) { return in_array($v, LETRAS_EDITOR, true) ? $v : ''; };
+    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
+    return implode('', $r) === '' ? [] : $r;
+}
+function limpiar_textos($t): array {
+    return lista($t, 200, function ($x) {
+        if (!is_array($x)) return null;
+        $o = txt($x['o'] ?? '', 1000); $n = (int)($x['n'] ?? 0);
+        return $o === '' || $n < 1 || $n > 500 ? null : ['o' => $o, 'n' => $n, 't' => txt($x['t'] ?? '', 600)];
+    });
 }
 
 function limpiar_hashtag($v): string {

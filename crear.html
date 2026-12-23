@@ -320,13 +320,28 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 <script>
 (function(){
   var DISENOS = {
-    "mariana-y-diego": { nombre: "Rosa romántica minimalista", img: "img/disenos/rosa.jpg" }
+    "mariana-y-diego": { nombre: "Rosa romántica minimalista", img: "img/disenos/rosa.jpg" },
+    "paulina-y-adrian": { nombre: "Europeo", img: "img/disenos/paris.jpg" },
+    "valeria-y-emiliano": { nombre: "Dorado floral", img: "img/disenos/dorado.jpg" },
+    "renata-y-emilio": { nombre: "Otoño", img: "img/disenos/otono.jpg" },
+    "julia-y-matias": { nombre: "Verde selva", img: "img/disenos/selva.jpg" },
+    "ximena-y-joaquin": { nombre: "Natural verde olivo", img: "img/disenos/olivo.jpg" },
+    "itzel-y-santiago": { nombre: "Maya Quintana Roo", img: "img/disenos/maya.jpg" },
+    "regina-y-tomas": { nombre: "Playero", img: "img/disenos/mar.jpg" },
+    "daniela-y-alejandro": { nombre: "Arena", img: "img/disenos/cancun.jpg" },
+    "sofia-y-mateo": { nombre: "Jardín", img: "img/disenos/jardin.jpg" },
+    "isabela-y-rodrigo": { nombre: "De gala", img: "img/disenos/gala.jpg" },
+    "lucia-y-andres": { nombre: "Estilo Hobbiton", img: "img/disenos/elegante.jpg" },
+    "camila-y-sebastian": { nombre: "Rosas rojas", img: "img/disenos/rosas.jpg" },
+    "fernanda-y-patricio": { nombre: "Estilo Irlanda", img: "img/disenos/irlanda.jpg" },
+    "elena-y-nicolas": { nombre: "Safari de amor", img: "img/disenos/safari.jpg" },
+    "natalia-y-gabriel": { nombre: "Boda navideña", img: "img/disenos/navidad.jpg" }
   };
   var q = new URLSearchParams(location.search);
   var diseno = DISENOS[q.get("diseno")] ? q.get("diseno") : "mariana-y-diego";
 
   // El color ya lo eligieron afuera, en la página o en la invitación: llega en el enlace
-  var COLORES = ["rojo", "morado", "azul", "amarillo", "verde", "cafe"];
+  var COLORES = ["rojo", "morado", "azul", "amarillo", "verde", "cafe", "naranja", "rosa"];
   var color = COLORES.indexOf(q.get("color")) >= 0 ? q.get("color") : "";
   var f = document.getElementById("f"), pasos = Array.prototype.slice.call(document.querySelectorAll(".paso"));
   var actual = 0, ULTIMO = 8, fotos = [];

@@ -940,6 +940,8 @@ section{position:relative;padding:110px 22px;overflow:hidden}
     <p class="cierre">Como el sol y la luna en el cielo maya, nos encontramos para caminar juntos por siempre. Gracias por ser parte de nuestra historia.</p>
   </div>
 </section>
+<style>.haz-la-tuya{text-align:center;padding:34px 22px 30px;position:relative;z-index:2}.haz-la-tuya a{display:inline-block;background:#fec0e7;color:#3a1230;text-decoration:none;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:.04em;padding:14px 30px;border-radius:99px;box-shadow:0 8px 22px rgba(58,18,48,.16)}</style>
+<div class="haz-la-tuya"><a href="../crear.html?diseno=itzel-y-santiago">Haz la tuya</a></div>
 <div class="creditos">Invitación creada con amor por <a href="../index.html">invitacionesdigitalesbodas.mx</a><span class="corazon-verde" aria-hidden="true">♥</span></div>
 
 <audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
@@ -954,7 +956,7 @@ section{position:relative;padding:110px 22px;overflow:hidden}
 
   // --- Personalización por enlace: ?invitado=Familia%20Pérez&pases=3 ---
   var q = new URLSearchParams(location.search);
-  var invitado = q.get("invitado") || "Familia Canché";
+  var invitado = q.get("invitado") || "";
   var pases = Math.max(1, Math.min(20, parseInt(q.get("pases"), 10) || 4));
   
   
@@ -1147,7 +1149,7 @@ section{position:relative;padding:110px 22px;overflow:hidden}
     e.preventDefault();
     var si = form.asiste.value.indexOf("Sí") === 0;
     var msg = "💌 Confirmación boda Itzel & Santiago\n\n" +
-      "Invitado: " + invitado + "\n" +
+      "Invitado: " + (invitado || "-") + "\n" +
       "Nombre: " + form.nombre.value + "\n" +
       "Respuesta: " + form.asiste.value + "\n" +
       (si ? "Personas: " + form.pases.value + " de " + pases + "\n" +
