@@ -162,6 +162,25 @@ function limpiar_textos($t): array {
         return $o === '' || $n < 1 || $n > 500 ? null : ['o' => $o, 'n' => $n, 't' => txt($x['t'] ?? '', 600)];
     });
 }
+// Secciones quitadas, duplicadas y agregadas (secciones.js)
+function limpiar_secciones($s): array {
+    if (!is_array($s)) return [];
+    $clave = function ($v) { $v = txt($v, 160); return preg_match('/^[\w:#.\- ]+$/u', $v) ? $v : ''; };
+    $q = lista($s['q'] ?? null, 60, $clave);
+    $mas = lista($s['mas'] ?? null, 40, function ($x) use ($clave) {
+        if (!is_array($x)) return null;
+        $r = ['id' => txt($x['id'] ?? '', 8), 'tras' => $clave($x['tras'] ?? '')];
+        if (!preg_match('/^n\d+$/', $r['id'])) return null;
+        if (($x['de'] ?? '') !== '') {
+            $r['de'] = $clave($x['de']);
+            $r['t'] = array_map(function ($t) { return txt($t, 1000); }, array_slice(array_values(is_array($x['t'] ?? null) ? $x['t'] : []), 0, 400));
+            return $r['de'] === '' ? null : $r;
+        }
+        $r += ['m' => $clave($x['m'] ?? ''), 'tit' => txt($x['tit'] ?? '', 80), 'txt' => txt($x['txt'] ?? '', 1500), 'bt' => txt($x['bt'] ?? '', 40), 'url' => url_ok($x['url'] ?? '')];
+        return $r['tit'] === '' && $r['txt'] === '' ? null : $r;
+    });
+    return $q || $mas ? ['q' => $q, 'mas' => $mas] : [];
+}
 
 function limpiar_hashtag($v): string {
     $h = mb_substr(preg_replace('/[^\p{L}\p{N}_]/u', '', is_scalar($v) ? (string)$v : '') ?? '', 0, 40);

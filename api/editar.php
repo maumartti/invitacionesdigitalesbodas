@@ -1,5 +1,5 @@
 <?php
-// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…] }
+// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…], secciones:{q, mas} }
 // Guarda el color, las letras y los textos que cambió la pareja. Solo con su clave y con la invitación ya pagada.
 require __DIR__ . '/lib/formulario.php';
 
@@ -21,11 +21,13 @@ try {
 
     $d = json_decode((string)$inv['datos'], true);
     if (!is_array($d)) responder_json(['ok' => false, 'error' => 'Esta invitación no se puede editar'], 400);
-    unset($d['estilo'], $d['textos']);
+    unset($d['estilo'], $d['textos'], $d['secciones']);
     $estilo = limpiar_estilo($p['estilo'] ?? null);
     $textos = limpiar_textos($p['textos'] ?? null);
     if ($estilo) $d['estilo'] = $estilo;
     if ($textos) $d['textos'] = $textos;
+    $secciones = limpiar_secciones($p['secciones'] ?? null);
+    if ($secciones) $d['secciones'] = $secciones;
     $pdo->prepare('UPDATE invitaciones SET datos = ? WHERE id = ?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $inv['id']]);
     responder_json(['ok' => true]);
 } catch (Throwable $e) {

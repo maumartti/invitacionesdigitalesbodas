@@ -328,12 +328,14 @@
     txt($("section.final p"), (D.novia + " & " + D.novio).toUpperCase());
   }
 
+  if(window.IDB_SEC) window.IDB_SEC.marcar();
   var DISENOS = { "mariana-y-diego": rosaRomantica };
   if(DISENOS[C.diseno]) DISENOS[C.diseno]();
   else if(window.IDB_LLENAR) window.IDB_LLENAR({ C: C, D: D, $: $, $$: $$, txt: txt, ocultar: ocultar, lineas: lineas, mapa: mapa, hora12: hora12, nombre: nombre, pulir: pulir, inicial: inicial,
     fechaLarga: fechaLarga, cap: function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, vestimenta: VESTIMENTA, tipoCeremonia: tipoCeremonia, colorDamas: colorDamas });
   $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
   if(window.IDB_EST) window.IDB_EST.textos(D.textos);
+  if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
 
   // ---------- Barra de la pareja, parte borrosa y pago ----------
   if(!C.duena) return;
@@ -371,7 +373,7 @@
     barra.appendChild(bg); barra.appendChild(bp);
     // Color, letras y textos (editor.js)
     if(window.IDB_EST){
-      var be = document.createElement("button"), abrirEditor = null; be.textContent = "Editar colores, letras y textos"; barra.appendChild(be);
+      var be = document.createElement("button"), abrirEditor = null; be.textContent = "Editar mi invitación"; barra.appendChild(be);
       be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
     }
     document.body.appendChild(barra);

@@ -201,7 +201,16 @@
   function ponerTexto(x, t){ x.t = t; x.nodo.nodeValue = t === undefined || t === null ? x.crudo : x.crudo.replace(/^(\s*)[\s\S]*?(\s*)$/, function(m, a, b){ return a + t + b; }); }
   function textos(l){ prepararTextos(); (l || []).forEach(function(c){ var x = nodos.filter(function(y){ return y.o === c.o && y.n === c.n; })[0]; if(x) ponerTexto(x, c.t); }); }
 
+  // ---------- Para las secciones copiadas o nuevas (secciones.js) ----------
+  function clonado(e, c){   // la copia recuerda los colores y tamaños originales
+    var a = [e].concat([].slice.call(e.querySelectorAll("*"))), b = [c].concat([].slice.call(c.querySelectorAll("*")));
+    a.forEach(function(x, i){ if(elems && elems.get(x)) elems.set(b[i], elems.get(x)); if(medidas && medidas.get(x)) medidas.set(b[i], medidas.get(x)); });
+  }
+  function sumar(n){ prepararTextos(); if(n.parentElement.closest(FUERA)) return; var o = n.nodeValue.replace(/\s+/g, " ").trim(); if(o) porNodo.set(n, { nodo: n, o: o, n: 0, crudo: n.nodeValue }); }
+  function textoNuevo(e){ if(!clases) return; e.classList.add("idb-x"); medidas.set(e, parseFloat(getComputedStyle(e).fontSize)); }
+
   window.IDB_EST = {
+    clonado: clonado, sumar: sumar, textoNuevo: textoNuevo,
     fijo: !!FIJOS[DIS], LETRAS: LETRAS, cargar: cargar, color: color, letra: letra, letras: letras, textos: textos, ponerTexto: ponerTexto,
     textoDe: function(n){ prepararTextos(); return porNodo.get(n); },
     cambios: function(){ return (nodos || []).filter(function(x){ return x.t !== undefined && x.t !== null && x.t !== x.o; }).map(function(x){ return { o: x.o, n: x.n, t: x.t }; }); },
