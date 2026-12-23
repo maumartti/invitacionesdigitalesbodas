@@ -415,8 +415,8 @@
   window.addEventListener("scroll", function(){ otros.classList.toggle("on", window.scrollY > window.innerHeight * 0.8); }, { passive: true });
 
   // Sin pagar: desde "¿Dónde y cuándo?" (también esa sección) hacia abajo se ve borroso.
-  // APAGADO mientras se revisa el contenido. Para prenderlo: true
-  var BORROSO = false;
+  // Para apagarlo mientras se revisa el contenido: false
+  var BORROSO = true;
   var corte = $("#eventos");
   var secciones = $$("body > section, body > header, body > footer, body > .creditos");
   var desde = corte ? secciones.indexOf(corte) : -1;
