@@ -335,6 +335,13 @@
     fechaLarga: fechaLarga, cap: function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, vestimenta: VESTIMENTA, tipoCeremonia: tipoCeremonia, colorDamas: colorDamas });
   $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
   if(C.video && window.IDB_SEC) window.IDB_SEC.video(C.video);
+  // La música empieza con el mismo toque que abre el sobre, y el símbolo ♫ la pausa y la sigue
+  (function(){
+    var m = $("#cancion"), s = $("#abrir") || $("#sobre"), n = $("#musica"); if(!m || !s) return;
+    function pinta(){ [n, C.diseno === "renata-y-emilio" ? $("#tocadiscos") : null].forEach(function(e){ if(e) e.classList.toggle("sonando", !m.paused); }); }
+    m.addEventListener("play", pinta); m.addEventListener("pause", pinta);
+    s.addEventListener("click", function(){ if(m.paused){ var p = m.play(); if(p && p.catch) p.catch(pinta); } }, { once: true });
+  })();
   if(window.IDB_EST) window.IDB_EST.textos(D.textos);
   if(window.IDB_FOT) window.IDB_FOT.aplicar(D.fotos_ed, D.enlaces, C.api);
   if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
@@ -513,7 +520,7 @@
       var xm = document.createElement("button"), hm = document.createElement("h3"), pm = document.createElement("p"), um = document.createElement("ul"), qm = document.createElement("div"), gm = document.createElement("button"), sm = document.createElement("span");
       xm.type = gm.type = "button"; xm.className = "idb-cerrar"; xm.textContent = "×"; xm.setAttribute("aria-label", "Cerrar"); xm.onclick = function(){ cm.classList.add("oculto"); };
       hm.textContent = "Cambia a Premium por solo " + solo; pm.textContent = "Ya pagaste Esencial, así que solo pagas la diferencia. Todo lo que ya editaste se queda igual."; hm.style.padding = "0 26px"; pm.style.display = "block";
-      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 10 versiones de tu invitación en otros colores, cada una con su enlace", "Tu invitación dura 1 año después del evento", "Tu canción: la pides por WhatsApp y en 24 horas te mandamos tu link, ya con la canción"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
+      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 10 versiones de tu invitación en otros colores, cada una con su enlace", "Tu invitación dura 1 año después del evento", "Tu canción favorita, con un botón para escucharla en Spotify"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
       qm.className = "idb-paq"; qm.style.gridTemplateColumns = "1fr"; gm.className = "dest"; sm.className = "idb-elegir"; sm.style.marginTop = "0"; sm.textContent = "Pagar " + solo + " y cambiar"; gm.style.padding = "8px"; gm.appendChild(sm); gm.onclick = function(){ pagar("premium", gm); }; qm.appendChild(gm);
       [xm, hm, pm, um, qm].forEach(function(e){ cm.appendChild(e); }); if(C.prueba){ var zm = document.createElement("div"); zm.className = "idb-mini"; zm.textContent = "Modo de prueba: no se cobra dinero real."; cm.appendChild(zm); }
       document.body.appendChild(cm); window.IDB_MEJORAR = bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });

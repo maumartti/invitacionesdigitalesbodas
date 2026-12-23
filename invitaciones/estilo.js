@@ -137,7 +137,8 @@
   function luzDe(e){ var m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).color); return m && m[4] !== "0" ? aLch(+m[1], +m[2], +m[3]) : null; }
   // ¿La sección tiene fondo claro? Se sabe porque su texto normal es oscuro
   function claraLa(e){ var s = e.closest("section,.papel,header,footer") || document.body, o = 0, c = 0; [].slice.call(s.querySelectorAll("p,h2,h3")).slice(0, 14).forEach(function(p){ if(chicas.get(p)) return; var l = luzDe(p); if(l) l[0] < .58 ? o++ : l[0] > .75 && c++; }); return o > 0 && c === 0; }
-  function poner(e, c, svg){ e.setAttribute("data-idb-letra", e.style.color || "1"); if(svg) e.style.setProperty("fill", c, "important"); else { e.style.setProperty("color", c, "important"); e.style.setProperty("-webkit-text-fill-color", c, "important"); } }
+  function poner(e, c, svg){ if(e.matches("a.idb-lee")){ var q = e.closest(".idb-nueva"); q = q && q.querySelector("p.idb-linea"); if(q) e.style.setProperty("--idb-k", getComputedStyle(q).color); return; }   // botón de una sección nueva: siempre como su texto
+    e.setAttribute("data-idb-letra", e.style.color || "1"); if(svg) e.style.setProperty("fill", c, "important"); else { e.style.setProperty("color", c, "important"); e.style.setProperty("-webkit-text-fill-color", c, "important"); } }
   function letra(hex){ if(window.IDB_CABE) window.IDB_CABE.soltar();
     var quitar = document.querySelectorAll("[data-idb-letra]");
     quitar.forEach(function(e){ var v = e.getAttribute("data-idb-letra"); e.style.removeProperty("color"); e.style.removeProperty("-webkit-text-fill-color"); e.style.removeProperty("fill"); e.style.removeProperty("font-weight"); if(v !== "1") e.style.setProperty("color", v); e.removeAttribute("data-idb-letra"); });

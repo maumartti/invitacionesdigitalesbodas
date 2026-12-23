@@ -1,8 +1,7 @@
-/* Cuadro "Completa tu Premium": hasta 20 fotos, el video de la pareja y su canción. Solo lo ve la pareja, ya pagada. */
+/* Cuadro "Fotos, video y canción": hasta 20 fotos, el video de la pareja y el enlace de su canción. Solo lo ve la pareja, ya pagada. */
 window.IDB_PREMIUM = function(C, aviso, boton){
-  var MAX = 20, fotos = (C.fotos_ids || []).slice(), video = C.video || "", can = C.cancion || { pedida: "", lista: false }, cambio = false, ocupado = 0, caja = null;
+  var MAX = 20, fotos = (C.fotos_ids || []).slice(), video = C.video || "", can = C.cancion || { nombre: "", url: "" }, cambio = false, ocupado = 0, caja = null;
   function el(t, x, c){ var e = document.createElement(t); if(x) e.textContent = x; if(c) e.className = c; if(t === "button") e.type = "button"; return e; }
-  function falta(){ return fotos.length <= 10 && !video || !video || !can.pedida; }
   function rotulo(){ boton.textContent = "Fotos, video y canción"; }
   rotulo();
   var css = el("style"); css.className = "idb-css";
@@ -70,17 +69,16 @@ window.IDB_PREMIUM = function(C, aviso, boton){
     [h, p, hueco, av, l, q].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
   }
 
-  // ---------- Canción: la pareja la pide y el negocio la sube ----------
+  // ---------- Canción: un botón en la invitación que abre su canción en Spotify ----------
   function bloqueCancion(){
-    var s = el("section"), h = el("h4", "Canción"), p = el("p"), i = el("input"), b = el("a", "Pedir mi canción por WhatsApp", "g"); i.type = "text"; i.maxLength = 160; i.placeholder = "Nombre de la canción y artista"; i.setAttribute("aria-label", "Nombre de la canción y artista"); i.value = can.pedida; b.target = "_blank"; b.rel = "noopener"; b.setAttribute("role", "button");
-    function pinta(){ p.textContent = can.lista ? "¡Listo! Tu canción ya suena en tu invitación. Si quieres otra, pídela aquí." : can.pedida ? "Ya la pediste. En 24 horas la agregamos y te mandamos por WhatsApp tu link, ya con la canción." : "1. Escribe tu canción y el artista. 2. Toca el botón y mándanos el mensaje por WhatsApp. En 24 horas la agregamos y te mandamos tu link, ya con la canción."; rotulo(); }
-    function liga(){ b.href = "https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Ya pagué mi paquete Premium 💍\nQuiero esta canción: " + i.value.trim() + "\nMi invitación: " + C.publica); }
-    i.oninput = liga; liga();
-    b.onclick = function(ev){
-      var t = i.value.trim(); if(!t){ ev.preventDefault(); i.focus(); aviso("Escribe la canción y el artista"); return; }
-      pide("cancion", { pedida: t }).then(function(){ can = { pedida: t, lista: false }; pinta(); aviso("Canción pedida ✓"); }, mal);   // WhatsApp se abre con el mismo toque
-    };
-    [h, p, i, b].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
+    var s = el("section"), h = el("h4", "Nuestra canción"), p = el("p"), i = el("input"), u = el("input"), b = el("button", "Poner nuestra canción", "g"), q = el("button", "Quitar canción", "quita");
+    i.type = u.type = "text"; i.maxLength = 160; u.maxLength = 300; i.placeholder = "Nombre de la canción y artista"; u.placeholder = "Pega aquí el enlace de Spotify"; i.setAttribute("aria-label", i.placeholder); u.setAttribute("aria-label", "Enlace de Spotify"); u.inputMode = "url"; u.autocomplete = "off"; i.value = can.nombre; u.value = can.url;
+    function pinta(){ p.textContent = can.url ? "¡Listo! Tus invitados la escuchan con el botón “Escuchar en Spotify”." : "En Spotify busca tu canción, toca Compartir y luego Copiar enlace. Pégalo aquí."; b.textContent = can.url ? "Cambiar canción" : "Poner nuestra canción"; q.style.display = can.url ? "" : "none"; }
+    function tras(){ var S = window.IDB_SEC, l = S ? S.lista() : [], r = l.filter(function(x){ return /historia|palabras/i.test(S.nombre(x)); }).pop() || l[1] || l[0]; return r ? r.k : ""; }
+    function manda(url){ b.disabled = q.disabled = true; return pide("cancion", { nombre: i.value.trim(), url: url, tras: tras() }).then(function(r){ can = { nombre: i.value.trim(), url: r.url }; u.value = r.url; cambio = true; pinta(); aviso(r.url ? "Tu canción ya está ✓" : "Canción quitada"); }, mal).then(function(){ b.disabled = q.disabled = false; }); }
+    b.onclick = function(){ if(!i.value.trim()){ i.focus(); aviso("Escribe la canción y el artista"); return; } if(!u.value.trim()){ u.focus(); aviso("Pega el enlace de Spotify"); return; } manda(u.value.trim()); };
+    q.onclick = function(){ if(confirm("¿Quitar “Nuestra canción” de tu invitación?")) manda(""); };
+    [h, p, i, u, b, q].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
   }
 
   // ---------- Otras versiones: la misma invitación en otros colores, cada una con su enlace ----------

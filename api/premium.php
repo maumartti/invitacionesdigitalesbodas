@@ -1,8 +1,8 @@
 <?php
-// Paquete Premium: hasta 20 fotos en la galería, el video y la canción que pide la pareja.
+// Paquete Premium: hasta 20 fotos en la galería, el video y el enlace de la canción de la pareja.
 // POST con encabezados X-Slug y X-Clave (la clave de la pareja).
 //   ?accion=fotos          { fotos: [números en su orden] }
-//   ?accion=cancion        { pedida: "Canción – Artista" }
+//   ?accion=cancion        { nombre: "Canción · Artista", url: enlace de Spotify, tras: sección de arriba }   (url vacía = quitarla)
 //   ?accion=quitar-video
 //   ?accion=guardar-version { nombre }, usar-version { id }, quitar-version { id }   → otros colores, cada uno con su enlace
 //   ?accion=iniciar|pedazo|terminar   → subir el video (lib/archivos.php)
@@ -35,12 +35,22 @@ try {
         cambiar_datos($id, function ($d) use ($ids) { $d['fotos'] = $ids; return $d; });
         responder_json(['ok' => true, 'fotos' => $ids]);
     }
-    if ($accion === 'cancion') {
-        $p = json_decode(file_get_contents('php://input'), true);
-        $t = txt($p['pedida'] ?? '', 160);
-        if ($t === '') responder_json(['ok' => false, 'error' => 'Escribe la canción y el artista'], 400);
-        cambiar_datos($id, function ($d) use ($t) { $c = is_array($d['cancion'] ?? null) ? $d['cancion'] : []; if (($c['pedida'] ?? '') !== $t) { $c['pedida'] = $t; $c['fecha'] = date('Y-m-d H:i'); $c['falta'] = true; } $d['cancion'] = $c; return $d; });
-        responder_json(['ok' => true]);
+    if ($accion === 'cancion') {   // un botón que abre la canción en Spotify: aquí no se guarda ni se toca la grabación
+        $p = json_decode(file_get_contents('php://input'), true); $p = is_array($p) ? $p : [];
+        $nombre = txt($p['nombre'] ?? '', 160); $url = enlace_spotify($p['url'] ?? ''); $quita = ($p['url'] ?? '') === '';
+        if (!$quita && $nombre === '') responder_json(['ok' => false, 'error' => 'Escribe la canción y el artista'], 400);
+        if (!$quita && $url === '') responder_json(['ok' => false, 'error' => 'Ese no es el enlace de una canción de Spotify. En Spotify toca Compartir y luego Copiar enlace.'], 400);
+        cambiar_datos($id, function ($d) use ($nombre, $url, $quita, $p) {
+            $s = is_array($d['secciones'] ?? null) ? $d['secciones'] : []; $mas = is_array($s['mas'] ?? null) ? array_values($s['mas']) : []; $i = lugar_cancion($d);
+            if ($quita) { if ($i >= 0) array_splice($mas, $i, 1); }
+            elseif ($i >= 0) { $mas[$i]['txt'] = $nombre; $mas[$i]['url'] = $url; }
+            else {
+                $n = 0; foreach (array_merge($mas, is_array($s['p'] ?? null) ? $s['p'] : []) as $x) $n = max($n, (int)substr((string)($x['id'] ?? 'n0'), 1));
+                $mas[] = ['id' => 'n' . ($n + 1), 'tras' => $p['tras'] ?? '', 'm' => '', 'tit' => 'Nuestra canción', 'txt' => $nombre, 'bt' => 'Escuchar en Spotify', 'url' => $url];
+            }
+            $s['mas'] = $mas; $s = limpiar_secciones($s); if ($s) $d['secciones'] = $s; else unset($d['secciones']); return $d;
+        });
+        responder_json(['ok' => true, 'url' => $url]);
     }
     if (in_array($accion, ['guardar-version', 'usar-version', 'quitar-version'], true)) {
         $p = json_decode(file_get_contents('php://input'), true);

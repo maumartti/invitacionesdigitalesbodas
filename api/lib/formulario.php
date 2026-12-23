@@ -213,6 +213,18 @@ function limpiar_secciones($s): array {
     return $q || $mas || $o || $f || $d || $p ? ['o' => $o, 'q' => $q, 'f' => $f, 'd' => $d, 'p' => $p, 'mas' => $mas] : [];
 }
 
+// Enlace de una canción en Spotify: queda limpio, sin los datos de quien lo compartió. '' si no es una canción
+function enlace_spotify($u): string {
+    $u = trim(is_scalar($u) ? (string)$u : '');
+    if (preg_match('#(?:open\.spotify\.com/(?:intl-[a-z-]+/)?track/|spotify:track:)([A-Za-z0-9]{22})(?![A-Za-z0-9])#', $u, $m)) return 'https://open.spotify.com/track/' . $m[1];
+    return preg_match('#https://spotify\.link/([A-Za-z0-9]{4,40})(?![A-Za-z0-9])#', $u, $m) ? 'https://spotify.link/' . $m[1] : '';
+}
+// La sección "Nuestra canción" es una sección agregada más: se escribe encima, se mueve y se quita como todas
+function lugar_cancion(array $d): int {
+    foreach (is_array($d['secciones']['mas'] ?? null) ? $d['secciones']['mas'] : [] as $i => $x) if (enlace_spotify($x['url'] ?? '') !== '') return (int)$i;
+    return -1;
+}
+
 function limpiar_hashtag($v): string {
     $h = mb_substr(preg_replace('/[^\p{L}\p{N}_]/u', '', is_scalar($v) ? (string)$v : '') ?? '', 0, 40);
     return $h === '' ? '' : '#' . $h;
