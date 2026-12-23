@@ -53,9 +53,6 @@ input.mal{border-color:var(--err)}
 .quitar{border:0;background:none;color:var(--suave);font-size:1.4rem;cursor:pointer;padding:0 6px}
 .agregar{margin-top:10px;border:1.5px dashed var(--rosa-txt);background:none;color:var(--rosa-txt);border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}
 .opcional{display:inline-block;font-size:.75rem;background:var(--rosa-2);color:var(--rosa-txt);border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle;font-family:Jost,sans-serif}
-.diseno{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:20px;padding:12px;margin:18px 0}
-.diseno img{width:92px;height:150px;object-fit:cover;border-radius:12px}
-.diseno b{font:400 1.25rem 'Bodoni Moda',serif;display:block}
 .lista-ok{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
 .lista-ok li{display:flex;gap:10px}.lista-ok li:before{content:"✓";color:var(--rosa-txt);font-weight:600}
 .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
@@ -73,9 +70,6 @@ input.mal{border-color:var(--err)}
 .hito>h3{font:500 1rem Jost,sans-serif;margin:14px 0 0;color:var(--rosa-txt)}
 .hito .fila3 label{margin-top:10px}
 .ya-creada{background:var(--rosa-2);border:1px solid var(--linea);border-radius:16px;padding:12px 16px;margin:0 0 6px;font-weight:500}
-.colores-f{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
-.colores-f button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--linea);cursor:pointer;padding:0}
-.colores-f button.on{box-shadow:0 0 0 2.5px var(--tinta)}
 .tel{display:grid;grid-template-columns:112px 1fr;gap:8px}
 .sugeridos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .sugeridos button{border:1.5px solid var(--linea);background:var(--rosa-2);color:var(--tinta);border-radius:99px;padding:7px 12px;font:inherit;font-size:.88rem;cursor:pointer}
@@ -90,9 +84,6 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 .reloj-sel select{text-align:center;font-size:1.15rem;padding:12px 6px}
 .reloj-caja .btn{width:100%;margin-top:14px}
 .error{color:var(--err);font-size:.9rem;margin-top:14px;min-height:1px}
-.gratis{background:var(--rosa-2);border:1px solid var(--linea);border-radius:18px;padding:14px 16px;margin:0}
-.lista-ok li.gratis{display:block}.lista-ok li.gratis:before{content:none}
-.gratis b{display:block;font:400 1.25rem 'Bodoni Moda',serif;margin-bottom:4px}
 @media (max-width:420px){.fila{grid-template-columns:1fr}.renglon:not(.it):not(.hotel){grid-template-columns:1fr auto}.renglon:not(.it):not(.hotel)>:nth-child(2){grid-column:1}.renglon:not(.it):not(.hotel) .quitar{grid-row:1/3;grid-column:2}.renglon.it{grid-template-columns:104px 1fr auto}}
 </style>
 </head>
@@ -112,12 +103,9 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 <section class="paso" data-paso="0">
   <h1>Haz tu <em>invitación</em></h1>
   <p class="sub">Contesta el formulario para llenar tu invitación. Todo lo puedes cambiar después, cuando quieras.</p>
-  <div class="diseno" id="diseno"><img alt=""><div><small class="nota">Diseño elegido</small><b></b><a href="index.html#disenos">Cambiar diseño</a></div></div>
-  <p class="nota" style="margin:0 0 8px">Color de tu invitación</p>
-  <div class="colores-f" id="coloresF"></div>
   <ul class="lista-ok">
     <li>Toma 5 minutos.</li>
-    <li class="gratis"><b>Crea tu invitación de boda</b>Prepararla es gratis (diseño y textos en borrador). Para publicarla y enviarla, pagas uno de nuestros paquetes y listo, la puedes compartir ilimitadamente.</li>
+    <li>Prepararla es gratis (diseño y textos en borrador). Para publicarla y enviarla, pagas uno de nuestros paquetes y listo, la puedes compartir ilimitadamente.</li>
     <li>Lo que no sepas todavía, déjalo en blanco.</li>
   </ul>
 </section>
@@ -336,24 +324,10 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   };
   var q = new URLSearchParams(location.search);
   var diseno = DISENOS[q.get("diseno")] ? q.get("diseno") : "mariana-y-diego";
-  var D = DISENOS[diseno];
-  var caja = document.getElementById("diseno");
-  caja.querySelector("img").src = D.img; caja.querySelector("b").textContent = D.nombre;
 
-  // Colores (los mismos círculos de la página principal)
-  var COLORES = [["", "Rosa", "#e7a9bb"], ["rojo", "Rojo", "#d9534f"], ["morado", "Morado", "#9b6dd0"], ["azul", "Azul", "#5b8fd6"], ["amarillo", "Amarillo", "#f2c94c"], ["verde", "Verde", "#6fae7f"], ["cafe", "Café", "#9a6b4a"]];
-  var color = q.get("color") || "";
-  if(!COLORES.some(function(c){ return c[0] === color; })) color = "";
-  var cajaCol = document.getElementById("coloresF");
-  function pintarColores(){
-    cajaCol.innerHTML = "";
-    COLORES.forEach(function(c){
-      var b = document.createElement("button"); b.type = "button"; b.style.background = c[2]; b.title = c[1]; b.setAttribute("aria-label", c[1]);
-      if(c[0] === color) b.className = "on";
-      b.onclick = function(){ color = c[0]; pintarColores(); guardar(); };
-      cajaCol.appendChild(b);
-    });
-  }
+  // El color ya lo eligieron afuera, en la página o en la invitación: llega en el enlace
+  var COLORES = ["rojo", "morado", "azul", "amarillo", "verde", "cafe"];
+  var color = COLORES.indexOf(q.get("color")) >= 0 ? q.get("color") : "";
   var f = document.getElementById("f"), pasos = Array.prototype.slice.call(document.querySelectorAll(".paso"));
   var actual = 0, ULTIMO = 8, fotos = [];
   var btnSig = document.getElementById("sig"), btnAtras = document.getElementById("atras"), err = document.getElementById("error");
@@ -630,7 +604,6 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     var s; try{ s = JSON.parse(localStorage.getItem(CLAVE) || "null"); }catch(e){}
     if(!s || !s.d) return;
     var d = s.d, x = d._extra || {};
-    if(!q.get("color") && d.color != null) color = d.color;
     ["novia","novio","fecha","ceremonia_lugar","ceremonia_dir","recepcion_lugar","recepcion_dir","palabras","porque","vestimenta","damas_color","limite","hashtag"].forEach(function(k){ if(d[k] != null && f[k]) f[k].value = d[k]; });
     if(d.hora) ponerHora(f.hora, d.hora); if(d.recepcion_hora != null) ponerHora(f.recepcion_hora, d.recepcion_hora);
     if(x.tel != null) f.whatsapp.value = x.tel; if(x.lada != null) f.lada.selectedIndex = x.lada;
@@ -716,7 +689,6 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   restaurar();
   verWhats();
   verVest();
-  pintarColores();
   cargarFotos();
   siguientePadrino();
   function verCreada(){
