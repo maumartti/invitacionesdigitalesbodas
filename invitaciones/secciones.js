@@ -1,9 +1,10 @@
 /* Secciones que la pareja quita, duplica o agrega después de pagar. Usa a estilo.js (IDB_EST); el panel vive en editor.js.
-   Se guarda: { q: [claves quitadas], mas: [ {id, tras, de, t:[textos]} | {id, tras, m, tit, txt, bt, url} ] }  (en orden de la página)
+   También las cambian de lugar.
+   Se guarda: { o: [claves en su orden, solo si movieron alguna], q: [claves quitadas], mas: [ {id, tras, de, t:[textos]} | {id, tras, m, tit, txt, bt, url} ] }  (en orden de la página)
    Todo texto se escribe con textContent: nunca entra HTML de la pareja. */
 (function(){
   var X = window.IDB_EST; if(!X) return;
-  var B = [], sig = 1, QUITA = /^(aparece|reveal|visible|visto|vis|on|in|ver|idb-.*)$/;
+  var B = [], sig = 1, movido = false, QUITA = /^(aparece|reveal|visible|visto|vis|on|in|ver|idb-.*)$/;
   function cada(l, f){ Array.prototype.forEach.call(l, f); }
   function clase(e){ return Array.prototype.filter.call(e.classList, function(c){ return !QUITA.test(c); }).join("."); }
 
@@ -31,6 +32,26 @@
     B = B.concat(nuevos); ordenar();
   }
   function ordenar(){ B = B.filter(function(b){ return b.els[0].isConnected; }); B.sort(function(a, b){ return a.els[0] === b.els[0] ? 0 : a.els[0].compareDocumentPosition(b.els[0]) & 4 ? -1 : 1; }); }
+
+  // ---------- Cambiar de lugar ----------
+  // Cada sección ocupa el lugar de otra; lo que hay entre ellas (avisos, visor de fotos…) no se mueve
+  function acomodar(nuevo){
+    ordenar(); var viejo = B.slice(), marca = viejo.map(function(b){ var c = document.createComment(""); b.els[0].parentNode.insertBefore(c, b.els[0]); return c; });
+    nuevo.forEach(function(b, i){ if(b !== viejo[i]) b.els.forEach(function(e){ marca[i].parentNode.insertBefore(e, marca[i]); }); marca[i].remove(); });
+    B = nuevo;
+  }
+  // l: las secciones que se ven, en su orden nuevo. Las que no se ven se quedan donde estaban
+  function reordenar(l){
+    ordenar(); var i = 0; movido = true;
+    acomodar(B.map(function(b){ return l.indexOf(b) >= 0 ? l[i++] : b; }));
+  }
+  function segunClaves(o){
+    var r = [], sueltas = {}, ant = "";
+    B.forEach(function(b){ if(o.indexOf(b.k) >= 0) ant = b.k; else (sueltas[ant] = sueltas[ant] || []).push(b); });
+    r = r.concat(sueltas[""] || []);
+    o.forEach(function(k, i){ var b = porClave(k); if(!b || o.indexOf(k) !== i) return; r.push(b); r = r.concat(sueltas[k] || []); });
+    return r;
+  }
 
   // ---------- Lo que se sabe de cada una ----------
   function busca(b, s){ for(var i = 0; i < b.els.length; i++){ var e = b.els[i]; if(e.matches(s)) return e; e = e.querySelector(s); if(e) return e; } return null; }
@@ -129,8 +150,10 @@
         poner(b, tras);
       });
       (s.q || []).forEach(function(k){ var b = porClave(k); if(b) quitar(b); });
+      if((s.o || []).length){ movido = true; acomodar(segunClaves(s.o)); }
     },
     lista: function(){ ordenar(); return B.filter(visible); },
+    reordenar: reordenar,
     quitadas: function(){ return B.filter(function(b){ return b.q; }); },
     nombre: nombre, duplicable: duplicable, quitar: quitar, regresar: regresar,
     esNueva: function(b){ return !!(b.dato && b.dato.tit !== undefined); },
@@ -154,7 +177,7 @@
         } else if(b.q) q.push(b.k);
         ant = b.k;
       });
-      return { q: q, mas: mas };
+      return { o: movido ? B.filter(function(b){ return !(b.dato && b.q); }).map(function(b){ return b.k; }) : [], q: q, mas: mas };
     }
   };
 })();

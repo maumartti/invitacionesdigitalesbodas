@@ -28,6 +28,9 @@ window.IDB_EDITOR = function(C, aviso){
     ".idb-cinta{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#3a1230;color:#fff;padding:9px 12px calc(10px + env(safe-area-inset-bottom));font:14px/1.3 Jost,system-ui,sans-serif;display:none;gap:7px 8px;align-items:center;justify-content:center;flex-wrap:wrap}.idb-cinta.on{display:flex}.idb-cinta span{flex:1 0 100%;text-align:center}.idb-cinta button{border:0;border-radius:99px;background:#fec0e7;color:#3a1230;font:600 14px Jost,system-ui,sans-serif;min-height:42px;padding:0 16px;cursor:pointer}" +
     ".idb-capa{position:absolute;left:0;top:0;width:100%;height:0;z-index:99990}.idb-pil{position:absolute;display:flex;gap:6px;right:8px;pointer-events:none}.idb-pil button,.idb-mas-b{pointer-events:auto;border:1px solid #f3b6d9;background:rgba(255,255,255,.95);color:#3a1230;border-radius:99px;font:500 13px Jost,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer;box-shadow:0 3px 10px rgba(58,18,48,.16)}.idb-pil .idb-rojo{color:#a3262a}.idb-mas-b{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap}" +
     "body.idb-tocar .idb-barra{display:none}.idb-vista{display:block;width:100%;height:170px;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#fbf4f8}.idb-elige{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:99px;background:#fec0e7;min-height:48px;font-weight:600;margin:0 0 10px;cursor:pointer}.idb-elige input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}";
+  css.textContent += ".idb-pil .idb-fl{min-width:38px;padding:0;font-size:17px;line-height:1}.idb-pil button:disabled{opacity:.35}" +
+    ".idb-orden{position:relative;user-select:none;-webkit-user-select:none}.idb-or{display:flex;align-items:center;gap:4px;background:#fbf4f8;border-radius:14px;margin:0 0 8px;padding:2px 6px 2px 0;min-height:50px}.idb-or.lleva{background:#fec0e7;box-shadow:0 8px 20px rgba(58,18,48,.22);position:relative;z-index:2}.idb-or b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".idb-or .idb-asa{width:46px;height:48px;display:grid;place-items:center;touch-action:none;cursor:grab;font-size:1.25rem;color:#a83279;flex:none}.idb-or button{flex:none;width:42px;height:42px;border:1px solid #f1d3e5;background:#fff;border-radius:50%;padding:0;font-size:1.05rem!important}.idb-or button:disabled{opacity:.35}";
   document.head.appendChild(css);
 
   function el(t, texto, clase){ var e = document.createElement(t); if(texto) e.textContent = texto; if(clase) e.className = clase; if(t === "button") e.type = "button"; return e; }
@@ -37,7 +40,7 @@ window.IDB_EDITOR = function(C, aviso){
   var tabs = el("div", "", "idb-tabs"), cuerpo = el("div", "", "idb-cuerpo"), pie = el("div", "", "idb-pie");
   var bR = el("button", "↺ Restaurar plantilla", "idb-rest"), bG = el("button", "Guardar cambios", "g"); cab.appendChild(bR); pie.appendChild(bG);
   [cab, tabs, cuerpo, pie].forEach(function(p){ caja.appendChild(p); }); document.body.appendChild(caja);
-  var cinta = el("div", "", "idb-ui idb-cinta"), listo = el("button", "Listo"); var est = el("span", "Toca cualquier texto o foto"), bCol = el("button", "Colores y letras"), bSob = el("button", "Abrir sobre"); listo.textContent = "Terminar"; cinta.appendChild(est); cinta.appendChild(bSob); cinta.appendChild(bCol); cinta.appendChild(listo); document.body.appendChild(cinta);
+  var cinta = el("div", "", "idb-ui idb-cinta"), listo = el("button", "Listo"); var est = el("span", "Toca cualquier texto o foto"), bCol = el("button", "Colores y letras"), bSob = el("button", "Abrir sobre"), bOrd = el("button", "Mover secciones"); listo.textContent = "Terminar"; cinta.appendChild(est); cinta.appendChild(bSob); cinta.appendChild(bCol); cinta.appendChild(bOrd); cinta.appendChild(listo); document.body.appendChild(cinta);
 
   // Cada cambio se guarda solo, un momento después
   function salir(e){ e.preventDefault(); e.returnValue = ""; }   // avisa solo si hay cambios sin guardar
@@ -141,6 +144,39 @@ window.IDB_EDITOR = function(C, aviso){
     f.appendChild(no); f.appendChild(si); cuerpo.appendChild(f); caja.classList.add("on");
   }
 
+  // ---------- Mover secciones: se arrastran o se suben y bajan con las flechas ----------
+  function mover(b, paso){
+    var l = S.lista(), i = l.indexOf(b), j = i + paso; if(i < 0 || j < 0 || j >= l.length) return false;
+    l.splice(i, 1); l.splice(j, 0, b); S.reordenar(l); cambio(); return true;
+  }
+  function ordenarHoja(){
+    hoja("Mueve tus secciones"); cuerpo.appendChild(el("p", "Arrastra desde ≡ o usa las flechas para poner cada sección a la altura que quieras."));
+    var caj = el("div", "", "idb-orden"), l = S.lista(), filasO; cuerpo.appendChild(caj);
+    function flechas(){ filasO = Array.prototype.slice.call(caj.children); filasO.forEach(function(f, i){ f.sube.disabled = i === 0; f.baja.disabled = i === filasO.length - 1; }); }
+    function guardarOrden(){ flechas(); S.reordenar(filasO.map(function(f){ return f.b; })); cambio(); }
+    l.forEach(function(b){
+      var f = el("div", "", "idb-or"), asa = el("span", "≡", "idb-asa"), n = S.nombre(b); f.b = b; f.sube = el("button", "↑"); f.baja = el("button", "↓"); f.sube.setAttribute("aria-label", "Subir " + n); f.baja.setAttribute("aria-label", "Bajar " + n);
+      f.appendChild(asa); f.appendChild(el("b", n)); f.appendChild(f.sube); f.appendChild(f.baja); caj.appendChild(f);
+      f.sube.onclick = function(){ if(f.previousElementSibling){ caj.insertBefore(f, f.previousElementSibling); guardarOrden(); } };
+      f.baja.onclick = function(){ if(f.nextElementSibling){ caj.insertBefore(f.nextElementSibling, f); guardarOrden(); } };
+      asa.onpointerdown = function(ev){
+        ev.preventDefault(); var y = ev.clientY, dedo = f.getBoundingClientRect().top - y, movio = false, t; f.classList.add("lleva");
+        function sigue(){
+          f.style.transform = ""; var q, p = f.previousElementSibling, s = f.nextElementSibling, medio = y + dedo + f.offsetHeight / 2;
+          while(p && (q = p.getBoundingClientRect(), medio < q.top + q.height / 2)){ caj.insertBefore(p, f.nextSibling); movio = true; p = f.previousElementSibling; }
+          while((s = f.nextElementSibling) && (q = s.getBoundingClientRect(), medio > q.top + q.height / 2)){ caj.insertBefore(s, f); movio = true; }
+          f.style.transform = "translateY(" + (y + dedo - f.getBoundingClientRect().top) + "px)";
+        }
+        // Cerca de la orilla, la lista avanza sola
+        t = setInterval(function(){ var q = cuerpo.getBoundingClientRect(), v = y < q.top + 44 ? -9 : y > q.bottom - 44 ? 9 : 0; if(v){ cuerpo.scrollTop += v; sigue(); } }, 16);
+        function va(m){ y = m.clientY; sigue(); }
+        function suelta(){ clearInterval(t); document.removeEventListener("pointermove", va); document.removeEventListener("pointerup", suelta); document.removeEventListener("pointercancel", suelta); f.style.transform = ""; f.classList.remove("lleva"); if(movio) guardarOrden(); }
+        document.addEventListener("pointermove", va); document.addEventListener("pointerup", suelta); document.addEventListener("pointercancel", suelta);
+      };
+    });
+    flechas(); var q = el("div", "", "idb-dos"), li = el("button", "Listo", "g"); li.onclick = function(){ cerrar(); pildoras(); }; q.appendChild(li); cuerpo.appendChild(q);
+  }
+
   // Abre el sobre sin salir de la edición
   function entrar(){ var a = botonSobre(), t = tocando; if(!a) return; tocando = false; a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); tocando = t; }
 
@@ -175,14 +211,15 @@ window.IDB_EDITOR = function(C, aviso){
     if(si){ marcarTocables(); pildoras(); modo.t = setInterval(acomodar, 350); } else { capa.innerHTML = ""; piezas = []; caja.classList.remove("on"); }
   }
   listo.onclick = function(){ modo(false); if(sucio) enviar(); if(conColor && !E.color) setTimeout(function(){ location.reload(); }, 900); };
-  bCol.onclick = function(){ abrir("Diseño"); }; bSob.onclick = function(){ entrar(); setTimeout(function(){ marcarTocables(); pildoras(); }, 2600); };
+  bCol.onclick = function(){ abrir("Diseño"); }; bOrd.onclick = ordenarHoja; bSob.onclick = function(){ entrar(); setTimeout(function(){ marcarTocables(); pildoras(); }, 2600); };
 
   // Botones de cada sección, encima de la invitación (no mueven nada del diseño)
   var capa = el("div", "", "idb-ui idb-capa"), piezas = []; document.body.appendChild(capa);
   function pildoras(){
     capa.innerHTML = ""; piezas = [];
-    S.lista().forEach(function(b){
+    S.lista().forEach(function(b, i, todas){
       var p = el("div", "", "idb-pil"), q;
+      [["↑", -1, "Subir sección"], ["↓", 1, "Bajar sección"]].forEach(function(f){ var g = el("button", f[0], "idb-fl"); g.setAttribute("aria-label", f[2]); g.disabled = f[1] < 0 ? i === 0 : i === todas.length - 1; g.onclick = function(){ if(mover(b, f[1])){ pildoras(); ir(b.els[0]); } }; p.appendChild(g); });
       if(S.duplicable(b)){ q = el("button", "Duplicar"); q.onclick = function(){ var c = S.duplicar(b); if(!c) return; X.letra(E.letra); marcarTocables(); cambio(); pildoras(); ir(c.els[0]); aviso("Sección duplicada"); }; p.appendChild(q); }
       q = el("button", "Borrar", "idb-rojo"); q.onclick = function(){ b.nombre = S.nombre(b); var antes = S.esNueva(b) ? b.dato : null, prev = S.lista()[S.lista().indexOf(b) - 1]; S.quitar(b); cambio(); pildoras(); deshacer(b, antes, prev); }; p.appendChild(q);
       var m = el("button", "+ Agregar sección", "idb-mas-b"); m.onclick = function(){ formulario(b); };

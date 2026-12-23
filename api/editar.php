@@ -1,5 +1,5 @@
 <?php
-// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…], secciones:{q, mas}, fotos:{clave:id}, enlaces:{clave:url}, fecha, hora, whatsapp }
+// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…], secciones:{o, q, mas}, fotos:{clave:id}, enlaces:{clave:url}, fecha, hora, whatsapp }
 // Guarda el color, las letras y los textos que cambió la pareja. Solo con su clave y con la invitación ya pagada.
 require __DIR__ . '/lib/formulario.php';
 

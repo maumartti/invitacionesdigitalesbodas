@@ -338,6 +338,34 @@
   if(window.IDB_FOT) window.IDB_FOT.aplicar(D.fotos_ed, D.enlaces, C.api);
   if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
 
+  // ---------- Si en el último renglón sobra una persona, un regalo o un hotel, va en medio ----------
+  var enMedio = document.createElement("style"); enMedio.className = "idb-css";
+  enMedio.textContent = ".idb-medio{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}.idb-medio>*{flex:0 0 var(--idb-ancho)!important;width:auto!important;max-width:var(--idb-ancho)!important;min-width:0!important;box-sizing:border-box}";
+  document.head.appendChild(enMedio);
+  function centrar(g){
+    g.classList.remove("idb-medio"); var c = getComputedStyle(g); if(c.display !== "grid") return;
+    var cols = c.gridTemplateColumns.split(" ").map(parseFloat).filter(function(x){ return x > 0; }), n = cols.length;
+    if(n < 2 || Math.max.apply(null, cols) - Math.min.apply(null, cols) > 2) return;
+    var h = $$(":scope > *", g).filter(function(e){ var s = getComputedStyle(e); return s.display !== "none" && s.position !== "absolute"; });
+    if(!h.length || h.length % n === 0 || h.some(function(e){ var s = getComputedStyle(e); return /span [2-9]/.test(s.gridColumnStart + s.gridColumnEnd + s.gridRowStart + s.gridRowEnd); })) return;
+    g.style.setProperty("--idb-ancho", "calc((100% - " + (parseFloat(c.columnGap) || 0) * (n - 1) + "px)/" + n + " - .1px)"); g.classList.add("idb-medio");
+  }
+  // Galería: si las últimas fotos dejan un hueco abajo, se ensanchan hasta llenarlo
+  function llenarGaleria(g){
+    $$(".idb-ancha", g).forEach(function(e){ e.classList.remove("idb-ancha"); e.style.gridColumn = e.style.gridRow = ""; });
+    if(getComputedStyle(g).display !== "grid" || !g.getClientRects().length) return;
+    var f = $$(":scope > *", g).filter(function(e){ return getComputedStyle(e).display !== "none"; }), n = getComputedStyle(g).gridTemplateColumns.split(" ").length, u = f[f.length - 1], v = f[f.length - 2], i, j;
+    function tramo(a, b){ var m = /span (\d+)/.exec(a + " " + b); return m ? +m[1] : 1; }
+    function huecos(){ return getComputedStyle(g).gridTemplateRows.split(" ").length * n - f.reduce(function(t, e){ var s = getComputedStyle(e); return t + tramo(s.gridColumnStart, s.gridColumnEnd) * tramo(s.gridRowStart, s.gridRowEnd); }, 0); }
+    function pon(e, k){ e.classList.toggle("idb-ancha", !!k); e.style.gridColumn = k ? "span " + k : ""; e.style.gridRow = k ? "span 1" : ""; }
+    if(n < 2 || f.length < 3 || !huecos()) return;
+    for(j = 0; j <= n; j++){ pon(v, j); for(i = 1; i <= n; i++){ pon(u, i); if(!huecos()) return; } }
+    pon(u, 0); pon(v, 0);
+  }
+  function centrarTodo(){ $$(".galeria").forEach(llenarGaleria); $$(".padres,.padrinos,.cortejo,.honor,.personas,.regalos,.regalos-grid,.opciones,.polaroids,.hoteles").forEach(centrar); }
+  centrarTodo(); document.addEventListener("DOMContentLoaded", centrarTodo); window.addEventListener("load", centrarTodo);
+  var anchoVisto = window.innerWidth; window.addEventListener("resize", function(){ if(window.innerWidth !== anchoVisto){ anchoVisto = window.innerWidth; centrarTodo(); } });
+
   // ---------- Barra de la pareja, parte borrosa y pago ----------
   if(!C.duena) return;
   var css = document.createElement("style");

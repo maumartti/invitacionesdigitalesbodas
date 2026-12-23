@@ -195,7 +195,8 @@ function limpiar_secciones($s): array {
         $r += ['m' => $clave($x['m'] ?? ''), 'tit' => txt($x['tit'] ?? '', 80), 'txt' => txt($x['txt'] ?? '', 1500), 'bt' => txt($x['bt'] ?? '', 40), 'url' => url_ok($x['url'] ?? '')];
         return $r['tit'] === '' && $r['txt'] === '' ? null : $r;
     });
-    return $q || $mas ? ['q' => $q, 'mas' => $mas] : [];
+    $o = array_values(array_unique(lista($s['o'] ?? null, 120, $clave)));   // orden, si movieron alguna
+    return $q || $mas || $o ? ['o' => $o, 'q' => $q, 'mas' => $mas] : [];
 }
 
 function limpiar_hashtag($v): string {
