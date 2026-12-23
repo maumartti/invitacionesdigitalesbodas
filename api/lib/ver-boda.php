@@ -54,8 +54,7 @@ if ($p !== false) $html = substr($html, 0, $p) . '<!--DATOS-CLIENTE-->' . str_re
 // Paquete Premium: la canción que eligió la pareja, cuando ya la subieron (canciones.php)
 $premium = $pagada && es_premium($inv['paquete'] ?? '');
 $cancion = $premium ? url_archivo($d['cancion'] ?? null, $base) : '';
-// Si no hay, suena el Canon de Pachelbel: obra de dominio público, con grabación propia (se puede vender sin permisos)
-$html = preg_replace('#(<audio id="cancion"[^>]*>).*?(</audio>)#s', '$1<source src="' . htmlspecialchars($cancion !== '' ? $cancion : $base . 'invitaciones/musica/canon.m4a') . '" type="' . ($cancion !== '' ? 'audio/mpeg' : 'audio/mp4') . '">$2', $html, 1);
+if ($cancion !== '') $html = preg_replace('#(<audio id="cancion"[^>]*>).*?(</audio>)#s', '$1<source src="' . htmlspecialchars($cancion) . '" type="audio/mpeg">$2', $html, 1);
 
 // Rutas del diseño (fotos, música) → carpeta /invitaciones
 $html = preg_replace('#(?<=["\'(])(?=(?:(?:[\w-]+-)?img|musica)/[\w.%-])#', $base . 'invitaciones/', $html);
@@ -115,7 +114,7 @@ $cfg = [
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=3"></script>' . "\n")
           . ($editor && $premium ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=5"></script>' . "\n" : '')
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=27"></script>' . "\n"
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=28"></script>' . "\n"
           . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=16"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);

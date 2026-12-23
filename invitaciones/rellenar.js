@@ -335,13 +335,6 @@
     fechaLarga: fechaLarga, cap: function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, vestimenta: VESTIMENTA, tipoCeremonia: tipoCeremonia, colorDamas: colorDamas });
   $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
   if(C.video && window.IDB_SEC) window.IDB_SEC.video(C.video);
-  // La música empieza con el mismo toque que abre el sobre, y el símbolo ♫ la pausa y la sigue
-  (function(){
-    var m = $("#cancion"), s = $("#abrir") || $("#sobre"), n = $("#musica"); if(!m || !s) return;
-    function pinta(){ [n, C.diseno === "renata-y-emilio" ? $("#tocadiscos") : null].forEach(function(e){ if(e) e.classList.toggle("sonando", !m.paused); }); }
-    m.addEventListener("play", pinta); m.addEventListener("pause", pinta);
-    s.addEventListener("click", function(){ if(m.paused){ var p = m.play(); if(p && p.catch) p.catch(pinta); } }, { once: true });
-  })();
   if(window.IDB_EST) window.IDB_EST.textos(D.textos);
   if(window.IDB_FOT) window.IDB_FOT.aplicar(D.fotos_ed, D.enlaces, C.api);
   if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
