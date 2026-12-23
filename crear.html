@@ -694,7 +694,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     pasos.forEach(function(p){ p.classList.toggle("on", +p.dataset.paso === n); });
     if(n === 5) armarItinerario();
     if(n === 7) sugerirHashtag();
-    document.getElementById("barra").style.width = (n / ULTIMO * 100) + "%";
+    document.getElementById("barra").style.width = Math.min(100, n / ULTIMO * 100) + "%";
     var pd = document.getElementById("pasoDe"); pd.hidden = !(n > 0 && n <= ULTIMO); pd.innerHTML = "";
     if(!pd.hidden){ var pb = document.createElement("b"); pb.textContent = "Paso " + n + " de " + ULTIMO; pd.append(pb, " · " + NOMBRES[n]); }
     btnAtras.style.display = n > 0 && n <= ULTIMO ? "" : "none";
