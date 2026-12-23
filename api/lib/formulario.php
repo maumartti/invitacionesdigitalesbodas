@@ -70,7 +70,7 @@ function limpiar_datos(array $d): array {
     $fecha = preg_match('/^\d{4}-\d\d-\d\d$/', (string)($d['fecha'] ?? '')) ? $d['fecha'] : '';
     $hora  = function ($h) { return preg_match('/^\d\d:\d\d$/', (string)$h) ? $h : ''; };
     $tipo  = in_array($d['ceremonia_tipo'] ?? '', ['religiosa', 'civil', 'religiosa_civil', 'maya', 'simbolica'], true) ? $d['ceremonia_tipo'] : 'religiosa';
-    $vest  = preg_match('/^(playa_)?(formal|semiformal)(_dia|_noche)?$/', (string)($d['vestimenta'] ?? '')) ? $d['vestimenta'] : 'formal';
+    $vest  = preg_match('/^(playa_)?(formal|semiformal)(_dia|_noche)?$/', (string)($d['vestimenta'] ?? '')) ? $d['vestimenta'] : '';
     $limite = preg_match('/^\d{4}-\d\d-\d\d$/', (string)($d['limite'] ?? '')) ? $d['limite'] : '';
     return [
         'novia' => txt($d['novia'] ?? '', 60), 'novio' => txt($d['novio'] ?? '', 60),
@@ -93,7 +93,9 @@ function limpiar_datos(array $d): array {
             $t = txt($x['texto'] ?? '', 300); $a = preg_replace('/\D/', '', txt($x['anio'] ?? '', 4));
             return $t === '' && $a === '' ? null : ['anio' => $a, 'titulo' => txt($x['titulo'] ?? '', 40), 'texto' => $t];
         }),
+        'palabras' => txt($d['palabras'] ?? '', 700),
         'porque' => txt($d['porque'] ?? '', 500),
+        'razones' => lista($d['razones'] ?? [], 3, function ($x) { return txt($x, 40); }),
         'itinerario' => lista($d['itinerario'] ?? [], 12, function ($x) {
             if (!is_array($x)) return null;
             $a = txt($x['actividad'] ?? '', 60);
@@ -105,6 +107,7 @@ function limpiar_datos(array $d): array {
             'bebidas' => txt($d['menu']['bebidas'] ?? '', 140),
         ],
         'vestimenta' => $vest,
+        'damas_color' => txt($d['damas_color'] ?? '', 40),
         'hoteles' => lista($d['hoteles'] ?? [], 3, function ($x) {
             if (!is_array($x)) return null;
             $n = txt($x['nombre'] ?? '', 80);

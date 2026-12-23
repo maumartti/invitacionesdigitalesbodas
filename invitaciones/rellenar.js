@@ -122,6 +122,8 @@
     return [nombre, formal ? "Vestido largo" : "Vestido de cóctel", formal ? "Traje y corbata" : "Traje, corbata opcional"];
   })(D.vestimenta);
 
+  function colorDamas(c){ return c.replace(/^\s*(de\s+)?(color\s+)?/i, "").replace(/[.\s]+$/, "").toLowerCase(); }
+
   // ---------- Diseño: Rosa romántica minimalista (mariana-y-diego) ----------
   function rosaRomantica(){
     nombresConAmp($("#sobre .nombres"), "amp");
@@ -173,7 +175,17 @@
       });
     } else ocultar($("section.historia"));
 
+    // La bendición y el versículo solo van en boda religiosa
+    if(!/religiosa/.test(D.ceremonia_tipo)) ["#bienvenida .eyebrow", "#bienvenida .frase", "#bienvenida .cita"].forEach(function(s){ ocultar($(s)); });
+
+    // Palabras de los novios: solo si las escribieron
     nombresConAmp($("#palabras .firma"), "amp");
+    if(D.palabras === "") ocultar($("#palabras"));
+    else if(D.palabras){
+      var cierre = $("#palabras .cierre");
+      $$("#palabras .carta-novios > p:not(.cierre)").forEach(function(p){ p.remove(); });
+      D.palabras.split(/\n+/).forEach(function(t){ if(!t.trim()) return; var p = document.createElement("p"); p.textContent = /[:,]$/.test(t.trim()) ? t.trim() : pulir(t); cierre.parentNode.insertBefore(p, cierre); });
+    }
 
     // Itinerario
     if((D.itinerario || []).length){
@@ -202,7 +214,10 @@
 
     // Vestimenta
     var vest = $("section.vestimenta");
-    if(vest){
+    if(vest && D.vestimenta === "") ocultar(vest);
+    else if(vest){
+      // Colores: blanco para la novia, el de las damas si lo dijeron, y los demás libres
+      txt($(".nota", vest), "El blanco y sus tonos están reservados para la novia." + (D.damas_color ? " Las damas van de " + colorDamas(D.damas_color) + "." : "") + " Todos los colores restantes están disponibles.");
       txt($(".reveal h3", vest), VESTIMENTA[0]);
       var dr = $$(".dress > div", vest);
       var DIBUJOS = [
@@ -230,8 +245,21 @@
     });
 
     // ¿Por qué este lugar?
-    if(D.porque){ txt($("#lugar .lugar-texto"), D.porque); ocultar($("#lugar .razones")); }
-    else ocultar($("#lugar"));
+    var razones = D.razones || [], caja = $("#lugar .razones");
+    if(!D.porque && !razones.length) ocultar($("#lugar"));
+    else {
+      if(D.porque) txt($("#lugar .lugar-texto"), D.porque); else ocultar($("#lugar .lugar-texto"));
+      if(razones.length){
+        // Iconos del diseño: 0 corazón en el mapa · 1 atardecer · 2 árbol
+        var icoR = $$(".ico", caja).map(function(e){ return e.innerHTML; });
+        var REL = [/conoc|amor|pedid|familia|primer/i, /atardecer|sol|cielo|vista|mar|playa/i, /espacio|jard[ií]n|[aá]rbol|natural|campo|verde/i];
+        repetir(caja, razones, function(n, t, i){
+          var k = 0; REL.some(function(re, j){ if(re.test(t)){ k = j; return true; } return false; });
+          $(".ico", n).innerHTML = icoR[k]; txt($("h3", n), inicial(t)); ocultar($("p", n));
+        });
+        if(razones.length < 3 && window.matchMedia("(min-width:761px)").matches) caja.style.gridTemplateColumns = "repeat(" + razones.length + ",1fr)";
+      } else ocultar(caja);
+    }
 
     // Hospedaje
     var hoteles = $(".hoteles");
@@ -398,13 +426,12 @@
   window.addEventListener("scroll", function(){ otros.classList.toggle("on", window.scrollY > window.innerHeight * 0.8); }, { passive: true });
 
   // Sin pagar: desde "Nuestros momentos" hacia abajo se ve borroso.
-  // APAGADO mientras se revisa el diseño: cambia a true para volver a ponerlo.
-  var BORROSO = false;
   var corte = seccionDe($(".galeria")) || $(".itinerario-sec");
   var secciones = $$("body > section, body > header, body > footer, body > .creditos");
   var desde = corte ? secciones.indexOf(corte) : -1;
   if(desde < 0) desde = Math.ceil(secciones.length / 2);
-  if(BORROSO) secciones.slice(desde).forEach(function(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); });
+  while(desde < secciones.length - 1 && secciones[desde].style.display === "none") desde++;   // si no subieron fotos, empieza en la que sigue
+  secciones.slice(desde).forEach(function(s){ s.classList.add("idb-borroso"); s.setAttribute("aria-hidden", "true"); s.setAttribute("inert", ""); });
   var esp = document.createElement("div"); esp.className = "idb-espacio"; document.body.appendChild(esp);
 
   var panel = document.createElement("div"); panel.className = "idb-panel"; panel.setAttribute("role", "dialog");

@@ -166,6 +166,10 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   </div>
   <label for="porque">¿Por qué eligieron este lugar? <small>(opcional)</small></label>
   <textarea data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" id="porque" name="porque" maxlength="500" placeholder="Elegimos este lugar porque…"></textarea>
+  <label>Razones cortas <small>(opcional, hasta 3)</small></label>
+  <input name="razones[]" maxlength="40" placeholder="Ej. Aquí nos conocimos" aria-label="Razón 1">
+  <input name="razones[]" maxlength="40" placeholder="Ej. Sus atardeceres" aria-label="Razón 2" style="margin-top:8px">
+  <input name="razones[]" maxlength="40" placeholder="Ej. Espacio para todos" aria-label="Razón 3" style="margin-top:8px">
 </section>
 
 <!-- 3 · Familia -->
@@ -203,6 +207,8 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   <p class="sub">Contesten las que quieran: con el año y unas líneas armamos su historia en orden. Escríbanlo como ustedes lo contarían (“Nos conocimos en…”).</p>
   <div id="hitos"></div>
   <p class="nota">Al final agregamos solitos “¡Nos casamos!” con la fecha de su boda.</p>
+  <label for="palabras">Palabras de los novios para sus invitados <small>(opcional)</small></label>
+  <textarea data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" id="palabras" name="palabras" maxlength="700" placeholder="Querida familia y amigos: gracias por…"></textarea>
 </section>
 
 <!-- 5 · El gran día -->
@@ -224,8 +230,9 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     <label for="m4">Postre</label><input id="m4" name="menu_postre" maxlength="100" placeholder="Ej. Pastel de tres leches">
     <label for="m5">Bebidas</label><input id="m5" name="menu_bebidas" maxlength="140" placeholder="Ej. Vino tinto, barra libre y aguas frescas">
   </div>
-  <label for="vestimenta">Código de vestimenta</label>
+  <label for="vestimenta">Código de vestimenta <small>(opcional)</small></label>
   <select id="vestimenta" name="vestimenta">
+    <option value="">No ponerlo en la invitación</option>
     <option value="formal">Formal</option>
     <option value="semiformal">Semiformal</option>
     <option value="formal_dia">Formal de día</option>
@@ -239,6 +246,10 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     <option value="playa_semiformal_dia">Playa semiformal de día</option>
     <option value="playa_semiformal_noche">Playa semiformal de noche</option>
   </select>
+  <div id="conVest" hidden>
+    <label for="damas_color">¿De qué color van las damas? <small>(opcional)</small></label>
+    <input id="damas_color" name="damas_color" maxlength="40" placeholder="Ej. Azul">
+  </div>
 </section>
 
 <!-- 6 · Hospedaje y regalos -->
@@ -603,10 +614,10 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       padres_novia: todos("padres_novia[]"), padres_novio: todos("padres_novio[]"),
       padrinos: filas("padrinos").filter(function(p){ return p.nombres; }),
       damas: renglones("damas"), caballeros: renglones("caballeros"),
-      historia: historia, porque: g("porque"),
+      historia: historia, palabras: g("palabras"), porque: g("porque"), razones: todos("razones[]"),
       itinerario: filas("itinerario").filter(function(x){ return x.actividad; }),
       menu: { entrada: g("menu_entrada"), crema: g("menu_crema"), fuerte: g("menu_fuerte"), postre: g("menu_postre"), bebidas: g("menu_bebidas") },
-      vestimenta: g("vestimenta"),
+      vestimenta: g("vestimenta"), damas_color: g("damas_color"),
       hoteles: filas("hoteles").filter(function(h){ return h.nombre; }),
       confirmar: f.confirmar.value !== "no",
       regalos: { liverpool: g("liverpool"), amazon: g("amazon"), sobres: f.sobres.checked, luna: g("luna"), banco: g("banco"), clabe: g("clabe") },
@@ -620,13 +631,14 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     if(!s || !s.d) return;
     var d = s.d, x = d._extra || {};
     if(!q.get("color") && d.color != null) color = d.color;
-    ["novia","novio","fecha","ceremonia_lugar","ceremonia_dir","recepcion_lugar","recepcion_dir","porque","vestimenta","limite","hashtag"].forEach(function(k){ if(d[k] != null && f[k]) f[k].value = d[k]; });
+    ["novia","novio","fecha","ceremonia_lugar","ceremonia_dir","recepcion_lugar","recepcion_dir","palabras","porque","vestimenta","damas_color","limite","hashtag"].forEach(function(k){ if(d[k] != null && f[k]) f[k].value = d[k]; });
     if(d.hora) ponerHora(f.hora, d.hora); if(d.recepcion_hora != null) ponerHora(f.recepcion_hora, d.recepcion_hora);
     if(x.tel != null) f.whatsapp.value = x.tel; if(x.lada != null) f.lada.selectedIndex = x.lada;
     if(f.vestimenta.selectedIndex < 0) f.vestimenta.selectedIndex = 0;
     var r = f.querySelector('[name="ceremonia_tipo"][value="' + d.ceremonia_tipo + '"]'); if(r) r.checked = true;
     var pn = f.querySelectorAll('[name="padres_novia[]"]'), pv = f.querySelectorAll('[name="padres_novio[]"]');
     (d.padres_novia || []).forEach(function(v, i){ if(pn[i]) pn[i].value = v; }); (d.padres_novio || []).forEach(function(v, i){ if(pv[i]) pv[i].value = v; });
+    var rz = f.querySelectorAll('[name="razones[]"]'); (d.razones || []).forEach(function(v, i){ if(rz[i]) rz[i].value = v; });
     (d.padrinos || []).forEach(function(p){ renglon("padrinos", p); });
     (d.hoteles || []).forEach(function(p){ renglon("hoteles", p); });
     if(x.itinerarioTocado){ (d.itinerario || []).forEach(function(p){ renglon("itinerario", p); }); itinerarioTocado = true; }
@@ -649,6 +661,10 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
     if(!si) mostrarError("");
   }
   Array.prototype.forEach.call(f.confirmar, function(r){ r.addEventListener("change", verWhats); });
+
+  // El color de las damas solo se pregunta si hay código de vestimenta
+  function verVest(){ document.getElementById("conVest").hidden = !f.vestimenta.value; }
+  f.vestimenta.addEventListener("change", verVest);
 
   // ---------- Pasos ----------
   var NOMBRES = ["", "Nombres", "Fecha y lugares", "Familia", "Su historia", "El gran día", "Hospedaje y regalos", "Confirmaciones", "Fotos"];
@@ -699,6 +715,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 
   restaurar();
   verWhats();
+  verVest();
   pintarColores();
   cargarFotos();
   siguientePadrino();

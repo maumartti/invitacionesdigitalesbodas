@@ -73,7 +73,7 @@ $cfg = [
     'whatsapp_negocio' => '529618021667',
 ];
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=7"></script>' . "\n";
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=8"></script>' . "\n";
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 
