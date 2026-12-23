@@ -692,7 +692,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       .then(function(r){
         if(!r.ok) throw new Error(r.error || "No se pudo crear tu invitación.");
         try{
-          localStorage.setItem(CLAVE + "-creada", r.vista);
+          localStorage.setItem(CLAVE + "-creada-" + diseno, r.vista);
           var mias = JSON.parse(localStorage.getItem("idb-mis-invitaciones") || "[]"); mias.unshift({ vista: r.vista, nombres: d.novia + " & " + d.novio, fecha: Date.now() });
           localStorage.setItem("idb-mis-invitaciones", JSON.stringify(mias.slice(0, 10)));
         }catch(e){}
@@ -706,8 +706,9 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   verVest();
   cargarFotos();
   siguientePadrino();
+  // Solo la que hicieron con ESTE diseño (antes desde Europeo abría la rosa)
   function verCreada(){
-    var creada = null; try{ creada = localStorage.getItem(CLAVE + "-creada"); }catch(e){}
+    var creada = null; try{ creada = localStorage.getItem(CLAVE + "-creada-" + diseno) || (diseno === "mariana-y-diego" ? localStorage.getItem(CLAVE + "-creada") : null); }catch(e){}
     if(creada){ document.getElementById("yaCreada").hidden = false; document.getElementById("verCreada").href = creada; }
   }
   verCreada();
