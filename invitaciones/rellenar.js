@@ -335,6 +335,7 @@
     fechaLarga: fechaLarga, cap: function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, vestimenta: VESTIMENTA, tipoCeremonia: tipoCeremonia, colorDamas: colorDamas });
   $$(".haz-la-tuya").forEach(function(e){ e.remove(); });
   if(window.IDB_EST) window.IDB_EST.textos(D.textos);
+  if(window.IDB_FOT) window.IDB_FOT.aplicar(D.fotos_ed, D.enlaces, C.api);
   if(window.IDB_SEC) window.IDB_SEC.aplicar(D.secciones);
 
   // ---------- Barra de la pareja, parte borrosa y pago ----------
@@ -375,6 +376,7 @@
     if(window.IDB_EST){
       var be = document.createElement("button"), abrirEditor = null; be.textContent = "Editar mi invitación"; barra.appendChild(be);
       be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
+      if(location.hash === "#editar") window.addEventListener("load", function(){ setTimeout(function(){ be.click(); }, 300); });
     }
     document.body.appendChild(barra);
     // Ventanita para armar el enlace

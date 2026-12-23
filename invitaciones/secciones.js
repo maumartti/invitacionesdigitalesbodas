@@ -59,7 +59,7 @@
     c.classList.add("idb-mas"); return c;
   }
   function copiar(b, id){
-    return { k: id, els: b.els.map(clonar), dato: { id: id, de: b.dato && b.dato.de ? b.dato.de : b.k } };
+    return { k: id, els: b.els.map(clonar), origen: b.els, dato: { id: id, de: b.dato && b.dato.de ? b.dato.de : b.k } };
   }
 
   // ---------- Sección nueva: toma el fondo, el título y el adorno de una sección del mismo diseño ----------
@@ -103,6 +103,7 @@
   function poner(b, tras){
     var ref = tras.els[tras.els.length - 1]; b.els.forEach(function(e){ ref.parentNode.insertBefore(e, ref.nextSibling); ref = e; });
     B.splice(B.indexOf(tras) + 1, 0, b); if(b.dato.de) letras(b.els).forEach(X.sumar);
+    if(window.IDB_FOT) IDB_FOT.marcarCopia(b.els, b.k, b.origen);
   }
   function porClave(k){ return B.filter(function(b){ return b.k === k; })[0]; }
   function quitar(b){

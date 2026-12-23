@@ -146,13 +146,12 @@ function limpiar_datos(array $d): array {
 }
 
 // Lo que la pareja cambia después de pagar (editar.php)
-const LETRAS_EDITOR = ['Great Vibes', 'Pinyon Script', 'Dancing Script', 'Parisienne', 'Alex Brush', 'Allura', 'Sacramento', 'Playfair Display', 'Cormorant Garamond', 'Lora',
-    'Cinzel', 'Italiana', 'Marcellus', 'EB Garamond', 'Montserrat', 'Inter', 'Nunito', 'Source Sans 3', 'Outfit', 'Jost'];
+const LETRAS_EDITOR = ['Playfair Display', 'Cormorant Garamond', 'Great Vibes', 'Dancing Script', 'Inter', 'Lora', 'Montserrat', 'Nunito', 'Source Sans 3', 'Outfit'];
 function limpiar_estilo($e): array {
     if (!is_array($e)) return [];
     $hex = function ($v) { return is_string($v) && preg_match('/^#[0-9a-f]{6}$/i', $v) ? strtolower($v) : ''; };
     $letra = function ($v) { return in_array($v, LETRAS_EDITOR, true) ? $v : ''; };
-    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
+    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
     return implode('', $r) === '' ? [] : $r;
 }
 function limpiar_textos($t): array {
@@ -161,6 +160,23 @@ function limpiar_textos($t): array {
         $o = txt($x['o'] ?? '', 1000); $n = (int)($x['n'] ?? 0);
         return $o === '' || $n < 1 || $n > 500 ? null : ['o' => $o, 'n' => $n, 't' => txt($x['t'] ?? '', 600)];
     });
+}
+// Fotos cambiadas: { clave: número de foto }. Solo fotos subidas a esta misma invitación.
+function limpiar_fotos_ed($f, int $invitacion): array {
+    $r = [];
+    if (!is_array($f)) return $r;
+    foreach (array_slice($f, 0, 150, true) as $k => $id) if (preg_match('/^(c:[0-9a-z]+|f:[0-9a-z]+:\d+|m:n\d+:\d+)$/', (string)$k) && (int)$id > 0) $r[$k] = (int)$id;
+    if (!$r) return $r;
+    $ids = array_values(array_unique($r));
+    $st = bd()->prepare('SELECT id FROM invitacion_fotos WHERE invitacion_id = ? AND id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')');
+    $st->execute(array_merge([$invitacion], $ids));
+    $mias = array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
+    return array_filter($r, function ($id) use ($mias) { return in_array($id, $mias, true); });
+}
+function limpiar_enlaces($e): array {
+    $r = [];
+    if (is_array($e)) foreach (array_slice($e, 0, 100, true) as $k => $u) { $u = url_ok($u); if ($u !== '' && preg_match('/^(e:[0-9a-z]+:\d+|m:n\d+:\d+)$/', (string)$k)) $r[$k] = $u; }
+    return $r;
 }
 // Secciones quitadas, duplicadas y agregadas (secciones.js)
 function limpiar_secciones($s): array {

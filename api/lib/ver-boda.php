@@ -59,15 +59,17 @@ if (!empty($d['color']) && empty($estilo['color'])) $html = preg_replace('/<head
 
 // Color, letras y textos que la pareja cambió después de pagar (estilo.js)
 $editor = $pagada && $duena;
-$conEstilo = $editor || $estilo || !empty($d['textos']) || !empty($d['secciones']);
+$conEstilo = true;   // siempre: también cuida que las letras pequeñas se lean
 if ($conEstilo) {
     // Antes del color de fábrica se guarda el estilo original, para poder cambiarlo otra vez
     $t = strpos($html, 'var TONOS');
     $s = $t !== false ? strrpos(substr($html, 0, $t), '<script>') : false;
     if ($s !== false) $html = substr($html, 0, $s) . '<script>window.IDB_ORIG=[].map.call(document.querySelectorAll("style"),function(e){return{el:e,t:e.textContent}});</script>' . "\n" . substr($html, $s);
     $cab = '<script>window.IDB_DISENO=' . json_encode($clave) . ';window.IDB_ESTILO=' . json_encode($estilo ?: new stdClass(), JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n"
-         . '<script src="' . htmlspecialchars($base) . 'invitaciones/estilo.js?v=2"></script>' . "\n"
-         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=1"></script>' . "\n";
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/estilo.js?v=4"></script>' . "\n"
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/secciones.js?v=2"></script>' . "\n"
+         . '<script>window.IDB_FOTOS=' . json_encode(['api' => $base . 'api/', 'f' => (object)($d['fotos_ed'] ?? [])], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) . ';</script>' . "\n"
+         . '<script src="' . htmlspecialchars($base) . 'invitaciones/fotos.js?v=1"></script>' . "\n";
     $fin = strpos($html, '</head>');
     if ($fin !== false) { $html = substr($html, 0, $fin) . $cab . substr($html, $fin); if ($p !== false) $p = strrpos($html, '<!--DATOS-CLIENTE-->'); }
 }
@@ -91,8 +93,8 @@ $cfg = [
 ];
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=1"></script>' . "\n")
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=12"></script>' . "\n"
-          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=3"></script>' . "\n" : '');
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=13"></script>' . "\n"
+          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=5"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 

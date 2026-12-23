@@ -77,6 +77,15 @@
       hojas.push({ el: st, t: fabrica ? "" : st.textContent, ini: st.textContent });
     });
   }
+  // Fotos de fondo cambiadas (fotos.js): se escriben junto con el color
+  var FOT = {};
+  function escribirHojas(){ hojas.forEach(function(h){ var t = tono ? pintar(h.t, tono) : h.ini, u; for(u in FOT) t = t.split(u).join(FOT[u]); if(h.el.textContent !== t) h.el.textContent = t; }); }
+  function fotosCss(m){ var hay = Object.keys(m).length || Object.keys(FOT).length; FOT = m; if(hay){ guardarHojas(); escribirHojas(); } }
+  function urlsCss(f){ guardarHojas(); var r = []; hojas.forEach(function(h){ f(h.ini).forEach(function(u){ if(r.indexOf(u) < 0) r.push(u); }); }); return r; }
+  function cambiaUrl(el, a, b){
+    var o = elems && elems.get(el), k, st = el.getAttribute("style") || ""; if(o) for(k in o.s) o.s[k] = o.s[k].split(a).join(b);
+    el.setAttribute("style", st.split(a).join(b));
+  }
   function guardarElem(el){
     var o = elems.get(el); if(o) return o;
     o = { a: {}, s: {} };
@@ -88,7 +97,7 @@
     if(FIJOS[DIS] || !elems) return;
     tono = /^#[0-9a-f]{6}$/i.test(hex || "") ? hacerTono(hex) : null;
     guardarHojas();
-    hojas.forEach(function(h){ var t = tono ? pintar(h.t, tono) : h.ini; if(h.el.textContent !== t) h.el.textContent = t; });
+    escribirHojas();
     if(tono) window.IDB_HEX = function(s){ return pintar(s, tono); };
     if(document.readyState !== "loading") elementos();
   }
@@ -112,31 +121,48 @@
   }
 
   // ---------- Color de letra: conserva qué letras son claras y cuáles oscuras ----------
+  // Letreros chiquitos en mayúsculas ("Con la bendición de Dios", "Padres de la novia"): ni título ni texto
+  var chicas = typeof WeakMap === "function" ? new WeakMap() : null;
+  function esChica(e){
+    if(chicas.has(e)) return chicas.get(e);
+    var cs = getComputedStyle(e), r = e.namespaceURI === "http://www.w3.org/1999/xhtml" && cs.textTransform === "uppercase" && parseFloat(cs.fontSize) < 15.5 && parseFloat(cs.letterSpacing) > .8 && !e.closest("a,button,h1,h2,form label,.cuenta,.contador,#cuenta");
+    chicas.set(e, r); return r;
+  }
+  function luzDe(e){ var m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).color); return m && m[4] !== "0" ? aLch(+m[1], +m[2], +m[3]) : null; }
+  // ¿La sección tiene fondo claro? Se sabe porque su texto normal es oscuro
+  function claraLa(e){ var s = e.closest("section,.papel,header,footer") || document.body, o = 0, c = 0; [].slice.call(s.querySelectorAll("p,h2,h3")).slice(0, 14).forEach(function(p){ if(chicas.get(p)) return; var l = luzDe(p); if(l) l[0] < .58 ? o++ : l[0] > .75 && c++; }); return o > 0 && c === 0; }
+  function poner(e, c, svg){ e.setAttribute("data-idb-letra", e.style.color || "1"); if(svg) e.style.setProperty("fill", c, "important"); else { e.style.setProperty("color", c, "important"); e.style.setProperty("-webkit-text-fill-color", c, "important"); } }
   function letra(hex){
     var quitar = document.querySelectorAll("[data-idb-letra]");
-    quitar.forEach(function(e){ var v = e.getAttribute("data-idb-letra"); e.style.removeProperty("color"); e.style.removeProperty("-webkit-text-fill-color"); e.style.removeProperty("fill"); if(v !== "1") e.style.setProperty("color", v); e.removeAttribute("data-idb-letra"); });
-    if(!/^#[0-9a-f]{6}$/i.test(hex || "")) { if(quitar.length) elementos(); return; }
-    var p = aLch.apply(null, deHex(hex)), oscuro = dosD(aRgb(Math.min(p[0], .52), p[1], p[2])), claro = dosD(aRgb(Math.max(p[0], .94), Math.min(p[1], .05), p[2]));
-    var lista = conLetra().map(function(e){
-      var cs = getComputedStyle(e), svg = e.namespaceURI !== "http://www.w3.org/1999/xhtml", m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(svg ? cs.fill : cs.color);
-      var oro = !svg && (/text/.test(cs.webkitBackgroundClip || cs.backgroundClip || "") || (m && m[4] === "0"));
-      return [e, svg, m && !oro ? aLch(+m[1], +m[2], +m[3])[0] : .4];
-    });
-    lista.forEach(function(x){
-      var e = x[0], c = x[2] > .66 ? claro : oscuro; e.setAttribute("data-idb-letra", e.style.color || "1");
-      if(x[1]) e.style.setProperty("fill", c, "important"); else { e.style.setProperty("color", c, "important"); e.style.setProperty("-webkit-text-fill-color", c, "important"); }
-    });
+    quitar.forEach(function(e){ var v = e.getAttribute("data-idb-letra"); e.style.removeProperty("color"); e.style.removeProperty("-webkit-text-fill-color"); e.style.removeProperty("fill"); e.style.removeProperty("font-weight"); if(v !== "1") e.style.setProperty("color", v); e.removeAttribute("data-idb-letra"); });
+    if(quitar.length) elementos();
+    var bien = /^#[0-9a-f]{6}$/i, lc = (window.IDB_ESTILO || {}).lc || ""; hex = bien.test(hex || "") ? hex : ""; lc = bien.test(lc) ? lc : "";
+    function par(h){ var p = aLch.apply(null, deHex(h)); return { o: dosD(aRgb(Math.min(p[0], .52), p[1], p[2])), c: dosD(aRgb(Math.max(p[0], .94), Math.min(p[1], .05), p[2])) }; }
+    var P = hex && par(hex), Q = lc && par(lc);
+    conLetra().map(function(e){
+      var chica = esChica(e), cs = getComputedStyle(e), svg = e.namespaceURI !== "http://www.w3.org/1999/xhtml", m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(svg ? cs.fill : cs.color);
+      var oro = !svg && (/text/.test(cs.webkitBackgroundClip || cs.backgroundClip || "") || (m && m[4] === "0")), l = m && !oro ? aLch(+m[1], +m[2], +m[3]) : null, usa = chica && Q ? Q : P;
+      if(usa) return [e, (l ? l[0] : .4) > .66 ? usa.c : usa.o, svg, chica];
+      // Sin elegir color: que las pequeñas siempre se alcancen a leer
+      if(chica && l && l[0] > .5 && l[0] < .9 && claraLa(e)) return [e, dosD(aRgb(.5, l[1] * 1.1, l[2])), svg, true];
+      return null;
+    }).forEach(function(x){ if(!x) return; poner(x[0], x[1], x[2]); if(x[3] && +getComputedStyle(x[0]).fontWeight < 500) x[0].style.fontWeight = "500"; });
   }
 
   // ---------- Tipos de letra ----------
   // [nombre, familia de Google, clase, tamaño relativo, ¿manuscrita?, ¿también para textos?]
   var LETRAS = [
-    ["Great Vibes", "Great+Vibes", "cursive", 1.08, 1, 0], ["Pinyon Script", "Pinyon+Script", "cursive", 1.05, 1, 0], ["Dancing Script", "Dancing+Script:wght@400;600", "cursive", 1, 1, 0],
-    ["Parisienne", "Parisienne", "cursive", 1, 1, 0], ["Alex Brush", "Alex+Brush", "cursive", 1.1, 1, 0], ["Allura", "Allura", "cursive", 1.12, 1, 0], ["Sacramento", "Sacramento", "cursive", 1.12, 1, 0],
-    ["Playfair Display", "Playfair+Display:ital,wght@0,400;0,600;1,400", "serif", .92, 0, 1], ["Cormorant Garamond", "Cormorant+Garamond:ital,wght@0,400;0,600;1,400", "serif", 1.06, 0, 1], ["Lora", "Lora:ital,wght@0,400;0,600;1,400", "serif", .92, 0, 1],
-    ["Cinzel", "Cinzel:wght@400;600", "serif", .84, 0, 0], ["Italiana", "Italiana", "serif", 1, 0, 0], ["Marcellus", "Marcellus", "serif", .94, 0, 1], ["EB Garamond", "EB+Garamond:ital,wght@0,400;0,600;1,400", "serif", 1, 0, 1],
-    ["Montserrat", "Montserrat:wght@300;400;600", "sans-serif", .84, 0, 1], ["Inter", "Inter:wght@300;400;600", "sans-serif", .88, 0, 1], ["Nunito", "Nunito:wght@300;400;600", "sans-serif", .9, 0, 1],
-    ["Source Sans 3", "Source+Sans+3:wght@300;400;600", "sans-serif", .94, 0, 1], ["Outfit", "Outfit:wght@300;400;600", "sans-serif", .9, 0, 1], ["Jost", "Jost:wght@300;400;600", "sans-serif", .94, 0, 1]
+    // Solo las que eligió la dueña, en su orden
+    ["Playfair Display", "Playfair+Display:ital,wght@0,400;0,600;1,400", "serif", .92, 0, 1],
+    ["Cormorant Garamond", "Cormorant+Garamond:ital,wght@0,400;0,600;1,400", "serif", 1.06, 0, 1],
+    ["Great Vibes", "Great+Vibes", "cursive", 1.08, 1, 0],
+    ["Dancing Script", "Dancing+Script:wght@400;600", "cursive", 1, 1, 0],
+    ["Inter", "Inter:wght@300;400;600", "sans-serif", .88, 0, 1],
+    ["Lora", "Lora:ital,wght@0,400;0,600;1,400", "serif", .92, 0, 1],
+    ["Montserrat", "Montserrat:wght@300;400;600", "sans-serif", .84, 0, 1],
+    ["Nunito", "Nunito:wght@300;400;600", "sans-serif", .9, 0, 1],
+    ["Source Sans 3", "Source+Sans+3:wght@300;400;600", "sans-serif", .94, 0, 1],
+    ["Outfit", "Outfit:wght@300;400;600", "sans-serif", .9, 0, 1]
   ];
   function ficha(n){ return LETRAS.filter(function(l){ return l[0] === n; })[0]; }
   var cargadas = {};
@@ -207,10 +233,10 @@
     a.forEach(function(x, i){ if(elems && elems.get(x)) elems.set(b[i], elems.get(x)); if(medidas && medidas.get(x)) medidas.set(b[i], medidas.get(x)); });
   }
   function sumar(n){ prepararTextos(); if(n.parentElement.closest(FUERA)) return; var o = n.nodeValue.replace(/\s+/g, " ").trim(); if(o) porNodo.set(n, { nodo: n, o: o, n: 0, crudo: n.nodeValue }); }
-  function textoNuevo(e){ if(!clases) return; e.classList.add("idb-x"); medidas.set(e, parseFloat(getComputedStyle(e).fontSize)); }
+  function textoNuevo(e){ if(!clases) return; e.classList.add("idb-x"); medidas.set(e, { px: parseFloat(getComputedStyle(e).fontSize), ini: e.style.fontSize }); }
 
   window.IDB_EST = {
-    clonado: clonado, sumar: sumar, textoNuevo: textoNuevo,
+    fotosCss: fotosCss, urlsCss: urlsCss, cambiaUrl: cambiaUrl, clonado: clonado, sumar: sumar, textoNuevo: textoNuevo,
     fijo: !!FIJOS[DIS], LETRAS: LETRAS, cargar: cargar, color: color, letra: letra, letras: letras, textos: textos, ponerTexto: ponerTexto,
     textoDe: function(n){ prepararTextos(); return porNodo.get(n); },
     cambios: function(){ return (nodos || []).filter(function(x){ return x.t !== undefined && x.t !== null && x.t !== x.o; }).map(function(x){ return { o: x.o, n: x.n, t: x.t }; }); },
@@ -220,7 +246,7 @@
   if(E.color) color(E.color);
   if(E.ft || E.fx) cargar([E.ft, E.fx].filter(Boolean));
   document.addEventListener("DOMContentLoaded", function(){
-    var e = window.IDB_ESTILO || {}; if(!e.color && !e.letra && !e.ft && !e.fx) return;
+    var e = window.IDB_ESTILO || {}; if(!e.color && !e.letra && !e.lc && !e.ft && !e.fx){ letra(""); return; }
     if(e.color) color(e.color);   // ahora también los estilos que vienen dentro de la página
     elementos(); letras(e.ft, e.fx); letra(e.letra);
     // Adornos que el diseño dibuja un poco después, y títulos al abrir el sobre

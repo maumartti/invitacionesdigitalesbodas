@@ -1,5 +1,5 @@
 <?php
-// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…], secciones:{q, mas} }
+// POST /api/editar.php   { slug, token, estilo:{color, letra, ft, fx} | null, textos:[{o, n, t}…], secciones:{q, mas}, fotos:{clave:id}, enlaces:{clave:url}, fecha, hora, whatsapp }
 // Guarda el color, las letras y los textos que cambió la pareja. Solo con su clave y con la invitación ya pagada.
 require __DIR__ . '/lib/formulario.php';
 
@@ -21,13 +21,22 @@ try {
 
     $d = json_decode((string)$inv['datos'], true);
     if (!is_array($d)) responder_json(['ok' => false, 'error' => 'Esta invitación no se puede editar'], 400);
-    unset($d['estilo'], $d['textos'], $d['secciones']);
+    unset($d['estilo'], $d['textos'], $d['secciones'], $d['fotos_ed'], $d['enlaces']);
     $estilo = limpiar_estilo($p['estilo'] ?? null);
     $textos = limpiar_textos($p['textos'] ?? null);
     if ($estilo) $d['estilo'] = $estilo;
     if ($textos) $d['textos'] = $textos;
     $secciones = limpiar_secciones($p['secciones'] ?? null);
     if ($secciones) $d['secciones'] = $secciones;
+    $fotos = limpiar_fotos_ed($p['fotos'] ?? null, (int)$inv['id']);
+    if ($fotos) $d['fotos_ed'] = $fotos;
+    $enlaces = limpiar_enlaces($p['enlaces'] ?? null);
+    if ($enlaces) $d['enlaces'] = $enlaces;
+    // Fecha, hora y WhatsApp de confirmaciones
+    if (preg_match('/^\d{4}-\d\d-\d\d$/', (string)($p['fecha'] ?? '')) && strtotime($p['fecha'])) $d['fecha'] = $p['fecha'];
+    if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', (string)($p['hora'] ?? ''))) $d['hora'] = $p['hora'];
+    $wa = preg_replace('/\D/', '', is_string($p['whatsapp'] ?? null) ? $p['whatsapp'] : '');
+    if (strlen($wa) >= 10 && strlen($wa) <= 15) $d['whatsapp'] = $wa;
     $pdo->prepare('UPDATE invitaciones SET datos = ? WHERE id = ?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $inv['id']]);
     responder_json(['ok' => true]);
 } catch (Throwable $e) {
