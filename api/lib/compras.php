@@ -6,6 +6,19 @@ require_once __DIR__ . '/formulario.php';
 require_once __DIR__ . '/archivos.php';
 
 const ESPECIFICACIONES_MAX = 2000;
+// Se pagan aparte y los hace el negocio a mano: no crean ni desbloquean ninguna invitación
+const COMPLEMENTOS = [
+    'video'   => ['nombre' => 'Video de tu invitación', 'precio_env' => 'PRECIO_VIDEO',   'precio' => 299],
+    'dominio' => ['nombre' => 'Dominio propio por 1 año', 'precio_env' => 'PRECIO_DOMINIO', 'precio' => 1200],
+];
+function es_complemento($k): bool { return is_string($k) && isset(COMPLEMENTOS[$k]); }
+function se_vende($k): bool { return is_string($k) && (isset(PAQUETES[$k]) || isset(COMPLEMENTOS[$k])); }
+function nombre_compra(string $k): string { return PAQUETES[$k]['nombre'] ?? COMPLEMENTOS[$k]['nombre'] ?? $k; }
+function precio_compra(string $k): float {
+    if (!es_complemento($k)) return precio_paquete($k);
+    $v = (float)env(COMPLEMENTOS[$k]['precio_env'], COMPLEMENTOS[$k]['precio']);
+    return $v > 0 ? $v : (float)COMPLEMENTOS[$k]['precio'];
+}
 
 function asegurar_compras(): void {
     bd()->exec('CREATE TABLE IF NOT EXISTS compras (
@@ -14,6 +27,7 @@ function asegurar_compras(): void {
         especificaciones TEXT NULL, invitacion_id BIGINT UNSIGNED NULL, ip VARCHAR(45) NOT NULL DEFAULT \'\',
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, pagada_at TIMESTAMP NULL,
         KEY por_invitacion (invitacion_id), KEY por_pago (pagada, invitacion_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+    if (!bd()->query("SHOW COLUMNS FROM compras LIKE 'atendida'")->fetch()) bd()->exec('ALTER TABLE compras ADD COLUMN atendida TINYINT(1) NOT NULL DEFAULT 0');
 }
 
 // $c = "12.clave" (lo que lleva el enlace de la pareja)
@@ -52,6 +66,7 @@ function pasar_compra_a_invitacion(int $id): void {
 
 // Una compra sirve para una sola invitación
 function usar_compra(array $c, int $inv): bool {
+    if (es_complemento($c['paquete'])) return false;
     $st = bd()->prepare('UPDATE compras SET invitacion_id = ? WHERE id = ? AND invitacion_id IS NULL AND (pagada = 1 OR mp_estado IN (\'pending\', \'in_process\'))');
     $st->execute([$inv, $c['id']]);
     if ($st->rowCount() !== 1) return false;

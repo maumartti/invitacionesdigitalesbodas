@@ -10,7 +10,7 @@ $IMG = ['mariana-y-diego' => 'rosa', 'paulina-y-adrian' => 'paris', 'valeria-y-e
         'itzel-y-santiago' => 'maya', 'regina-y-tomas' => 'mar', 'daniela-y-alejandro' => 'cancun', 'sofia-y-mateo' => 'jardin', 'isabela-y-rodrigo' => 'gala', 'lucia-y-andres' => 'elegante',
         'camila-y-sebastian' => 'rosas', 'fernanda-y-patricio' => 'irlanda', 'elena-y-nicolas' => 'safari', 'natalia-y-gabriel' => 'navidad'];
 
-$paquete = is_string($_GET['paquete'] ?? null) && isset(PAQUETES[$_GET['paquete']]) ? $_GET['paquete'] : '';
+$paquete = is_string($_GET['paquete'] ?? null) && se_vende($_GET['paquete']) ? $_GET['paquete'] : '';
 $enlace = is_string($_GET['c'] ?? null) ? $_GET['c'] : '';
 $c = null; $ver = $paquete !== '' ? 'pagar' : 'nada';
 if ($enlace !== '') {
@@ -29,7 +29,12 @@ if ($enlace !== '') {
         $ver = (int)$c['pagada'] ? ($c['invitacion_id'] !== null ? 'usada' : 'pagada') : ($regreso ? 'proceso' : 'fallo');
     }
 }
-$nombre = $paquete !== '' ? (PAQUETES[$paquete]['nombre'] ?? '') : '';
+$nombre = $paquete !== '' ? nombre_compra($paquete) : '';
+$extra = es_complemento($paquete); $deluxe = $paquete === 'deluxe';
+$pide = $extra ? ($paquete === 'dominio' ? 'Escribe el dominio que quieres, el enlace de tu invitación y tu WhatsApp' : 'Pega el enlace de tu invitación y escribe tu WhatsApp')
+      : ($deluxe ? 'Menciona las cosas que quieres modificar o agregar en tu invitación' : 'Pon las especificaciones que quieres en tu invitación');
+$ej = $extra ? ($paquete === 'dominio' ? 'Ej. anayluis.com' : 'Ej. invitacionesdigitalesbodas.mx/i/ana-y-luis')
+    : ($deluxe ? 'Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito' : 'Ej. Que diga “solo adultos” y que los nombres vayan en dorado');
 ?>
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
@@ -58,24 +63,24 @@ textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
 <a class="top" href="./"><img src="img/logo.jpg" alt=""><b>Invitaciones Digitales Bodas</b></a>
 <main>
 <?php if ($ver === 'pagar'): ?>
-  <h1>Paquete <em><?= $h($nombre) ?></em></h1>
-  <p>$<?= number_format(precio_paquete($paquete)) ?> MXN. Pagas en Mercado Pago y después eliges tu diseño y llenas tu invitación.</p>
+  <h1><?= $extra ? '' : 'Paquete ' ?><em><?= $h($nombre) ?></em></h1>
+  <p>$<?= number_format(precio_compra($paquete)) ?> MXN. Pagas en Mercado Pago y después <?= $extra ? 'nos escribes tus datos' : 'eliges tu diseño y llenas tu invitación' ?>.</p>
   <button class="b" id="pagar" type="button">Pagar</button><p class="r" id="error" role="alert"></p>
 <?php elseif ($ver === 'pagada' || $ver === 'usada'): ?>
   <div class="ok" aria-hidden="true">✓</div>
-  <h1>¡Ya está <em>pagado</em>!</h1>
-  <p>Tu paquete <?= $h($nombre) ?> es tuyo.<?= $ver === 'usada' ? ' Tu invitación ya está hecha y la abres con tu enlace.' : '' ?></p>
+  <h1><?= $extra || $deluxe ? '¡Tu pago está <em>listo</em>!' : '¡Ya está <em>pagado</em>!' ?></h1>
+  <p><?= $extra ? 'Pagaste: ' . $h($nombre) . '.' : 'Tu paquete ' . $h($nombre) . ' es tuyo.' ?><?= $ver === 'usada' ? ' Tu invitación ya está hecha y la abres con tu enlace.' : '' ?></p>
   <form id="esp">
-    <label for="t">Pon las especificaciones que quieres en tu invitación</label>
-    <textarea id="t" maxlength="<?= ESPECIFICACIONES_MAX ?>" placeholder="Ej. Que diga “solo adultos” y que los nombres vayan en dorado"><?= $h($c['especificaciones']) ?></textarea>
-    <button class="b" id="guardar"><?= $ver === 'usada' ? 'Guardar' : 'Guardar y elegir mi diseño' ?></button><p class="r" id="error" role="alert"></p>
+    <label for="t"><?= $h($pide) ?></label>
+    <textarea id="t" maxlength="<?= ESPECIFICACIONES_MAX ?>" placeholder="<?= $h($ej) ?>"><?= $h($c['especificaciones']) ?></textarea>
+    <button class="b" id="guardar"><?= $ver === 'usada' || $extra ? 'Guardar' : 'Guardar y elegir mi diseño' ?></button><p class="r" id="error" role="alert"></p>
   </form>
-  <?php if ($ver === 'pagada'): ?>
-  <section id="disenos" hidden><h1>Elige tu <em>diseño</em></h1><p>Tócalo y llena tus datos en 5 minutos.</p>
+  <?php if ($ver === 'pagada' && !$extra): ?>
+  <section id="disenos" hidden><h1>Elige tu <em>diseño</em></h1><p><?= $deluxe ? 'Elige el que más te guste para empezar, y sobre ese hacemos tus cambios.' : '' ?> Tócalo y llena tus datos en 5 minutos.</p>
     <div class="d"><?php foreach (DISENOS_FORMULARIO as $k => $x) echo '<a href="crear.html?diseno=' . $h($k) . '"><img src="img/disenos/' . $h($IMG[$k] ?? 'rosa') . '.jpg" alt="" loading="lazy">' . $h($x['nombre']) . '</a>'; ?></div>
   </section>
   <?php endif; ?>
-  <a class="otra" href="comprar.php?paquete=<?= $h($paquete) ?>&amp;otra=1">Comprar otra invitación</a>
+  <?php if (!$extra): ?><a class="otra" href="comprar.php?paquete=<?= $h($paquete) ?>&amp;otra=1">Comprar otra invitación</a><?php endif; ?>
 <?php elseif ($ver === 'proceso'): ?>
   <h1>Tu pago está en <em>proceso</em></h1>
   <p>En cuanto Mercado Pago lo confirme, aquí te va a decir que ya está pagado. Guarda esta página.</p>
@@ -89,13 +94,13 @@ textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
 </main>
 <script>
 (function(){
-  var VER = <?= json_encode($ver) ?>, C = <?= json_encode($c ? $enlace : '', JSON_HEX_TAG) ?>, PAQUETE = <?= json_encode($paquete) ?>, K = "idb-compra";
+  var VER = <?= json_encode($ver) ?>, C = <?= json_encode($c ? $enlace : '', JSON_HEX_TAG) ?>, PAQUETE = <?= json_encode($paquete) ?>, K = "idb-compra", EXTRA = <?= json_encode($extra) ?>;
   var $ = function(i){ return document.getElementById(i); };
   function lee(){ try{ return localStorage.getItem(K) || ""; }catch(e){ return ""; } }
   function pide(d){ return fetch("api/comprar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }).then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error || "Intenta de nuevo"); return r; }); }
   // Se recuerda en este celular para que no paguen dos veces y para que el formulario sepa que ya está pagado
   try{
-    if(VER === "pagada" || VER === "proceso") localStorage.setItem(K, C);
+    if(!EXTRA && (VER === "pagada" || VER === "proceso")) localStorage.setItem(K, C);
     if((VER === "usada" || VER === "fallo") && lee() === C) localStorage.removeItem(K);
   }catch(e){}
   if(VER === "pagar"){
@@ -107,7 +112,7 @@ textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
     b.onclick = ir;
     window.addEventListener("pageshow", function(e){ if(e.persisted){ b.disabled = false; b.textContent = "Pagar"; } });
     var volvio = false; try{ volvio = performance.getEntriesByType("navigation")[0].type === "back_forward"; }catch(e){}
-    var ya = /[?&]otra=1/.test(location.search) ? "" : lee();
+    var ya = EXTRA || /[?&]otra=1/.test(location.search) ? "" : lee();
     if(ya) pide({ accion: "ver", compra: ya }).then(function(r){ if((r.pagada || r.proceso) && !r.usada) location.replace("comprar.php?c=" + ya); else if(!volvio) ir(); }, function(){ if(!volvio) ir(); });
     else if(!volvio) ir();   // si regresaron con "atrás" no se les vuelve a mandar al cobro
   }

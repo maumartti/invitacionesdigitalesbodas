@@ -15,20 +15,20 @@ try {
 
     if ($accion === 'pagar') {
         $paquete = is_string($p['paquete'] ?? null) ? $p['paquete'] : '';
-        if (!isset(PAQUETES[$paquete])) responder_json(['ok' => false, 'error' => 'Elige un paquete'], 400);
+        if (!se_vende($paquete)) responder_json(['ok' => false, 'error' => 'Elige un paquete'], 400);
         $ip = substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
         $st = bd()->prepare('SELECT COUNT(*) FROM compras WHERE ip = ? AND created_at > (NOW() - INTERVAL 1 HOUR)');
         $st->execute([$ip]);
         if ((int)$st->fetchColumn() >= 30) responder_json(['ok' => false, 'error' => 'Demasiados intentos. Prueba más tarde.'], 429);
 
-        $clave = bin2hex(random_bytes(20)); $precio = precio_paquete($paquete);
+        $clave = bin2hex(random_bytes(20)); $precio = precio_compra($paquete);
         bd()->prepare('INSERT INTO compras (clave, paquete, precio, ip) VALUES (?, ?, ?, ?)')->execute([$clave, $paquete, $precio, $ip]);
         $id = (int)bd()->lastInsertId();
         $regreso = url_sitio() . 'comprar.php?c=' . $id . '.' . $clave;
         $pref = [
             'items' => [[
-                'id' => 'invitacion-' . $paquete,
-                'title' => 'Invitación digital de boda · Paquete ' . PAQUETES[$paquete]['nombre'],
+                'id' => (es_complemento($paquete) ? 'complemento-' : 'invitacion-') . $paquete,
+                'title' => 'Invitación digital de boda · ' . (es_complemento($paquete) ? '' : 'Paquete ') . nombre_compra($paquete),
                 'category_id' => 'services',
                 'quantity' => 1,
                 'currency_id' => 'MXN',
@@ -49,7 +49,7 @@ try {
     if ($accion === 'ver') {
         $c = compra_por_enlace($p['compra'] ?? null);
         if (!$c) responder_json(['ok' => false, 'error' => 'No encontramos tu compra'], 404);
-        responder_json(['ok' => true, 'paquete' => PAQUETES[$c['paquete']]['nombre'] ?? '', 'pagada' => (int)$c['pagada'] === 1,
+        responder_json(['ok' => true, 'paquete' => nombre_compra($c['paquete']), 'pagada' => (int)$c['pagada'] === 1,
                         'proceso' => in_array($c['mp_estado'], ['pending', 'in_process'], true), 'usada' => $c['invitacion_id'] !== null]);
     }
 
@@ -58,7 +58,8 @@ try {
         if (isset($p['compra'])) {
             $c = compra_por_enlace($p['compra']);
             if (!$c || (int)$c['pagada'] !== 1) responder_json(['ok' => false, 'error' => 'No encontramos tu compra'], 403);
-            bd()->prepare('UPDATE compras SET especificaciones = ? WHERE id = ?')->execute([$texto, $c['id']]);
+            if ($texto === '' && es_complemento($c['paquete'])) responder_json(['ok' => false, 'error' => 'Escribe los datos que te pedimos'], 400);
+            bd()->prepare('UPDATE compras SET atendida = IF(especificaciones <=> ?, atendida, 0), especificaciones = ? WHERE id = ?')->execute([$texto, $texto, $c['id']]);
             if ($c['invitacion_id'] !== null) guardar_especificaciones((int)$c['invitacion_id'], $texto);
             responder_json(['ok' => true]);
         }

@@ -17,11 +17,15 @@ $h = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES); };
 $aviso = '';
 
 // ---------- Subir la canción (pedazos) ----------
-if (isset($_GET['accion'])) {
+if (isset($_GET['accion'])) {   // también: marcar como hecho lo que pidieron
     if (!$dentro || $_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals((string)($_SESSION['sello'] ?? ''), (string)($_SERVER['HTTP_X_SELLO'] ?? ''))) responder_json(['ok' => false, 'error' => 'Vuelve a entrar con tu contraseña'], 403);
     session_write_close();
     try {
         $id = (int)($_GET['inv'] ?? 0);
+        if ($_GET['accion'] === 'atendida') {   // complemento (video o dominio) ya entregado, o de regreso a pendiente
+            bd()->prepare('UPDATE compras SET atendida = 1 - atendida WHERE id = ? AND pagada = 1')->execute([$id]);
+            responder_json(['ok' => true]);
+        }
         if ($_GET['accion'] === 'hecho') {   // ya se hicieron sus especificaciones (o se regresa a pendiente)
             $st = bd()->prepare('SELECT id FROM invitaciones WHERE id = ? AND pagada = 1 AND datos IS NOT NULL');
             $st->execute([$id]);
@@ -60,18 +64,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['clave'])) {
 }
 if ($dentro && isset($_POST['salir'])) { $_SESSION = []; session_destroy(); header('Location: canciones.php'); exit; }
 
-$lista = []; $pidieron = []; $sinLlenar = [];
+$lista = []; $pidieron = []; $sinLlenar = []; $extras = [];
 if ($dentro) {
     try {
         asegurar_esquema_formulario(); asegurar_archivos(); asegurar_compras();
         // Lo que cada pareja pidió al pagar (todos los paquetes)
-        foreach (bd()->query("SELECT id, paquete, slug, nombre_festejado, whatsapp, JSON_EXTRACT(datos, '$.especificaciones') e FROM invitaciones WHERE pagada = 1 AND datos IS NOT NULL AND JSON_EXTRACT(datos, '$.especificaciones') IS NOT NULL ORDER BY pagada_at DESC LIMIT 300") as $f) {
-            $e = json_decode($f['e'], true) ?: [];
+        foreach (bd()->query("SELECT id, paquete, slug, nombre_festejado, whatsapp, JSON_EXTRACT(datos, '$.especificaciones') e FROM invitaciones WHERE pagada = 1 AND datos IS NOT NULL AND (paquete = 'deluxe' OR JSON_EXTRACT(datos, '$.especificaciones') IS NOT NULL) ORDER BY pagada_at DESC LIMIT 300") as $f) {
+            $e = json_decode((string)$f['e'], true) ?: [];
             $pidieron[] = ['id' => (int)$f['id'], 'slug' => $f['slug'], 'nombres' => $f['nombre_festejado'], 'paquete' => PAQUETES[$f['paquete']]['nombre'] ?? 'Deluxe', 'tel' => preg_replace('/\D/', '', (string)$f['whatsapp']), 'txt' => (string)($e['txt'] ?? ''), 'falta' => !empty($e['falta'])];
         }
         usort($pidieron, function ($a, $b) { return (int)$b['falta'] <=> (int)$a['falta']; });
         // Pagaron desde la página y todavía no llenan su invitación
-        foreach (bd()->query('SELECT id, clave, paquete, correo, especificaciones, pagada_at FROM compras WHERE pagada = 1 AND invitacion_id IS NULL ORDER BY pagada_at DESC LIMIT 100') as $f) $sinLlenar[] = $f;
+        foreach (bd()->query('SELECT id, clave, paquete, correo, especificaciones, pagada_at FROM compras WHERE pagada = 1 AND invitacion_id IS NULL AND paquete IN (\'esencial\', \'premium\', \'deluxe\') ORDER BY pagada_at DESC LIMIT 100') as $f) $sinLlenar[] = $f;
+        foreach (bd()->query('SELECT id, clave, paquete, correo, especificaciones, pagada_at, atendida FROM compras WHERE pagada = 1 AND paquete IN (\'video\', \'dominio\') ORDER BY atendida, pagada_at DESC LIMIT 100') as $f) $extras[] = $f;
         foreach (bd()->query("SELECT i.id, i.paquete, i.slug, i.nombre_festejado, i.whatsapp, i.pagada_at, i.datos FROM invitaciones i WHERE i.pagada = 1 AND i.paquete IN ('premium','deluxe') AND i.datos IS NOT NULL ORDER BY i.pagada_at DESC LIMIT 300") as $f) {
             $c = (json_decode($f['datos'], true) ?: [])['cancion'] ?? [];
             $lista[] = ['id' => (int)$f['id'], 'slug' => $f['slug'], 'deluxe' => $f['paquete'] === 'deluxe', 'nombres' => $f['nombre_festejado'], 'tel' => preg_replace('/\D/', '', (string)$f['whatsapp']), 'pedida' => (string)($c['pedida'] ?? ''), 'url' => url_archivo($c, base_url()), 'falta' => !empty($c['falta']) && ($c['pedida'] ?? '') !== ''];
@@ -105,14 +110,23 @@ audio{width:100%;margin:0 0 8px}.e{display:inline-block;border-radius:99px;paddi
   <form method="post"><label for="c">Contraseña</label><input id="c" type="password" name="clave" autocomplete="current-password" required autofocus><button class="b">Entrar</button></form>
   <?php if ($aviso) echo '<p class="r" role="alert">' . $h($aviso) . '</p>'; ?>
 <?php else: ?>
-  <?php if ($pidieron || $sinLlenar): ?>
+  <?php if ($pidieron || $sinLlenar || $extras): ?>
   <h1>Lo que pidieron</h1>
+  <?php foreach ($extras as $x): $f = !(int)$x['atendida']; ?>
+  <div class="t<?= $f ? ' f' : '' ?> esp" data-inv="<?= (int)$x['id'] ?>">
+    <h2><?= $h(nombre_compra($x['paquete'])) ?></h2><span class="e">Pagado · <?= $f ? 'Falta hacerlo' : 'Hecho ✓' ?></span>
+    <p class="pide" style="white-space:pre-line;overflow-wrap:anywhere"><?= trim((string)$x['especificaciones']) !== '' ? $h($x['especificaciones']) : 'Todavía no escriben sus datos.' ?></p>
+    <p><?= $h($x['correo'] ?: 'Sin correo') ?> · <?= $h($x['pagada_at']) ?></p>
+    <?php if (trim((string)$x['especificaciones']) === '') echo '<p>Su enlace para escribirlos:<br><span style="overflow-wrap:anywhere;user-select:all">' . $h(url_sitio() . 'comprar.php?c=' . $x['id'] . '.' . $x['clave']) . '</span></p>'; ?>
+    <button class="<?= $f ? 'b' : 'q' ?> hecho" data-a="atendida" type="button"><?= $f ? 'Ya lo hice' : 'Regresar a pendiente' ?></button>
+  </div>
+  <?php endforeach; ?>
   <?php foreach ($pidieron as $x): ?>
   <div class="t<?= $x['falta'] ? ' f' : '' ?> esp" data-inv="<?= $x['id'] ?>">
-    <h2><?= $h($x['nombres']) ?></h2><span class="e"><?= $h($x['paquete']) ?> · <?= $x['falta'] ? 'Falta hacerlo' : 'Hecho ✓' ?></span>
+    <h2><?= $h($x['nombres']) ?></h2><span class="e"><?= $h($x['paquete']) ?> · <?= $x['txt'] === '' ? 'Todavía no escriben qué quieren' : ($x['falta'] ? 'Falta hacerlo' : 'Hecho ✓') ?></span>
     <p class="pide" style="white-space:pre-line;overflow-wrap:anywhere"><?= $h($x['txt']) ?></p>
     <p><a href="i/<?= $h($x['slug']) ?>" target="_blank" rel="noopener">Ver su invitación</a><?php if (strlen($x['tel']) >= 10) echo ' · <a href="https://wa.me/' . $h($x['tel']) . '" target="_blank" rel="noopener">Escribirles por WhatsApp</a>'; ?></p>
-    <button class="<?= $x['falta'] ? 'b' : 'q' ?> hecho" type="button"><?= $x['falta'] ? 'Ya lo hice' : 'Regresar a pendiente' ?></button>
+    <?php if ($x['txt'] !== ''): ?><button class="<?= $x['falta'] ? 'b' : 'q' ?> hecho" type="button"><?= $x['falta'] ? 'Ya lo hice' : 'Regresar a pendiente' ?></button><?php endif; ?>
   </div>
   <?php endforeach; ?>
   <?php foreach ($sinLlenar as $x): ?>
@@ -144,7 +158,7 @@ audio{width:100%;margin:0 0 8px}.e{display:inline-block;border-radius:99px;paddi
   (function(){
     var SELLO = <?= json_encode($_SESSION['sello'] ?? '') ?>;
     function pide(q, inv, cuerpo){ return fetch("canciones.php?accion=" + q + "&inv=" + inv, { method: "POST", headers: { "X-Sello": SELLO, "Content-Type": "application/octet-stream" }, body: cuerpo || "" }).then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error); return r; }); }
-    document.querySelectorAll(".hecho").forEach(function(b){ b.onclick = function(){ b.disabled = true; pide("hecho", b.closest(".t").dataset.inv).then(function(){ location.reload(); }, function(e){ alert(e.message); b.disabled = false; }); }; });
+    document.querySelectorAll(".hecho").forEach(function(b){ b.onclick = function(){ b.disabled = true; pide(b.dataset.a || "hecho", b.closest(".t").dataset.inv).then(function(){ location.reload(); }, function(e){ alert(e.message); b.disabled = false; }); }; });
     document.querySelectorAll(".t[data-inv]:not(.esp)").forEach(function(t){
       var inv = t.dataset.inv, i = t.querySelector("input"), l = i.parentNode, s = l.querySelector("span"), q = t.querySelector(".q:not(.dx)"), dx = t.querySelector(".dx"), antes = s.textContent;
       dx.onclick = function(){ if(confirm(dx.textContent.indexOf("Ya pagó") >= 0 ? "¿Marcar esta invitación como Deluxe?" : "¿Regresarla a Premium?")) pide("deluxe", inv).then(function(){ location.reload(); }, function(e){ alert(e.message); }); };

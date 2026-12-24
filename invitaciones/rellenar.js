@@ -491,7 +491,7 @@
 
   if(C.pagada){
     var barra = document.createElement("div"); barra.className = "idb-barra";
-    barra.appendChild(document.createTextNode(C.pago === "listo" ? (C.premium ? "¡Ya está pagado! Ya tienes Premium." : "¡Ya está pagado! Tu invitación ya está lista para compartir.") : C.pago === "pendiente" && C.mejora ? "Tu pago está en proceso. En cuanto se confirme, cambia a Premium sola." : C.pago === "fallo" && C.mejora ? "El pago no se completó. Puedes intentarlo de nuevo." : "Tu invitación está lista para compartir."));
+    barra.appendChild(document.createTextNode(C.pago === "listo" ? (C.deluxe ? "¡Tu pago está listo! Ya tienes Deluxe." : C.premium ? "¡Ya está pagado! Ya tienes Premium." : "¡Ya está pagado! Tu invitación ya está lista para compartir.") : C.pago === "pendiente" && (C.mejora || C.a_deluxe) ? "Tu pago está en proceso. En cuanto se confirme, cambia a " + (C.mejora ? "Premium" : "Deluxe") + " sola." : C.pago === "fallo" && (C.mejora || C.a_deluxe) ? "El pago no se completó. Puedes intentarlo de nuevo." : "Tu invitación está lista para compartir."));
     var bg = document.createElement("button"); bg.textContent = "Invitación general";
     var bp = document.createElement("button"); bp.textContent = "Con nombre y pases";
     barra.appendChild(bg); barra.appendChild(bp);
@@ -513,8 +513,8 @@
       bs.textContent = "Mis especificaciones"; barra.appendChild(bs);
       function cierra(){ ce.classList.add("oculto"); if(recien){ recien = false; if(tras) setTimeout(tras, 350); } }
       ce.className = "idb-panel oculto"; ce.setAttribute("role", "dialog"); ce.setAttribute("aria-label", "Especificaciones"); xe.type = ge.type = "button"; xe.className = "idb-cerrar"; xe.textContent = "×"; xe.setAttribute("aria-label", "Cerrar"); xe.onclick = cierra;
-      he.style.padding = "0 26px"; he.textContent = recien ? "¡Ya está pagado! ✓" : "Mis especificaciones"; pe.style.display = "block"; pe.textContent = "Pon las especificaciones que quieres en tu invitación.";
-      te.className = "idb-campo"; te.rows = 4; te.maxLength = 2000; te.value = C.especificaciones || ""; te.placeholder = "Ej. Que diga “solo adultos” y que los nombres vayan en dorado"; te.setAttribute("aria-label", "Especificaciones"); te.style.cssText = "resize:vertical;text-align:left;font-size:16px";
+      he.style.padding = "0 26px"; he.textContent = recien ? (C.deluxe ? "¡Tu pago está listo! ✓" : "¡Ya está pagado! ✓") : "Mis especificaciones"; pe.style.display = "block"; pe.textContent = C.deluxe ? "Menciona las cosas que quieres modificar o agregar en tu invitación." : "Pon las especificaciones que quieres en tu invitación.";
+      te.className = "idb-campo"; te.rows = 4; te.maxLength = 2000; te.value = C.especificaciones || ""; te.placeholder = C.deluxe ? "Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito" : "Ej. Que diga “solo adultos” y que los nombres vayan en dorado"; te.setAttribute("aria-label", "Especificaciones"); te.style.cssText = "resize:vertical;text-align:left;font-size:16px";
       fe.className = "idb-paq"; fe.style.gridTemplateColumns = "1fr"; ge.className = "dest"; ge.textContent = "Guardar"; ge.style.fontWeight = "600"; fe.appendChild(ge);
       ge.onclick = function(){
         ge.disabled = true; ge.textContent = "Guardando…";
@@ -525,7 +525,7 @@
       [xe, he, pe, te, fe].forEach(function(e){ ce.appendChild(e); }); document.body.appendChild(ce);
       bs.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); ce.classList.remove("oculto"); };
       barra.addEventListener("click", function(e){ if(e.target !== bs && e.target.tagName === "BUTTON"){ recien = false; ce.classList.add("oculto"); } });
-      if(recien && !/^#(editar|tarjeta)$/.test(location.hash)) window.addEventListener("load", function(){ setTimeout(function(){ ce.classList.remove("oculto"); }, 700); });
+      if(recien && !/^#(editar|tarjeta)$/.test(location.hash)) setTimeout(function(){ if(recien) ce.classList.remove("oculto"); }, 900);   // sin esperar a que carguen las fotos
     })();
     // Ya pagó Esencial: se cambia a Premium pagando solo la diferencia
     if(C.mejora){
@@ -548,17 +548,16 @@
       fo.className = "idb-paq"; fo.style.gridTemplateColumns = "1fr"; fo.appendChild(so); fo.appendChild(no); no.onclick = quita; so.onclick = function(){ quita(); sigue(); };
       [].forEach.call(barra.querySelectorAll("button"), function(b){ b.addEventListener("click", quita); }); [ho, po, fo].forEach(function(e){ co.appendChild(e); }); document.body.appendChild(co); co.offsetWidth; co.classList.remove("oculto");
     };
-    // Lo que no se puede cambiar en el editor: es Deluxe y se pide por WhatsApp. Solo lo ve quien ya tiene Premium
-    if(C.premium && !C.deluxe){
+    // Lo que no se puede cambiar en el editor es Deluxe: se paga la diferencia y al regresar escriben qué quieren. Solo lo ve quien tiene Premium
+    if(C.a_deluxe){
     var bd = document.createElement("button"), cd = document.createElement("div"); bd.textContent = "Cambiar a Deluxe"; barra.appendChild(bd); cd.className = "idb-panel oculto"; cd.setAttribute("role", "dialog"); cd.setAttribute("aria-label", "Cambiar a Deluxe");
     (function(){
-      var xd = document.createElement("button"), hd = document.createElement("h3"), pd = document.createElement("p"), td = document.createElement("textarea"), fd = document.createElement("div"), gd = document.createElement("button");
+      var dif = "$" + Number(C.a_deluxe).toLocaleString("es-MX"), xd = document.createElement("button"), hd = document.createElement("h3"), pd = document.createElement("p"), fd = document.createElement("div"), gd = document.createElement("button"), sd = document.createElement("span");
       xd.type = gd.type = "button"; xd.className = "idb-cerrar"; xd.textContent = "×"; xd.setAttribute("aria-label", "Cerrar"); xd.onclick = function(){ cd.classList.add("oculto"); };
-      hd.textContent = "Cambia a Deluxe"; hd.style.padding = "0 26px"; pd.style.display = "block"; pd.textContent = "Hacemos tu invitación a tu medida, con todo lo que imaginas. Escribe los detalles y te contestamos por WhatsApp.";
-      td.className = "idb-campo"; td.rows = 4; td.maxLength = 1200; td.placeholder = "Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito"; td.setAttribute("aria-label", "Detalles que quieres en tu invitación"); td.style.cssText = "resize:vertical;text-align:left";
-      fd.className = "idb-paq"; fd.style.gridTemplateColumns = "1fr"; gd.className = "dest"; gd.textContent = "Mandar por WhatsApp";
-      gd.onclick = function(){ var t = td.value.trim(); if(!t){ td.focus(); aviso("Escribe qué te gustaría"); return; } window.open("https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Quiero cambiar mi invitación a Deluxe 💍\n\nLo que quiero:\n" + t + "\n\nMi invitación: " + C.publica), "_blank", "noopener"); };
-      fd.appendChild(gd); [xd, hd, pd, td, fd].forEach(function(e){ cd.appendChild(e); }); document.body.appendChild(cd);
+      hd.textContent = "Cambia a Deluxe por solo " + dif; hd.style.padding = "0 26px"; pd.style.display = "block"; pd.textContent = "Hacemos tu invitación a tu medida. Ya pagaste Premium, así que solo pagas la diferencia. Al pagar nos escribes qué quieres modificar o agregar.";
+      fd.className = "idb-paq"; fd.style.gridTemplateColumns = "1fr"; gd.className = "dest"; gd.style.padding = "8px"; sd.className = "idb-elegir"; sd.style.marginTop = "0"; sd.textContent = "Pagar " + dif + " y cambiar"; gd.appendChild(sd); gd.onclick = function(){ pagar("deluxe", gd); };
+      fd.appendChild(gd); [xd, hd, pd, fd].forEach(function(e){ cd.appendChild(e); }); if(C.prueba){ var zd = document.createElement("div"); zd.className = "idb-mini"; zd.textContent = "Modo de prueba: no se cobra dinero real."; cd.appendChild(zd); } document.body.appendChild(cd);
+      window.addEventListener("pageshow", function(e){ if(e.persisted){ gd.disabled = false; sd.textContent = "Pagar " + dif + " y cambiar"; } });
     })();
     bd.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); cd.classList.remove("oculto"); };
     [].forEach.call(barra.querySelectorAll("button"), function(b){ if(b !== bd) b.addEventListener("click", function(){ cd.classList.add("oculto"); }); });

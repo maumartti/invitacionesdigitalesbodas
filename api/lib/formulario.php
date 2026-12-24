@@ -28,6 +28,7 @@ const DISENOS_FORMULARIO = [
 const PAQUETES = [
     'esencial' => ['nombre' => 'Esencial', 'precio_env' => 'PRECIO_ESENCIAL', 'precio' => 499, 'antes' => 999],
     'premium'  => ['nombre' => 'Premium',  'precio_env' => 'PRECIO_PREMIUM',  'precio' => 999, 'antes' => 1499],
+    'deluxe'   => ['nombre' => 'Deluxe',   'precio_env' => 'PRECIO_DELUXE',   'precio' => 1499, 'antes' => 1999],
 ];
 
 function precio_paquete(string $p): float {
@@ -279,6 +280,7 @@ function mp_api(string $metodo, string $ruta, ?array $cuerpo = null, array $extr
 // Deluxe trae todo lo de Premium
 function es_premium($paquete): bool { return in_array($paquete, ['premium', 'deluxe'], true); }
 function precio_mejora(): float { return precio_paquete('premium') - precio_paquete('esencial'); }
+function precio_a_deluxe(): float { return precio_paquete('deluxe') - precio_paquete('premium'); }
 
 function verificar_pago(string $pagoId, ?int $soloInvitacion = null, ?int $soloCompra = null): string {
     if (!preg_match('/^\d{1,20}$/', $pagoId)) return '';
@@ -289,12 +291,18 @@ function verificar_pago(string $pagoId, ?int $soloInvitacion = null, ?int $soloC
         return aplicar_compra((int)$m[1], $p, $pagoId);
     }
     if ($soloCompra !== null) return '';
-    if (!preg_match('/^inv:(\d+):(esencial|premium|mejora)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
+    if (!preg_match('/^inv:(\d+):(esencial|premium|mejora|adeluxe)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
     $id = (int)$m[1]; $paquete = $m[2];
     if ($soloInvitacion !== null && $soloInvitacion !== $id) return '';
     $estado = (string)($p['status'] ?? '');
     $monto = (float)($p['transaction_amount'] ?? 0);
     $pdo = bd();
+    if ($paquete === 'adeluxe') {   // de Premium a Deluxe: solo la diferencia, y solo si Premium ya está pagado
+        if ($estado === 'approved' && ($p['currency_id'] ?? '') === 'MXN' && precio_a_deluxe() > 0 && $monto + 0.001 >= precio_a_deluxe()) {
+            $pdo->prepare("UPDATE invitaciones SET paquete = 'deluxe', mp_pago_id = ?, mp_estado = ? WHERE id = ? AND pagada = 1 AND paquete = 'premium'")->execute([$pagoId, $estado, $id]);
+        }
+        return $estado;
+    }
     if ($paquete === 'mejora') {   // de Esencial a Premium: solo la diferencia, y solo si Esencial ya está pagado
         if ($estado === 'approved' && ($p['currency_id'] ?? '') === 'MXN' && precio_mejora() > 0 && $monto + 0.001 >= precio_mejora()) {
             $pdo->prepare("UPDATE invitaciones SET paquete = IF(paquete = 'deluxe', paquete, 'premium'), mp_pago_id = ?, mp_estado = ? WHERE id = ? AND pagada = 1")->execute([$pagoId, $estado, $id]);
