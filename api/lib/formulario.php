@@ -152,7 +152,7 @@ function limpiar_estilo($e): array {
     if (!is_array($e)) return [];
     $hex = function ($v) { return is_string($v) && preg_match('/^#[0-9a-f]{6}$/i', $v) ? strtolower($v) : ''; };
     $letra = function ($v) { return in_array($v, LETRAS_EDITOR, true) ? $v : ''; };
-    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'sello' => $hex($e['sello'] ?? ''), 'sd' => is_string($e['sd'] ?? null) && preg_match('/^[abcd]\d{1,3}$/', $e['sd']) ? $e['sd'] : '', 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
+    $r = ['color' => $hex($e['color'] ?? ''), 'letra' => $hex($e['letra'] ?? ''), 'lc' => $hex($e['lc'] ?? ''), 'sello' => $hex($e['sello'] ?? ''), 'sd' => is_string($e['sd'] ?? null) && preg_match('/^[abcd]\d{1,3}$/', $e['sd']) ? $e['sd'] : '', 'sl' => is_string($e['sl'] ?? null) ? mb_substr(preg_replace('/[\s<>\p{C}]+/u', '', $e['sl']) ?? '', 0, 5) : '', 'ft' => $letra($e['ft'] ?? ''), 'fx' => $letra($e['fx'] ?? '')];
     return implode('', $r) === '' ? [] : $r;
 }
 function limpiar_textos($t): array {

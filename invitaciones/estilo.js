@@ -77,9 +77,23 @@
       hojas.push({ el: st, t: fabrica ? "" : st.textContent, ini: st.textContent });
     });
   }
+  // Lo que va alternado (una tabla para un lado y la otra para el otro) se cuenta solo con lo que se ve: al quitar una, las demás se vuelven a intercalar
+  var CUENTAN = window.CSS && CSS.supports && CSS.supports("selector(:nth-child(2n of :where(li:not(.idb-fuera))))");
+  function intercalar(){
+    if(!CUENTAN) return;
+    function va(l){ [].forEach.call(l, function(r){
+      if(r.cssRules && !r.selectorText){ va(r.cssRules); return; } var a = r.selectorText, b; if(!a || a.indexOf("-child") < 0 && a.indexOf("-of-type") < 0 || a.indexOf(" of ") > 0) return;
+      b = a.replace(/([\w.-]*):nth-child\((even|odd|2n(?:\s*\+\s*[01])?)\)/g, function(m, e, n){ return /last|galer|\bm$/.test(e) ? m : e + ":nth-child(" + n + " of :where(:not(.idb-fuera)))"; })
+        .replace(/\bli([\w.-]*):nth-of-type\((even|odd|2n(?:\s*\+\s*[01])?)\)/g, "li$1:nth-child($2 of :where(li:not(.idb-fuera)))")
+        .replace(/\bli([\w.-]*):first-child/g, "li$1:nth-child(1 of :where(li:not(.idb-fuera)))").replace(/\bli([\w.-]*):last-child/g, "li$1:nth-last-child(1 of :where(li:not(.idb-fuera)))");
+      if(b !== a && a.indexOf(":last-child:nth") < 0) try { r.selectorText = b; } catch(_){}
+    }); }
+    [].forEach.call(document.styleSheets, function(s){ try { if(s.ownerNode && s.ownerNode.tagName === "STYLE") va(s.cssRules); } catch(_){} });
+  }
+  document.addEventListener("DOMContentLoaded", intercalar);
   // Fotos de fondo cambiadas (fotos.js): se escriben junto con el color
   var FOT = {};
-  function escribirHojas(){ hojas.forEach(function(h){ var t = tono ? pintar(h.t, tono) : h.ini, u; for(u in FOT) t = t.split(u).join(FOT[u]); if(h.el.textContent !== t) h.el.textContent = t; }); }
+  function escribirHojas(){ hojas.forEach(function(h){ var t = tono ? pintar(h.t, tono) : h.ini, u; for(u in FOT) t = t.split(u).join(FOT[u]); if(h.el.textContent !== t) h.el.textContent = t; }); if(document.readyState !== "loading") intercalar(); }
   function fotosCss(m){ var hay = Object.keys(m).length || Object.keys(FOT).length; FOT = m; if(hay){ guardarHojas(); escribirHojas(); } }
   function urlsCss(f){ guardarHojas(); var r = []; hojas.forEach(function(h){ f(h.ini).forEach(function(u){ if(r.indexOf(u) < 0) r.push(u); }); }); return r; }
   function cambiaUrl(el, a, b){
@@ -102,6 +116,7 @@
   function color(hex){ if(window.IDB_CABE) window.IDB_CABE.soltar();
     if(FIJOS[DIS] || !elems) return; botonAlTono(/^#[0-9a-f]{6}$/i.test(hex || "") ? hex : ""); if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ botonAlTono(tono ? hex : ""); });
     tono = /^#[0-9a-f]{6}$/i.test(hex || "") ? hacerTono(hex) : null;
+    window.IDB_TONO = tono; clearTimeout(color.t); color.t = setTimeout(function(){ if(window.IDB_PINTA) window.IDB_PINTA(); }, 150);   // lo que el diseño dibuja aparte (el mar)
     guardarHojas();
     escribirHojas(); if(document.readyState !== "loading") ramos();
     if(tono) window.IDB_HEX = function(s){ return pintar(s, tono); };
@@ -149,7 +164,13 @@
     conLetra().map(function(e){
       var chica = esChica(e), cs = getComputedStyle(e), svg = e.namespaceURI !== "http://www.w3.org/1999/xhtml", m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(svg ? cs.fill : cs.color);
       var oro = !svg && (/text/.test(cs.webkitBackgroundClip || cs.backgroundClip || "") || (m && m[4] === "0")), l = m && !oro ? aLch(+m[1], +m[2], +m[3]) : null, usa = chica && Q ? Q : P;
-      if(usa) return [e, (l ? l[0] : .4) > .66 ? usa.c : usa.o, svg, chica];
+      if(usa){
+        var luz = l ? l[0] : oro && DIS === "isabela-y-rodrigo" ? 1 : .4, v;   // De gala: sus letras doradas van sobre fondo oscuro
+        // La "y" o "&" de en medio va igual que los nombres; y lo dorado sobre fondo claro no se aclara (se perdería)
+        if(!svg && /^\s*(&|y|e)\s*$/i.test(e.textContent)){ v = e.previousElementSibling && e.previousElementSibling.textContent.trim() ? e.previousElementSibling : e.parentElement; v = luzDe(v); if(v && !oro) luz = v[0]; }
+        else if(l && luz > .66 && luz < .88 && l[1] > .05 && claraLa(e)) luz = .4;
+        return [e, luz > .66 ? usa.c : usa.o, svg, chica];
+      }
       // Sin elegir color: que las pequeñas siempre se alcancen a leer
       if(chica && l && l[0] > .5 && l[0] < .9 && claraLa(e)) return [e, dosD(aRgb(.5, l[1] * 1.1, l[2])), svg, true];
       return null;

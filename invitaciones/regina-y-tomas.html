@@ -902,12 +902,14 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   function fbm(x,y){ var s=0, a=.5; for(var i=0;i<5;i++){ s+=a*ruido(x,y); x*=2.03; y*=2.03; a*=.5; } return s; }
   function ss(a,b,x){ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*(3-2*x); }
   function mezcla(c1,c2,k){ return [c1[0]+(c2[0]-c1[0])*k, c1[1]+(c2[1]-c1[1])*k, c1[2]+(c2[2]-c1[2])*k]; }
+  // El color elegido por la pareja también pinta el mar y la espuma (estilo.js)
+  function T(c){ return window.IDB_TONO && window.IDB_TONO(c[0],c[1],c[2]) || c; }
   function pintarMar(agua, espumas, modo){
     var r = agua.getBoundingClientRect(), esc = modo === "sobre" ? 0.4 : 0.5;
     var W = Math.max(60, Math.round(r.width*esc)), H = Math.max(60, Math.round(r.height*esc));
     [agua].concat(espumas).forEach(function(c){ c.width = W; c.height = H; });
     var ia = agua.getContext("2d").createImageData(W,H), ies = espumas.map(function(c){ return c.getContext("2d").createImageData(W,H); });
-    var hondo=[14,37,86], claro=[31,67,146], arena=[238,240,241], mojada=[214,219,231];
+    var hondo=T([14,37,86]), claro=T([31,67,146]), arena=T([238,240,241]), mojada=T([214,219,231]), c1=T([226,229,235]), c2=T([247,249,252]), c3=T([49,72,122]), c4=T([72,100,155]), c5=T([58,84,138]), c6=T([188,205,241]);
     var k = 7/Math.max(W,H);
     for(var y=0;y<H;y++) for(var x=0;x<W;x++){
       var i=(y*W+x)*4, nx=x*k, ny=y*k, n=fbm(nx*.9,ny*.9), col, alfa=255, dens=0;
@@ -921,12 +923,12 @@ body.cerrada #musica{opacity:0;pointer-events:none}
         var borde = H*(.46 + .05*Math.sin(x/W*7)) + (n-.5)*H*.16;
         if(y < borde){
           col = mezcla(arena, mojada, ss(borde-H*.18, borde, y)) ;
-          col = mezcla(col,[226,229,235], (fbm(nx*3,ny*3)-.5)*.6+.2);
-          col = mezcla([247,249,252], col, ss(0, H*.24, y));
+          col = mezcla(col,c1, (fbm(nx*3,ny*3)-.5)*.6+.2);
+          col = mezcla(c2, col, ss(0, H*.24, y));
         } else {
-          col = mezcla([49,72,122], [72,100,155], ss(borde, H*.8, y));
-          col = mezcla(col, [58,84,138], ss(.45,.8,n)*.4);
-          col = mezcla(col, [188,205,241], ss(H*.78, H*.99, y));
+          col = mezcla(c3, c4, ss(borde, H*.8, y));
+          col = mezcla(col, c5, ss(.45,.8,n)*.4);
+          col = mezcla(col, c6, ss(H*.78, H*.99, y));
         }
         var dd = (y - borde)/(H*.14); dens = Math.exp(-dd*dd)*1.15 + (y>borde ? Math.exp(-(y-borde)/(H*.35))*.35 : 0);
       }
@@ -944,7 +946,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   function pintarEspuma(){
     var cv = document.getElementById("sobre-espuma"), W = Math.round(innerWidth/2), H = Math.round(innerHeight/2);
     if(!W || !H) return; cv.width = W; cv.height = H;
-    var cx = cv.getContext("2d"), im = cx.createImageData(W,H), esc = 1/34;
+    var cx = cv.getContext("2d"), im = cx.createImageData(W,H), esc = 1/34, e1 = T([241,245,253]), e2 = T([181,200,236]);
     for(var y=0;y<H;y++) for(var x=0;x<W;x++){
       var i=(y*W+x)*4, px=x*esc, py=y*esc*1.5, wx=px+(fbm(px*.6+9,py*.6)-.5)*3.2, wy=py+(fbm(px*.6,py*.6+31)-.5)*3.2;
       var gx=Math.floor(wx), gy=Math.floor(wy), f1=9, f2=9;
@@ -955,7 +957,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
       var n=fbm(px*.28+3,py*.28+7), dif=f2-f1, red=.62*(1-ss(0,.1+.3*ss(.35,.7,n),dif)) + .38*(1-ss(0,.75,dif));   // espuma con borde suave
       // arriba y abajo se ve el agua; al centro queda claro para leer
       var v=Math.abs(y/H-.5)*2, lado=Math.abs(x/W-.5)*W/150, agua=ss(.35,1,v+(n-.5)*.7)*(W < 350 ? .85 : .45+.55*ss(.5,1.5,lado));
-      var col=mezcla([241,245,253],[181,200,236],agua*.95), blanco=red*(.35+.65*agua);
+      var col=mezcla(e1,e2,agua*.95), blanco=red*(.35+.65*agua);
       col=mezcla(col,[255,255,255],Math.min(1,blanco));
       im.data[i]=col[0]; im.data[i+1]=col[1]; im.data[i+2]=col[2]; im.data[i+3]=255;
     }
@@ -965,6 +967,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
   var anchoS = innerWidth; window.addEventListener("resize", function(){ if(innerWidth !== anchoS && document.body.classList.contains("cerrada")){ anchoS = innerWidth; pintarEspuma(); } });
   function pintarOrilla(){ pintarMar(document.getElementById("orilla-agua"), [document.getElementById("orilla-espuma")], "orilla"); }
   setTimeout(pintarOrilla, 50);
+  window.IDB_PINTA = function(){ pintarOrilla(); if(document.body.classList.contains("cerrada")) pintarEspuma(); };
   var anchoPrevio = innerWidth; window.addEventListener("resize", function(){ if(Math.abs(innerWidth-anchoPrevio)>40){ anchoPrevio = innerWidth; setTimeout(pintarOrilla, 300); } });
 
   // --- Burbujas ---

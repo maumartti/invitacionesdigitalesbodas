@@ -1,7 +1,7 @@
 /* Panel "Personaliza los colores y tipografía". Solo lo ve la pareja, cuando su invitación ya está pagada.
    Lo abre el botón "Editar" de la barra (rellenar.js). Los cambios se ven al momento y se guardan con "Guardar". */
 window.IDB_EDITOR = function(C, aviso){
-  var X = window.IDB_EST, S = window.IDB_SEC, F = window.IDB_FOT, E = window.IDB_ESTILO = Object.assign({ color: "", letra: "", lc: "", ft: "", fx: "", sello: "", sd: "" }, window.IDB_ESTILO || {});
+  var X = window.IDB_EST, S = window.IDB_SEC, F = window.IDB_FOT, E = window.IDB_ESTILO = Object.assign({ color: "", letra: "", lc: "", ft: "", fx: "", sello: "", sd: "", sl: "" }, window.IDB_ESTILO || {});
   var pareja = C.datos.novia + " & " + C.datos.novio, sucio = false, tocando = false, sub = false, vuelta = 0, enviando = false, repetir = false, conColor = E.color;
 
   var css = document.createElement("style"); css.className = "idb-css";
@@ -230,7 +230,7 @@ window.IDB_EDITOR = function(C, aviso){
       S.agregables(b).forEach(function(k){
         var o = el("button", "+ " + k.t, "idb-mas-b idb-otra-b"), mb = parseFloat(getComputedStyle(k.g).marginBottom) || 0;
         o.onclick = function(){
-          var c = k.linea ? S.otraLinea(k.e) : S.otra(k.e); recuerda(function(){ S.sacar(c); }); X.letra(E.letra); cambio(); repasar();
+          var c = k.linea ? S.otraLinea(k.e) : k.opciones ? S.otraDistinta(k.e, k.opciones) : S.otra(k.e); recuerda(function(){ S.sacar(c); }); X.letra(E.letra); cambio(); repasar();
           if(k.linea){ var n = Array.prototype.filter.call(c.childNodes, function(x){ return x.nodeType === 3 && x.nodeValue.trim(); })[0], d = n && X.textoDe(n); if(d){ directo(c, n, d); if(ed) getSelection().selectAllChildren(ed.s); return; } }
           aviso("Agregado. Toca el texto para cambiarlo.");
         };
@@ -249,6 +249,10 @@ window.IDB_EDITOR = function(C, aviso){
   function taches(b){
     S.cosas(b).forEach(function(k){
       if(k.t === "caja"){ k.els[0].classList.add("idb-caja"); k.els[0].classList.toggle("idb-contexto", !!k.els[0].textContent.trim()); }
+      // Varios nombres uno debajo de otro en el mismo texto: un tache por nombre
+      var ren = k.t === "texto" && k.els.length === 1 ? renglones(k.els[0]) : []; if(ren.length > 1){ ren.forEach(function(n){
+        var q = el("button", "", "idb-tache chico"), m = el("div", "", "idb-bloque"); q.title = "Quitar"; q.setAttribute("aria-label", "Quitar " + n.nodeValue.trim().slice(0, 40)); q.onclick = function(){ quitarRenglon(k.els[0], n); }; capa.appendChild(q); capa.appendChild(m); k.els[0].classList.add("idb-enbloque"); piezas.push([b, q, m, k.els[0], k.t, k.els, [n]]);
+      }); return; }
       var e = k.els[0], t = el("button", "", "idb-tache" + (k.t === "caja" ? "" : " chico")), n = k.els.map(function(x){ return x.textContent; }).join(" ").replace(/\s+/g, " ").trim().slice(0, 40);
       t.setAttribute("aria-label", QUE[k.t] + n); t.title = "Quitar"; t.onclick = function(){ if(k.toda) borrarSeccion(b); else quitarParte(k.els); }; capa.appendChild(t);
       // Un bloque de varios textos lleva un solo cuadro alrededor de todo
@@ -256,6 +260,8 @@ window.IDB_EDITOR = function(C, aviso){
       piezas.push([b, t, m, e, k.t, k.els]);
     });
   }
+  function renglones(e){ var r = []; if(!e.querySelector(":scope > br")) return r; Array.prototype.forEach.call(e.childNodes, function(n){ if(n.nodeType === 3 && n.nodeValue.replace(/[\s\u200b]+/g, "") && X.textoDe(n)) r.push(n); }); return r.length === textosDe([e]).filter(function(n){ return n.nodeValue.replace(/[\s\u200b]+/g, ""); }).length ? r : []; }
+  function quitarRenglon(e, n){ if(renglones(e).length < 2){ quitarParte(e); return; } var d = X.textoDe(n), a = d.t, br = salto(n); X.ponerTexto(d, ""); if(br) S.sacar(br); recuerda(function(){ if(br) S.meter(br); X.ponerTexto(d, a); }); cambio(); repasar(); }
   // Quita una o varias cosas. Si la tarjeta o la sección se queda vacía, también se va
   function quitarParte(l){
     l = [].concat(l); var fuera = [], sec = S.de(l[0]), pp = l.map(function(e){ return e.parentElement; }), p; l.forEach(function(e){ if(S.sacar(e))fuera.push(e); }); if(!fuera.length) return false;
@@ -374,12 +380,17 @@ window.IDB_EDITOR = function(C, aviso){
 
   // ¿Qué tocó? Primero el texto exacto; si no, la foto que hay ahí
   function arriba(e){ while(e.parentElement && e.parentElement !== document.body && e.parentElement.tagName !== "MAIN") e = e.parentElement; return e; }
-  function textoEn(x, y, raiz){
+  function textoEn(x, y, raiz, toque){
     textoEn.n = editables(raiz)[0]; var mejor = null, area = 1e12, rg = document.createRange();
     var fijo = getComputedStyle(raiz).position === "fixed";
     raiz.querySelectorAll(".idb-toca").forEach(function(e){
       if(!e.getClientRects().length || (fijo && e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return;
       editables(e).forEach(function(n){ rg.selectNodeContents(n); Array.prototype.forEach.call(rg.getClientRects(), function(q){ if(x >= q.left - 7 && x <= q.right + 7 && y >= q.top - 5 && y <= q.bottom + 5 && q.width * q.height < area){ mejor = e; textoEn.n = n; area = q.width * q.height; } }); });
+    });
+    // El dedo cayó tantito fuera de la letra (entre dos renglones, al final): cuenta el texto, no el adorno del fondo
+    if(!mejor && !(toque && dibujoDe(toque) && !S.suelto(dibujoDe(toque)))) raiz.querySelectorAll(".idb-toca").forEach(function(e){
+      if(!e.getClientRects().length || e.closest("svg") || (fijo && e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return;
+      editables(e).forEach(function(n){ rg.selectNodeContents(n); var q = rg.getBoundingClientRect(); if(x >= q.left - 14 && x <= q.right + 14 && y >= q.top - 9 && y <= q.bottom + 9 && q.width * q.height < area){ mejor = e; textoEn.n = n; area = q.width * q.height; } });
     });
     return mejor || (raiz.classList.contains("idb-toca") ? raiz : null);
   }
@@ -392,9 +403,16 @@ window.IDB_EDITOR = function(C, aviso){
       if(m) directo(m.parentElement, m, { nodo: m, crudo: m.nodeValue, n: 1 }, { nueva: S.de(nv) }); return;
     }
     // Tocó el dibujito de un botón: es lo mismo que tocar su texto
-    if(!(t = textoEn(x, y, raiz)) && !X.enSello(ev.target) && (f = ev.target.closest("a[href],button")) && !f.querySelector("img")){ t = f.classList.contains("idb-toca") ? f : f.querySelector(".idb-toca"); if(t) textoEn.n = editables(t)[0]; }
+    if(!(t = textoEn(x, y, raiz, ev.target)) && !X.enSello(ev.target) && (f = ev.target.closest("a[href],button")) && !f.querySelector("img")){ t = f.classList.contains("idb-toca") ? f : f.querySelector(".idb-toca"); if(t) textoEn.n = editables(t)[0]; }
     if(tarjeta){ if(t && t.closest(TARJ[2])){ var tt = trio(textoEn.n); if(tt) directo(tt[0].nodo.parentElement, tt[0].nodo, tt[0], { trio: tt }); else directo(t, textoEn.n, X.textoDe(textoEn.n)); } return; }   // la tarjeta: solo sus letras
     if(t && TARJ && t.closest(TARJ[2])) t = null;
+    // Calendario: tocan el día y ese queda marcado; tocan el mes y eligen otra fecha
+    var cal = ev.target.closest(".calendario,.mes-t"); if(cal && S.de(cal)){
+      var dia = ev.target.closest(".calendario > span:not(.dia-s):not(.hoy)"), num = dia ? parseInt(dia.textContent, 10) : 0; if(!num){ fecha(); return; }
+      var nf = C.datos.fecha.slice(0, 8) + ("0" + num).slice(-2), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      if(new Date(nf + "T12:00") < hoy){ aviso("Ese día ya pasó. Toca el mes para elegir otra fecha."); return; }
+      var ho = cal.querySelector(".hoy"); if(ho){ ho.classList.remove("hoy"); dia.classList.add("hoy"); } aviso("Cambiando la fecha…"); ponerFecha(nf, C.datos.hora); return;
+    }
     if(t && X.enSello(ev.target) && !X.enSello(t)) t = null;   // la tarjeta que va escondida detrás del sello
     if(t && X.enSello(t)){ elSello(); return; }
     var ci = !S.tapa(ev.target) && circulo(t || ev.target); if(ci){ var cq = ci.getBoundingClientRect(); if(!t || Math.hypot(x - cq.left - cq.width / 2, y - cq.top - cq.height / 2) > cq.width * .27){ quitarCirculo(ci); return; } }
@@ -435,24 +453,29 @@ window.IDB_EDITOR = function(C, aviso){
   function quitarCirculo(e){ hoja("Este círculo"); var q = el("button", "Quitar círculo", "idb-grande"); q.onclick = function(){ cerrar(); if(quitarParte(e)) aviso("Quitado. Con Deshacer regresa."); }; cuerpo.appendChild(q); asoma(e); }
   // ---------- El sello: sus letras en un solo cuadro, su color y su dibujo ----------
   function elSello(){
-    hoja("Tu sello"); var l = X.letrasSello(), dib = E.sd;
-    function boton(t, f){ var b = el("button", t, "idb-grande"); b.style.margin = "0 0 10px"; b.onclick = f; cuerpo.appendChild(b); }
+    hoja("Tu sello"); function boton(t, f){ var b = el("button", t, "idb-grande"); b.style.margin = "0 0 10px"; b.onclick = f; cuerpo.appendChild(b); }
+    boton("Cambiar dibujo", dibujoDelSello); boton("Cambiar letras", letrasDelSello);
     boton("Cambiar color", function(){ elegir("Color del sello", "sello", true); });
-    if(l.length && !dib) boton("Cambiar letras", letrasDelSello);
-    boton(dib || !l.length ? "Cambiar dibujo" : "Poner un dibujo", dibujoDelSello);
   }
+  // El sello lleva dibujo o letras: al poner uno se quita el otro
+  function ponSello(sd, sl, clave){ var a = E.sd || "", b = E.sl || ""; if(a === sd && b === sl) return; recuerda(function(){ E.sd = a; E.sl = b; S.dibujoSello(a); }, clave); E.sd = sd; E.sl = sl; S.dibujoSello(sd); cambio(); }
   function letrasDelSello(){
-    hoja("Letras del sello"); var l = X.letrasSello();
-    var c = campo("Letras del sello", "input", l.map(function(d){ return d.t !== undefined && d.t !== null ? d.t : d.o; }).join(""), "Ej. P&A", 5), k = "s" + ++serie;
+    hoja("Letras del sello"); var l = X.letrasSello(), k = "s" + ++serie, c, D = C.datos || {};
+    function ini(x){ return (Array.from(String(x || "").trim())[0] || "").toUpperCase(); }
+    if(l.length){   // sus propias letras
+      ponSello("", ""); if(!l.some(function(d){ return dice(d); })){ var va = l.map(function(d){ return d.t; }); recuerda(function(){ l.forEach(function(d, i){ X.ponerTexto(d, va[i]); }); }); l.forEach(function(d){ X.ponerTexto(d, null); }); cambio(); }
+    } else ponSello("", E.sl || [ini(D.novia), ini(D.novio)].filter(Boolean).join("&") || "A&B");   // de origen trae un dibujo
+    c = campo("Letras del sello", "input", l.length ? l.map(function(d){ return d.t !== undefined && d.t !== null ? d.t : d.o; }).join("") : E.sl, "Ej. P&A", 5);
     c[1].oninput = function(){
-      var av = l.map(function(d){ return d.t; }), v = Array.from(c[1].value.replace(/\s+/g, "")), n = l.length, r;
+      var v = Array.from(c[1].value.replace(/\s+/g, "")), n = l.length, av, r; if(!n){ ponSello("", v.join(""), k); return; }
+      av = l.map(function(d){ return d.t; });
       if(n === 2 && v.length === 3 && /[^A-ZÁÉÍÓÚÑ]/.test(v[1])) v.splice(1, 1); if(n === 3 && v.length === 2) v.splice(1, 0, "");
       r = l.map(function(d, i){ return i < n - 1 ? v[i] || "" : v.slice(i).join(""); }); recuerda(function(){ l.forEach(function(d, i){ X.ponerTexto(d, av[i]); }); }, k); l.forEach(function(d, i){ X.ponerTexto(d, r[i]); }); cambio();
     }; cuerpo.appendChild(c[0]); dos("Regresar", elSello, "Listo", cerrar); c[1].focus({ preventScroll: true });
   }
   function dibujoDelSello(){
     hoja("Dibujo del sello"); var D = window.IDB_DIBUJOS || {}, g = el("div", "", "idb-dibujos");
-    function pon(id){ var a = E.sd || ""; if(a === id) return; recuerda(function(){ E.sd = a; S.dibujoSello(a); }); E.sd = id; S.dibujoSello(id); cambio(); marca(); }
+    function pon(id){ ponSello(id, ""); marca(); }
     function marca(){ Array.prototype.forEach.call(g.children, function(b){ b.classList.toggle("on", b.value === (E.sd || "")); }); }
     Object.keys(D).forEach(function(id){ if(D[id][3]) return; var b = el("button"); b.value = id; b.title = D[id][0]; b.setAttribute("aria-label", D[id][0]); b.innerHTML = muestra(D[id]); b.onclick = function(){ pon(id); }; g.appendChild(b); });
     dos("Sello original", function(){ pon(""); }, "Listo", cerrar); cuerpo.appendChild(g); marca();
@@ -500,10 +523,12 @@ window.IDB_EDITOR = function(C, aviso){
 
   // ---------- Fecha y hora (la cuenta regresiva) ----------
   var extra = {};
+  // La fecha va en toda la invitación: se guarda, se vuelve a cargar y regresa a donde estaban
+  function ponerFecha(f, h){ extra.fecha = f; if(h) extra.hora = h; sucio = true; vuelta++; enviar(function(){ try { sessionStorage.setItem("idb-vuelve", sobre() ? "" : String(scrollY)); } catch(_){} location.hash = "editar"; location.reload(); }); }
   function fecha(){
     hoja("Fecha y hora de la boda"); var a = campo("Fecha", "input", "", "", 10), b = campo("Hora", "input", "", "", 5); a[1].type = "date"; b[1].type = "time"; a[1].value = C.datos.fecha; b[1].value = C.datos.hora; cuerpo.appendChild(a[0]); cuerpo.appendChild(b[0]);
     cuerpo.appendChild(el("p", "Se cambia en toda la invitación."));
-    dos("Cancelar", cerrar, "Guardar", function(){ if(!a[1].value || !b[1].value) return aviso("Pon la fecha y la hora"); extra.fecha = a[1].value; extra.hora = b[1].value.slice(0, 5); sucio = true; vuelta++; enviar(function(){ location.hash = "editar"; location.reload(); }); });
+    dos("Cancelar", cerrar, "Guardar", function(){ if(!a[1].value || !b[1].value) return aviso("Pon la fecha y la hora"); ponerFecha(a[1].value, b[1].value.slice(0, 5)); });
   }
 
   // ---------- Guardar y restaurar ----------
@@ -517,6 +542,8 @@ window.IDB_EDITOR = function(C, aviso){
   }
   bG.onclick = function(){ cerrar(); if(sucio) enviar(function(){ aviso("Cambios guardados ✓"); }); else aviso("Cambios guardados ✓"); };
   // Regresa colores y letras a los de la plantilla; lo escrito y las secciones no se tocan
-  bR.onclick = function(){ recuerdaE(); E.color = E.letra = E.lc = E.ft = E.fx = E.sello = E.sd = ""; X.sello(""); S.dibujoSello(""); aplicarColor(); X.letras("", ""); cambio(); abrir("Diseño"); aviso("Colores y letras originales"); };
-  return function(){ modo(true); if(location.hash === "#tarjeta"){ history.replaceState(null, "", location.pathname + location.search + "#editar"); if(TARJ && sobre()) verTarjeta(true); } };
+  bR.onclick = function(){ recuerdaE(); E.color = E.letra = E.lc = E.ft = E.fx = E.sello = E.sd = E.sl = ""; X.sello(""); S.dibujoSello(""); aplicarColor(); X.letras("", ""); cambio(); abrir("Diseño"); aviso("Colores y letras originales"); };
+  return function(){ modo(true); var vy = ""; try { vy = sessionStorage.getItem("idb-vuelve") || ""; sessionStorage.removeItem("idb-vuelve"); } catch(_){}
+    if(vy) setTimeout(function(){ entrar(); var n = 0; (function baja(){ if(sobre()){ if(n++ < 40) setTimeout(baja, 200); return; } scrollTo({ top: +vy, behavior: "instant" }); setTimeout(function(){ scrollTo({ top: +vy, behavior: "instant" }); acomodar(); aviso("Fecha cambiada ✓"); }, 700); })(); }, 500);
+    if(location.hash === "#tarjeta"){ history.replaceState(null, "", location.pathname + location.search + "#editar"); if(TARJ && sobre()) verTarjeta(true); } };
 };

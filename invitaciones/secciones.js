@@ -183,7 +183,7 @@
     function cubierto(e){ return celdas.some(function(c){ return c.contains(e); }) || r.some(function(z){ return z.t === "campo" && z.els.some(function(x){ return x.contains(e); }); }); }
     // Cada texto y cada botón
     raiz.forEach(function(x){ [x].concat(Array.prototype.slice.call(x.querySelectorAll(".idb-toca"))).forEach(function(e){
-      if(!e.classList.contains("idb-toca") || !seVe(e) || cubierto(e) || e.closest("svg,.idb-video video")) return;
+      if(!e.classList.contains("idb-toca") || !seVe(e) || cubierto(e) || e.closest("svg,.idb-video video,a.flecha")) return;   // la flechita que parpadea para bajar casi no se ve: sin tache
       var q = e.closest("a,button") || e.closest("h1,h2,h3,h4,.titulo"); if(q && !raizDe(q) && lugar.has(q)) e = q; else while(enLinea(e) && !raizDe(e.parentElement)) e = e.parentElement;
       if(b.zona && e.matches("button") || fijo(e)) return; va(sube(e), "texto");
     }); });
@@ -199,12 +199,11 @@
     for(var ti = 1; ti < r.length - 1; ti++) if(r[ti].t === "texto" && r[ti - 1].t === "texto" && r[ti + 1].t === "texto" && /^\s*(&|y|e)\s*$/i.test(r[ti].els[0].textContent) && r[ti].els[0].parentElement === r[ti - 1].els[0].parentElement && r[ti].els[0].parentElement === r[ti + 1].els[0].parentElement){ r[ti - 1].els = r[ti - 1].els.concat(r[ti].els, r[ti + 1].els); r.splice(ti, 2); }
     // La "&" de adentro de los nombres, o un cuadro que ya solo tiene un texto, no llevan un segundo tache
     r = r.filter(function(z){ if(z.t !== "texto") return true; var e = z.els[0], s = e.textContent.trim(); return !r.some(function(o){ if(o === z || o.t !== "texto") return false; return o.els.some(function(c){ return c !== e && c.contains(e) && (/^(&|y|e)$/i.test(s) || !quedaMas(c, e)); }); }); });
-    // Un solo tache por cuadro: lo de adentro se borra escribiendo. Los dibujos y adornos se cambian o se quitan tocándolos
-    r = r.filter(function(z){ return z.t !== "dibujo" && (!/texto|foto/.test(z.t) || !cajas.some(function(c){ return c !== z.els[0] && c.contains(z.els[0]); })) && !(z.t === "texto" && z.els[0].closest("form") && z.els[0].closest("button")); });
+    // En los cuadros a todo lo ancho cada renglón lleva su tache; en los chiquitos, uno por cuadro. Los dibujos y adornos se cambian o se quitan tocándolos
+    r = r.filter(function(z){ return z.t !== "dibujo" && (!/texto|foto/.test(z.t) || !cajas.some(function(c){ return c !== z.els[0] && c.contains(z.els[0]) && !(z.t === "texto" && c.offsetWidth > innerWidth * .55 && quedaMas(c, z.els[0])); })) && !(z.t === "texto" && z.els[0].closest("form") && z.els[0].closest("button")); });
     return bloques(b, r);
   }
-  // Los textos que van seguidos (letrero, título, frase, firma…) son un solo bloque con un solo tache.
-  // En la portada, los nombres van aparte y la fecha completa ("sáb", "10", "junio 2028") también es una sola cosa.
+  // Cada renglón (letrero, título, frase, firma…) lleva su tache. Solo la fecha completa ("sáb", "10", "junio 2028") es una sola cosa.
   var FECHA = /^[\s·.,|\/-]*((lun|mar|mi[eé]|jue|vie|s[aá]b|dom)[a-z]*|(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*|\d{1,4}|de|del|[\s·.,|\/-])+$/i;
   function clasede(b, z){ if(!b.zona) return "t"; var e = z.els[0], s = z.els.map(function(x){ return x.textContent; }).join(" ").trim(); return e.matches("a,button") ? "boton" : e.matches("h1") || e.closest("h1") || z.els.length > 1 ? "nombres" : FECHA.test(s) ? "fecha" : "t"; }
   function bloques(b, r){
@@ -212,9 +211,9 @@
     L.forEach(function(z){
       if(z.t !== "texto"){ u = null; sale.push(z); return; }
       if(b.zona && z.els[0].closest("footer,.creditos")) return;
-      var c = clasede(b, z), plato = z.els[0].matches("dt") || !b.zona && /^\s*((padres|pap[aá]s|mam[aá]|familia) )?(de la novia|del novio)/i.test(z.els[0].textContent);   // cada platillo y cada papás, por separado
+      var c = clasede(b, z);
       if(u && b.zona && tapa(b.els[0]) && z.els[0].getBoundingClientRect().top - u.els[u.els.length - 1].getBoundingClientRect().bottom > 80) u = null;   // en el sobre, lo de arriba y lo de abajo van aparte
-      if(u && c === uc && !plato && c !== "boton" && c !== "nombres") u.els = u.els.concat(z.els.filter(function(e){ return !u.els.some(function(x){ return x.contains(e); }); }));
+      if(u && c === uc && c === "fecha") u.els = u.els.concat(z.els.filter(function(e){ return !u.els.some(function(x){ return x.contains(e); }); }));
       else { u = z; uc = c; sale.push(z); }
     });
     if(!b.zona && sale.length === 1 && sale[0].t === "texto") sale[0].toda = true;   // es todo lo que hay: el tache quita la sección
@@ -258,14 +257,20 @@
   // ---------- El dibujo o las letras de en medio del sello ----------
   var MOTIVO = { "paulina-y-adrian": "use", "renata-y-emilio": "use", "julia-y-matias": "g[transform^='translate(60 60)']", "regina-y-tomas": "svg", "fernanda-y-patricio": "use", "elena-y-nicolas": "use", "natalia-y-gabriel": "use", "ximena-y-joaquin": "text,text~path" };
   function dibujoSello(id){
-    var D = window.IDB_DISENO, I = (window.IDB_DIBUJOS || {})[id], S = X.selloSel && X.selloSel(); if(!S) return;
+    var D = window.IDB_DISENO, I = (window.IDB_DIBUJOS || {})[id], S = X.selloSel && X.selloSel(), L = I ? "" : (window.IDB_ESTILO || {}).sl || ""; if(!S) return;   // L: letras en un sello que de origen trae dibujo
     cada(document.querySelectorAll(S), function(e){
       var s = e.matches("svg") ? e : e.querySelector("svg"), v; if(!s) return; if((v = s.querySelector(":scope > .idb-ic"))) v.remove();
       var mo = Array.prototype.slice.call(s.querySelectorAll(MOTIVO[D] ? MOTIVO[D].split(",").map(function(x){ return ":scope > " + x; }).join(",") : ":scope > text,:scope > g.mono")).concat(Array.prototype.slice.call((e.matches("svg") ? s.parentElement : e).querySelectorAll(":scope > span"))), c = "";
       if(!mo.length) return; mo.forEach(function(x){ x.classList.remove("idb-ic0"); });
-      if(!I) return; var k = getComputedStyle(mo[mo.length - 1]), vb = cuadro(s) || [0, 0, 100, 100], l = vb[2] * (D === "natalia-y-gabriel" ? .92 : .4), n = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      if(!I && !L) return; var k = getComputedStyle(mo[mo.length - 1]), vb = cuadro(s) || [0, 0, 100, 100], l = vb[2] * (D === "natalia-y-gabriel" ? .92 : .4), n = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       [mo[mo.length - 1]].concat(Array.prototype.slice.call(mo[mo.length - 1].querySelectorAll("*"))).some(function(x){ var g = getComputedStyle(x); return [x.namespaceURI === n.namespaceURI ? g.fill : "", g.color].some(function(z){ return (c = z && z !== "none" && !/^url|, 0\)$|^rgb\(0, 0, 0\)/.test(z) ? z : ""); }); }); if(D === "regina-y-tomas") c = "#7d5a1f";
-      mo.forEach(function(x){ x.classList.add("idb-ic0"); }); var m = medidaDe(I); n.setAttribute("class", "idb-ic"); n.setAttribute("viewBox", "0 0 " + m[0] + " " + m[1]); n.setAttribute("x", vb[0] + (vb[2] - l) / 2); n.setAttribute("y", vb[1] + (vb[3] - l) / 2); n.setAttribute("width", l); n.setAttribute("height", l);
+      mo.forEach(function(x){ x.classList.add("idb-ic0"); });
+      if(L){
+        var la = vb[2] * (D === "natalia-y-gabriel" ? .95 : .5), te = document.createElementNS(n.namespaceURI, "text"), fs = Math.min(la * .62, la / (Array.from(L).length * .68));
+        n.setAttribute("class", "idb-ic idb-ui"); n.style.cssText = "display:inline;overflow:visible;pointer-events:none"; te.setAttribute("x", vb[0] + vb[2] / 2); te.setAttribute("y", vb[1] + vb[3] / 2 + fs * .33); te.setAttribute("text-anchor", "middle");
+        te.style.cssText = "font:600 " + fs.toFixed(2) + "px 'Cormorant Garamond','Playfair Display',Georgia,serif;letter-spacing:0;stroke:none;fill:" + (c || k.color); te.textContent = L; n.appendChild(te); s.appendChild(n); return;
+      }
+      var m = medidaDe(I); n.setAttribute("class", "idb-ic"); n.setAttribute("viewBox", "0 0 " + m[0] + " " + m[1]); n.setAttribute("x", vb[0] + (vb[2] - l) / 2); n.setAttribute("y", vb[1] + (vb[3] - l) / 2); n.setAttribute("width", l); n.setAttribute("height", l);
       c = c || k.color; n.style.cssText = "display:inline;overflow:visible;fill:none;stroke-width:" + (m[0] / 34).toFixed(2) + ";stroke-linecap:round;stroke-linejoin:round;stroke:" + c + ";color:" + c + ";--iz-b:transparent"; n.innerHTML = I[2]; s.appendChild(n);
     });
   }
@@ -273,11 +278,26 @@
 
   // ---------- Una tarjeta más (otro regalo, otra hora, otro hotel…) ----------
   function pz(e, d){
-    var c = clonar(e); c.classList.remove("idb-mas", "idb-fuera"); c.classList.add("idb-pz"); [c].concat(Array.prototype.slice.call(c.querySelectorAll("[id]"))).forEach(function(x){ x.removeAttribute("id"); });
+    var c = clonar(e); c.classList.remove("idb-mas", "idb-fuera"); c.classList.add("idb-pz"); if(e.classList.contains("reveal")) c.classList.add("reveal", "in"); [c].concat(Array.prototype.slice.call(c.querySelectorAll("[id]"))).forEach(function(x){ x.removeAttribute("id"); });
     va(c, d.id + "~0"); c.idbDato = d; return c;
   }
   function meterPz(c, tras, e){ tras.parentNode.insertBefore(c, tras.nextSibling); letras([c]).forEach(X.sumar); if(window.IDB_FOT) IDB_FOT.marcarCopia([c], c.idbDato.id, [e]); }
   function otra(e){ var d = e.idbDato, c = pz(e, { id: idNuevo(), de: d ? d.de : lugar.get(e) }); meterPz(c, e, e); return c; }
+  // Cada padrino y cada actividad que se agrega es algo distinto, con su dibujo, hasta que se acaban las opciones
+  var OPCIONES = {
+    "Agregar padrino": [["Anillos", "a0"], ["Arras", "c29"], ["Lazo", "c30"], ["Velas", "c23"], ["Biblia", "c34"], ["Ramo", "c36"], ["Rosario", "c33"], ["Velación", "c24"], ["Copas", "a32"], ["Pastel", "a15"], ["Brindis", "a8"], ["Velo", "c22"], ["Tocado", "c14"], ["Zapatillas", "c8"], ["Vestido", "a3"], ["Flores", "a29"], ["Música", "a11"], ["Fotografía", "b3"], ["Invitaciones", "a24"], ["Recuerdos", "a23"], ["Banquete", "a10"], ["Bebidas", "a95"], ["Iglesia", "a7"], ["Transporte", "b2"], ["Luna de miel", "b1"]],
+    "Agregar actividad": [["Ceremonia", "a7"], ["Cóctel", "a106"], ["Entrada de los novios", "a96"], ["Cena", "a10"], ["Baile", "a11"], ["Primer vals", "a74"], ["Brindis", "a8"], ["Partir el pastel", "a15"], ["Lanzar el ramo", "c36"], ["Lanzar la liga", "a2"], ["Palabras de los padres", "a101"], ["Vals con los papás", "a33"], ["Víbora de la mar", "a62"], ["Hora loca", "a90"], ["Mariachi", "c15"], ["Sesión de fotos", "b3"], ["Boda civil", "c35"], ["Recepción", "a22"], ["Mesa de dulces", "a105"], ["Café y postre", "a91"], ["Tornaboda", "a103"], ["Despedida", "b2"]]
+  };
+  function plano(t){ return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function opcion(e, tipo){ var ya = Array.prototype.filter.call(e.parentElement.children, seVe).map(function(x){ return " " + plano(letras([x]).map(function(n){ return n.nodeValue; }).join(" ")) + " "; }); return (OPCIONES[tipo] || []).filter(function(p){ return !ya.some(function(t){ return t.indexOf(" " + plano(p[0]) + " ") >= 0; }); })[0]; }
+  function otraDistinta(e, tipo){
+    var p = opcion(e, tipo), c = otra(e), HORA = /^\s*(\d{1,2})(:\d\d)?\s*(hrs?\.?|h|[ap]\.?\s?m\.?)?\s*$/i, ls, a, s = null, w = 0; if(!p) return c;
+    ls = letras([c]).filter(function(n){ var m = HORA.exec(n.nodeValue), h; if(!m) return n.nodeValue.trim() && !/^\s*(hrs?\.?|h|[ap]\.?\s?m\.?)\s*$/i.test(n.nodeValue);
+      if(m[2]){ h = +m[1] + 1; h = /[ap]/i.test(m[3] || "") ? (h > 12 ? 1 : h) : h % 24; X.ponerTexto(X.textoDe(n), n.nodeValue.trim().replace(/^\d+/, m[1].length > 1 && h < 10 ? "0" + h : h)); } return false; });   // una hora después de la anterior
+    a = ls[0]; if(!a) return c; X.ponerTexto(X.textoDe(a), /[A-ZÁÉÍÓÚ]{3}/.test(a.nodeValue) ? p[0].toUpperCase() : p[0]);
+    ls.slice(1).forEach(function(n, i){ X.ponerTexto(X.textoDe(n), !i && tipo === "Agregar padrino" ? "Nombre y Nombre" : ""); });
+    cada(c.querySelectorAll("svg"), function(x){ var q = x.getBoundingClientRect().width; if(lugar.has(x) && !x.closest("time,[class*='hora']") && q > w){ w = q; s = x; } }); if(s) dibujo(s, p[1]); return c;
+  }
   // Un nombre más en una lista de nombres (damas, caballeros): un renglón igual a los de arriba
   function unaLinea(c){ var ls = letras([c]); ls.slice(1).forEach(function(n){ n.remove(); }); cada(c.querySelectorAll("br"), function(x){ x.remove(); }); return ls[0]; }
   function otraLinea(e){ var c = pz(e, { id: idNuevo(), de: lugar.get(e) }), n = unaLinea(c), t = e; n.nodeValue = "Nombre"; while(t.nextElementSibling && t.nextElementSibling.idbDato) t = t.nextElementSibling; meterPz(c, t, e); return c; }
@@ -295,7 +315,7 @@
     T.filter(function(e){ return e.matches(".persona") && lugar.has(e) && seVe(e); }).forEach(function(e, i, l){ if(l.some(function(o, j){ return j > i && o.parentElement === e.parentElement; })) return; var x = e.parentElement.closest(".bando,article") || e.parentElement; grupos.push(x); va2(e, /caballero/i.test(x.textContent) ? "Agregar caballero" : "Agregar dama"); });
     cosas(b).forEach(function(z){
       var e = z.els[0], t = e.textContent.trim(); if(!z.otra || /^padres|^mam[aá]|^pap[aá]/i.test(t) || e.matches(".persona,.bando") || grupos.some(function(g){ return g === e || e.contains(g) || g.contains(e); })) return;
-      if(/^(carta|palabras|unas palabras)/i.test(nom) || !tipo) return; if(tipo[1] === "Agregar padrino" && /^(damas|caballeros)/i.test(t)) return; va2(e, tipo[1]);
+      if(/^(carta|palabras|unas palabras)/i.test(nom) || !tipo) return; if(tipo[1] === "Agregar padrino" && (/^(damas|caballeros)/i.test(t) )) return; if(OPCIONES[tipo[1]] && !opcion(e, tipo[1])) return; va2(e, tipo[1]); if(OPCIONES[tipo[1]]) r[r.length - 1].opciones = tipo[1];
     });
     return r;
   }
@@ -401,9 +421,9 @@
   function regresar(b){ b.q = false; b.els.forEach(function(e){ e.classList.remove("idb-quitada"); }); }
   function idNuevo(usados){ var id; do id = "n" + sig++; while(porClave(id) || (usados || []).indexOf(id) >= 0 || Array.prototype.some.call(document.querySelectorAll(".idb-pz"), function(e){ return e.idbDato && e.idbDato.id === id; })); return id; }
 
-  var css = document.createElement("style"); css.className = "idb-css"; css.textContent = ".idb-quitada,.idb-fuera:not(.idb-guarda),.idb-ic0{display:none!important}.idb-guarda{visibility:hidden!important}.idb-sinraya::before,.idb-sinraya::after{display:none!important}.persona:has(>.idb-fuera .inicial){align-self:end}p.idb-pz{margin-top:0!important}p:has(+p.idb-pz){margin-bottom:0!important}.idb-tono{background:radial-gradient(120% 90% at 50% 0,var(--idb-t1),var(--idb-t2))!important;border-color:transparent!important}.idb-tono::before,.idb-tono::after{display:none!important}.idb-tono svg{color:var(--idb-tt)}a.idb-lee,a.idb-lee *{color:var(--idb-k)!important;-webkit-text-fill-color:var(--idb-k)!important}a.idb-lee{border-color:var(--idb-k)!important;background:transparent!important}a.idb-lee:hover{opacity:.8}.idb-nueva .idb-linea{position:relative;z-index:2}.idb-tono .idb-linea a{background:transparent!important;border:1px solid var(--idb-tt)!important}.idb-sinraya{justify-content:center!important}.iz-f{opacity:.8}.iz-s{fill:currentColor!important;fill-opacity:.07}.iz-m{fill:currentColor!important;fill-opacity:.13}.iz-o{fill:currentColor!important;fill-opacity:.1}.iz-n,.iz-w{fill:currentColor!important;stroke:none!important}.iz-b,.iz-b2{fill:none!important}.iz-w{fill-opacity:.35}.iz-p{stroke-width:5;stroke-dasharray:.1 6.2;opacity:.7}.idb-liso{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:none!important}.idb-liso::before,.idb-liso::after{display:none!important}.idb-video.idb-liso>*:not(:has(video)):not(video){display:none!important}html{overflow-x:clip}"; document.head.appendChild(css);
+  var css = document.createElement("style"); css.className = "idb-css"; css.textContent = ".idb-quitada,.idb-fuera:not(.idb-guarda),.idb-ic0{display:none!important}svg>.idb-ic{transform:none!important;margin:0!important}.idb-guarda{visibility:hidden!important}.idb-sinraya::before,.idb-sinraya::after{display:none!important}.persona:has(>.idb-fuera .inicial){align-self:end}p.idb-pz{margin-top:0!important}p:has(+p.idb-pz){margin-bottom:0!important}.idb-tono{background:radial-gradient(120% 90% at 50% 0,var(--idb-t1),var(--idb-t2))!important;border-color:transparent!important}.idb-tono::before,.idb-tono::after{display:none!important}.idb-tono svg{color:var(--idb-tt)}a.idb-lee,a.idb-lee *{color:var(--idb-k)!important;-webkit-text-fill-color:var(--idb-k)!important}a.idb-lee{border-color:var(--idb-k)!important;background:transparent!important}a.idb-lee:hover{opacity:.8}.idb-nueva .idb-linea{position:relative;z-index:2}.idb-tono .idb-linea a{background:transparent!important;border:1px solid var(--idb-tt)!important}.idb-sinraya{justify-content:center!important}.iz-f{opacity:.8}.iz-s{fill:currentColor!important;fill-opacity:.07}.iz-m{fill:currentColor!important;fill-opacity:.13}.iz-o{fill:currentColor!important;fill-opacity:.1}.iz-n,.iz-w{fill:currentColor!important;stroke:none!important}.iz-b,.iz-b2{fill:none!important}.iz-w{fill-opacity:.35}.iz-p{stroke-width:5;stroke-dasharray:.1 6.2;opacity:.7}.idb-liso{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:none!important}.idb-liso::before,.idb-liso::after{display:none!important}.idb-video.idb-liso>*:not(:has(video)):not(video){display:none!important}html{overflow-x:clip}"; document.head.appendChild(css);
 
-  document.addEventListener("DOMContentLoaded", function(){ setTimeout(tintas, 0); setTimeout(tintas, 1300); var an = innerWidth; addEventListener("resize", function(){ if(innerWidth !== an){ an = innerWidth; parejas(); } }); addEventListener("load", parejas); var e = window.IDB_ESTILO || {}; if(e.sd) dibujoSello(e.sd); });
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(tintas, 0); setTimeout(tintas, 1300); var an = innerWidth; addEventListener("resize", function(){ if(innerWidth !== an){ an = innerWidth; parejas(); } }); addEventListener("load", parejas); var e = window.IDB_ESTILO || {}; if(e.sd || e.sl) dibujoSello(e.sd); });
 
   // ¿Es el adorno que va junto a un título?
   function deTitulo(e){
@@ -435,7 +455,7 @@
       
       if((s.o || []).length){ movido = true; acomodar(segunClaves(s.o)); }
     },
-    cosas: cosas, zonas: function(){ return Z; }, sacar: sacar, meter: meter, meterTodo: function(e){ cada(e.querySelectorAll(".idb-fuera"), meter); meter(e); }, tapa: tapa, rayas: rayas, vacio: vacio, adorno: adorno, dibujo: dibujo, tintas: tintas, claridad: claridad, otra: otra, otraLinea: otraLinea, agregables: agregables, tieneLugar: function(e){ return lugar.has(e); },
+    cosas: cosas, zonas: function(){ return Z; }, sacar: sacar, meter: meter, meterTodo: function(e){ cada(e.querySelectorAll(".idb-fuera"), meter); meter(e); }, tapa: tapa, rayas: rayas, vacio: vacio, adorno: adorno, dibujo: dibujo, tintas: tintas, claridad: claridad, otra: otra, otraLinea: otraLinea, otraDistinta: otraDistinta, agregables: agregables, tieneLugar: function(e){ return lugar.has(e); },
     zonaDe: function(e){ return Z.filter(function(z){ return z.els[0].contains(e); })[0]; },
     fuera: function(){ return Array.prototype.filter.call(document.querySelectorAll(".idb-fuera"), function(e){ return lugar.has(e) && !e.closest(".idb-quitada") && !e.parentElement.closest(".idb-fuera"); }).map(function(e){ return { el: e, nombre: (function(t){ return !t ? e.matches("img") || e.querySelector("img") ? "Foto" : "Adorno" : t.length < 4 && !/\d/.test(t) ? "Círculo " + t : t; })(limpio(e.textContent)) }; }); },
     // Lo que escribieron directo en una sección agregada
