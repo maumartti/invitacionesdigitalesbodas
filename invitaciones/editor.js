@@ -24,7 +24,7 @@ window.IDB_EDITOR = function(C, aviso){
     ".idb-grande{width:100%;border:0;border-radius:99px;background:#fec0e7;min-height:48px;font-weight:600!important}.idb-ed textarea{width:100%;font:16px/1.4 Jost,system-ui,sans-serif;color:#3a1230;border:1.5px solid #f3b6d9;border-radius:14px;padding:11px 13px;margin:0 0 10px;resize:vertical;min-height:52px;background:#fff}" +
     "body.idb-tocar :is(.idb-toca){outline:1px dashed rgba(194,65,143,.42);outline-offset:2px;cursor:pointer}body.idb-tocar :is(.idb-enbloque.idb-toca,.idb-enbloque .idb-toca,.idb-caja .idb-toca,.idb-ensello,footer,footer .idb-toca,.creditos,.creditos .idb-toca):not(.idb-sel){outline-color:transparent}body.idb-tocar .idb-caja.idb-contexto{outline:1px dashed rgba(194,65,143,.5);outline-offset:3px}.idb-bloque{position:absolute;border:1px dashed rgba(194,65,143,.5);border-radius:8px;pointer-events:none}.idb-toca.idb-sel{outline:2.5px solid #c2418f!important}" +
     ".idb-cinta{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#3a1230;color:#fff;padding:9px 12px calc(10px + env(safe-area-inset-bottom));font:14px/1.3 Jost,system-ui,sans-serif;display:none;gap:7px 8px;align-items:center;justify-content:center;flex-wrap:wrap}.idb-cinta.on{display:flex}.idb-cinta.on:has(~.idb-cinta.on){visibility:hidden}.idb-cinta span{flex:1 0 100%;text-align:center}.idb-cinta button{border:0;border-radius:99px;background:#fec0e7;color:#3a1230;font:600 14px Jost,system-ui,sans-serif;min-height:42px;padding:0 16px;cursor:pointer}" +
-    "body.idb-tocar{padding-bottom:var(--idb-abajo,90px)!important}body.idb-tocar .idb-conmas{margin-bottom:calc(var(--idb-mb,0px) + 50px)!important}.idb-capa{position:absolute;left:0;top:0;width:100%;height:0;z-index:99990}.idb-pil{position:absolute;display:flex;gap:6px;right:8px;pointer-events:none}.idb-pil button,.idb-mas-b{pointer-events:auto;border:1px solid #f3b6d9;background:rgba(255,255,255,.95);color:#3a1230;border-radius:99px;font:500 13px Jost,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer;box-shadow:0 3px 10px rgba(58,18,48,.16)}.idb-pil .idb-rojo{color:#a3262a}.idb-mas-b{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap}" +
+    "body.idb-tocar{padding-bottom:var(--idb-abajo,90px)!important}body.idb-tocar .idb-conmas{margin-bottom:calc(var(--idb-mb,0px) + 50px)!important;transition:none!important}.idb-capa{position:absolute;left:0;top:0;width:100%;height:0;z-index:99990}.idb-pil{position:absolute;display:flex;gap:6px;right:8px;pointer-events:none}.idb-pil button,.idb-mas-b{pointer-events:auto;border:1px solid #f3b6d9;background:rgba(255,255,255,.95);color:#3a1230;border-radius:99px;font:500 13px Jost,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer;box-shadow:0 3px 10px rgba(58,18,48,.16)}.idb-pil .idb-rojo{color:#a3262a}.idb-mas-b{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap}" +
     "body.idb-tocar .idb-barra{display:none}.idb-vista{display:block;width:100%;height:170px;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#fbf4f8}.idb-elige{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:99px;background:#fec0e7;min-height:48px;font-weight:600;margin:0 0 10px;cursor:pointer}.idb-elige input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}";
   css.textContent += ".idb-pil .idb-fl{min-width:38px;padding:0;font-size:17px;line-height:1}.idb-pil button:disabled{opacity:.35}" +
     "";
@@ -228,7 +228,9 @@ window.IDB_EDITOR = function(C, aviso){
       taches(b);
       // "+ Agregar padrino", "+ Agregar hotel"…: en medio, debajo de lo que se repite
       S.agregables(b).forEach(function(k){
-        var o = el("button", "+ " + k.t, "idb-mas-b idb-otra-b"), mb = parseFloat(getComputedStyle(k.g).marginBottom) || 0;
+        var o = el("button", "+ " + k.t, "idb-mas-b idb-otra-b"), tr = k.g.style.transition, mb;
+        // sin animación al medir: si no, el lugar del botón de antes se vuelve a sumar y va quedando un hueco
+        k.g.style.setProperty("transition", "none", "important"); mb = parseFloat(getComputedStyle(k.g).marginBottom) || 0; k.g.style.removeProperty("transition"); if(tr) k.g.style.transition = tr;
         o.onclick = function(){
           var c = k.linea ? S.otraLinea(k.e) : k.opciones ? S.otraDistinta(k.e, k.opciones) : S.otra(k.e); recuerda(function(){ S.sacar(c); }); X.letra(E.letra); cambio(); repasar();
           if(k.linea){ var n = Array.prototype.filter.call(c.childNodes, function(x){ return x.nodeType === 3 && x.nodeValue.trim(); })[0], d = n && X.textoDe(n); if(d){ directo(c, n, d); if(ed) getSelection().selectAllChildren(ed.s); return; } }
@@ -246,20 +248,44 @@ window.IDB_EDITOR = function(C, aviso){
   }
   // Un tache en cada cosa: tarjeta, texto, dibujo, foto, número de la cuenta, pregunta…
   var QUE = { caja: "Quitar ", texto: "Quitar ", dibujo: "Quitar dibujo ", foto: "Quitar foto ", numero: "Quitar ", campo: "Quitar pregunta " };
+  // Las secciones agregadas ("Despedida de soltera"): tache en el título, en cada renglón y en su botón
+  function tachesNueva(b){
+    var c = b.els[0], h = c.querySelector("h2,.titulo"), ps = Array.prototype.slice.call(c.querySelectorAll("p.idb-linea")), a = c.querySelector(".idb-linea a");
+    function uno(e, f){
+      if(!e || !e.getClientRects().length || !e.textContent.trim()) return; var q = el("button", "", "idb-tache chico"), m = null; q.title = "Quitar"; q.setAttribute("aria-label", "Quitar " + e.textContent.trim().slice(0, 40));
+      q.onclick = function(){
+        S.leer(b); var an = Object.assign({}, b.dato); f(b.dato); if(!b.dato.tit && !b.dato.txt && !b.dato.bt){ Object.assign(b.dato, an); borrarSeccion(b); return; }
+        S.escribir(b); recuerda(function(){ Object.assign(b.dato, an); S.escribir(b); }); X.letra(E.letra); cambio(); repasar();
+      }; capa.appendChild(q); if(!e.matches("a")){ m = el("div", "", "idb-bloque"); capa.appendChild(m); e.classList.add("idb-enbloque"); } piezas.push([b, q, m, e, "texto", [e]]);
+    }
+    uno(h, function(d){ d.tit = ""; });
+    ps.forEach(function(p, i){ uno(p, function(d){ d.txt = String(d.txt || "").split("\n").filter(function(x, k){ return k !== i; }).join("\n"); }); });
+    uno(a, function(d){ d.bt = d.url = ""; });
+  }
+  var TIMBRE = ".estampilla,.matasellos";   // la estampilla y su círculo: un solo tache cada uno, y se van completos
   function taches(b){
+    if(S.esNueva(b) && b.els[0].classList.contains("idb-nueva")){ tachesNueva(b); return; }
     S.cosas(b).forEach(function(k){
       if(k.t === "caja"){ k.els[0].classList.add("idb-caja"); k.els[0].classList.toggle("idb-contexto", !!k.els[0].textContent.trim()); }
       // Varios nombres uno debajo de otro en el mismo texto: un tache por nombre
-      var ren = k.t === "texto" && k.els.length === 1 ? renglones(k.els[0]) : []; if(ren.length > 1){ ren.forEach(function(n){
+      var ren = k.t === "texto" && k.els.length === 1 && !k.els[0].closest(TIMBRE) ? renglones(k.els[0]) : []; if(k.t === "texto" && k.els[0].closest(TIMBRE) && S.tieneLugar(k.els[0].closest(TIMBRE))) k.els = [k.els[0].closest(TIMBRE)]; if(ren.length > 1){ ren.forEach(function(n){
         var q = el("button", "", "idb-tache chico"), m = el("div", "", "idb-bloque"); q.title = "Quitar"; q.setAttribute("aria-label", "Quitar " + n.nodeValue.trim().slice(0, 40)); q.onclick = function(){ quitarRenglon(k.els[0], n); }; capa.appendChild(q); capa.appendChild(m); k.els[0].classList.add("idb-enbloque"); piezas.push([b, q, m, k.els[0], k.t, k.els, [n]]);
       }); return; }
+      // "Para brindar" con sus bebidas en el mismo texto: tache grande para el cuadro y uno para el renglón suelto
+      var su = k.t === "texto" && k.els.length === 1 ? sueltoDe(k.els[0]) : null; if(su){
+        var beb = k.els[0].matches(".menu-bebidas"); if(beb){ k.t = "caja"; k.els[0].classList.add("idb-caja", "idb-contexto"); } var qs = el("button", "", "idb-tache chico"), ms = el("div", "", "idb-bloque"); qs.title = "Quitar"; qs.setAttribute("aria-label", "Quitar " + su.nodeValue.trim().slice(0, 40));
+        qs.onclick = function(){ if(textosDe(k.els).length < 2){ quitarParte(k.els); return; } var d = X.textoDe(su), an = d.t; X.ponerTexto(d, ""); recuerda(function(){ X.ponerTexto(d, an); }); cambio(); repasar(); };
+        capa.appendChild(qs); capa.appendChild(ms); piezas.push([b, qs, ms, k.els[0], "texto", k.els, [su]]); if(!beb){ k.els[0].classList.add("idb-enbloque"); return; }   // lugar y dirección: un tache por renglón y ya
+      }
       var e = k.els[0], t = el("button", "", "idb-tache" + (k.t === "caja" ? "" : " chico")), n = k.els.map(function(x){ return x.textContent; }).join(" ").replace(/\s+/g, " ").trim().slice(0, 40);
       t.setAttribute("aria-label", QUE[k.t] + n); t.title = "Quitar"; t.onclick = function(){ if(k.toda) borrarSeccion(b); else quitarParte(k.els); }; capa.appendChild(t);
       // Un bloque de varios textos lleva un solo cuadro alrededor de todo
-      var m = null; if((k.t === "texto" && !e.matches("a,button")) || k.t === "numero"){ m = el("div", "", "idb-bloque"); capa.appendChild(m); k.els.forEach(function(x){ x.classList.add("idb-enbloque"); }); }
+      var m = null; if((k.t === "texto" && !e.matches("a,button," + TIMBRE)) || k.t === "numero"){ m = el("div", "", "idb-bloque"); capa.appendChild(m); k.els.forEach(function(x){ x.classList.add("idb-enbloque"); }); }
       piezas.push([b, t, m, e, k.t, k.els]);
     });
   }
+  // El único texto suelto que va junto a un letrero en su propio renglón
+  function sueltoDe(e){ var h = Array.prototype.some.call(e.children, function(c){ return c.classList.contains("idb-toca") && c.getClientRects().length && getComputedStyle(c).display === "block"; }), l = Array.prototype.filter.call(e.childNodes, function(n){ return n.nodeType === 3 && n.nodeValue.replace(/[\s\u200b]+/g, "") && X.textoDe(n); }); return h && e.tagName === "P" && l.length === 1 ? l[0] : null; }
   function renglones(e){ var r = []; if(!e.querySelector(":scope > br")) return r; Array.prototype.forEach.call(e.childNodes, function(n){ if(n.nodeType === 3 && n.nodeValue.replace(/[\s\u200b]+/g, "") && X.textoDe(n)) r.push(n); }); return r.length === textosDe([e]).filter(function(n){ return n.nodeValue.replace(/[\s\u200b]+/g, ""); }).length ? r : []; }
   function quitarRenglon(e, n){ if(renglones(e).length < 2){ quitarParte(e); return; } var d = X.textoDe(n), a = d.t, br = salto(n); X.ponerTexto(d, ""); if(br) S.sacar(br); recuerda(function(){ if(br) S.meter(br); X.ponerTexto(d, a); }); cambio(); repasar(); }
   // Quita una o varias cosas. Si la tarjeta o la sección se queda vacía, también se va
@@ -282,6 +308,7 @@ window.IDB_EDITOR = function(C, aviso){
       if(!z[3]) return [z[0].els[0].getBoundingClientRect().top - o.top + 22, z[0].els[z[0].els.length - 1].getBoundingClientRect().bottom - o.top];
       var q = z[3].getBoundingClientRect(); if(!q.width || !q.height) return [null];
       if(z[4] === "otra"){ var qp = z[5].getBoundingClientRect(); return [q.bottom - o.top + 25, qp.left + qp.width / 2]; }
+      if(z[3].matches(TIMBRE)) return z[3].matches(".matasellos") ? [q.top - o.top + 10, q.left + 10] : [q.bottom - o.top - 6, q.right - 8];
       if(z[2]){   // el cuadro de todo el bloque
         var k = [1e9, 1e9, -1e9, -1e9], rg = document.createRange(); (z[6] = z[6] || (z[4] === "numero" ? z[5] : textosDe(z[5]))).forEach(function(n){ if(n.nodeType === 3) rg.selectNodeContents(n); var g = (n.nodeType === 3 ? rg : n).getBoundingClientRect(); if(!g.width) return; k = [Math.min(k[0], g.left), Math.min(k[1], g.top), Math.max(k[2], g.right), Math.max(k[3], g.bottom)]; });
         if(k[2] > k[0]){ k[0] = Math.max(5, k[0] - 8); k[2] = Math.min(W - 5, k[2] + 8); return [k[1] - 5 - o.top, k[2], k[0], k[3] - k[1] + 10]; }
@@ -296,6 +323,7 @@ window.IDB_EDITOR = function(C, aviso){
       z[1].style.display = m[0] === null ? "none" : ""; if(z[2]) z[2].style.display = m.length < 4 ? "none" : ""; if(m[0] === null) return;
       if(m.length > 3){ z[2].style.left = m[2] + "px"; z[2].style.top = m[0] + "px"; z[2].style.width = m[1] - m[2] + "px"; z[2].style.height = m[3] + "px"; }
       if(z[4] === "otra"){ var an = z[1].offsetWidth / 2; z[1].style.top = m[0] + "px"; z[1].style.left = Math.max(an + 6, Math.min(m[1], W - an - 6)) + "px"; ocupa.push([m[0], m[1], an + 12, 26]); return; }
+      if(m.length > 3 && m[1] - m[2] < 60){ m[1] += 13; m[0] -= 5; }   // una o dos letras: el tache va afuera, para poder tocarlas y borrarlas
       // Si ya hay otro tache ahí, este se pone a un ladito
       var x = Math.max(18, Math.min(m[1], W - 18)), y = m[0], g = z[4] === "caja" || z[4] === "otra" ? 14 : 10, P = [[0, 0], [22, 0], [0, -20], [0, 20], [22, 20], [22, -20], [-22, 0], [-22, -20], [0, 40], [-22, 20], [0, -40], [-44, 0], [0, 60]], j, nx, ny;
       for(j = 0; j < P.length; j++){ nx = Math.max(18, Math.min(x + P[j][0], W - 18)); ny = y + P[j][1]; if(!ocupa.some(function(c){ return Math.abs(c[1] - nx) < (c[2] || c[4] + g) && Math.abs(c[0] - ny) < (c[3] || c[4] + g - 1); })) break; }
