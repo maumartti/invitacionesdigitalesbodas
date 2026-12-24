@@ -34,15 +34,7 @@ $nombre = $paquete !== '' ? nombre_compra($paquete) : '';
 $extra = es_complemento($paquete); $deluxe = $paquete === 'deluxe';
 $pide = ($deluxe ? 'Menciona las cosas que quieres modificar o agregar en tu invitación' : 'Pon las especificaciones que quieres en tu invitación');
 $ej = ($deluxe ? 'Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito' : 'Ej. Que diga “solo adultos” y que los nombres vayan en dorado');
-// Complementos: cada dato en su cuadro. Se guardan juntos, un renglón por dato ("Nombre: …")
-$CAMPOS = $extra ? array_filter([
-    'Nombre' => ['Tu nombre completo', 'Ej. Ana López García', 'autocomplete="name"'],
-    'WhatsApp' => ['Tu WhatsApp', 'Ej. 961 123 4567', 'type="tel" inputmode="tel" autocomplete="tel"'],
-    'Invitación' => ['El enlace de tu invitación', 'Ej. invitacionesdigitalesbodas.mx/i/ana-y-luis', 'autocapitalize="none" autocorrect="off" spellcheck="false"'],
-    'Dominio' => $paquete === 'dominio' ? ['El dominio que quieres', 'Ej. anayluis.com', 'autocapitalize="none" autocorrect="off" spellcheck="false"'] : null,
-]) : [];
-$ya = [];
-foreach (explode("\n", (string)($c['especificaciones'] ?? '')) as $r) if (preg_match('/^(\S+): (.*)$/u', $r, $m)) $ya[$m[1]] = $m[2];
+// Complementos: al pagar solo mandan un WhatsApp, con el mensaje ya empezado
 $fecha = '';
 if ($extra && $c && (int)$c['pagada']) {
     $st = bd()->prepare('SELECT UNIX_TIMESTAMP(pagada_at) FROM compras WHERE id = ?'); $st->execute([$c['id']]);
@@ -65,9 +57,8 @@ p{margin:0 0 18px;color:#6d5063}a{color:#a83279}
 .ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fec0e7;font-size:1.7rem;margin:0 0 16px}
 label{display:block;font-weight:600;font-size:1.12rem;margin:26px 0 8px}
 ol{margin:0 0 20px;padding:0 0 0 24px}li{margin:0 0 8px;padding-left:4px}
-input{width:100%;font:inherit;color:inherit;background:#fff;border:1.5px solid #f3b6d9;border-radius:16px;padding:13px 16px}.c label{margin:18px 0 6px;font-size:1.02rem}
 textarea{width:100%;min-height:150px;font:inherit;color:inherit;background:#fff;border:1.5px solid #f3b6d9;border-radius:16px;padding:14px 16px;resize:vertical}
-input:focus,textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
+textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
 .b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:99px;background:#fec0e7;color:#3a1230;font:600 1.08rem Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:14px 0 0}
 .b:disabled{opacity:.6;cursor:wait}.b:focus-visible,.d a:focus-visible{outline:3px solid #c2418f;outline-offset:2px}
 .r{color:#b3202e;min-height:1.5em;margin:10px 0 0}
@@ -82,8 +73,7 @@ input:focus,textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
   <p>$<?= number_format(precio_compra($paquete)) ?> MXN</p>
   <ol>
     <li>Pagas en Mercado Pago.</li>
-    <li>Regresas aquí y escribes tu nombre completo, tu WhatsApp<?= $paquete === 'dominio' ? ', el enlace de tu invitación y el dominio que quieres' : ' y el enlace de tu invitación' ?>.</li>
-    <li>Nos mandas por WhatsApp la captura de tu pago y <?= $paquete === 'dominio' ? 'ponemos tu dominio' : 'hacemos tu video' ?>.</li>
+    <li>Nos mandas por WhatsApp la captura de tu pago y el enlace de tu invitación, y <?= $paquete === 'dominio' ? 'ponemos tu dominio por un año' : 'hacemos tu video' ?>.</li>
   </ol>
   <button class="b" id="pagar" type="button">Pagar</button><p class="r" id="error" role="alert"></p>
 <?php elseif ($ver === 'pagada' || $ver === 'usada'): ?>
@@ -91,16 +81,8 @@ input:focus,textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
   <h1><?= $extra || $deluxe ? '¡Tu pago está <em>listo</em>!' : '¡Ya está <em>pagado</em>!' ?></h1>
   <p><?= $extra ? 'Pagaste: ' . $h($nombre) . '.' : 'Tu paquete ' . $h($nombre) . ' es tuyo.' ?><?= $ver === 'usada' ? ' Tu invitación ya está hecha y la abres con tu enlace.' : '' ?></p>
   <?php if ($extra): ?>
-  <form id="datos" class="c">
-    <p style="margin:0">Escribe tus datos para <?= $paquete === 'dominio' ? 'poner tu dominio' : 'hacer tu video' ?>.</p>
-    <?php foreach ($CAMPOS as $k => $x) echo '<label for="c-' . $h($k) . '">' . $h($x[0]) . '</label><input id="c-' . $h($k) . '" data-k="' . $h($k) . '" maxlength="200" required placeholder="' . $h($x[1]) . '" value="' . $h($ya[$k] ?? '') . '" ' . $x[2] . '>'; ?>
-    <button class="b" id="guardar">Guardar</button><p class="r" id="error" role="alert"></p>
-  </form>
-  <section id="aviso" hidden>
-    <h2>Guardado ✓</h2><p>Ahora mándanos la captura de tu pago. El mensaje ya va escrito con tus datos: solo agrégale la foto.</p>
-    <a class="b" id="wa" href="#" target="_blank" rel="noopener">Mandar mi comprobante por WhatsApp</a>
-    <button class="otra" id="corregir" type="button" style="width:100%;border:0;background:none;font:inherit;color:#a83279;text-decoration:underline;cursor:pointer;min-height:44px">Corregir mis datos</button>
-  </section>
+  <p>Ahora mándanos por WhatsApp la captura de tu pago y el enlace de tu invitación, y <?= $paquete === 'dominio' ? 'ponemos tu dominio por un año' : 'hacemos tu video' ?>.</p>
+  <a class="b" target="_blank" rel="noopener" href="https://wa.me/529618021667?text=<?= $h(rawurlencode('¡Hola! Ya pagué: ' . $nombre . " 💍\nFecha de pago: " . $fecha . "\nNúmero de pago: " . $c['mp_pago_id'] . "\n\nEl enlace de mi invitación: " . ($paquete === 'dominio' ? "\nEl dominio que quiero: " : ''))) ?>">Mandar por WhatsApp</a>
   <?php else: ?>
   <form id="esp">
     <label for="t"><?= $h($pide) ?></label>
@@ -143,23 +125,6 @@ input:focus,textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
     };
     b.onclick = ir;
     window.addEventListener("pageshow", function(e){ if(e.persisted){ b.disabled = false; b.textContent = "Pagar"; } });
-  }
-  if($("datos")){
-    $("datos").noValidate = true;
-    $("datos").onsubmit = function(e){
-      e.preventDefault(); var ins = [].slice.call(this.querySelectorAll("input")), g = $("guardar"), t = [];
-      for(var i = 0; i < ins.length; i++){
-        var v = ins[i].value.replace(/\s+/g, " ").trim(), k = ins[i].dataset.k;
-        if(!v || (k === "WhatsApp" && v.replace(/\D/g, "").length < 10)){ $("error").textContent = !v ? "Falta: " + ins[i].previousElementSibling.textContent.toLowerCase() : "Tu WhatsApp debe tener 10 números"; ins[i].focus(); return; }
-        t.push(k + ": " + v);
-      }
-      t = t.join("\n"); g.disabled = true; g.textContent = "Guardando…"; $("error").textContent = "";
-      pide({ accion: "especificaciones", compra: C, texto: t }).then(function(){
-        g.disabled = false; g.textContent = "Guardar"; $("datos").hidden = true; $("aviso").hidden = false; $("aviso").scrollIntoView({ block: "center" });
-        $("wa").href = "https://wa.me/529618021667?text=" + encodeURIComponent("¡Hola! Ya pagué: " + <?= json_encode($nombre) ?> + " 💍\n\n" + t + "\nFecha de pago: " + <?= json_encode($fecha) ?> + "\nNúmero de pago: " + <?= json_encode((string)($c['mp_pago_id'] ?? '')) ?> + "\n\nAquí va la captura de mi pago:");
-      }, function(x){ g.disabled = false; g.textContent = "Guardar"; $("error").textContent = x.message; });
-    };
-    $("corregir").onclick = function(){ $("aviso").hidden = true; $("datos").hidden = false; };
   }
   if($("esp")) $("esp").onsubmit = function(e){
     e.preventDefault(); var g = $("guardar"), antes = g.textContent; g.disabled = true; g.textContent = "Guardando…"; $("error").textContent = "";

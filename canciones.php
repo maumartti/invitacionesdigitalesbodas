@@ -76,7 +76,7 @@ if ($dentro) {
         usort($pidieron, function ($a, $b) { return (int)$b['falta'] <=> (int)$a['falta']; });
         // Pagaron desde la página y todavía no llenan su invitación
         foreach (bd()->query('SELECT id, clave, paquete, correo, especificaciones, pagada_at FROM compras WHERE pagada = 1 AND invitacion_id IS NULL AND paquete IN (\'esencial\', \'premium\', \'deluxe\') ORDER BY pagada_at DESC LIMIT 100') as $f) $sinLlenar[] = $f;
-        foreach (bd()->query('SELECT id, clave, paquete, correo, especificaciones, pagada_at, atendida FROM compras WHERE pagada = 1 AND paquete IN (\'video\', \'dominio\') ORDER BY atendida, pagada_at DESC LIMIT 100') as $f) $extras[] = $f;
+        foreach (bd()->query('SELECT id, paquete, correo, mp_pago_id, pagada_at, atendida FROM compras WHERE pagada = 1 AND paquete IN (\'video\', \'dominio\') ORDER BY atendida, pagada_at DESC LIMIT 100') as $f) $extras[] = $f;
         foreach (bd()->query("SELECT i.id, i.paquete, i.slug, i.nombre_festejado, i.whatsapp, i.pagada_at, i.datos FROM invitaciones i WHERE i.pagada = 1 AND i.paquete IN ('premium','deluxe') AND i.datos IS NOT NULL ORDER BY i.pagada_at DESC LIMIT 300") as $f) {
             $c = (json_decode($f['datos'], true) ?: [])['cancion'] ?? [];
             $lista[] = ['id' => (int)$f['id'], 'slug' => $f['slug'], 'deluxe' => $f['paquete'] === 'deluxe', 'nombres' => $f['nombre_festejado'], 'tel' => preg_replace('/\D/', '', (string)$f['whatsapp']), 'pedida' => (string)($c['pedida'] ?? ''), 'url' => url_archivo($c, base_url()), 'falta' => !empty($c['falta']) && ($c['pedida'] ?? '') !== ''];
@@ -115,9 +115,7 @@ audio{width:100%;margin:0 0 8px}.e{display:inline-block;border-radius:99px;paddi
   <?php foreach ($extras as $x): $f = !(int)$x['atendida']; ?>
   <div class="t<?= $f ? ' f' : '' ?> esp" data-inv="<?= (int)$x['id'] ?>">
     <h2><?= $h(nombre_compra($x['paquete'])) ?></h2><span class="e">Pagado · <?= $f ? 'Falta hacerlo' : 'Hecho ✓' ?></span>
-    <p class="pide" style="white-space:pre-line;overflow-wrap:anywhere"><?= trim((string)$x['especificaciones']) !== '' ? $h($x['especificaciones']) : 'Todavía no escriben sus datos.' ?></p>
-    <p><?= $h($x['correo'] ?: 'Sin correo') ?> · <?= $h($x['pagada_at']) ?></p>
-    <?php if (trim((string)$x['especificaciones']) === '') echo '<p>Su enlace para escribirlos:<br><span style="overflow-wrap:anywhere;user-select:all">' . $h(url_sitio() . 'comprar.php?c=' . $x['id'] . '.' . $x['clave']) . '</span></p>'; ?>
+    <p><?= $h($x['correo'] ?: 'Sin correo') ?> · <?= $h($x['pagada_at']) ?><br>Número de pago: <?= $h($x['mp_pago_id']) ?></p>
     <button class="<?= $f ? 'b' : 'q' ?> hecho" data-a="atendida" type="button"><?= $f ? 'Ya lo hice' : 'Regresar a pendiente' ?></button>
   </div>
   <?php endforeach; ?>
