@@ -507,8 +507,9 @@
       bx.onclick = function(){ cajaEnv.classList.add("oculto"); abrirP(); };
       if(C.premium && C.pago === "listo" && !/^#(editar|tarjeta)$/.test(location.hash)) window.IDB_TRAS_PAGO = abrirP;
     }
-    // Recién pagada: "Ya está pagado" y un cuadro para sus especificaciones. Después sigue lo de Premium
+    // Solo Deluxe: "Tu pago está listo" y un cuadro para lo que quieren modificar. Premium pasa directo a sus fotos, video y canción
     (function(){
+      if(!C.deluxe){ if(C.pago === "listo" && window.IDB_TRAS_PAGO && !/^#(editar|tarjeta)$/.test(location.hash)) setTimeout(window.IDB_TRAS_PAGO, 900); return; }
       var bs = document.createElement("button"), ce = document.createElement("div"), xe = document.createElement("button"), he = document.createElement("h3"), pe = document.createElement("p"), te = document.createElement("textarea"), fe = document.createElement("div"), ge = document.createElement("button"), recien = C.pago === "listo", tras = window.IDB_TRAS_PAGO;
       bs.textContent = "Mis especificaciones"; barra.appendChild(bs);
       function cierra(){ ce.classList.add("oculto"); if(recien){ recien = false; if(tras) setTimeout(tras, 350); } }
