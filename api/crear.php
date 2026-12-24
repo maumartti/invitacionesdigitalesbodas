@@ -1,7 +1,7 @@
 <?php
 // POST /api/crear.php   { diseno, datos:{…}, fotos:[dataURL…], correo }
 // Guarda las respuestas del formulario y devuelve el enlace privado para ver la invitación.
-require __DIR__ . '/lib/formulario.php';
+require __DIR__ . '/lib/compras.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') responder_json(['ok' => false, 'error' => 'Usa POST'], 405);
 $crudo = file_get_contents('php://input');
@@ -69,8 +69,15 @@ try {
     $pdo->prepare('UPDATE invitaciones SET datos = ? WHERE id = ?')->execute([json_encode($datos, JSON_UNESCAPED_UNICODE), $id]);
     $pdo->commit();
 
+    // ¿Ya había pagado su paquete desde la página? Entonces la invitación nace pagada
+    $usada = false;
+    if (!empty($p['compra'])) {
+        try { asegurar_compras(); $compra = compra_por_enlace($p['compra']); $usada = $compra && usar_compra($compra, $id); }
+        catch (Throwable $e) { error_log('crear.php compra: ' . $e->getMessage()); }
+    }
+
     $vista = url_sitio() . 'i/' . $slug . '?t=' . $token;
-    responder_json(['ok' => true, 'slug' => $slug, 'token' => $token, 'vista' => $vista, 'publica' => url_sitio() . 'i/' . $slug,
+    responder_json(['ok' => true, 'slug' => $slug, 'token' => $token, 'compra_usada' => $usada, 'vista' => $vista, 'publica' => url_sitio() . 'i/' . $slug,
                     'precio' => precio_paquete('esencial'), 'antes' => PAQUETES['esencial']['antes'], 'prueba' => mp_es_prueba()]);
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) $pdo->rollBack();

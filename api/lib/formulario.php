@@ -280,9 +280,15 @@ function mp_api(string $metodo, string $ruta, ?array $cuerpo = null, array $extr
 function es_premium($paquete): bool { return in_array($paquete, ['premium', 'deluxe'], true); }
 function precio_mejora(): float { return precio_paquete('premium') - precio_paquete('esencial'); }
 
-function verificar_pago(string $pagoId, ?int $soloInvitacion = null): string {
+function verificar_pago(string $pagoId, ?int $soloInvitacion = null, ?int $soloCompra = null): string {
     if (!preg_match('/^\d{1,20}$/', $pagoId)) return '';
     $p = mp_api('GET', '/v1/payments/' . $pagoId);
+    if (preg_match('/^compra:(\d+)$/', (string)($p['external_reference'] ?? ''), $m)) {   // paquete pagado desde la página (compras.php)
+        if ($soloInvitacion !== null || ($soloCompra !== null && $soloCompra !== (int)$m[1])) return '';
+        require_once __DIR__ . '/compras.php';
+        return aplicar_compra((int)$m[1], $p, $pagoId);
+    }
+    if ($soloCompra !== null) return '';
     if (!preg_match('/^inv:(\d+):(esencial|premium|mejora)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
     $id = (int)$m[1]; $paquete = $m[2];
     if ($soloInvitacion !== null && $soloInvitacion !== $id) return '';

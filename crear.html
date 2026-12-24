@@ -97,6 +97,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
 <p class="paso-de" id="pasoDe" aria-live="polite" hidden></p>
 
 <main>
+<div class="ya-creada" id="yaPagado" role="status" hidden></div>
 <div class="ya-creada" id="yaCreada" hidden>Ya creaste tu invitación. <a href="#" id="verCreada">Verla aquí →</a></div>
 <form id="f" novalidate autocomplete="on" data-gramm="false" data-lt-active="false">
 
@@ -106,7 +107,7 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   <p class="sub">Contesta el formulario para llenar tu invitación. Todo lo puedes cambiar después, cuando quieras.</p>
   <ul class="lista-ok">
     <li>Toma 5 minutos.</li>
-    <li>Prepararla es gratis (diseño y textos en borrador). Para publicarla y enviarla, pagas uno de nuestros paquetes y listo, la puedes compartir ilimitadamente.</li>
+    <li id="liPago">Prepararla es gratis (diseño y textos en borrador). Para publicarla y enviarla, pagas uno de nuestros paquetes y listo, la puedes compartir ilimitadamente.</li>
     <li>Puedes inventar si no tienes todo definido, y lo cambias las veces que quieras después en tu link editable.</li>
   </ul>
 </section>
@@ -694,10 +695,11 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
   function enviar(){
     btnSig.disabled = true; btnSig.textContent = "Creando tu invitación…"; mostrarError("");
     var d = leer(); delete d._extra;
-    fetch("api/crear.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ diseno: diseno, datos: d, fotos: fotos, correo: f.correo.value.trim() }) })
+    fetch("api/crear.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ diseno: diseno, datos: d, fotos: fotos, correo: f.correo.value.trim(), compra: compra }) })
       .then(function(r){ return r.json().catch(function(){ throw new Error("El servidor no respondió bien. Intenta de nuevo."); }); })
       .then(function(r){
         if(!r.ok) throw new Error(r.error || "No se pudo crear tu invitación.");
+        if(r.compra_usada){ compra = ""; try{ localStorage.removeItem("idb-compra"); }catch(e){} }
         try{
           localStorage.setItem(CLAVE + "-creada-" + diseno, r.vista);
           var mias = JSON.parse(localStorage.getItem("idb-mis-invitaciones") || "[]"); mias.unshift({ vista: r.vista, nombres: d.novia + " & " + d.novio, fecha: Date.now() });
@@ -707,6 +709,14 @@ input.hora{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='
       })
       .catch(function(e){ mostrarError(e.message); btnSig.disabled = false; btnSig.textContent = "Crear mi invitación"; });
   }
+
+  // ¿Ya pagaron su paquete desde la página? (comprar.php): la invitación nace pagada
+  var compra = ""; try{ compra = localStorage.getItem("idb-compra") || ""; }catch(e){}
+  if(compra) fetch("api/comprar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accion: "ver", compra: compra }) }).then(function(r){ return r.json(); }).then(function(r){
+    if(!r.ok || r.usada || !(r.pagada || r.proceso)){ if(r.usada){ compra = ""; localStorage.removeItem("idb-compra"); } return; }
+    var y = document.getElementById("yaPagado"); y.hidden = false; y.textContent = r.pagada ? "Tu paquete " + r.paquete + " ya está pagado ✓" : "Tu pago del paquete " + r.paquete + " está en proceso.";
+    if(r.pagada) document.getElementById("liPago").textContent = "Ya está pagada: al terminar la puedes compartir ilimitadamente.";
+  }).catch(function(){});
 
   restaurar();
   verWhats();

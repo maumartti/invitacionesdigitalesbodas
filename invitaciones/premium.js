@@ -88,7 +88,7 @@ window.IDB_PREMIUM = function(C, aviso, boton){
     function copia(v){ var u = C.publica + "?v=" + v.id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ aviso("Enlace de “" + v.nombre + "” copiado ✓"); }, function(){ prompt("Copia tu enlace:", u); }); }
     function llega(r){ l = C.versiones = r.versiones; pinta(); }
     function pinta(){
-      p.textContent = l.length ? "Llevas " + l.length + " de 10. Cada una tiene su enlace." : "Guarda hasta 10 colores distintos de tu invitación y manda el que quieras. Cada uno tiene su enlace."; g.innerHTML = "";
+      p.textContent = l.length ? "Llevas " + l.length + " de 5. Cada una tiene su enlace." : "Guarda hasta 5 colores distintos de tu invitación y manda el que quieras. Cada uno tiene su enlace."; g.innerHTML = "";
       l.forEach(function(v){
         var f = el("div", "", "ver"), d = el("i"), n = el("a", v.nombre), c = el("button", "Copiar enlace"), u = el("button", "Usar"), q = el("button", "×"); d.style.background = v.color || "linear-gradient(135deg,#fec0e7,#c2418f)"; n.href = C.publica + "?v=" + v.id; n.target = "_blank"; n.rel = "noopener"; q.setAttribute("aria-label", "Quitar versión " + v.nombre); u.title = "Ponerla como la principal";
         c.onclick = function(){ copia(v); }; u.onclick = function(){ if(!confirm("¿Poner “" + v.nombre + "” como tu invitación principal? Los colores que tienes ahora se cambian; guárdalos antes si los quieres conservar.")) return; pide("usar-version", { id: v.id }).then(function(){ cambio = true; cerrar(); }, mal); };

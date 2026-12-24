@@ -491,7 +491,7 @@
 
   if(C.pagada){
     var barra = document.createElement("div"); barra.className = "idb-barra";
-    barra.appendChild(document.createTextNode(C.pago === "listo" ? (C.premium ? "¡Pago confirmado! Ya tienes Premium." : "¡Pago confirmado! Tu invitación ya está lista para compartir.") : C.pago === "pendiente" && C.mejora ? "Tu pago está en proceso. En cuanto se confirme, cambia a Premium sola." : C.pago === "fallo" && C.mejora ? "El pago no se completó. Puedes intentarlo de nuevo." : "Tu invitación está lista para compartir."));
+    barra.appendChild(document.createTextNode(C.pago === "listo" ? (C.premium ? "¡Ya está pagado! Ya tienes Premium." : "¡Ya está pagado! Tu invitación ya está lista para compartir.") : C.pago === "pendiente" && C.mejora ? "Tu pago está en proceso. En cuanto se confirme, cambia a Premium sola." : C.pago === "fallo" && C.mejora ? "El pago no se completó. Puedes intentarlo de nuevo." : "Tu invitación está lista para compartir."));
     var bg = document.createElement("button"); bg.textContent = "Invitación general";
     var bp = document.createElement("button"); bp.textContent = "Con nombre y pases";
     barra.appendChild(bg); barra.appendChild(bp);
@@ -505,15 +505,35 @@
     if(window.IDB_PREMIUM){
       var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); if(C.premium) window.IDB_VERSIONES = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); abrirP("versiones"); }; barra.appendChild(bx);
       bx.onclick = function(){ cajaEnv.classList.add("oculto"); abrirP(); };
-      if(C.premium && C.pago === "listo" && !/^#(editar|tarjeta)$/.test(location.hash)) window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
+      if(C.premium && C.pago === "listo" && !/^#(editar|tarjeta)$/.test(location.hash)) window.IDB_TRAS_PAGO = abrirP;
     }
+    // Recién pagada: "Ya está pagado" y un cuadro para sus especificaciones. Después sigue lo de Premium
+    (function(){
+      var bs = document.createElement("button"), ce = document.createElement("div"), xe = document.createElement("button"), he = document.createElement("h3"), pe = document.createElement("p"), te = document.createElement("textarea"), fe = document.createElement("div"), ge = document.createElement("button"), recien = C.pago === "listo", tras = window.IDB_TRAS_PAGO;
+      bs.textContent = "Mis especificaciones"; barra.appendChild(bs);
+      function cierra(){ ce.classList.add("oculto"); if(recien){ recien = false; if(tras) setTimeout(tras, 350); } }
+      ce.className = "idb-panel oculto"; ce.setAttribute("role", "dialog"); ce.setAttribute("aria-label", "Especificaciones"); xe.type = ge.type = "button"; xe.className = "idb-cerrar"; xe.textContent = "×"; xe.setAttribute("aria-label", "Cerrar"); xe.onclick = cierra;
+      he.style.padding = "0 26px"; he.textContent = recien ? "¡Ya está pagado! ✓" : "Mis especificaciones"; pe.style.display = "block"; pe.textContent = "Pon las especificaciones que quieres en tu invitación.";
+      te.className = "idb-campo"; te.rows = 4; te.maxLength = 2000; te.value = C.especificaciones || ""; te.placeholder = "Ej. Que diga “solo adultos” y que los nombres vayan en dorado"; te.setAttribute("aria-label", "Especificaciones"); te.style.cssText = "resize:vertical;text-align:left;font-size:16px";
+      fe.className = "idb-paq"; fe.style.gridTemplateColumns = "1fr"; ge.className = "dest"; ge.textContent = "Guardar"; ge.style.fontWeight = "600"; fe.appendChild(ge);
+      ge.onclick = function(){
+        ge.disabled = true; ge.textContent = "Guardando…";
+        fetch(C.api + "comprar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accion: "especificaciones", slug: C.slug, token: C.token, texto: te.value }) })
+          .then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error); aviso("Guardado ✓"); cierra(); })
+          .catch(function(e){ aviso(e.message || "No se pudo guardar"); }).then(function(){ ge.disabled = false; ge.textContent = "Guardar"; });
+      };
+      [xe, he, pe, te, fe].forEach(function(e){ ce.appendChild(e); }); document.body.appendChild(ce);
+      bs.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); ce.classList.remove("oculto"); };
+      barra.addEventListener("click", function(e){ if(e.target !== bs && e.target.tagName === "BUTTON"){ recien = false; ce.classList.add("oculto"); } });
+      if(recien && !/^#(editar|tarjeta)$/.test(location.hash)) window.addEventListener("load", function(){ setTimeout(function(){ ce.classList.remove("oculto"); }, 700); });
+    })();
     // Ya pagó Esencial: se cambia a Premium pagando solo la diferencia
     if(C.mejora){
       var solo = "$" + Number(C.mejora).toLocaleString("es-MX"), bm = document.createElement("button"), cm = document.createElement("div"); bm.textContent = "Cambiar a Premium"; barra.appendChild(bm); cm.className = "idb-panel oculto"; cm.setAttribute("role", "dialog"); cm.setAttribute("aria-label", "Cambiar a Premium");
       var xm = document.createElement("button"), hm = document.createElement("h3"), pm = document.createElement("p"), um = document.createElement("ul"), qm = document.createElement("div"), gm = document.createElement("button"), sm = document.createElement("span");
       xm.type = gm.type = "button"; xm.className = "idb-cerrar"; xm.textContent = "×"; xm.setAttribute("aria-label", "Cerrar"); xm.onclick = function(){ cm.classList.add("oculto"); };
       hm.textContent = "Cambia a Premium por solo " + solo; pm.textContent = "Ya pagaste Esencial, así que solo pagas la diferencia. Todo lo que ya editaste se queda igual."; hm.style.padding = "0 26px"; pm.style.display = "block";
-      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 10 versiones de tu invitación en otros colores, cada una con su enlace", "Tu invitación dura 1 año después del evento"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
+      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 5 versiones de tu invitación en otros colores, cada una con su enlace"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
       qm.className = "idb-paq"; qm.style.gridTemplateColumns = "1fr"; gm.className = "dest"; sm.className = "idb-elegir"; sm.style.marginTop = "0"; sm.textContent = "Pagar " + solo + " y cambiar"; gm.style.padding = "8px"; gm.appendChild(sm); gm.onclick = function(){ pagar("premium", gm); }; qm.appendChild(gm);
       [xm, hm, pm, um, qm].forEach(function(e){ cm.appendChild(e); }); if(C.prueba){ var zm = document.createElement("div"); zm.className = "idb-mini"; zm.textContent = "Modo de prueba: no se cobra dinero real."; cm.appendChild(zm); }
       document.body.appendChild(cm); window.IDB_MEJORAR = bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });
@@ -521,7 +541,7 @@
     }
     // Al terminar de editar: ¿quieres crear otra versión? (Premium la guarda; Esencial ve cómo cambiar a Premium)
     window.IDB_AL_TERMINAR = function(){
-      var sigue = window.IDB_VERSIONES || window.IDB_MEJORAR; if(!sigue || window.IDB_AL_TERMINAR.ya || (C.versiones || []).length >= 10) return; window.IDB_AL_TERMINAR.ya = true;
+      var sigue = window.IDB_VERSIONES || window.IDB_MEJORAR; if(!sigue || window.IDB_AL_TERMINAR.ya || (C.versiones || []).length >= 5) return; window.IDB_AL_TERMINAR.ya = true;
       var co = document.createElement("div"), ho = document.createElement("h3"), po = document.createElement("p"), fo = document.createElement("div"), so = document.createElement("button"), no = document.createElement("button"); co.className = "idb-panel oculto"; co.setAttribute("role", "dialog"); co.setAttribute("aria-label", "Crear otra versión");
       function quita(){ co.classList.add("oculto"); setTimeout(function(){ co.remove(); }, 500); }
       ho.textContent = "¡Tu invitación quedó lista!"; po.style.display = "block"; po.textContent = "¿Quieres crear otra versión en otros colores, con su propio enlace?"; so.type = no.type = "button"; so.className = "dest"; so.textContent = "Crear otra versión"; no.textContent = "No, así está bien";

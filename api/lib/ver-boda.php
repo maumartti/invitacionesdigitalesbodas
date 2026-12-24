@@ -35,7 +35,8 @@ $base = base_url();
 // Premium: otra versión de colores con su propio enlace ( ?v=clave ). La pareja siempre edita la principal.
 $versiones = $pagada && es_premium($inv['paquete'] ?? '') && is_array($d['versiones'] ?? null) ? $d['versiones'] : [];
 if (!$duena && is_string($_GET['v'] ?? null)) foreach ($versiones as $ver) if (($ver['id'] ?? '') === $_GET['v']) $d['estilo'] = limpiar_estilo($ver['estilo'] ?? null);
-unset($d['versiones']);
+$especificaciones = (string)($d['especificaciones']['txt'] ?? '');   // solo las ve la pareja
+unset($d['versiones'], $d['especificaciones']);
 $nombres = $d['novia'] . ' & ' . $d['novio'];
 
 // --- Lo que vive dentro del código del diseño ---
@@ -106,6 +107,7 @@ $cfg = [
     'premium' => $premium,
     'deluxe' => $pagada && ($inv['paquete'] ?? '') === 'deluxe',
     'versiones' => $editor ? array_map(function ($x) { return ['id' => $x['id'], 'nombre' => $x['nombre'], 'color' => $x['estilo']['color'] ?? '']; }, $versiones) : [],
+    'especificaciones' => $editor ? $especificaciones : '',
     'mejora' => $editor && !$premium ? max(0, precio_mejora()) : 0,
     'video' => $premium ? url_archivo($d['video'] ?? null, $base) : '',
     'cancion' => $editor ? ($can ? ['nombre' => str_replace("\n", ' · ', (string)$can['txt']), 'url' => $can['url']] : ['nombre' => (string)($d['cancion']['pedida'] ?? ''), 'url' => '']) : null,
@@ -113,8 +115,8 @@ $cfg = [
 ];
 $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>' . "\n"
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=3"></script>' . "\n")
-          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=6"></script>' . "\n" : '')
-          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=29"></script>' . "\n"
+          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=7"></script>' . "\n" : '')
+          . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=30"></script>' . "\n"
           . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=16"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
