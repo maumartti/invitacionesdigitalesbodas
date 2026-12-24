@@ -515,12 +515,15 @@
       ce.className = "idb-panel oculto"; ce.setAttribute("role", "dialog"); ce.setAttribute("aria-label", "Especificaciones"); xe.type = ge.type = "button"; xe.className = "idb-cerrar"; xe.textContent = "×"; xe.setAttribute("aria-label", "Cerrar"); xe.onclick = cierra;
       he.style.padding = "0 26px"; he.textContent = recien ? (C.deluxe ? "¡Tu pago está listo! ✓" : "¡Ya está pagado! ✓") : "Mis especificaciones"; pe.style.display = "block"; pe.textContent = C.deluxe ? "Menciona las cosas que quieres modificar o agregar en tu invitación." : "Pon las especificaciones que quieres en tu invitación.";
       te.className = "idb-campo"; te.rows = 4; te.maxLength = 2000; te.value = C.especificaciones || ""; te.placeholder = C.deluxe ? "Ej. Quiero que el sobre se abra con mariposas y que salga mi perrito" : "Ej. Que diga “solo adultos” y que los nombres vayan en dorado"; te.setAttribute("aria-label", "Especificaciones"); te.style.cssText = "resize:vertical;text-align:left;font-size:16px";
-      fe.className = "idb-paq"; fe.style.gridTemplateColumns = "1fr"; ge.className = "dest"; ge.textContent = "Guardar"; ge.style.fontWeight = "600"; fe.appendChild(ge);
+      fe.className = "idb-paq"; fe.style.gridTemplateColumns = "1fr"; ge.className = "dest"; ge.textContent = "Mandar por WhatsApp"; ge.style.fontWeight = "600"; fe.appendChild(ge);
       ge.onclick = function(){
+        var t = te.value.trim(); if(!t){ te.focus(); aviso("Escribe qué te gustaría"); return; }
+        // Se abre WhatsApp con el mensaje escrito y además queda guardado
+        window.open("https://wa.me/" + C.whatsapp_negocio + "?text=" + encodeURIComponent("¡Hola! Ya pagué mi paquete " + (C.deluxe ? "Deluxe" : C.premium ? "Premium" : "Esencial") + " 💍\n\nLo que quiero en mi invitación:\n" + t + "\n\nMi invitación: " + C.publica), "_blank", "noopener");
         ge.disabled = true; ge.textContent = "Guardando…";
         fetch(C.api + "comprar.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accion: "especificaciones", slug: C.slug, token: C.token, texto: te.value }) })
           .then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error); aviso("Guardado ✓"); cierra(); })
-          .catch(function(e){ aviso(e.message || "No se pudo guardar"); }).then(function(){ ge.disabled = false; ge.textContent = "Guardar"; });
+          .catch(function(e){ aviso(e.message || "No se pudo guardar"); }).then(function(){ ge.disabled = false; ge.textContent = "Mandar por WhatsApp"; });
       };
       [xe, he, pe, te, fe].forEach(function(e){ ce.appendChild(e); }); document.body.appendChild(ce);
       bs.onclick = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); ce.classList.remove("oculto"); };
