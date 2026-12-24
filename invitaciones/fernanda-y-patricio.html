@@ -906,7 +906,7 @@ section{position:relative;padding:96px 22px;overflow:hidden}
   <details><summary>Créditos de las fotografías de Irlanda</summary><ul><li>Dunluce Castle - from Magheracross — Barrowbob · CC BY-SA 4.0, Wikimedia Commons</li><li>Ashford Castle from the northwest — Grendelkhan · CC BY-SA 4.0, Wikimedia Commons</li><li>Ashford Castle, County Mayo — beckmann · CC BY 2.0, Wikimedia Commons</li><li>Adare - Main Street - Yellow Thatched-Roof Cottage Dwelling - geograph.org.uk - 3067502 — Joseph Mischyshyn · CC BY-SA 2.0, Wikimedia Commons</li><li>Adare - Main Street - Yellow Thatched-Roof Cottage Dwelling - geograph.org.uk - 3067504 — Joseph Mischyshyn · CC BY-SA 2.0, Wikimedia Commons</li><li>Giants Causeway (33163714898) — Darren Shilson from St Stephen, UK, United Kingdom · CC0, Wikimedia Commons</li><li>Giantscausewaywinter — jimmyharris · CC BY 2.0, Wikimedia Commons</li><li>Gap of Dunloe looking north — DeFacto · CC BY-SA 4.0, Wikimedia Commons</li><li>Gap of Dunloe, facing South — Daniel Dudek · CC BY-SA 3.0, Wikimedia Commons</li><li>Dunluce Castle - geograph.org.uk - 8373571 — Paul Buckingham · CC BY-SA 2.0, Wikimedia Commons</li><li>Cliffs of Moher - Into the Sunset - Long Exposure (49540453376) — Ajay Suresh from New York, NY, USA · CC BY 2.0, Wikimedia Commons</li><li>Upper lake, Glendalough, Wicklow — Rob Hurson · CC BY-SA 2.0, Wikimedia Commons</li><li>Glendalough Upper Lake Wicklow — Kevin Decherf · CC BY-SA 2.0, Wikimedia Commons</li><li>Dark Hedges near Armoy, Co Antrim (cropped) — Colin Park · CC BY-SA 2.0, Wikimedia Commons</li><li>The Dark Hedges in August 2024 — Thomas Fuhrmann · CC BY-SA 4.0, Wikimedia Commons</li><li>Muckross House Garden — Marija Grishin · CC BY-SA 4.0, Wikimedia Commons</li><li>Ireland Kilkenny Castle BW 2025-09-15 10-18-56 — Berthold Werner · CC BY-SA 4.0, Wikimedia Commons</li><li>Killarney National Park 14 — Dieglop · CC BY-SA 4.0, Wikimedia Commons</li><li>Kylemore October 2014-1a — Alvesgaspar · CC BY-SA 4.0, Wikimedia Commons</li><li>View of Kylemore Abbey and Pollacappall Lough from the slope of Diamond Hill (2014) — JoachimKohler-HB · CC BY-SA 4.0, Wikimedia Commons</li><li>Kylemore Abbey BW 2025-09-10 13-14-29 — Berthold Werner · CC BY-SA 4.0, Wikimedia Commons</li><li>Ring of Kerry Ring of Kerry 01 — Zairon · CC BY 4.0, Wikimedia Commons</li><li>Lough Tay, Wicklow, Ireland — kilgarron · CC BY 2.0, Wikimedia Commons</li><li>Lough tay in the Wicklow mountains — Ianmoran87 · CC BY-SA 4.0, Wikimedia Commons</li><li>Cliffs of Moher, placid sea — Cmccullough · CC BY-SA 3.0, Wikimedia Commons</li><li>Mount Stewart Gardens (13) - geograph.org.uk - 4550668 — Michael Dibb · CC BY-SA 2.0, Wikimedia Commons</li><li>Mount Stewart Gardens (9) - geograph.org.uk - 4550626 — Michael Dibb · CC BY-SA 2.0, Wikimedia Commons</li><li>Lower lake at Glendalough - geograph.org.uk - 5574154 — Gareth James · CC BY-SA 2.0, Wikimedia Commons</li><li>Cliffs of Moher - Into the Sunset (49540453606) — Ajay Suresh from New York, NY, USA · CC BY 2.0, Wikimedia Commons</li><li>Fotos de pareja: Unsplash (licencia Unsplash)</li></ul></details>
 </div>
 
-<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<audio id="cancion" loop preload="auto"><source src="musica/cancion-2.m4a" type="audio/mp4"></audio>
 <button class="musica" id="musica" aria-label="Música" title="Música">♫</button>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Fotos"><div class="lb-pista"></div><button class="lb-btn lb-prev" aria-label="Anterior">&#8249;</button><button class="lb-btn lb-next" aria-label="Siguiente">&#8250;</button><button class="lb-cerrar" aria-label="Cerrar">&times;</button><div class="lb-puntos"></div></div>
 <div id="toast"></div>
@@ -1000,7 +1000,6 @@ section{position:relative;padding:96px 22px;overflow:hidden}
     var puerta = document.getElementById("puerta");
     if(puerta.classList.contains("abriendo")) return;
     puerta.classList.add("abriendo");
-    // tocar(); // la música empieza en pausa por ahora; se activa con el botón ♫
     setTimeout(function(){ puerta.classList.add("zoom"); }, 650);
     setTimeout(function(){ puerta.classList.add("abierto"); document.body.classList.remove("cerrada"); }, 1300);
   });
@@ -1137,6 +1136,15 @@ section{position:relative;padding:96px 22px;overflow:hidden}
 
   var tt;
   function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+<script>
+// La música empieza al abrir la invitación; el botón ♫ la pausa
+(function(){
+  var a = document.getElementById("cancion"), m = document.getElementById("musica"), s = document.getElementById("abrir");
+  function pinta(){ var on = !a.paused; m.classList.toggle("sonando", on); }
+  a.addEventListener("play", pinta); a.addEventListener("pause", pinta);
+  s.addEventListener("click", function(){ var r = a.paused && a.play(); if(r && r.catch) r.catch(pinta); }, { once: true });
 })();
 </script>
 </body>

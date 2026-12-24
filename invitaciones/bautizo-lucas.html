@@ -548,7 +548,7 @@ section{position:relative;padding:90px 20px;overflow:hidden}
 
 <!-- ===================== PORTADA ===================== -->
 <main id="contenido">
-<script type="application/json" id="ajustes">{"fecha": "2027-04-18T13:00", "zona": "-06:00", "whatsapp": "5210000000000", "pases": 4, "cancion": "indigo"}</script>
+<script type="application/json" id="ajustes">{"fecha": "2027-04-18T13:00", "zona": "-06:00", "whatsapp": "5210000000000", "pases": 4, "cancion": "cancion-2"}</script>
 
 <header class="portada" id="inicio">
   <div class="kb"></div>
@@ -1097,7 +1097,7 @@ section{position:relative;padding:90px 20px;overflow:hidden}
   <details><summary>Créditos de las fotografías</summary><ul><li>2018-06-07 Newborn baby feet &amp; mother — sergio santos · CC BY 2.0, Wikimedia Commons</li><li>Newborn-Baby-Feet — Evan-Amos · Public domain, Wikimedia Commons</li><li>Newborn baby feet (Unsplash) — Janko Ferlič thepootphotographer · CC0, Wikimedia Commons</li><li>Newborn baby’s feet held by family members, India — The open draft · CC BY-SA 4.0, Wikimedia Commons</li><li>Newborn feet nestled gently in a parent&#x27;s hand highlighting the bond of love and care at home — Shixart1985 · CC BY 2.0, Wikimedia Commons</li><li>Foot of newborn baby — Kurt Nordstrom from Ponder, TX, USA · CC BY 2.0, Wikimedia Commons</li><li>Sole of foot of an infant held between the middle finger and the ring finger of an adult hand for size comparison — Basile Morin · CC BY-SA 4.0, Wikimedia Commons</li><li>Baby hand on grass — No Swan So Fine · CC BY-SA 4.0, Wikimedia Commons</li><li>EZ baby bootees — Natalia Wilson · CC BY-SA 2.0, Wikimedia Commons</li><li>Knit baby booties - Flickr - normanack — normanack · CC BY 2.0, Wikimedia Commons</li><li>Classic baby shoes — JD Hancock from Austin, TX, United States. Cropped and edite · CC BY 2.0, Wikimedia Commons</li><li>AI2 Cloth Diaper w-Internal Gussets (8665109773) — CatEyedKP · CC BY 2.0, Wikimedia Commons</li><li>Handmade teddy bear — Clément Bucco-Lechat · CC BY-SA 3.0, Wikimedia Commons</li><li>Teddy Bear - 13 — Dan Bollinger · CC BY-SA 4.0, Wikimedia Commons</li><li>Teddy bear hand puppet 1 — W.carter · CC BY-SA 4.0, Wikimedia Commons</li><li>Basilica, baptismal font with IHS and candle, 2020 Sárospatak — Globetrotter19 · CC BY-SA 3.0, Wikimedia Commons</li><li>Sacred Heart Church, candle, cross and baptismal font, 2019 Ajka — Globetrotter19 · CC BY-SA 3.0, Wikimedia Commons</li><li>Baptismal font - Église Saint-Jérôme - Toulouse — Didier Descouens · CC BY-SA 4.0, Wikimedia Commons</li><li>Olive Tree Leaves — Karl Thomas Moore · CC BY-SA 4.0, Wikimedia Commons</li><li>Eucalyptus A leaves (8754103462) — John Tann from Sydney, Australia · CC BY 2.0, Wikimedia Commons</li><li>Baby tattle toy — Zeromonk · CC BY-SA 4.0, Wikimedia Commons</li><li>Frost Flowers lace baby blanket, detail — Lisa Dusseault · CC BY 2.0, Wikimedia Commons</li><li>Green Jacquard socks — Linda N. · CC BY 2.0, Wikimedia Commons</li><li>Knitting half brioche stitch in merino yarn, Tuntorp, Brastad — W.carter · CC BY 4.0, Wikimedia Commons</li><li>Fern Leaves (Unsplash) — Becky Phan beckyphan · CC0, Wikimedia Commons</li><li>Fern leaves 01 — Leoneix · CC BY 4.0, Wikimedia Commons</li><li>Leaves of a green fern — Joselodos · CC0, Wikimedia Commons</li><li>Doll&quot;s White Crocheted Booties - DPLA - 10493c975c98b71b449c408ff7b2ce7c (page 1) — Hohengarten, Katherine Finke, 1866-1939 · Public domain, Wikimedia Commons</li></ul></details>
 </div>
 
-<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<audio id="cancion" loop preload="auto"><source src="musica/cancion-2.m4a" type="audio/mp4"></audio>
 <button class="musica" id="musica" aria-label="Música" title="Música">♫</button>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Fotos"><div class="lb-pista"></div><button class="lb-btn lb-prev" aria-label="Anterior">&#8249;</button><button class="lb-btn lb-next" aria-label="Siguiente">&#8250;</button><button class="lb-cerrar" aria-label="Cerrar">&times;</button><div class="lb-puntos"></div></div>
 <div id="toast"></div>
@@ -1540,7 +1540,7 @@ body.editando{padding-top:56px}
     var fPases = campo("Lugares por invitado (si el enlace no dice otro número)", "number", AJ.pases || 4);
     m.caja.appendChild(el("label", "", "Canción de fondo"));
     var fCancion = el("select"); fCancion.className = "ed-select";
-    [["indigo", "Índigo · Camilo y Evaluna"], ["perfect", "Perfect · Ed Sheeran"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; if((AJ.cancion || "indigo") === o[0]) op.selected = true; fCancion.appendChild(op); });
+    [["cancion-1", "Canción 1"], ["cancion-2", "Canción 2"], ["cancion-3", "Canción 3"], ["cancion-4", "Canción 4"]].forEach(function(o){ var op = el("option", "", o[1]); op.value = o[0]; if((/^cancion-[1-4]$/.test(AJ.cancion) ? AJ.cancion : "cancion-2") === o[0]) op.selected = true; fCancion.appendChild(op); });
     m.caja.appendChild(fCancion);
     var f = el("div", "fila");
     f.appendChild(boton("Cancelar", "", m.cerrar));
@@ -1867,19 +1867,13 @@ body.editando{padding-top:56px}
   document.getElementById("abrir").addEventListener("click", function(){
     if(bas.classList.contains("abriendo")) return;
     bas.classList.add("abriendo");
-    // tocar(); // la música empieza en pausa; se activa con el botón ♫
     setTimeout(function(){ bas.classList.add("zoom"); document.body.classList.remove("cerrada"); }, 650);
     setTimeout(function(){ bas.classList.add("abierto"); }, 2000);
   });
   var cancion = document.getElementById("cancion");
   // Canciones para elegir (en el editor: Ajustes → Canción)
-  var CANCIONES = {
-    perfect: ["https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3"],
-    indigo: ["musica/indigo-camilo-evaluna.mp3", "https://invitacionesdigitalesbodas.mx/invitaciones/musica/indigo-camilo-evaluna.mp3"]
-  };
-  var lista = (CANCIONES[AJ.cancion] || CANCIONES.indigo).concat(["musica/prueba.wav"]);
   cancion.innerHTML = "";
-  lista.forEach(function(u){ var so = document.createElement("source"); so.src = u; so.type = /\.wav$/.test(u) ? "audio/wav" : "audio/mpeg"; cancion.appendChild(so); });
+  var so = document.createElement("source"); so.src = "musica/" + (/^cancion-[1-4]$/.test(AJ.cancion) ? AJ.cancion : "cancion-2") + ".m4a"; so.type = "audio/mp4"; cancion.appendChild(so);
   cancion.load();
   cancion.volume = 0.6;
   function tocar(){
@@ -2011,6 +2005,15 @@ body.editando{padding-top:56px}
   if(window.__arrancarEditor) window.__arrancarEditor();
  }
  if(window.__esperaEditor) window.__esperaEditor.then(iniciar, iniciar); else iniciar();
+})();
+</script>
+<script>
+// La música empieza al abrir la invitación; el botón ♫ la pausa
+(function(){
+  var a = document.getElementById("cancion"), m = document.getElementById("musica"), s = document.getElementById("abrir");
+  function pinta(){ var on = !a.paused; m.classList.toggle("sonando", on); }
+  a.addEventListener("play", pinta); a.addEventListener("pause", pinta);
+  s.addEventListener("click", function(){ var r = a.paused && a.play(); if(r && r.catch) r.catch(pinta); }, { once: true });
 })();
 </script>
 </body>

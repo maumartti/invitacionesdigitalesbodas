@@ -1250,7 +1250,7 @@ section,.castillo-sec,.candado-sec,#bienvenida{padding:var(--g) 0}
 <style>.haz-la-tuya{text-align:center;padding:34px 22px 30px;position:relative;z-index:2}.haz-la-tuya a{display:inline-block;background:#fec0e7;color:#3a1230;text-decoration:none;font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:.04em;padding:14px 30px;border-radius:99px;box-shadow:0 8px 22px rgba(58,18,48,.16)}</style>
 <div class="haz-la-tuya"><a href="../crear.html?diseno=paulina-y-adrian">Haz la tuya</a></div>
 <div class="creditos">Invitación creada con 💗 por <a href="../index.html">invitacionesdigitalesbodas.mx</a></div>
-<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<audio id="cancion" loop preload="auto"><source src="musica/cancion-2.m4a" type="audio/mp4"></audio>
 <button class="musica" id="musica" aria-label="Música" title="Música">♫</button>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Fotos"><div class="lb-pista"></div><button class="lb-btn lb-prev" aria-label="Anterior">&#8249;</button><button class="lb-btn lb-next" aria-label="Siguiente">&#8250;</button><button class="lb-cerrar" aria-label="Cerrar">&times;</button><div class="lb-puntos"></div></div>
 <div class="toast" id="toast"></div>
@@ -1310,7 +1310,6 @@ section,.castillo-sec,.candado-sec,#bienvenida{padding:var(--g) 0}
     var sobre = document.getElementById("sobre");
     if(sobre.classList.contains("abriendo")) return;
     sobre.classList.add("abriendo");
-    // tocar(); // la música empieza en pausa por ahora; se activa con el botón ♫
     setTimeout(function(){ sobre.classList.add("zoom"); }, 900);
     setTimeout(function(){ sobre.classList.add("abierto"); document.body.classList.remove("cerrada"); }, 1150);
   });
@@ -1425,6 +1424,15 @@ section,.castillo-sec,.candado-sec,#bienvenida{padding:var(--g) 0}
   });
   var tt;
   function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+<script>
+// La música empieza al abrir la invitación; el botón ♫ la pausa
+(function(){
+  var a = document.getElementById("cancion"), m = document.getElementById("musica"), s = document.getElementById("abrir");
+  function pinta(){ var on = !a.paused; m.classList.toggle("sonando", on); }
+  a.addEventListener("play", pinta); a.addEventListener("pause", pinta);
+  s.addEventListener("click", function(){ var r = a.paused && a.play(); if(r && r.catch) r.catch(pinta); }, { once: true });
 })();
 </script>
 </body>

@@ -725,7 +725,7 @@ footer .cora{display:inline-block;width:9px;height:9px;margin-left:2px;vertical-
 <div class="haz-la-tuya"><a href="../crear.html?diseno=valeria-y-emiliano">Haz la tuya</a></div>
 <footer>Invitación creada por <a href="../index.html">invitacionesdigitalesbodas.mx</a><svg class="cora" viewBox="4.5 5 15 15" aria-hidden="true"><path d="M12 20s-7.5-4.9-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.1 12 20 12 20z"/></svg></footer>
 
-<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<audio id="cancion" loop preload="auto"><source src="musica/cancion-3.m4a" type="audio/mp4"></audio>
 <div id="toast" role="status"></div>
 
 <script>
@@ -857,6 +857,15 @@ footer .cora{display:inline-block;width:9px;height:9px;margin-left:2px;vertical-
 
   var tt;
   function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+<script>
+// La música empieza al abrir la invitación; el botón ♫ la pausa
+(function(){
+  var a = document.getElementById("cancion"), m = document.getElementById("musica"), s = document.getElementById("abrir");
+  function pinta(){ var on = !a.paused; m.classList.toggle("sonando", on); }
+  a.addEventListener("play", pinta); a.addEventListener("pause", pinta);
+  s.addEventListener("click", function(){ var r = a.paused && a.play(); if(r && r.catch) r.catch(pinta); }, { once: true });
 })();
 </script>
 </body>

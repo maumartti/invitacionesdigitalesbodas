@@ -445,7 +445,7 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 <footer>Invitación creada por <a href="../index.html">invitacionesdigitalesbodas.mx</a></footer>
 
 <button id="musica" aria-label="Música"><svg viewBox="0 0 24 24"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.53 0 1.02.16 1.43.44V5.5l11-2.5v12.5A2.5 2.5 0 1 1 16.5 13c.53 0 1.02.16 1.43.44V6.3l-8.93 2V18.5z"/></svg></button>
-<audio id="cancion" loop preload="auto"><source src="https://invitacionesdigitalesbodas.mx/Ed%20Sheeran%20-%20Perfect.mp3" type="audio/mpeg"><source src="musica/prueba.wav" type="audio/wav"></audio>
+<audio id="cancion" loop preload="auto"><source src="musica/cancion-1.m4a" type="audio/mp4"></audio>
 <div id="toast" role="status"></div>
 
 <script>
@@ -595,6 +595,15 @@ body.cerrada #musica{opacity:0;pointer-events:none}
 
   var tt;
   function toast(t){ var el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+})();
+</script>
+<script>
+// La música empieza al abrir la invitación; el botón ♫ la pausa
+(function(){
+  var a = document.getElementById("cancion"), m = document.getElementById("musica"), s = document.getElementById("sobre");
+  function pinta(){ var on = !a.paused; m.classList.toggle("sonando", on); }
+  a.addEventListener("play", pinta); a.addEventListener("pause", pinta);
+  s.addEventListener("click", function(){ var r = a.paused && a.play(); if(r && r.catch) r.catch(pinta); }, { once: true });
 })();
 </script>
 </body>

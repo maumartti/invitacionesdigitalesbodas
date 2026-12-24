@@ -501,11 +501,11 @@
       be.onclick = function(){ cajaEnv.classList.add("oculto"); if(!abrirEditor) abrirEditor = window.IDB_EDITOR(C, aviso); abrirEditor(); };
       if(/^#(editar|tarjeta)$/.test(location.hash)){ var yaEd = function(){ setTimeout(function(){ be.click(); }, 500); }; if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", yaEd); else yaEd(); }
     }
-    // Paquete Premium: 20 fotos, video y canción (premium.js)
-    if(C.premium && window.IDB_PREMIUM){
-      var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); window.IDB_VERSIONES = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); abrirP("versiones"); }; barra.appendChild(bx);
+    // Paquete Premium: 20 fotos, video y canción. Esencial: solo su canción (premium.js)
+    if(window.IDB_PREMIUM){
+      var bx = document.createElement("button"), abrirP = window.IDB_PREMIUM(C, aviso, bx); if(C.premium) window.IDB_VERSIONES = function(){ $$(".idb-panel").forEach(function(e){ e.classList.add("oculto"); }); abrirP("versiones"); }; barra.appendChild(bx);
       bx.onclick = function(){ cajaEnv.classList.add("oculto"); abrirP(); };
-      if(C.pago === "listo" && !/^#(editar|tarjeta)$/.test(location.hash)) window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
+      if(C.premium && C.pago === "listo" && !/^#(editar|tarjeta)$/.test(location.hash)) window.addEventListener("load", function(){ setTimeout(abrirP, 700); });
     }
     // Ya pagó Esencial: se cambia a Premium pagando solo la diferencia
     if(C.mejora){
@@ -513,7 +513,7 @@
       var xm = document.createElement("button"), hm = document.createElement("h3"), pm = document.createElement("p"), um = document.createElement("ul"), qm = document.createElement("div"), gm = document.createElement("button"), sm = document.createElement("span");
       xm.type = gm.type = "button"; xm.className = "idb-cerrar"; xm.textContent = "×"; xm.setAttribute("aria-label", "Cerrar"); xm.onclick = function(){ cm.classList.add("oculto"); };
       hm.textContent = "Cambia a Premium por solo " + solo; pm.textContent = "Ya pagaste Esencial, así que solo pagas la diferencia. Todo lo que ya editaste se queda igual."; hm.style.padding = "0 26px"; pm.style.display = "block";
-      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 10 versiones de tu invitación en otros colores, cada una con su enlace", "Tu invitación dura 1 año después del evento", "Tu canción favorita, con un botón para escucharla en Spotify"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
+      um.style.cssText = "list-style:none;margin:0 0 14px;padding:0;text-align:left;line-height:1.45"; ["Hasta 20 fotos en tu galería", "Tu video, en grande", "Hasta 10 versiones de tu invitación en otros colores, cada una con su enlace", "Tu invitación dura 1 año después del evento"].forEach(function(t){ var l = document.createElement("li"); l.style.cssText = "padding:4px 0 4px 26px;position:relative"; l.textContent = t; var k = document.createElement("span"); k.textContent = "✓"; k.style.cssText = "position:absolute;left:4px;top:4px;color:#c2418f;font-weight:700"; l.appendChild(k); um.appendChild(l); });
       qm.className = "idb-paq"; qm.style.gridTemplateColumns = "1fr"; gm.className = "dest"; sm.className = "idb-elegir"; sm.style.marginTop = "0"; sm.textContent = "Pagar " + solo + " y cambiar"; gm.style.padding = "8px"; gm.appendChild(sm); gm.onclick = function(){ pagar("premium", gm); }; qm.appendChild(gm);
       [xm, hm, pm, um, qm].forEach(function(e){ cm.appendChild(e); }); if(C.prueba){ var zm = document.createElement("div"); zm.className = "idb-mini"; zm.textContent = "Modo de prueba: no se cobra dinero real."; cm.appendChild(zm); }
       document.body.appendChild(cm); window.IDB_MEJORAR = bm.onclick = function(){ cajaEnv.classList.add("oculto"); cm.classList.remove("oculto"); }; [bg, bp].forEach(function(b){ b.addEventListener("click", function(){ cm.classList.add("oculto"); }); }); if(be) be.addEventListener("click", function(){ cm.classList.add("oculto"); });

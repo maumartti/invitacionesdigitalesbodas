@@ -1,8 +1,9 @@
-/* Cuadro "Fotos, video y canción": hasta 20 fotos, el video de la pareja y el enlace de su canción. Solo lo ve la pareja, ya pagada. */
+/* Cuadro "Fotos, video y canción": hasta 20 fotos, el video de la pareja y el enlace de su canción. Solo lo ve la pareja, ya pagada. En Esencial sale nada más la canción. */
 window.IDB_PREMIUM = function(C, aviso, boton){
   var MAX = 20, fotos = (C.fotos_ids || []).slice(), video = C.video || "", can = C.cancion || { nombre: "", url: "" }, cambio = false, ocupado = 0, caja = null;
   function el(t, x, c){ var e = document.createElement(t); if(x) e.textContent = x; if(c) e.className = c; if(t === "button") e.type = "button"; return e; }
-  function rotulo(){ boton.textContent = "Fotos, video y canción"; }
+  var ROT = C.premium ? "Fotos, video y canción" : "Nuestra canción";
+  function rotulo(){ boton.textContent = ROT; }
   rotulo();
   var css = el("style"); css.className = "idb-css";
   css.textContent = ".idb-pr{position:fixed;inset:0;z-index:100003;background:rgba(58,18,48,.45);display:none;align-items:center;justify-content:center;padding:14px;font:16px/1.45 Jost,system-ui,sans-serif;color:#3a1230}.idb-pr.on{display:flex}.idb-pr *{box-sizing:border-box}" +
@@ -69,14 +70,14 @@ window.IDB_PREMIUM = function(C, aviso, boton){
     [h, p, hueco, av, l, q].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
   }
 
-  // ---------- Canción: un botón en la invitación que abre su canción en Spotify ----------
+  // ---------- Canción: un botón en la invitación que abre su canción en Spotify o YouTube ----------
   function bloqueCancion(){
     var s = el("section"), h = el("h4", "Nuestra canción"), p = el("p"), i = el("input"), u = el("input"), b = el("button", "Poner nuestra canción", "g"), q = el("button", "Quitar canción", "quita");
-    i.type = u.type = "text"; i.maxLength = 160; u.maxLength = 300; i.placeholder = "Nombre de la canción y artista"; u.placeholder = "Pega aquí el enlace de Spotify"; i.setAttribute("aria-label", i.placeholder); u.setAttribute("aria-label", "Enlace de Spotify"); u.inputMode = "url"; u.autocomplete = "off"; i.value = can.nombre; u.value = can.url;
-    function pinta(){ p.textContent = can.url ? "¡Listo! Tus invitados la escuchan con el botón “Escuchar en Spotify”." : "En Spotify busca tu canción, toca Compartir y luego Copiar enlace. Pégalo aquí."; b.textContent = can.url ? "Cambiar canción" : "Poner nuestra canción"; q.style.display = can.url ? "" : "none"; }
+    i.type = u.type = "text"; i.maxLength = 160; u.maxLength = 300; i.placeholder = "Nombre de la canción y artista"; u.placeholder = "Pega aquí el enlace de Spotify o YouTube"; i.setAttribute("aria-label", i.placeholder); u.setAttribute("aria-label", "Enlace de Spotify o YouTube"); u.inputMode = "url"; u.autocomplete = "off"; i.value = can.nombre; u.value = can.url;
+    function pinta(){ p.textContent = can.url ? "¡Listo! Tus invitados la escuchan con el botón “Escuchar en " + (/youtube/.test(can.url) ? "YouTube" : "Spotify") + "”." : "En Spotify o YouTube busca tu canción, toca Compartir y luego Copiar enlace. Pégalo aquí."; b.textContent = can.url ? "Cambiar canción" : "Poner nuestra canción"; q.style.display = can.url ? "" : "none"; }
     function tras(){ var S = window.IDB_SEC, l = S ? S.lista() : [], r = l.filter(function(x){ return /historia|palabras/i.test(S.nombre(x)); }).pop() || l[1] || l[0]; return r ? r.k : ""; }
     function manda(url){ b.disabled = q.disabled = true; return pide("cancion", { nombre: i.value.trim(), url: url, tras: tras() }).then(function(r){ can = { nombre: i.value.trim(), url: r.url }; u.value = r.url; cambio = true; pinta(); aviso(r.url ? "Tu canción ya está ✓" : "Canción quitada"); }, mal).then(function(){ b.disabled = q.disabled = false; }); }
-    b.onclick = function(){ if(!i.value.trim()){ i.focus(); aviso("Escribe la canción y el artista"); return; } if(!u.value.trim()){ u.focus(); aviso("Pega el enlace de Spotify"); return; } manda(u.value.trim()); };
+    b.onclick = function(){ if(!i.value.trim()){ i.focus(); aviso("Escribe la canción y el artista"); return; } if(!u.value.trim()){ u.focus(); aviso("Pega el enlace de Spotify o YouTube"); return; } manda(u.value.trim()); };
     q.onclick = function(){ if(confirm("¿Quitar “Nuestra canción” de tu invitación?")) manda(""); };
     [h, p, i, u, b, q].forEach(function(e){ s.appendChild(e); }); pinta(); return s;
   }
@@ -101,9 +102,9 @@ window.IDB_PREMIUM = function(C, aviso, boton){
   function cerrar(){ if(ocupado){ aviso("Espera a que termine de subir"); return; } caja.classList.remove("on"); if(cambio) location.reload(); }
   return function(aVer){
     if(!caja){
-      caja = el("div", "", "idb-ui idb-pr"); caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true"); caja.setAttribute("aria-label", "Fotos, video y canción");
+      caja = el("div", "", "idb-ui idb-pr"); caja.setAttribute("role", "dialog"); caja.setAttribute("aria-modal", "true"); caja.setAttribute("aria-label", ROT);
       var c = el("div", "", "idb-pr-c"), x = el("button", "×", "x"), l = el("button", "Listo", "g"); x.setAttribute("aria-label", "Cerrar"); x.onclick = l.onclick = cerrar;
-      c.appendChild(x); c.appendChild(el("h3", "Fotos, video y canción")); c.appendChild(bloqueFotos()); c.appendChild(bloqueVideo()); c.appendChild(bloqueCancion()); c.appendChild(bloqueVersiones()); c.appendChild(l); caja.appendChild(c); document.body.appendChild(caja);
+      c.appendChild(x); c.appendChild(el("h3", C.premium ? ROT : "Tu canción")); if(C.premium){ c.appendChild(bloqueFotos()); c.appendChild(bloqueVideo()); } c.appendChild(bloqueCancion()); if(C.premium) c.appendChild(bloqueVersiones()); c.appendChild(l); caja.appendChild(c); document.body.appendChild(caja);
       document.addEventListener("keydown", function(k){ if(k.key === "Escape" && caja.classList.contains("on")) cerrar(); });
     }
     caja.classList.add("on"); if(aVer === "versiones") document.getElementById("idb-versiones").scrollIntoView({ block: "center" });

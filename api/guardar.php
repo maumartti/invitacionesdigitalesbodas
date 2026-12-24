@@ -30,7 +30,7 @@ try {
         'zona'     => preg_match('/^[+-]\d\d:\d\d$/', (string)($aj['zona'] ?? '')) ? $aj['zona'] : '-06:00',
         'whatsapp' => substr(preg_replace('/\D/', '', (string)($aj['whatsapp'] ?? '')), 0, 15),
         'pases'    => max(1, min(50, (int)($aj['pases'] ?? 4))),
-        'cancion'  => preg_match('/^[a-z0-9-]{1,40}$/', (string)($aj['cancion'] ?? '')) ? $aj['cancion'] : 'indigo',
+        'cancion'  => preg_match('/^[a-z0-9-]{1,40}$/', (string)($aj['cancion'] ?? '')) ? $aj['cancion'] : 'cancion-1',
     ];
 
     // Nombre del bebé / festejado (lo que esté en la portada)

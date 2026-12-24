@@ -219,9 +219,15 @@ function enlace_spotify($u): string {
     if (preg_match('#(?:open\.spotify\.com/(?:intl-[a-z-]+/)?track/|spotify:track:)([A-Za-z0-9]{22})(?![A-Za-z0-9])#', $u, $m)) return 'https://open.spotify.com/track/' . $m[1];
     return preg_match('#https://spotify\.link/([A-Za-z0-9]{4,40})(?![A-Za-z0-9])#', $u, $m) ? 'https://spotify.link/' . $m[1] : '';
 }
+// Enlace de una canción en Spotify o en YouTube. '' si no es de ninguno
+function enlace_cancion($u): string {
+    $s = enlace_spotify($u); if ($s !== '') return $s;
+    return preg_match('#^(?:https?://)?(?:(?:www\.|m\.|music\.)?youtube\.com/(?:watch\?(?:[^\s\#]*&)?v=|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])#', trim(is_scalar($u) ? (string)$u : ''), $m) ? 'https://www.youtube.com/watch?v=' . $m[1] : '';
+}
+function boton_cancion(string $url): string { return strpos($url, 'youtube.com') !== false ? 'Escuchar en YouTube' : 'Escuchar en Spotify'; }
 // La sección "Nuestra canción" es una sección agregada más: se escribe encima, se mueve y se quita como todas
 function lugar_cancion(array $d): int {
-    foreach (is_array($d['secciones']['mas'] ?? null) ? $d['secciones']['mas'] : [] as $i => $x) if (enlace_spotify($x['url'] ?? '') !== '') return (int)$i;
+    foreach (is_array($d['secciones']['mas'] ?? null) ? $d['secciones']['mas'] : [] as $i => $x) if (enlace_spotify($x['url'] ?? '') !== '' || (enlace_cancion($x['url'] ?? '') !== '' && (($x['tit'] ?? '') === 'Nuestra canción' || ($x['bt'] ?? '') === 'Escuchar en YouTube'))) return (int)$i;
     return -1;
 }
 
