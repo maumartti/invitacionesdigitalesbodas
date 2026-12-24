@@ -118,7 +118,7 @@ $inyectar = '<script type="application/json" id="datos-cliente">' . json_encode(
           . ($clave === 'mariana-y-diego' ? '' : '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar-disenos.js?v=3"></script>' . "\n")
           . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/premium.js?v=7"></script>' . "\n" : '')
           . '<script src="' . htmlspecialchars($base) . 'invitaciones/rellenar.js?v=34"></script>' . "\n"
-          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=19"></script>' . "\n" : '');
+          . ($editor ? '<script src="' . htmlspecialchars($base) . 'invitaciones/editor.js?v=21"></script>' . "\n" : '');
 // Antes del script principal del diseño, para que el diseño ya arranque con los datos de la pareja
 $html = $p !== false ? str_replace('<!--DATOS-CLIENTE-->', $inyectar, $html) : str_replace('</body>', $inyectar . '</body>', $html);
 

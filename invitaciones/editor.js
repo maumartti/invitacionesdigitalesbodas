@@ -378,6 +378,14 @@ window.IDB_EDITOR = function(C, aviso){
     if(hubo){ cambio(); repasar(); } else if(sucio && !enviando) cambio();
   }
 
+  // "Junio | 10 | 2028": la fecha en pedazos es una sola cosa, se toca una vez y se cambia completa
+  function fechaPartida(e){
+    var RF = /^([\s·.,|\/-]*(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lun|mar|mi[eé]|jue|vie|s[aá]b|dom|ene|feb|abr|may|jun|jul|ago|sept?|oct|nov|dic|del|de|\d{1,4}))+[\s·.,|\/-]*$/i, i, l;
+    if(/^\s*(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s*$/i.test(e.textContent)) return true;   // el día suelto también sale de la fecha
+    for(i = 0; e && e !== document.body && i < 5; i++, e = e.parentElement){ l = textosDe([e]).filter(function(n){ return n.nodeValue.replace(/[\s\u200b]+/g, "") && !n.parentElement.closest(".idb-ui"); }); if(!l.length || !RF.test(l.map(function(n){ return n.nodeValue; }).join(" "))) return false; if(l.length > 1 && /(^|\D)\d{1,2}(\D|$)/.test(l.map(function(n){ return n.nodeValue; }).join(" ")) && l.some(function(n){ return /[a-z]{3}/i.test(n.nodeValue); })) return true; }
+    return false;
+  }
+
   // ¿Qué tocó? Primero el texto exacto; si no, la foto que hay ahí
   function arriba(e){ while(e.parentElement && e.parentElement !== document.body && e.parentElement.tagName !== "MAIN") e = e.parentElement; return e; }
   function textoEn(x, y, raiz, toque){
@@ -404,6 +412,7 @@ window.IDB_EDITOR = function(C, aviso){
     }
     // Tocó el dibujito de un botón: es lo mismo que tocar su texto
     if(!(t = textoEn(x, y, raiz, ev.target)) && !X.enSello(ev.target) && (f = ev.target.closest("a[href],button")) && !f.querySelector("img")){ t = f.classList.contains("idb-toca") ? f : f.querySelector(".idb-toca"); if(t) textoEn.n = editables(t)[0]; }
+    if(t && !X.enSello(ev.target) && (!tarjeta || t.closest(TARJ[2])) && fechaPartida(t)){ fecha(); return; }
     if(tarjeta){ if(t && t.closest(TARJ[2])){ var tt = trio(textoEn.n); if(tt) directo(tt[0].nodo.parentElement, tt[0].nodo, tt[0], { trio: tt }); else directo(t, textoEn.n, X.textoDe(textoEn.n)); } return; }   // la tarjeta: solo sus letras
     if(t && TARJ && t.closest(TARJ[2])) t = null;
     // Calendario: tocan el día y ese queda marcado; tocan el mes y eligen otra fecha
