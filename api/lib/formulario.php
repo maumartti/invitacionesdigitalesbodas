@@ -291,7 +291,7 @@ function verificar_pago(string $pagoId, ?int $soloInvitacion = null, ?int $soloC
         return aplicar_compra((int)$m[1], $p, $pagoId);
     }
     if ($soloCompra !== null) return '';
-    if (!preg_match('/^inv:(\d+):(esencial|premium|mejora|adeluxe)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
+    if (!preg_match('/^inv:(\d+):(esencial|premium|deluxe|mejora|adeluxe)$/', (string)($p['external_reference'] ?? ''), $m)) return '';
     $id = (int)$m[1]; $paquete = $m[2];
     if ($soloInvitacion !== null && $soloInvitacion !== $id) return '';
     $estado = (string)($p['status'] ?? '');

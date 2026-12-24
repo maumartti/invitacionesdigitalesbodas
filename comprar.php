@@ -1,6 +1,6 @@
 <?php
 // Pagar un paquete desde la página principal.
-//   comprar.php?paquete=premium   → abre el cobro
+//   comprar.php?paquete=video     → abre el cobro de un complemento (los paquetes se pagan desde la invitación)
 //   comprar.php?c=12.clave        → regreso de Mercado Pago: "Ya está pagado", especificaciones y elegir diseño
 $_SERVER['SCRIPT_NAME'] = '/api/comprar.php';   // para que las direcciones salgan desde la raíz del sitio
 require __DIR__ . '/api/lib/compras.php';
@@ -12,6 +12,7 @@ $IMG = ['mariana-y-diego' => 'rosa', 'paulina-y-adrian' => 'paris', 'valeria-y-e
 
 $paquete = is_string($_GET['paquete'] ?? null) && se_vende($_GET['paquete']) ? $_GET['paquete'] : '';
 $enlace = is_string($_GET['c'] ?? null) ? $_GET['c'] : '';
+if ($enlace === '' && $paquete !== '' && !es_complemento($paquete)) { header('Location: ' . base_url() . '#disenos'); exit; }
 $c = null; $ver = $paquete !== '' ? 'pagar' : 'nada';
 if ($enlace !== '') {
     try {
@@ -80,14 +81,13 @@ textarea:focus{outline:3px solid #fec0e7;border-color:#c2418f}
     <div class="d"><?php foreach (DISENOS_FORMULARIO as $k => $x) echo '<a href="crear.html?diseno=' . $h($k) . '"><img src="img/disenos/' . $h($IMG[$k] ?? 'rosa') . '.jpg" alt="" loading="lazy">' . $h($x['nombre']) . '</a>'; ?></div>
   </section>
   <?php endif; ?>
-  <?php if (!$extra): ?><a class="otra" href="comprar.php?paquete=<?= $h($paquete) ?>&amp;otra=1">Comprar otra invitación</a><?php endif; ?>
 <?php elseif ($ver === 'proceso'): ?>
   <h1>Tu pago está en <em>proceso</em></h1>
   <p>En cuanto Mercado Pago lo confirme, aquí te va a decir que ya está pagado. Guarda esta página.</p>
   <button class="b" type="button" onclick="location.reload()">Revisar otra vez</button>
 <?php elseif ($ver === 'fallo'): ?>
   <h1>El pago no se <em>completó</em></h1><p>Puedes intentarlo de nuevo.</p>
-  <a class="b" href="comprar.php?paquete=<?= $h($paquete) ?>&amp;otra=1">Intentar de nuevo</a>
+  <a class="b" href="<?= $extra ? 'comprar.php?paquete=' . $h($paquete) : './#disenos' ?>">Intentar de nuevo</a>
 <?php else: ?>
   <h1>Elige tu <em>paquete</em></h1><p>No encontramos esa compra.</p><a class="b" href="./#precios">Ver los paquetes</a>
 <?php endif; ?>

@@ -1,5 +1,5 @@
 <?php
-// POST /api/pagar.php  { slug, token, paquete: "esencial" | "premium" | "deluxe" }   (deluxe: solo para cambiar una Premium ya pagada)
+// POST /api/pagar.php  { slug, token, paquete: "esencial" | "premium" | "deluxe" }
 // Crea el cobro en Mercado Pago y devuelve la página de pago.
 require __DIR__ . '/lib/formulario.php';
 
@@ -19,8 +19,6 @@ try {
     $mejora = (int)$inv['pagada'] === 1 && !es_premium($inv['paquete']) && $paquete === 'premium' && precio_mejora() > 0;
     $aDeluxe = (int)$inv['pagada'] === 1 && $inv['paquete'] === 'premium' && $paquete === 'deluxe' && precio_a_deluxe() > 0;
     if ((int)$inv['pagada'] === 1 && !$mejora && !$aDeluxe) responder_json(['ok' => true, 'pagada' => true]);
-
-    if ($paquete === 'deluxe' && !$aDeluxe) responder_json(['ok' => false, 'error' => 'Elige un paquete'], 400);
 
     $vista = url_sitio() . 'i/' . $inv['slug'] . '?t=' . $token;
     $precio = $aDeluxe ? precio_a_deluxe() : ($mejora ? precio_mejora() : precio_paquete($paquete));

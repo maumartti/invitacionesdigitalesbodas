@@ -650,7 +650,7 @@
   function tirita(){ var si = cerrado && enBorroso; abrir.classList.toggle("on", si); document.body.classList.toggle("idb-porpagar", si); }
   cerrar.onclick = function(){ cerrado = true; panel.classList.add("oculto"); tirita(); };
   abrir.onclick = function(){ cerrado = false; panel.classList.remove("oculto"); tirita(); };
-  var paq = document.createElement("div"); paq.className = "idb-paq";
+  var paq = document.createElement("div"); paq.className = "idb-paq"; if((C.paquetes || []).length > 2){ paq.style.gridTemplateColumns = "repeat(3,minmax(0,1fr))"; paq.style.gap = "8px"; }
   (C.paquetes || []).forEach(function(k){
     var b = document.createElement("button"); b.type = "button"; if(k.clave === "premium") b.className = "dest";
     b.appendChild(document.createTextNode("Paquete " + k.nombre));

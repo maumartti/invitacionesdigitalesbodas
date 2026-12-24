@@ -1,5 +1,6 @@
 <?php
 // POST /api/comprar.php
+// Solo los complementos (video y dominio) se pagan aquí; los paquetes se pagan desde la invitación (pagar.php).
 //   { accion:"pagar", paquete }              → crea la compra y devuelve la página de pago
 //   { accion:"ver", compra }                 → ¿ya está pagada?
 //   { accion:"especificaciones", compra, texto }   o   { …, slug, token, texto } desde la invitación ya pagada
@@ -15,7 +16,7 @@ try {
 
     if ($accion === 'pagar') {
         $paquete = is_string($p['paquete'] ?? null) ? $p['paquete'] : '';
-        if (!se_vende($paquete)) responder_json(['ok' => false, 'error' => 'Elige un paquete'], 400);
+        if (!es_complemento($paquete)) responder_json(['ok' => false, 'error' => 'Primero haz tu invitación y ahí mismo la pagas'], 400);
         $ip = substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
         $st = bd()->prepare('SELECT COUNT(*) FROM compras WHERE ip = ? AND created_at > (NOW() - INTERVAL 1 HOUR)');
         $st->execute([$ip]);
